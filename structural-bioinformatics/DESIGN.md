@@ -2,6 +2,20 @@
 name: "Structural Bioinformatics Research Atlas"
 description: "Persian research reading with source-linked scientific media and an experimental-coordinate laboratory."
 colors:
+  bio-canvas: "#f2f5f7"
+  bio-surface: "#ffffff"
+  bio-ink: "#152637"
+  bio-muted: "#45596b"
+  bio-line: "#d4dfe5"
+  bio-border: "#8296a4"
+  bio-accent: "#1b5b67"
+  bio-accent-strong: "#104751"
+  bio-accent-soft: "#e3f0f0"
+  bio-code: "#edf3f5"
+  bio-inverse: "#f3fbfb"
+  bio-inverse-muted: "#c1dadd"
+  bio-error: "#8d263c"
+  bio-error-soft: "#fcecef"
   accent: "#2563eb"
   link: "#245dc4"
   link-hover: "#164498"
@@ -338,3 +352,21 @@ The course surface uses Read mode and preserves its scientific sources. The sele
 Course prose uses 19px on desktop, 18px on phones and a 2.05 line height, within 68ch. Explicit reading preferences use 21px or 23px. Compact navigation uses 0.85–0.96rem, with 44px controls; topic headings use clamp(1.5rem, 2.5vw, 2rem). These reading roles intentionally extend the research type scale. Inline scientific code remains isolated LTR. White paper, Arad and existing blue actions remain authoritative.
 
 Native answer disclosures, code copy/selection feedback and figure enlargement support the existing content. Figure frames use the portfolio's 10px item radius; dialogs use 12px. Print retains answers and original figures. No decorative motion or automatically inferred learning progress is introduced.
+
+## Shared interface contract, 2026-11-17
+
+This is guidance for future changes, not a claim that every surface already meets it. The general course (`course.html`, its slides and educational docking workshop) teaches independently of the project. Research (`research.html`, structures, datasets and the BioML review) has its own secondary navigation. Cross-links identify an optional application and give a clear return; they do not make the case study a prerequisite for the lesson. Keep existing direct URLs.
+
+Use the existing Arad/RTL reading hierarchy, neutral surfaces and blue controls above; do not force scientific chain colors into UI status colors. Headings name the reader's task; labels name an action or input. Place the input, current selection, output and its source/limits together. Keep tables and long LTR identifiers independently scrollable or isolated, without reversing their characters. Preserve source links, units, static material and the user's place when an optional viewer fails.
+
+For interactive work, distinguish idle, loading, ready, empty, invalid and error in text as applicable. Disable an action only while explaining why; changing an input must not leave an old output presented as current. An output identifies its inputs and whether it is an educational example, deposited observation, model or exploratory calculation. Provide a recoverable error and an accessible textual alternative when graphics are unavailable. Use semantic controls, visible focus, keyboard operation, labels, non-color status cues, adequate contrast and reduced-motion behavior; test these rather than assuming them from the design.
+
+The concrete state/input/output examples and verification checklist are in [BioML interface patterns](docs/bioml-interface-patterns.fa.md). Where an existing implementation falls short, that document names the limitation rather than treating this contract as evidence of implementation.
+
+## Shared web styles
+
+[`assets/bioml-ui.css`](assets/bioml-ui.css) defines the active palette and component styles for elements inside `.bio-ui`. It is the source for the page shell, course reader, course slides, workbench and molecular viewers. Use canvas behind the interface, surface for reading or data, ink for text, and muted for supporting labels. The current selection and the primary action use teal. `--bio-line` separates content and `--bio-border` outlines controls. Use the inverse text tokens on an ink background. Retain the structural viewer's own legend.
+
+Use `.bio-action` for the main action in a section. Keep native labels on inputs and the shared focus outline on interactive elements. Use `.bio-data` with `bdi` or `dir="ltr"` for sequences, codes and scientific numbers. For a textual status, pair `.bio-status` with a meaningful message and use `data-state="error"` for failures. Add a live region when a status changes asynchronously.
+
+The research entry puts the study question and its ordered actions on the same screen. Each action uses the direct route to its existing tool or document. At narrow widths, the sequence moves below the question and stays in the same keyboard order. The course preserves the topic and source links, and the slide deck keeps the current slide as its principal reading surface. For changes to shared styles, check the desktop and narrow layouts, keyboard focus and print behavior on affected routes. This layer supersedes the historical blue action colors above only on its adopted interfaces.

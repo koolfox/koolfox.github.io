@@ -1,7 +1,7 @@
 import {setupFullscreen} from './reader-fullscreen.js';
 import {getDocument,GlobalWorkerOptions,OPS} from './vendor/pdfjs/pdf.min.mjs';
 import {readPdf,readPdfManifest} from './slide-offline-cache.js';
-import {addText, math, renderBlocks, renderTable, configureReferences, referenceTarget, sourceLayoutPlan, expandSourceLayout, createSourceLayout, fitSourceLayout} from './slide-content.js';
+const {addText, math, renderBlocks, renderTable, configureReferences, referenceTarget, sourceLayoutPlan, expandSourceLayout, createSourceLayout, fitSourceLayout} = await import(new URL('./slide-content.js' + new URL(import.meta.url).search, import.meta.url));
 
 const $=s=>document.querySelector(s),config=JSON.parse($('#source-reader-config').textContent);
 const canvas=$('#source-canvas'),links=$('#source-links'),persian=$('#persian-page'),status=$('[data-reader-status]');
@@ -403,6 +403,7 @@ function syncPanels(){
  $('#original-panel').hidden=slides?translated:translated;
  $('#translation-panel').hidden=slides?view==='source':!translated;
  document.querySelector('.reader-tools-panel').hidden=slides;
+ $('[data-return-slide]').hidden=slides;
  for(const [selector,value] of [['[data-view-source]','source'],['[data-view-translation]','translation'],['[data-view-both]','both']])$(selector).setAttribute('aria-pressed',String(view===value));
  document.querySelectorAll('[data-focus-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.focusView===view)));
  $('[data-source-only-toggle]').setAttribute('aria-pressed',String(presenting));
@@ -422,6 +423,7 @@ function selectSection(section,toolUrl=null){
 }
 document.querySelectorAll('.reader-sections [data-reader-section]').forEach(button=>button.addEventListener('click',event=>{event.preventDefault();selectSection(button.dataset.readerSection);}));
 document.querySelectorAll('.reader-sections a[role=button]').forEach(button=>button.addEventListener('keydown',event=>{if(event.key===' '){event.preventDefault();button.click();}}));
+$('[data-return-slide]').addEventListener('click',()=>selectSection('slides'));
 $('[data-page-experiment]').addEventListener('click',()=>selectSection('explore'));
 $('[data-play-slides]').addEventListener('click',()=>{
  if(playing){stopPlayback();return;}
@@ -594,7 +596,7 @@ window.addEventListener('pagehide',event=>{
   if(canonicalLoading&&canonicalLoading!==loading)canonicalLoading.destroy().catch(()=>{});
  });
 });
-window.sourceSlideReader={openTool(raw,section='lab'){const url=new URL(raw,location.href);if(url.origin!==location.origin||!['http:','https:'].includes(url.protocol)||!['lab','explore','questions','knowledge'].includes(section))throw Error('Invalid slide tool');selectSection(section,url.href);},get page(){return page;},get renderedPage(){return renderedPage;},get pageCount(){return config.pageCount;},get sourceSha256(){return config.sourceSha256;},get ready(){return Boolean(pdf&&payload&&(references||renderedPage===page));}};
+window.sourceSlideReader={goToSlide(number){go(number);selectSection('slides');},openTool(raw,section='lab'){const url=new URL(raw,location.href);if(url.origin!==location.origin||!['http:','https:'].includes(url.protocol)||!['lab','explore','questions','knowledge'].includes(section))throw Error('Invalid slide tool');selectSection(section,url.href);},get page(){return page;},get renderedPage(){return renderedPage;},get pageCount(){return config.pageCount;},get sourceSha256(){return config.sourceSha256;},get ready(){return Boolean(pdf&&payload&&(references||renderedPage===page));}};
 controls();
 syncPanels();
 if(location.hash==='#sources')showReferences(false);

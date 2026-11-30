@@ -4,7 +4,12 @@ const config=JSON.parse(document.querySelector('#source-reader-config').textCont
 const films=[
  {id:'perceptron-steps',session:'s02',pages:[25,26,27,28,29,30],title:'فیلم دو گام پرسپترون'},
  {id:'xor-boundary',session:'s02',pages:[44],title:'فیلم مرز تصمیم XOR'},
- {id:'rnn-parity',session:'s04',pages:[27],title:'پخش حافظه زوجیت'},
+ {id:'s04-parity-dialogue',session:'s04',pages:[27],title:'گفت‌وگوی زوجیت'},
+ {id:'s04-rnn-overview',session:'s04',pages:[12,41,51],title:'گفت‌وگوی شبکه بازگشتی'},
+ {id:'s04-character-dialogue',session:'s04',pages:[29,31,47],title:'گفت‌وگوی پیش‌بینی حرف'},
+ {id:'s04-gates-dialogue',session:'s04',pages:[55,56,58],title:'گفت‌وگوی دروازه‌ها'},
+ {id:'s04-sequences-dialogue',session:'s04',pages:[5,7,9,39],title:'گفت‌وگوی مسئله‌های دنباله‌ای'},
+ {id:'s04-hidden-dialogue',session:'s04',pages:[33,35,36,37],title:'گفت‌وگوی محاسبه حالت'},
  {id:'capacity-boundary',session:'s01',pages:[53],title:'فیلم مرز تصمیم'},
  {id:'train-test',session:'s01',pages:[39,40,41,42,43],title:'فیلم آموزش و آزمون'},
  {id:'backpropagation',session:'s03',pages:Array.from({length:16},(_,i)=>69+i),title:'پخش پس‌انتشار'},
@@ -18,13 +23,35 @@ const training=[{id:'mnist-training',session:'s05',pages:[70],title:'آموزش 
 let catalog=[];
 const host=document.createElement('span');host.className='source-page-tools';
 document.querySelector('.reader-toolbar').append(host);
+const filmNavigation=document.createElement('div');
+filmNavigation.className='source-film-navigation';filmNavigation.hidden=true;
+const filmPages=document.createElement('span');filmPages.className='source-film-pages';
+const filmNext=document.createElement('button');filmNext.type='button';filmNext.className='reader-return-slide';
+filmNavigation.append(filmPages,filmNext);
+document.querySelector('[data-return-slide]').insertAdjacentElement('afterend',filmNavigation);
+new MutationObserver(()=>{if(document.body.dataset.readerSection==='slides')filmNavigation.hidden=true;}).observe(document.body,{attributes:true,attributeFilter:['data-reader-section']});
+const persianNumber=number=>new Intl.NumberFormat('fa-IR').format(number);
+function openFilm(entry){
+ const pages=[...entry.pages].sort((a,b)=>a-b),next=pages.at(-1)+1;
+ filmPages.textContent='اسلایدهای مرتبط: '+pages.map(persianNumber).join('، ');
+ filmNext.hidden=next>window.sourceSlideReader.pageCount;
+ filmNext.textContent='رفتن به اسلاید '+persianNumber(next);
+ filmNext.onclick=()=>window.sourceSlideReader.goToSlide(next);
+ window.sourceSlideReader.openTool(new URL(`${entry.kind}/${entry.id}/`,courseRoot).href);
+ filmNavigation.hidden=false;
+}
+
 function update(page){
  host.replaceChildren();
  for(const entry of [...films.map(item=>({...item,kind:'animations'})),...catalog.map(item=>({...item,kind:'models'})),...training]){
   if(config.term!=='spring-2026'||entry.session!==config.session||!entry.pages.includes(page))continue;
   const button=document.createElement('button');button.type='button';button.textContent=entry.title;
+  if(entry.kind==='animations'&&entry.session==='s04'){
+   button.classList.add('source-film-button');button.setAttribute('aria-label',entry.title);button.title=entry.title;
+   button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM10 9l5 3-5 3z"/></svg><span>ویدیو</span>';
+  }
   button.dataset.sourceInteractive=entry.id;
-  button.addEventListener('click',()=>window.sourceSlideReader.openTool(new URL(entry.route||`${entry.kind}/${entry.id}/`,courseRoot).href));
+  button.addEventListener('click',()=>{if(entry.kind==='animations'&&entry.session==='s04')openFilm(entry);else{filmNavigation.hidden=true;window.sourceSlideReader.openTool(new URL(entry.route||`${entry.kind}/${entry.id}/`,courseRoot).href);}});
   host.append(button);
  }
 }

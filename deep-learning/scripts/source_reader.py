@@ -766,6 +766,7 @@ def source_reader_page(term, row, identity, payload, asset_revision=""):
 <button type="button" data-print aria-label="چاپ" title="چاپ">چاپ</button>
 <button type="button" data-source-only-toggle aria-label="نمای ارائه" title="نمای ارائه" aria-pressed="false">نمای ارائه</button>
 <button type="button" data-page-experiment title="کاوش این اسلاید" hidden>کاوش این اسلاید</button>
+<button type="button" class="reader-return-slide" data-return-slide hidden>بازگشت به اسلاید</button>
 <button type="button" data-play-slides aria-pressed="false" hidden>پخش مراحل</button>
 <button type="button" data-retry-load hidden>تلاش دوباره</button>
 <div class="reader-view-controls" role="group" aria-label="زبان نمایش اسلاید">

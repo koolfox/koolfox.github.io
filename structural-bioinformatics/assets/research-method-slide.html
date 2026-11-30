@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>از آدالیموماب تا نامزد پپتیدی</title>
+  <link rel="stylesheet" href="bioml-ui.css">
+  <style>
+    @font-face {
+      font-family: arad;
+      src: url("../../assets/fonts/arad.woff2") format("woff2");
+      font-display: swap;
+    }
+    @page { size: 13.3333in 7.5in; margin: 0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.55; }
+    h1, h2, p, ol { margin: 0; }
+    a { color: inherit; text-underline-offset: .17em; }
+    .slide {
+      width: min(100%, 1280px);
+      min-height: 720px;
+      margin-inline: auto;
+      padding: 35px 50px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+      background: var(--bio-surface);
+      border-block-start: 7px solid var(--bio-accent);
+      font-size: 20px;
+    }
+    .kicker { color: var(--bio-accent); font-size: 18px; font-weight: 700; }
+    h1 { font-size: 51px; line-height: 1.3; letter-spacing: -.025em; }
+    .question { margin-block-start: 7px; color: var(--bio-muted); font-size: 23px; }
+    .steps, .evidence { display: grid; gap: 12px; }
+    .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; }
+    .steps li {
+      padding: 11px 14px 12px;
+      border: 1px solid var(--bio-line);
+      border-block-start: 3px solid var(--bio-accent);
+      border-radius: var(--bio-control-radius);
+    }
+    h2 { font-size: 22px; margin-block-end: 4px; }
+    .steps p, .evidence p { font-size: 18px; }
+    .evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .evidence section { padding: 12px 15px; background: var(--bio-code); border-radius: 8px; }
+    .decision { padding: 11px 16px; background: var(--bio-accent-strong); color: var(--bio-inverse); border-radius: 8px; }
+    .decision h2 { font-size: 20px; }
+    .decision p { font-size: 19px; }
+    footer { margin-block-start: auto; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 15px; color: var(--bio-muted); }
+    @media (max-width: 850px) {
+      .slide { padding: 24px; min-height: 100svh; }
+      h1 { font-size: clamp(32px, 6.2vw, 51px); }
+      .question { font-size: 20px; }
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 500px) {
+      .slide { padding: 20px; }
+      .steps, .evidence { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .slide { width: 100%; min-height: 0; height: 7.499in; padding: 35px 50px 26px; }
+      .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body class="bio-ui">
+  <main class="slide" aria-labelledby="slide-title">
+    <header>
+      <p class="kicker">پیشنهاد پژوهش · بیوانفورماتیک ساختاری</p>
+      <h1 id="slide-title">از آدالیموماب تا نامزد پپتیدی</h1>
+      <p class="question">آیا پژوهشگر دوم می‌تواند از همان فایل‌ها به یک گزارش ساختاری قابل مقایسه برسد؟</p>
+    </header>
+    <ol class="steps" aria-label="چهار مرحله روش پیشنهادی">
+      <li>
+        <h2>۱. انتخاب قطعه</h2>
+        <p>قطعه هشت‌تایی از بخش متصل‌شونده آدالیموماب در <bdi>3WD5</bdi>. زنجیره و شماره باقی‌مانده‌ها ثبت می‌شوند.</p>
+      </li>
+      <li>
+        <h2>۲. مقایسه با کنترل</h2>
+        <p>قطعه اصلی و قطعه‌ای با همان ترکیب ولی ترتیب متفاوت، روی یک زیرواحد <bdi>TNF</bdi> از <bdi>7TA3</bdi> بررسی می‌شوند.</p>
+      </li>
+      <li>
+        <h2>۳. بررسی حالت فضایی</h2>
+        <p>داکینگ جای‌گیری احتمالی را پیشنهاد می‌دهد. رتبه، تماس‌ها و برخوردهای اتمی بررسی می‌شوند.</p>
+      </li>
+      <li>
+        <h2>۴. بازاجرای مستقل</h2>
+        <p>پژوهشگر دوم با فایل‌ها، نسخه ابزار و تنظیمات ثبت‌شده اجرا را تکرار و اختلاف‌ها را گزارش می‌کند.</p>
+      </li>
+    </ol>
+    <div class="evidence">
+      <section aria-labelledby="observed">
+        <h2 id="observed">شاهد فعلی</h2>
+        <p>منشا قطعه تا فایل بلوری قابل ردیابی است. رتبه قطعه و کنترل در اجراهای اکتشافی ثابت نماند. اتصال پپتید آزاد هنوز اندازه‌گیری نشده است.</p>
+      </section>
+      <section aria-labelledby="next">
+        <h2 id="next">ارزیابی <bdi>Qwen</bdi> در مرحله بعد</h2>
+        <p>مدل و روش ثابت روی درخواست‌های یکسان مقایسه می‌شوند. معیارها، انتخاب اقدام درست، تشخیص فایل ناقص و صحت گزارش هستند.</p>
+      </section>
+    </div>
+    <section class="decision" aria-labelledby="decision">
+      <h2 id="decision">درخواست تایید از استاد</h2>
+      <p>آیا دامنه مطالعه موردی، نوع کنترل و معیار بازاجرای مستقل را برای مرحله اول تایید می‌کنید؟</p>
+    </section>
+    <footer>
+      <a href="https://www.rcsb.org/structure/3WD5"><bdi>3WD5</bdi> · منبع قطعه</a>
+      <a href="https://www.rcsb.org/structure/7TA3"><bdi>7TA3</bdi> · منبع گیرنده</a>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/23943614/">مقاله Hu و همکاران</a>
+      <a href="https://koolfox.github.io/structural-bioinformatics/research.html">مستندات پژوهش</a>
+    </footer>
+  </main>
+</body>
+</html>

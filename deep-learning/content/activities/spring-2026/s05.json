@@ -1718,7 +1718,7 @@
         "source_question_index",
         "question_text"
       ],
-      "question_coverage": "partial",
+      "question_coverage": "complete",
       "question_ids": [
         "lenet-training-convergence-71"
       ],
@@ -1733,7 +1733,7 @@
         "image_label_indices": []
       },
       "review_basis": "source_text_and_rendered_figure_original_study_question",
-      "prompt_reconciliation": "source_question_partially_addressed_by_original_study_question"
+      "prompt_reconciliation": "source_question_reworded_to_match_iterations_axis_and_answered_approximately"
     },
     {
       "number": 72,
@@ -2935,11 +2935,11 @@
         71
       ],
       "prompt_fa": "با نگاه تقریبی به نمودار اسلاید، خطای آموزش در کدام بازه به بخش نسبتا تخت منحنی رسیده است؟",
-      "solution_fa": "در نمودار، حدود تکرارهای ۱۴ تا ۲۰ منحنی آموزش نسبت به ابتدای کار تغییر اندکی دارد؛ این خواندن تقریبی نمودار است و آستانه ریاضی همگرایی را ثابت نمیکند.",
+      "solution_fa": "در نمودار، حدود ۱۴ تا ۲۰ تکرار مجموعه آموزش (Training-set iterations) خطای آموزش نسبت به ابتدای کار تغییر اندکی دارد؛ این خواندن تقریبی نمودار است و آستانه ریاضی همگرایی را ثابت نمیکند.",
       "answer": {
         "kind": "choice",
         "options_fa": [
-          "حدود ۱۴ تا ۲۰ تکرار مجموعه آموزش",
+          "حدود ۱۴ تا ۲۰ تکرار مجموعه آموزش (Training-set iterations)",
           "فقط تکرار ۱ تا ۲",
           "پیش از نخستین تکرار"
         ],

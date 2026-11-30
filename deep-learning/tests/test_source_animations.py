@@ -5,12 +5,13 @@ import json
 from pathlib import Path
 import runpy
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(ROOT / 'animations'))
-from source_animations import animation_files  # noqa: E402
+from source_animations import animation_files, build_animation_pages  # noqa: E402
 from source_math import attention, backprop, convolution  # noqa: E402
 
 
@@ -44,3 +45,13 @@ class SourceAnimationTests(unittest.TestCase):
             self.assertEqual(film['render']['resolution'], [1920, 1080])
             self.assertTrue(film['transcript_fa'])
             self.assertGreater(film['duration_seconds'], 10)
+
+    def test_lesson_five_film_pages_use_slide_font_for_titles_and_captions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            build_animation_pages(ROOT, output)
+            for film_id in ('convolution', 'convolution-code', 'pooling-s05p48'):
+                page = (output / f'animations/{film_id}/index.html').read_text()
+                self.assertIn('class="lesson-five-film"', page)
+                self.assertIn("font-family:VazirmatnSlide,Arad,sans-serif", page)
+                self.assertIn(".lesson-five-film ::cue", page)

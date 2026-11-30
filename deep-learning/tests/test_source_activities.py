@@ -50,6 +50,17 @@ class SourceActivityTests(unittest.TestCase):
         self.assertEqual(question["answer"]["kind"], "choice")
         self.assertIn("پارامترهای مشترک", question["answer"]["options_fa"][question["answer"]["correct_index"]])
 
+    def test_lesson_five_lenet_question_matches_iterations_axis(self):
+        document = load_activities(ROOT, "spring-2026", "s05")
+        page = document["pages"][70]
+        question = next(item for item in document["questions"] if item["id"] == "lenet-training-convergence-71")
+        translated = json.loads((ROOT / "content/translations/spring-2026/s05.json").read_text())
+        text = " ".join(block["fa"] for block in translated["pages"][70]["blocks"])
+        self.assertEqual(page["question_coverage"], "complete")
+        self.assertIn("Iteration", text)
+        self.assertNotIn("Epoch", text)
+        self.assertIn("۱۴ تا ۲۰", question["answer"]["options_fa"][question["answer"]["correct_index"]])
+
     def test_every_source_page_has_an_explicit_hash_bound_review_state(self):
         total = 0
         for path in sorted((ROOT / "content/activities/spring-2026").glob("*.json")):

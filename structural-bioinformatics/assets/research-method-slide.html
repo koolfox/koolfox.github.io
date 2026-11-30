@@ -68,6 +68,7 @@
     th, td { border-block-end: 1px solid var(--bio-line); text-align: start; padding: 8px 14px; }
     th { background: var(--bio-accent-soft); }
     bdi.code { font-family: var(--bio-mono); display: inline-block; margin-inline-end: 10px; }
+    #slide-5 th, #slide-5 td { padding-block: 4px; }
     .number { margin-inline-start: auto; font-weight: 700; }
     @media (max-width: 650px) {
       .columns, .three { grid-template-columns: 1fr; }
@@ -96,21 +97,24 @@
   </article>
   <article id="slide-3" class="slide" aria-labelledby="title-3">
     <header><p class="kicker">باز کردن ساختار · BioML Amin</p><h1 id="title-3">در فایل سه‌بعدی چه دیدیم؟</h1><p class="question">در PyMOL فایل 3WD5 را باز می‌کنیم و رابط Fab و TNF را پیدا می‌کنیم.</p></header>
-    <div class="evidence columns"><figure><img src="complex-preview.png" alt="نمای مختصات تجربی کمپلکس 3WD5 شامل TNF و دو زنجیره Fab"><figcaption>نمای ثبت‌شده 3WD5 · یک زیرواحد TNF و دو زنجیره Fab</figcaption></figure><ol class="detail"><li>در فایل PDB، شناسه نویسنده <bdi>A</bdi> برای TNF و <bdi>H/L</bdi> برای زنجیره سنگین و سبک Fab است.</li><li>زنجیره H را کنار A می‌بینیم. در پنجره توالی، باقی‌مانده‌های ۵۲ تا ۵۹ را انتخاب می‌کنیم.</li><li>در فایل متنی، سطرهای ATOM همان بازه را از نظر شماره، پیوستگی و اشغال بررسی می‌کنیم.</li></ol></div>
+    <div class="evidence columns"><figure><img src="complex-preview.png" alt="نمای مختصات تجربی کمپلکس 3WD5 شامل TNF و دو زنجیره Fab"><figcaption>نمای ثبت‌شده 3WD5 · یک زیرواحد TNF و دو زنجیره Fab</figcaption></figure><ol class="detail"><li>در فایل PDB، شناسه نویسنده <bdi>A</bdi> برای TNF و <bdi>H/L</bdi> برای زنجیره سنگین و سبک Fab است.</li><li>زنجیره H را کنار A می‌بینیم. در پنجره توالی، باقی‌مانده‌های ۵۲ تا ۵۹ را انتخاب می‌کنیم.</li><li>در فایل متنی، پیوستگی و اشغال اتم‌ها را بررسی می‌کنیم. در PyMOL از Wizard و Measurement برای خواندن فاصله دو اتم استفاده می‌کنیم.</li></ol></div>
     <footer><a href="https://files.rcsb.org/download/3WD5.pdb">فایل PDB</a> <a href="https://koolfox.github.io/structural-bioinformatics/structures.html">نمای تعاملی پروژه</a> <a href="https://www.rcsb.org/structure/3WD5">RCSB · 3WD5</a><span class="number">۳ از ۹</span></footer>
   </article>
   <article id="slide-4" class="slide" aria-labelledby="title-4">
     <header><p class="kicker">شاهد انتخاب · BioML Amin</p><h1 id="title-4">چرا بازه ۵۲ تا ۵۹؟</h1><p class="question">قطعه هشت‌تایی از یک بازه پیوسته روی رابط Fab و TNF آمده است.</p></header>
-    <div class="evidence "><section><h2>قطعه انتخابی</h2><p>زنجیره سنگین H، از ۵۲ تا ۵۹ با شماره‌گذاری نویسنده. توالی از ابتدا به انتها <bdi class="code">TWNSGHID</bdi> است.</p></section><section><h2>مشاهده قابل بازبینی</h2><p>در 3WD5، میان اتم‌های سنگین قطعه و زنجیره A در آستانه ۴٫۵ آنگستروم، ۳۲ جفت نزدیک شمردیم. نمونه، فاصله حدود ۳٫۰۵ آنگستروم بین دو اتم از H:57 و A:145 است.</p></section></div><section class="decision"><h2>معنی عدد ۳۲</h2><p>این عدد شمار جفت اتم‌های نزدیک در ساختار متصل است. طول هشت از انتخاب ابتدا و انتهای بازه می‌آید. تعداد پیوندها یا طول بهینه پپتید آزاد باید با معیارهای دیگری بررسی شود.</p></section>
+    <div class="evidence "><section><h2>قطعه انتخابی</h2><p>زنجیره سنگین H، از ۵۲ تا ۵۹ با شماره‌گذاری نویسنده. توالی از ابتدا به انتها <bdi class="code">TWNSGHID</bdi> است.</p></section><section><h2>مشاهده قابل بازبینی</h2><p>در 3WD5، میان اتم‌های سنگین قطعه و زنجیره A در آستانه ۴٫۵ آنگستروم، ۳۲ جفت نزدیک شمردیم. نمونه، فاصله ۳٫۰۵ آنگستروم بین اتم‌های <bdi>H:His57 NE2</bdi> و <bdi>A:Ala145 O</bdi> است.</p></section></div><section class="decision"><h2>معنی عدد ۳۲</h2><p>۳۲ جفت نزدیک از چهار باقی‌مانده قطعه می‌آیند. سهم جایگاه‌های ۵۲، ۵۶، ۵۷ و ۵۹ به‌ترتیب ۴، ۱، ۲۶ و ۱ جفت است. طول هشت از شمارش جایگاه‌های ۵۲ تا ۵۹ به دست می‌آید. این فاصله‌ها شاهد هندسی برای مقایسه‌اند.</p></section>
     <footer><a href="https://koolfox.github.io/structural-bioinformatics/data/processed/manual-adalimumab.json">گزارش تماس و انتخاب</a> <a href="https://koolfox.github.io/structural-bioinformatics/research.html?document=manual-peptide-study.fa.md&amp;chapter=all#reading">راهنمای اجرای دستی</a><span class="number">۴ از ۹</span></footer>
   </article>
   <article id="slide-5" class="slide" aria-labelledby="title-5">
     <header><p class="kicker">شمارش دستی · BioML Amin</p><h1 id="title-5">اگر طول را از ۶ تا ۸ تغییر دهیم</h1><p class="question">پیشنهاد مرحله اول · فقط قطعه‌های پیوسته در همان بازه H:52–59 را بررسی می‌کنیم.</p></header>
-    <table><thead><tr><th scope="col">طول</th><th scope="col">همه گزینه‌ها در بازه</th><th scope="col">تعداد</th></tr></thead><tbody>
-<tr><td>۶</td><td><bdi class="code">TWNSGH</bdi> <bdi class="code">WNSGHI</bdi> <bdi class="code">NSGHID</bdi></td><td>۳</td></tr>
-<tr><td>۷</td><td><bdi class="code">TWNSGHI</bdi> <bdi class="code">WNSGHID</bdi></td><td>۲</td></tr>
-<tr><td>۸</td><td><bdi class="code">TWNSGHID</bdi></td><td>۱</td></tr>
-</tbody></table><section class="decision"><h2>چرا مجموعه کامل است؟</h2><p>در بازه هشت‌تایی، آخرین شروع مجاز برای طول L جایگاه ۸ منهای L به اضافه یک است. پس در دامنه تعریف‌شده ۶ نامزد داریم. اگر در قطعه هشت‌تایی فقط یک جایگاه را با یکی از ۱۹ آمینواسید دیگر عوض کنیم، ۱۵۲ حالت تازه داریم. این گزینه‌ها در مرحله اول وارد نمی‌شوند.</p></section>
+    <table><thead><tr><th scope="col">طول</th><th scope="col">بازه زنجیره H</th><th scope="col">توالی</th><th scope="col">جفت اتم نزدیک</th></tr></thead><tbody>
+<tr><td>۶</td><td>۵۲ تا ۵۷</td><td><bdi class="code">TWNSGH</bdi></td><td>۳۱</td></tr>
+<tr><td>۶</td><td>۵۳ تا ۵۸</td><td><bdi class="code">WNSGHI</bdi></td><td>۲۷</td></tr>
+<tr><td>۶</td><td>۵۴ تا ۵۹</td><td><bdi class="code">NSGHID</bdi></td><td>۲۸</td></tr>
+<tr><td>۷</td><td>۵۲ تا ۵۸</td><td><bdi class="code">TWNSGHI</bdi></td><td>۳۱</td></tr>
+<tr><td>۷</td><td>۵۳ تا ۵۹</td><td><bdi class="code">WNSGHID</bdi></td><td>۲۸</td></tr>
+<tr><td>۸</td><td>۵۲ تا ۵۹</td><td><bdi class="code">TWNSGHID</bdi></td><td>۳۲</td></tr>
+</tbody></table><section class="decision"><h2>چرا ۶ تا ۸؟</h2><p>قطعه ۸تایی مرجع است. با حذف یک یا دو جایگاه از دو انتها، اثر کوتاه کردن قطعه را بررسی می‌کنیم. شمار گزینه‌ها ۳ + ۲ + ۱ است. ستون آخر از ساختار بلوری خوانده شده است. جانشینی یک جایگاه در قطعه مرجع، ۱۵۲ توالی دیگر می‌دهد و در این مرحله بررسی نمی‌شود.</p></section>
     <footer><a href="https://koolfox.github.io/structural-bioinformatics/research.html?document=manual-peptide-study.fa.md&amp;chapter=all#reading">راهنمای اجرای دستی</a><span class="number">۵ از ۹</span></footer>
   </article>
   <article id="slide-6" class="slide" aria-labelledby="title-6">

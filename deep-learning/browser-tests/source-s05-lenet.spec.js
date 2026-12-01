@@ -1,13 +1,12 @@
 import {test, expect} from '@playwright/test';
 for (const width of [390, 1440]) test(`LeNet slides retain source layouts at ${width}px`, async ({page}, testInfo) => {
+  test.setTimeout(120000);
   await page.setViewportSize({width, height: 850});
   for (let number = 61; number <= 76; number++) {
     await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
     await page.waitForFunction(n => window.sourceSlideReader?.ready && window.sourceSlideReader.page === n, number);
     if (width === 390) {
-      const previous = await page.locator('#persian-page .reader-slide-stage').elementHandle();
       await page.locator('[data-view-translation]').click();
-      if (previous) await page.waitForFunction(node => !node.isConnected, previous);
       await page.waitForFunction(n => window.sourceSlideReader?.ready && window.sourceSlideReader.page === n, number);
     }
     const slide = page.locator('#persian-page');

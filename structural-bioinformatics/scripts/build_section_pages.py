@@ -363,6 +363,8 @@ href="research.html?document=manual-peptide-study.fa.md&amp;chapter=all#reading"
                 )
             body = (
                 "<p>"
+                + link("روش پژوهش آدالیموماب", "assets/research-method-slide.html")
+                + "</p><p>"
                 + link("بازکردن ارائهٔ کامل", "presentation.html#slide-1", 'class="primary-link"')
                 + '</p><section id="presentation-catalog" class="section-directory">'
                 + "".join(items)

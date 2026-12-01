@@ -274,7 +274,8 @@ href="research.html?document=manual-peptide-study.fa.md&amp;chapter=all#reading"
 <li><span class="workflow-number" aria-hidden="true">۴</span><div>
 <a href="research.html?document=peptide-agent-research.fa.md&amp;chapter=all#reading">
 طرح مقاله و ارزیابی مدل</a>
-<p>ثبت آزمایش و معیار ارزیابی مدل</p></div></li>
+<p><a href="research.html?document=workflow-evaluation-manuscript.fa.md&amp;chapter=all#reading">
+پیش نویس مقاله و داده های بازاجرا</a></p></div></li>
 </ol></section></div>"""
                 + reader(section)
                 + fragment("peptide-notebook")

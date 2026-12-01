@@ -1,0 +1,41 @@
+# Lesson five dialogue production
+
+These are source-bound production scripts, not completed videos. No duration,
+voice acceptance, synchronization or publication is implied by their existence.
+
+Every final film must exceed 90 seconds with substantive narration and teaching
+steps. Do not pad a short clip with silence, repeated frames or slower playback to
+meet that condition. Use the accepted teacher/student voices through the current
+free TTS workflow; never train a voice model for this task.
+
+Read source pages before recording. Use Persian subtitles with explicit استاد /
+شاگرد labels, but omit role labels from the spoken text sent to TTS. Keep formulas
+and code LTR, Persian RTL. Keep source slide media and attribution intact. Put the
+course teacher in the site header and the presenter in its footer rather than
+covering source slide content.
+
+Each turn records the slide range and a concrete visual action. Render timings
+must come from the resulting audio, then align captions and animations to those
+measured timings. `target_seconds` is a planning hint, never measured duration.
+
+Root coordinates TTS browser access and reader integration. The seven new IDs are
+s05-translation-dialogue, s05-local-features-dialogue,
+s05-convolution-dialogue, s05-channels-dialogue, s05-pooling-dialogue,
+s05-training-dialogue, s05-lenet-dialogue.
+
+## Narration and rendering inputs
+
+`prepare_timeline.py --audio-dir AUDIO --output STAGE` expects ten WAV files per
+film in `AUDIO/<film-id>/001.wav` through `010.wav`. It measures each turn with
+ffprobe and fails if substantive narration does not exceed 90 seconds. Clause
+captions use measured speaker boundaries and proportional clause timing; review
+and adjust clause boundaries before calling synchronization final.
+
+On a remote runner with FFmpeg and the repository Playwright dependencies,
+`node render.mjs TIMELINE SLIDES OUTPUT SITE` composes a draft from those measured
+turns. `SLIDES/001.png` etc must be generated from the pinned source PDF; its
+`manifest.json` has `source_sha256` and a `page_image_sha256` object keyed by page
+number. Both PDF identity and individual image hashes are verified. The renderer
+stops on clipped narration rather than silently cropping it. It deliberately
+produces a draft slide/card sequence: topic-specific code/numerical animations
+and final visual/listening acceptance remain work to complete.

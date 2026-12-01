@@ -54,6 +54,8 @@ jobs:
       - uses: astral-sh/setup-uv@v10.3.0
         with:
           version: '0.11.2'
+      - name: Prepare pinned Persian speech runtime
+        run: bash structural-bioinformatics/scripts/prepare_course_voice.sh structural-bioinformatics/results
       - name: Assemble only the structural publication component
         run: |
           uv sync --project structural-bioinformatics/playgrounds --frozen
@@ -70,3 +72,4 @@ jobs:
         run: |
           python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/pages > /tmp/research-http.log 2>&1 &
           npm --prefix structural-bioinformatics/browser-tests test
+          node --test structural-bioinformatics/browser-tests/course-slide-video.test.mjs

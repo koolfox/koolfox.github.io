@@ -254,6 +254,22 @@ def build_site(repository: Path, output: Path, projects=None):
                 "--output structural-bioinformatics/results/shinylive"
             )
         copy_runtime(course_runtime, target / "runtime")
+        if (
+            Path("structural-bioinformatics/assets/course-voice-worker.js")
+            in public.tracked
+        ):
+            voice_runtime = project / "results/course-voice-runtime"
+            expected = {"espeak-ng.js", "espeak-ng.wasm", "LICENSE", "README.md"}
+            if (
+                not voice_runtime.is_dir()
+                or {p.name for p in voice_runtime.iterdir()} != expected
+            ):
+                raise ValueError(
+                    "Run prepare_course_voice.sh structural-bioinformatics/results"
+                )
+            if not all((voice_runtime / name).is_file() for name in expected):
+                raise ValueError("Invalid course voice runtime")
+            copy_runtime(voice_runtime, target / "assets/course-voice-runtime")
         for directory in ("assets", "docs"):
             public.copytree(project / directory, target / directory)
         for directory in ("metadata", "processed"):

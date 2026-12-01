@@ -125,3 +125,9 @@ uv run --project structural-bioinformatics/playgrounds shiny run structural-bioi
 `course.html?topic=N` uses the original lesson source with a compact chapter catalogue, active section links and a directly accessible continuous textbook. Reader text size and explicitly opened section bookmarks are stored under `structural-reading-preferences-v1`, separately from study progress and research notes. Existing figures enlarge in place, code can be copied, and answer explanations open on request and print in full. The existing lab follows its existing example when available; original section URLs are preserved.
 
 The reading refinement does not rewrite lesson Markdown or change the syllabus. `course-reader.spec.js` compares the rendered text of all thirty topics with those sources, alongside navigation, saved-state, fallback, clipboard, figure-focus, print and mobile controls.
+
+### روایت فارسی در خروجی WebM
+
+برای اجرای محلی، از ریشهٔ مخزن یک بار `bash structural-bioinformatics/scripts/prepare_course_voice.sh` را اجرا کنید و سایت را با HTTP محلی باز کنید. ساخت Pages همین بسته را با SHA-256 ثابت نصب می‌کند. پس از نصب، تولید گفتار در مرورگر با فایل‌های همان سایت انجام می‌شود. هر صفحه صدای متن خودش را دارد و زمان نمایش آن با مدت صدای تولیدشده تنظیم می‌شود. هنگام ضبط، زبانه را باز نگه دارید. فایل WebM صدا را در خود دارد و فایل زیرنویس فارسی WebVTT نیز جداگانه قابل دانلود است. دکمهٔ «ساخت نسخهٔ بی‌صدا» انتخاب مستقلی است.
+
+موتور گفتار [espeak-ng.js 1.0.2](https://github.com/ianmarmour/espeak-ng.js/tree/eec88dbcc1482b1a03a76cf9d2025a0acde8982e) از صدای `fa` با سرعت ۱۵۵ واژه در دقیقه استفاده می‌کند. متن مجوز GPL-3.0-or-later و راهنمای ساخت موتور همراه فایل‌های اجرایی در `assets/course-voice-runtime/` منتشر می‌شوند.

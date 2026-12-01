@@ -70,6 +70,8 @@ jobs:
           cache-dependency-path: structural-bioinformatics/browser-tests/package-lock.json
       - run: npm ci --prefix structural-bioinformatics/browser-tests
       - run: npx --prefix structural-bioinformatics/browser-tests playwright install --with-deps chromium
+      - name: Install the audio decoder for export verification
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
       - name: Check the real static research page
         run: |
           python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/pages > /tmp/research-http.log 2>&1 &

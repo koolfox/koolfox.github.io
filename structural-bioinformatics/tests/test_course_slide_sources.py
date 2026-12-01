@@ -16,7 +16,7 @@ def test_lesson_citations_and_sharif_coverage():
         assert entry["session"] == lesson["session"]
         slide_input = (PROJECT / lesson["path"]).read_text()
         source = entry["lesson_source"]
-        assert f']({source["url"]})' in slide_input, lesson["path"]
+        assert f"]({source['url']})" in slide_input, lesson["path"]
         citations = [source]
         if "additional_source" in entry:
             citations.append(entry["additional_source"])

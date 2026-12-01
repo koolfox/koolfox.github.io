@@ -1,11 +1,11 @@
 import {test,expect} from '@playwright/test';
 
-test('lesson five Persian slide text uses the slide font across all 76 pages',async({page})=>{
+for(let start=1;start<=76;start+=8)test(`lesson five Persian slide font on pages ${start}–${Math.min(start+7,76)}`,async({page})=>{
  await page.setViewportSize({width:1440,height:900});
- await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=1');
+ await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${start}`);
  await page.locator('[data-view-translation]').click();
- for(let number=1;number<=76;number++){
-  if(number>1)await page.evaluate(n=>{location.hash=`#page=${n}`},number);
+ for(let number=start;number<=Math.min(start+7,76);number++){
+  if(number>start)await page.evaluate(n=>{location.hash=`#page=${n}`},number);
   await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
   const result=await page.locator('#persian-page').evaluate(async root=>{
    await document.fonts.ready;

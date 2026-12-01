@@ -1299,7 +1299,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===71
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256==='e6deb73627a334bdc6b72f943170ba686622c0d9761e953844751e4c3f024c61'
-      && layout.translation_sha256==='6446883defde8028fef82eda8d21613546e0b192d04b14791ca78967d17655c5'){
+      && layout.translation_sha256==='a7b28740cc5144424fdc04a0849360b183f4875d15f68d5bc13d765c4411b6d8'){
     imageTranslations.push(
       {rect:[.505,.25,.66,.30],text:'نرخ خطا (%)',background:'#fff',color:'#000',font:19,align:'center'},
       {rect:[.89,.715,.96,.76],text:'آزمون',background:'#fff',color:'#0000ff',font:18,align:'center'},

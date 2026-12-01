@@ -38,6 +38,8 @@ jobs:
         run: |
           uv sync --project structural-bioinformatics/playgrounds --frozen
           uv run --project structural-bioinformatics/playgrounds python structural-bioinformatics/scripts/export_course_lab.py --output structural-bioinformatics/results/shinylive
+      - name: Prepare pinned Persian speech runtime
+        run: bash structural-bioinformatics/scripts/prepare_course_voice.sh structural-bioinformatics/results
       - run: uv run --project structural-bioinformatics pytest -q structural-bioinformatics/tests
       - run: uv run --project structural-bioinformatics ruff check structural-bioinformatics scripts/serve_local.py
       - run: uv run --project structural-bioinformatics ruff format --check structural-bioinformatics scripts/serve_local.py

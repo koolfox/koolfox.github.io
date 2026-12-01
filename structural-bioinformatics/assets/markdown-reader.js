@@ -7,6 +7,7 @@ import { linkGlossaryTerms } from './glossary-terms.js';
 export const DOCUMENTS = [
   ["bioml-interface-patterns.fa.md", "الگوهای رابط آموزش و پژوهش BioML", "آموزش و پژوهش"],
   ["manual-peptide-study.fa.md", "نمونه دستی آدالیموماب تا پپتید", "پژوهش"],
+  ["workflow-evaluation-manuscript.fa.md", "پیش نویس ارزیابی روش", "پژوهش"],
   ["peptide-agent-research.fa.md", "طرح عامل پژوهشی پپتید", "پژوهش پس از مبانی"],
   ["qwen35-bioops-evaluation.fa.md", "پروتکل ارزیابی Qwen 3.5 برای BioOps", "پژوهش پس از مبانی"],
   ["standard-peptide-models.fa.md", "ساخت مدل اولیهٔ پپتیدهای استاندارد", "ابزارها و منابع"],

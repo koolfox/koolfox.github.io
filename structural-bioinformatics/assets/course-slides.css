@@ -463,3 +463,19 @@
     white-space: normal;
   }
 }
+
+.slide-review { margin-block: 1rem; }
+.slide-review summary { cursor: pointer; }
+.slide-review figure { margin: .75rem 0; padding: 1rem; background: #102c36; color: #fafafa; border-radius: .75rem; }
+.slide-review figcaption { color: #a8dfda; }
+.review-stage { display: grid; align-content: center; min-height: 10rem; gap: 1rem; }
+.review-stage img { max-width: 100%; max-height: 13rem; margin: auto; background: white; }
+.review-card { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.85; font-size: clamp(1rem, 2vw, 1.5rem); }
+@media (prefers-reduced-motion: no-preference) {
+  .review-card { animation: review-enter .45s ease-out; }
+  @keyframes review-enter { from { opacity: 0; transform: translateY(.5rem); } }
+}
+.review-controls { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+.review-controls input { flex: 1; min-width: 5rem; direction: ltr; }
+@media print { .slide-review { display: none; } }
+.review-cue { background: #24545b; color: white; border-radius: .2em; }

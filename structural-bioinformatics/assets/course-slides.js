@@ -1,3 +1,4 @@
+import { mountSlideReview } from './course-slide-review.js';
 const $ = id => document.getElementById(id);
 const storageKey = 'structural-course-slide-notes-v1';
 const labs = new Set(['sequence', 'geometry', 'energy', 'minimization', 'sampling', 'graph']);
@@ -12,10 +13,38 @@ function notes() {
   try { const data = JSON.parse(localStorage.getItem(storageKey) || '{}'); return data && typeof data === 'object' && !Array.isArray(data) ? data : {}; }
   catch { return {}; }
 }
+const citationContainer = element('p');
+citationContainer.id = 'selected-lesson-source';
+$('lesson-source').after(citationContainer);
+let citationRequest;
+async function showLessonCitation(session, ticket) {
+  try {
+    citationRequest ??= fetch('../data/metadata/course-slide-sources.json').then(response => {
+      if (!response.ok) throw Error();
+      return response.json();
+    }).catch(error => { citationRequest = undefined; throw error; });
+    const catalog = await citationRequest;
+    if (ticket !== revision) return;
+    const source = catalog.sessions.find(item => item.session === session)?.lesson_source;
+    if (!source?.supports || !/^https?:\/\//.test(source.url)) return;
+    const link = element('a', source.supports);
+    link.href = source.url;
+    citationContainer.replaceChildren('منبع این مبحث: ', link);
+    citationContainer.hidden = false;
+  } catch {
+    if (ticket === revision) {
+      citationContainer.textContent = 'منبع این مبحث دریافت نشد.';
+      citationContainer.hidden = false;
+    }
+  }
+}
+let removeReview = () => {};
 function show(index, update = true) {
   if (!slides.length) return;
   current = Math.max(0, Math.min(slides.length - 1, index));
   slides.forEach((slide, index) => { slide.hidden = index !== current; });
+  removeReview();
+  removeReview = mountSlideReview($('lesson-slide'), slides[current], topic.title);
   $('previous-slide').disabled = current === 0;
   $('next-slide').disabled = current === slides.length - 1;
   $('slide-select').value = String(current);
@@ -219,6 +248,9 @@ function labSlide(active) {
   const openLine=element('p'); openLine.append(open); section.append(button, openLine, status); return section;
 }
 async function load() {
+  citationContainer.hidden = true;
+  citationContainer.replaceChildren();
+  removeReview();
   const ticket = ++revision; $('lesson-deck').setAttribute('aria-busy','true'); $('lesson-title').textContent='در حال دریافت درس…'; $('chapter-title').textContent=''; $('lesson-slide').replaceChildren(); $('slide-status').textContent='در حال دریافت درس…'; $('retry-lesson').hidden=true;
   $('previous-slide').disabled=true; $('next-slide').disabled=true; $('slide-select').disabled=true; $('print-lesson').disabled=true; ['go-lesson','go-check','go-lab'].forEach(id => { $(id).disabled=true; $(id).removeAttribute('aria-current'); }); $('go-lab').hidden=true; slides=[];
   try {
@@ -244,6 +276,7 @@ async function load() {
     select.value=String(topic.session); select.disabled=false;
     $('back-to-lesson').href=`../course.html?topic=${topic.session}`;
     $('lesson-source').href=sourceUrl.href;
+    showLessonCitation(topic.session, ticket);
     $('go-lesson').disabled=false; $('go-check').disabled=false;
     $('go-lab').hidden=!slides.some(slide => slide.dataset.kind === 'lab'); $('go-lab').disabled=$('go-lab').hidden;
     const slideSelect=$('slide-select'); slideSelect.replaceChildren(); slides.forEach((slide,index) => { const title=slide.querySelector('h2,h3,h4,h5,h6')?.textContent || 'متن درس'; const option=element('option',`${(index+1).toLocaleString('fa-IR')} · ${title}`); option.value=String(index); option.dataset.kind=slide.dataset.kind || 'lesson'; slideSelect.append(option); });

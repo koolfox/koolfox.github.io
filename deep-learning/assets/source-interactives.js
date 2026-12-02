@@ -1,3 +1,4 @@
+import {availableApprovedFilms} from './approved-film-catalog.mjs';
 // Additional tools are attached only to their source pages; models load on request.
 const courseRoot=new URL('../',import.meta.url);
 const config=JSON.parse(document.querySelector('#source-reader-config').textContent);
@@ -20,7 +21,7 @@ const films=[
 ];
 // Model source pages are read from the same pinned catalog as the execution UI.
 const training=[{id:'mnist-training',session:'s05',pages:[70],title:'آموزش CNN با MNIST',route:'playgrounds/cnn-mnist/train/'}];
-let catalog=[];
+let catalog=[],approvedS05Films=[];
 const host=document.createElement('span');host.className='source-page-tools';
 document.querySelector('.reader-toolbar').append(host);
 const filmNavigation=document.createElement('div');
@@ -43,20 +44,27 @@ function openFilm(entry){
 
 function update(page){
  host.replaceChildren();
- for(const entry of [...films.map(item=>({...item,kind:'animations'})),...catalog.map(item=>({...item,kind:'models'})),...training]){
+ for(const entry of [...films.map(item=>({...item,kind:'animations'})),...approvedS05Films,...catalog.map(item=>({...item,kind:'models'})),...training]){
   if(config.term!=='spring-2026'||entry.session!==config.session||!entry.pages.includes(page))continue;
   const button=document.createElement('button');button.type='button';button.textContent=entry.title;
-  if(entry.kind==='animations'&&entry.session==='s04'){
+  if(entry.kind==='animations'&&(entry.session==='s04'||entry.session==='s05'&&entry.id.startsWith('s05-'))){
    button.classList.add('source-film-button');button.setAttribute('aria-label',entry.title);button.title=entry.title;
    button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM10 9l5 3-5 3z"/></svg><span>ویدیو</span>';
   }
   button.dataset.sourceInteractive=entry.id;
-  button.addEventListener('click',()=>{if(entry.kind==='animations'&&entry.session==='s04')openFilm(entry);else{filmNavigation.hidden=true;window.sourceSlideReader.openTool(new URL(entry.route||`${entry.kind}/${entry.id}/`,courseRoot).href);}});
+  button.addEventListener('click',()=>{if(entry.kind==='animations'&&(entry.session==='s04'||entry.session==='s05'&&entry.id.startsWith('s05-')))openFilm(entry);else{filmNavigation.hidden=true;window.sourceSlideReader.openTool(new URL(entry.route||`${entry.kind}/${entry.id}/`,courseRoot).href);}});
   host.append(button);
  }
 }
 window.addEventListener('danna:source-page',event=>update(event.detail.page));
 update(window.sourceSlideReader?.page||1);
+if(config.term==='spring-2026'&&config.session==='s05'){
+ fetch(new URL('animations/approved-s05-films.json',courseRoot)).then(response=>{
+  if(!response.ok)throw Error('Film catalog unavailable');return response.json();
+ }).then(data=>availableApprovedFilms(data,courseRoot)).then(entries=>{
+  approvedS05Films=entries;update(window.sourceSlideReader?.page||1);
+ }).catch(()=>{});
+}
 fetch(new URL('models/source-models.json',courseRoot)).then(response=>{
  if(!response.ok)throw Error('Model catalog unavailable');return response.json();
 }).then(data=>{

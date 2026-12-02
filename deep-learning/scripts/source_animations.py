@@ -3,6 +3,7 @@ import hashlib
 import json
 from html import escape
 from pathlib import Path
+import re
 
 PLAYER_SCRIPT = r"""<script>
 const video=document.querySelector('video'),chapters=[...document.querySelectorAll('[data-film-time]')],status=document.querySelector('.film-status');
@@ -49,10 +50,58 @@ window.addEventListener('pagehide',()=>{leaving=true;controller.abort();video.pa
 </script>"""
 
 
+S05_DIALOGUE = re.compile(r"s05-(?:translation|local-features|convolution|channels|pooling|training|lenet)-dialogue\Z")
+S05_SOURCE_SHA256 = 'f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+S05_SOURCE_URL = 'https://home.cs.colorado.edu/~DrG/Courses/2026-Spring-NN/05-Convolutional-Neural-Networks.pdf'
+
+
+def is_s05_dialogue(film):
+    identity = str(film.get('id', ''))
+    return identity.startswith('s05-') and identity.endswith('-dialogue')
+
+
+def approved_s05_film(root, film):
+    """Reject drafts and any approved record whose assets do not match."""
+    source = film.get('source', {})
+    pages = source.get('pages')
+    if (not S05_DIALOGUE.fullmatch(str(film.get('id', '')))
+            or film.get('publication_status') != 'approved' or film.get('draft') is True
+            or source.get('term') != 'spring-2026' or source.get('session') != 's05'
+            or source.get('pdf_sha256') != S05_SOURCE_SHA256
+            or source.get('url') != S05_SOURCE_URL
+            or type(film.get('duration_seconds')) not in (int, float)
+            or film['duration_seconds'] <= 90
+            or not isinstance(film.get('transcript_fa'), list)
+            or not isinstance(film.get('title_fa'), str) or not film['title_fa'].strip()
+            or not isinstance(pages, list) or not pages
+            or any(type(page) is not int or not 1 <= page <= 76 for page in pages)):
+        return False
+    for field, suffix in (('video', '.mp4'), ('captions', '.fa.vtt')):
+        record = film.get(field)
+        if not isinstance(record, dict):
+            return False
+        expected_path = f"assets/media/{film['id']}{suffix}"
+        if record.get('path') != expected_path or not re.fullmatch(r'[0-9a-f]{64}', str(record.get('sha256', ''))):
+            return False
+        path = (root / expected_path).resolve()
+        if not path.is_relative_to(root.resolve()) or not path.is_file():
+            return False
+        data = path.read_bytes()
+        if not data or hashlib.sha256(data).hexdigest() != record['sha256']:
+            return False
+        if field == 'captions' and not data.startswith(b'WEBVTT'):
+            return False
+    return True
+
+
+def available_films(root, manifest):
+    return [film for film in manifest['films']
+            if not is_s05_dialogue(film) or approved_s05_film(root, film)]
+
 def animation_files(root):
     manifest = json.loads((root / 'animations/manifest.json').read_text())
     files = ['animations/manifest.json']
-    for item in manifest['films']:
+    for item in available_films(root, manifest):
         for field in ('video', 'captions'):
             record = item[field]
             path = Path(record['path'])
@@ -68,7 +117,15 @@ def animation_files(root):
 def build_animation_pages(root, output):
     animation_files(root)
     manifest = json.loads((root / 'animations/manifest.json').read_text())
-    for film in manifest['films']:
+    films = available_films(root, manifest)
+    approved = [{'id': film['id'], 'session': 's05', 'pages': film['source']['pages'],
+                 'title': film['title_fa'], 'video': film['video']['path'],
+                 'captions': film['captions']['path']}
+                for film in films if is_s05_dialogue(film)]
+    catalog = output / 'animations/approved-s05-films.json'
+    catalog.parent.mkdir(parents=True, exist_ok=True)
+    catalog.write_text(json.dumps({'films': approved}, ensure_ascii=False) + '\n')
+    for film in films:
         title = escape(film['title_fa'])
         source = film.get('source', {})
         is_lesson_five = source.get('term') == 'spring-2026' and source.get('session') == 's05'

@@ -1146,6 +1146,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       region.slot=i===0?[.05,.10,.95,.20]:[.04,.265+(i-1)*.142,.96,.395+(i-1)*.142];
       region.font=i===0?33:20;
       region.keepTermsTogether=true;
+      if(i===3)region.block={...region.block,fa:region.block.fa.replace('CNNها','شبکه های CNN')};
     }
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===13

@@ -2,7 +2,7 @@ import {test, expect} from '@playwright/test';
 
 test('CNN topic text keeps the English abbreviation isolated', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
-  for(const number of [3,4]){
+  for(const number of [3,4,11]){
     await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
     await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
     const text=page.locator('#persian-page .reader-slide-text[data-source-lines="3"]');

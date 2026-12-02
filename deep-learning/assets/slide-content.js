@@ -1312,6 +1312,17 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
     }
   }
   let imageTranslations=[];
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===42
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256==='780bda5e890d663eddb901d99a49ca468e37eaa728657624da7f8428353f1a15'
+      && layout.translation_sha256==='55b05d12951cbe2ea3f6dd86fa3db5e09c515b9e9d82eaa15db78d07ed6fd996'){
+    imageTranslations.push(
+      {rect:[.15,.72,.21,.766],text:'',background:'#000',color:'#fff',font:20},
+      {rect:[.15,.86,.21,.905],text:'',background:'#000',color:'#fff',font:20},
+      {rect:[.53,.72,.70,.766],text:'• ۴',background:'#000',color:'#fff',font:20,align:'right'},
+      {rect:[.53,.86,.70,.905],text:'• ۹',background:'#000',color:'#fff',font:20,align:'right'}
+    );
+  }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===27
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256==='86093944cd0d0f1382f128953d4f21d6b5e4be722ac83454d02c59e6eb738703'

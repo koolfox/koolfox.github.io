@@ -1,5 +1,19 @@
 import {test, expect} from '@playwright/test';
 
+test('CNN input counts align under their Persian questions', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=42');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===42);
+  const slide=page.locator('#persian-page');
+  await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+  for(const answer of ['۴','۹']){
+    const label=slide.locator('.reader-image-translation').filter({hasText:answer});
+    await expect(label).toHaveCount(1);
+    expect(await label.evaluate(node=>parseFloat(node.style.left))).toBeGreaterThan(0.5*960);
+    expect(await label.evaluate(node=>node.scrollWidth<=node.clientWidth+2&&node.scrollHeight<=node.clientHeight+2)).toBeTruthy();
+  }
+});
+
 test('CNN summary heading stays separate from the goal', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=38');

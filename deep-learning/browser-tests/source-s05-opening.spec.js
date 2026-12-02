@@ -34,6 +34,19 @@ test('convolution comparison title keeps Fully Connected together', async ({page
   expect(await title.evaluate(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2)).toBeTruthy();
 });
 
+test('pooling title stays separate from its goal', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=48');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===48);
+  const slide=page.locator('#persian-page');
+  await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+  const title=slide.locator('.reader-slide-text[data-source-lines="0"]');
+  const goal=slide.locator('.reader-slide-text[data-source-lines="1"]');
+  const [a,b]=await Promise.all([title.boundingBox(),goal.boundingBox()]);
+  expect(a.y+a.height).toBeLessThan(b.y);
+  expect(await title.evaluate(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2)).toBeTruthy();
+});
+
 test('CNN translation invariance explanation stays outside the diagram', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=16');

@@ -2438,15 +2438,12 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
     }
     if(record.number===9){
       imageTranslations.push(
-        {rect:[.301,.518,.426,.593],text:'',background:'#fff',color:'#000',font:10,align:'center'},
-        {rect:[.302,.632,.427,.681],text:'',background:'#fff',color:'#000',font:10,align:'center'},
-        {rect:[.302,.708,.405,.755],text:'',background:'#fff',color:'#000',font:10,align:'center'},
+        {rect:[.301,.518,.426,.593],text:'سلول های فوق پیچیده',background:'#fff',color:'#000',font:14,align:'center'},
+        {rect:[.302,.632,.427,.681],text:'سلول های پیچیده',background:'#fff',color:'#000',font:14,align:'center'},
+        {rect:[.302,.708,.405,.755],text:'سلول های ساده',background:'#fff',color:'#000',font:14,align:'center'},
         {rect:[.646,.507,.726,.545],text:'',background:'#fff',color:'#000',font:10,align:'center'},
         {rect:[.646,.627,.726,.665],text:'',background:'#fff',color:'#000',font:10,align:'center'},
         {rect:[.646,.766,.726,.804],text:'',background:'#fff',color:'#000',font:10,align:'center'},
-        {rect:[.035,.518,.275,.593],text:'سلول های فوق پیچیده',background:'#000',color:'#fff',font:16,align:'center'},
-        {rect:[.035,.632,.275,.681],text:'سلول های پیچیده',background:'#000',color:'#fff',font:16,align:'center'},
-        {rect:[.035,.708,.275,.755],text:'سلول های ساده',background:'#000',color:'#fff',font:16,align:'center'},
         {rect:[.735,.507,.97,.555],text:'سطح بالا',background:'#000',color:'#fff',font:16,align:'center'},
         {rect:[.735,.627,.97,.675],text:'سطح میانی',background:'#000',color:'#fff',font:16,align:'center'},
         {rect:[.735,.756,.97,.814],text:'سطح پایین',background:'#000',color:'#fff',font:16,align:'center'},

@@ -12,26 +12,34 @@ import sys
 
 from prepare_source_pages import prepare as prepare_pages
 from prepare_timeline import prepare as prepare_timeline
+from prepare_full_audio import prepare as prepare_full_audio
 from validate import inspect_media, inspect_scripts
 
 HERE = Path(__file__).resolve().parent
 
 
-def render_all(pdf, audio, work, site):
+def render_all(pdf, audio, work, site, timings=None):
     films = inspect_scripts()
     # Check the complete input set before generating any media.
     for film in films:
-        for number, _ in enumerate(film['turns'], 1):
-            path = audio / film['id'] / f'{number:03}.wav'
+        name = film['id']
+        paths = ([audio / f'{name}.wav', timings / f'{name}.json'] if timings else
+                 [audio / name / f'{number:03}.wav'
+                  for number, _ in enumerate(film['turns'], 1)])
+        for path in paths:
             if not path.is_file():
-                raise FileNotFoundError(f'Missing narration: {path}')
+                raise FileNotFoundError(f'Missing narration input: {path}')
     pages = work / 'source-pages'
     timelines = work / 'timelines'
     media = work / 'media'
     media.mkdir(parents=True, exist_ok=True)
     for film in films:
         script = HERE / (film['id'].removeprefix('s05-').removesuffix('-dialogue') + '.json')
-        prepare_timeline(script, audio, timelines)
+        if timings:
+            prepare_full_audio(script, audio / f"{film['id']}.wav",
+                               timings / f"{film['id']}.json", timelines)
+        else:
+            prepare_timeline(script, audio, timelines)
     prepare_pages(pdf, pages)
     for film in films:
         name = film['id']
@@ -49,8 +57,9 @@ def main():
     for name in ('pdf', 'audio', 'work'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--site', required=True, help='URL of locally served checked-out site')
+    parser.add_argument('--timings', type=Path, help='Reviewed boundaries for whole-film audio')
     args = parser.parse_args()
-    print(json.dumps(render_all(args.pdf, args.audio, args.work, args.site), ensure_ascii=False, indent=2))
+    print(json.dumps(render_all(args.pdf, args.audio, args.work, args.site, args.timings), ensure_ascii=False, indent=2))
 
 
 if __name__ == '__main__':

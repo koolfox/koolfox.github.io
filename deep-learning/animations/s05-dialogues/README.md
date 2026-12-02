@@ -87,3 +87,16 @@ manifest checked by the renderer. The driver checks that every turn file exists,
 measures every turn and fails if the combined narration does not exceed 90
 seconds. Its `media` folder contains seven MP4 and VTT pairs; the technical
 report does not replace a review of narration, source fidelity or visual timing.
+
+If there is one WAV per film instead, use `--timings /path/to/timings`; each
+file is named `<film-id>.wav`, and each reviewed timing file `<film-id>.json`
+contains the array `[0, end_of_turn_1, ..., end_of_turn_10]`. To suggest review
+points, `propose_turn_boundaries.py --audio INPUT --output CANDIDATES.json`
+finds long pauses. Its output is not a speaker diarization and is intentionally
+not accepted as a reviewed timing array: listen, correct every boundary, and
+save the array separately.
+
+`generate_piper_turns.py --models /path/to/models --output /path/to/audio` is an
+optional offline draft generator using separately supplied Gyro and Mana Piper
+models. This does not establish that they match any approved Gemini voices;
+check model licensing and voice quality before using its output.

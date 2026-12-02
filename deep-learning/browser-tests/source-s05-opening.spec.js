@@ -90,6 +90,20 @@ test('visual cortex finding highlights only the source emphasis', async ({page})
   }
 });
 
+test('CNN architecture explanation retains the source emphasis colors', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const [number,caption] of [[13,'4'],[14,'5'],[15,'8'],[16,'14'],[17,'12']]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const slide=page.locator('#persian-page');
+    await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+    await expect(slide.locator('.reader-slide-text[data-source-lines="2,3"] .reader-emphasis').filter({hasText:'سوگیری استقرایی'})).toHaveCSS('color','rgb(255, 192, 0)');
+    const note=slide.locator(`.reader-slide-text[data-source-lines="${caption}"]`);
+    await expect(note.locator('.reader-emphasis').filter({hasText:'ساده'})).toHaveCSS('color','rgb(255, 64, 255)');
+    await expect(note.locator('.reader-emphasis').filter({hasText:'پیچیده'})).toHaveCSS('color','rgb(0, 176, 80)');
+  }
+});
+
 test('CNN translation invariance explanation stays outside the diagram', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=16');

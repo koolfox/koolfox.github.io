@@ -1,5 +1,25 @@
 import {test, expect} from '@playwright/test';
 
+test('CNN goal and approach remain readable above source figures', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const number of [23,24,25,26]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const slide=page.locator('#persian-page');
+    await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+    const texts=slide.locator('.reader-slide-text');
+    const goal=slide.locator('.reader-slide-text[data-source-lines^="1"]');
+    await expect(goal).toBeVisible();
+    expect(await goal.evaluate(node=>parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(20);
+    if(number!==23){
+      const approach=texts.filter({hasText:'رویکرد:'});
+      await expect(approach).toBeVisible();
+      expect(await approach.evaluate(node=>parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(20);
+    }
+    expect(await texts.evaluateAll(nodes=>nodes.every(node=>node.scrollHeight<=node.clientHeight+2&&node.scrollWidth<=node.clientWidth+2))).toBeTruthy();
+  }
+});
+
 for (const width of [390, 1440]) test(`lesson 5 opening retains the source layout at ${width}px`, async ({page}, testInfo) => {
   await page.setViewportSize({width, height: 850});
   for (let number = 3; number <= 10; number++) {

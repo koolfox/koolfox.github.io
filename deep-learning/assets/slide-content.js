@@ -1095,8 +1095,8 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && layout.translation_sha256==='c1956dd88d86fb4183536f39dc0ff667741341483dccfc0f8652c0d0d89f6a0a'){
     for(const region of regions){const i=region.block.source_lines[0];
       if(i===0){region.slot=[.04,.09,.96,.24];region.font=32;}
-      if(i===1){region.slot=[.05,.26,.95,.33];region.font=19;}
-      if(i===2){region.slot=[.05,.33,.95,.41];region.font=19;}
+      if(i===1){region.slot=[.025,.245,.975,.325];region.font=22;}
+      if(i===2){region.slot=[.025,.325,.975,.425];region.font=22;}
       if(i===4){region.slot=[.25,.47,.36,.53];region.font=18;}
       if(i===5){region.slot=[.55,.52,.68,.64];region.font=17;}
     }
@@ -1107,8 +1107,8 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && layout.translation_sha256==='105a80c9198e64ca01d6ce618a7b8c91f2b4c3daf814413e72e0fc550bb5fb11'){
     for(const region of regions){const i=region.block.source_lines[0];
       if(i===0){region.slot=[.04,.09,.96,.24];region.font=32;}
-      if(i===1){region.slot=[.05,.26,.95,.33];region.font=19;}
-      if(i===2){region.slot=[.05,.33,.95,.41];region.font=19;}
+      if(i===1){region.slot=[.025,.245,.975,.325];region.font=22;}
+      if(i===2){region.slot=[.025,.325,.975,.425];region.font=22;}
       if(i===4){region.slot=[.25,.47,.36,.53];region.font=18;}
       if(i===5 && region.block.fa.startsWith('نتیجه')){region.slot=[.55,.52,.68,.64];region.font=17;}
       if(i===6 && region.block.fa.startsWith('توجه')){region.slot=[.72,.60,.99,.88];region.font=17;}
@@ -1119,7 +1119,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256===layout.source_text_sha256){
     for(const region of regions){const i=region.block.source_lines[0];
       if(i===0){region.slot=[.04,.09,.96,.24];region.font=32;}
-      if(i===1){region.slot=[.05,.26,.95,.397];region.font=19;}
+      if(i===1){region.slot=[.025,.245,.975,.398];region.font=22;}
       if(i===3){region.slot=[.02,.59,.205,.75];region.font=19;region.align='center';}
       if(i===5){region.slot=[.34,.59,.484,.75];region.font=19;region.align='center';}
     }

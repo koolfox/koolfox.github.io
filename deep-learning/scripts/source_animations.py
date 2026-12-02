@@ -130,7 +130,6 @@ def build_animation_pages(root, output):
         source = film.get('source', {})
         is_lesson_five = source.get('term') == 'spring-2026' and source.get('session') == 's05'
         font_class = ' class="lesson-five-film"' if is_lesson_five else ''
-        caption_default = '' if is_lesson_five else ' default'
         film_font = """<style>
 @font-face{font-family:VazirmatnSlide;src:url('/deep-learning/assets/vazirmatn-slide.woff2?v=33.003') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
 .lesson-five-film main,.lesson-five-film h1,.lesson-five-film summary,.lesson-five-film p,.lesson-five-film button{font-family:VazirmatnSlide,Arad,sans-serif}
@@ -150,7 +149,7 @@ def build_animation_pages(root, output):
 <style>.film-embedded main{{padding:.35rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,1fr);gap:8px;align-items:center}}.film-embedded h1,.film-embedded details{{display:none}}.film-embedded video{{max-height:160px}}.film-embedded .film-status{{grid-column:1/-1}}.film-embedded .film-chapters{{margin:0;gap:4px}}.film-embedded .film-chapters button{{min-height:36px;padding:5px 9px}}@media(max-width:600px){{.film-embedded main{{display:block}}.film-embedded .film-chapters{{margin-top:6px}}}}</style>
 <main><h1>{title}</h1><video controls playsinline preload="metadata" aria-label="{title}">
 <source src="/deep-learning/{film['video']['path']}?sha={film['video']['sha256']}" type="video/mp4">
-<track kind="captions" src="/deep-learning/{film['captions']['path']}?sha={film['captions']['sha256']}" srclang="fa" label="فارسی"{caption_default}>
+<track kind="captions" src="/deep-learning/{film['captions']['path']}?sha={film['captions']['sha256']}" srclang="fa" label="فارسی" default>
 </video><p class="film-status" role="status" aria-live="polite"></p><nav class="film-chapters" aria-label="مراحل محاسبه">{buttons}</nav><details><summary>متن فیلم</summary>{transcript}</details></main>
 {PLAYER_SCRIPT}</html>'''
         destination = output / f"animations/{film['id']}/index.html"

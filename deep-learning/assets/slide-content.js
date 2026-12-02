@@ -1085,8 +1085,8 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256===s05IllustrationHashes[0] && layout.translation_sha256===s05IllustrationHashes[1]){
     for(const region of regions){const i=region.block.source_lines[0],n=record.number;
       if(i===0){region.slot=[.04,.10,.96,.21];region.font=32;}
-      if(i===2){region.slot=n===21?[.35,.80,.74,.91]:[.52,.80,.95,.91];region.font=16;region.align='center';}
-      if(i===4){region.slot=[.35,.91,.74,.97];region.font=16;region.align='center';}
+      if(i===2){region.slot=n===21?[.04,.80,.74,.91]:[.05,.80,.95,.91];region.font=20;region.align='center';}
+      if(i===4){region.slot=[.04,.91,.74,.97];region.font=19;region.align='center';}
     }
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && [24,25].includes(record.number)
@@ -1146,6 +1146,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       region.slot=i===0?[.05,.10,.95,.20]:[.04,.265+(i-1)*.142,.96,.395+(i-1)*.142];
       region.font=i===0?33:20;
       region.keepTermsTogether=true;
+      if(i===3)region.block={...region.block,fa:region.block.fa.replace('CNNها','شبکه های CNN')};
     }
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===13
@@ -1175,8 +1176,8 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256===layout.source_text_sha256 && layout.translation_sha256===s05ExampleHashes[record.number]){
     for(const region of regions){const i=region.block.source_lines[0],n=record.number;
       if(i===0){region.slot=[.04,.10,.96,.21];region.font=32;}
-      if(i===2){region.slot=n===19?[.09,.80,.54,.91]:[.29,.80,.70,.91];region.font=16;region.align='center';}
-      if(i===4){region.slot=n===19?[.08,.90,.56,.98]:[.28,.90,.72,.98];region.font=16;region.align='center';const series='\u2066k=1, k=2, k=3\u2069';region.block={...region.block,fa:n===19?'الگوی هدف برای '+series+' چیست؟':'آیا برای '+series+' شلیک می‌کند؟'};}
+      if(i===2){region.slot=n===19?[.02,.80,.53,.89]:[.02,.80,.70,.89];region.font=19;region.align='center';}
+      if(i===4){region.slot=n===19?[.02,.90,.53,.97]:[.02,.90,.70,.97];region.font=19;region.align='center';const series='\u2066k=1, k=2, k=3\u2069';region.block={...region.block,fa:n===19?'الگوی هدف برای '+series+' چیست؟':'آیا برای '+series+' شلیک می‌کند؟'};}
     }
   }
   const s05FilterContinuation={"31":["3a2f6d79f2d434b8fc6fdfb00b75a6b4c48768c7ac32fa6797582899162808de","4e43c3f8a26a74f0cc6eb6182fa2c53232fc0bf995d70a44f44cd9bc415f201a"],"32":["790d7c1defecba9091c7f164ca9a55d555703fddf677da31025502d069674cc4","027737573ca33fd4f6357f3ab0fb308e35c7794a1ecb553dd63ff27a24c9362a"],"33":["591a52d77c8034e0911e249daaea0f8d17b6bb599fd560f0797d0f3e0c285b94","a1a94d126d58b4b56e61e1a23f6c56679194f596a2d4a951eca57e8365aead70"],"34":["cdbb7988811e5c31bf82e1f6422e88bb13a27c756ead5a5db343bb0ef02df1b0","cf1dd91c6b9cc15993d84df47855e0e9ae3594297d3009d7fcef7e94b585b119"],"35":["52841b2d89d1e0c16c4c26d2aed9020319d749210909852af9d691800bb273bb","f56c3dea3d3e3ae158d13d3f08f83e44450f886572dea8936fabe94a42a40829"],"36":["f8ca0fcf853b151de6ace9f96cc62c9d69e335640574077a184811a42459f47c","b5b19865229e0010d71669b320966fec7b2ddacf5978bd49f177ce9a422710bb"],"37":["8c3ff0749941d7c49e2a033a2faca0b748f9a6ad9701df0c20bea2cbdc797ec9","6418143f6de8dd3c44599ec7ffd6f3375f99ae6fb7c9e29c98e3bee049c67122"]}[record.number];
@@ -1212,7 +1213,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256===s05Networks[0] && layout.translation_sha256===s05Networks[1]){
     for(const region of regions){const i=region.block.source_lines[0],n=record.number;
-      if(i===0){region.slot=[.04,.09,.96,.23];region.font=32;}
+      if(i===0){region.slot=[.04,.09,.96,.23];region.font=n===42?27:32;if(n===42)region.keepTermsTogether=true;}
       if(n===41 && i===1){region.slot=region.block.fa.startsWith('ورودی')?[.04,.65,.12,.73]:[.21,.65,.30,.73];region.font=18;region.align='center';}
       if(n===41 && i===2){region.slot=[.39,.62,.49,.73];region.font=17;region.align='center';}
       if(n>=43 && i===1){region.slot=[.09,.27,.18,.33];region.font=18;region.align='center';}
@@ -1245,7 +1246,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256==='666b30d38aa77ec692a8809766da2c7d0819f8609d3e596ccf462466c4c7df2c'
       && layout.translation_sha256==='6018e16ffe9ba3659a722df65adaa58ce782e699f1779b78538c91408bfd7992'){
-    for(const region of regions){const i=region.block.source_lines[0];region.slot=i===0?[.05,.10,.95,.20]:[.04,.265+(i-1)*.142,.96,.395+(i-1)*.142];region.font=i===0?33:20;region.keepTermsTogether=true;}
+    for(const region of regions){const i=region.block.source_lines[0];region.slot=i===0?[.05,.10,.95,.20]:[.04,.265+(i-1)*.142,.96,.395+(i-1)*.142];region.font=i===0?33:20;region.keepTermsTogether=true;if(i===3)region.block={...region.block,fa:region.block.fa.replace('CNNها','شبکه های CNN')};}
   }
   const s05StrideHashes={56:['d30cffbc1e282872d51d6d3eb08efa9b3ef79583005efbb13af3f1835d182367','b6bd5ba5e0d62e13c6044c0d19c9cb19dc70ca7fa0b7ef045c16e498fed32da2'],57:['473472ae22a471a42aa5c41ba60f63b2889446d71221a11ab9dc7dc0eb12bdf8','421ca249667bf83c3b966b939a962bea0c186cb713da522a30a6c3654cf07344']}[record.number];
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05StrideHashes
@@ -1262,7 +1263,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256==='666b30d38aa77ec692a8809766da2c7d0819f8609d3e596ccf462466c4c7df2c'
       && layout.translation_sha256==='6018e16ffe9ba3659a722df65adaa58ce782e699f1779b78538c91408bfd7992'){
-    for(const region of regions){const i=region.block.source_lines[0];region.slot=i===0?[.05,.10,.95,.20]:[.04,.265+(i-1)*.142,.96,.395+(i-1)*.142];region.font=i===0?33:20;region.keepTermsTogether=true;}
+    for(const region of regions){const i=region.block.source_lines[0];region.slot=i===0?[.05,.10,.95,.20]:[.04,.265+(i-1)*.142,.96,.395+(i-1)*.142];region.font=i===0?33:20;region.keepTermsTogether=true;if(i===3)region.block={...region.block,fa:region.block.fa.replace('CNNها','شبکه های CNN')};}
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===70
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
@@ -1277,7 +1278,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256===s05GradientHeaders[0] && layout.translation_sha256===s05GradientHeaders[1]){
     for(const region of regions){const i=region.block.source_lines[0];
       if(i===8){region.slot=[.04,.08,.96,.235];region.font=27;region.keepTermsTogether=true;}
-      if(i===3){region.keepTermsTogether=true;region.ltrSequence='Weight Sharing';}
+      if(i===3){region.keepTermsTogether=true;region.ltrSequence='Weight Sharing';region.ltrHighlightFrom='اشتراک وزن';}
     }
   }
   const s05LenetReview={61:['67f768219e48a783e3ca760c364a8dd28ea02013ee2468eda7843e0395379c79','e57d24d900eca856e796380752a52fcd14ad51b25bb28f4c5368f3e4e9333665'],67:['661efe6eb99c60d2540cef55a2eb85e9b345d3bf9102b5c3fe03182087b77d8e','183228a933fe63be130a9fdbdc5e307e3d70a40bad54c2b01217e788b58db3d5'],69:['99069e8ef992315273e975fa9379cdd56b9bcc9fc6f1ad21c9f6cc937e1d4cce','1467e198cbe23ba79cb3f0e4055d39dbdfbdbace4bf121f898f94fecac17a7fa']}[record.number];
@@ -1309,8 +1310,21 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256==='aa7a2aa1c07a2d798e7f25b031544bb406c0d6829274382feb52cdef53f69219'
       && layout.translation_sha256==='ece05d6aa03951f08d71a8e2761dfaf654188a45cab14a7482684a3ee6f576e2'){
     for(const region of regions) if(region.block.source_lines[0]===2){
-      region.manualAccents=[{text:'مبتنی بر حافظه',color:'#ff40ff'},{text:'ویژگی‌های دست‌ساز',color:'#00fdff'},{text:'تمام‌متصل',color:'#00b050'}];
+      region.manualAccents=[{text:'مبتنی بر حافظه',color:'#ff40ff'},{text:'ویژگی‌های دست‌ساز',color:'#00fdff'},{text:'تمام‌متصل',color:'#00b050'}];region.keepTermsTogether=true;
     }
+  }
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===48
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256==='b2bea7b35e8b44b1513535459ac0eb48d2bd65b2d251e2e63b46ab526b191c4a'
+      && layout.translation_sha256==='f94a683aea744204947b8003d7e78b2aa8e5e2af911ca9bfb97bf8296297785c'){
+    for(const region of regions)if(region.block.source_lines[0]===0){region.slot=[.04,.09,.96,.23];region.font=30;region.keepTermsTogether=true;}
+  }
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===59
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256==='deb49d1be3782a0f2fe9860017ef7109821533e35dd7e0757824ac18732bb977'
+      && layout.translation_sha256==='b8d5429f7a338068d0635bb761478ab891b19e01d0f0140c8df8a215fdc9af16'){
+    const slots={2:[.02,.70,.32,.75],3:[.02,.75,.32,.80],4:[.02,.80,.32,.90],6:[.02,.90,.32,.97]};
+    for(const region of regions){const i=region.block.source_lines[0],slot=slots[i];if(i===0){region.slot=[.04,.09,.96,.23];region.font=27;region.keepTermsTogether=true;}if(slot){region.slot=slot;region.font=16;region.align='center';}}
   }
   const s05CellsHashes={15:['218de1606529ad3e8d1f1bc3d3e2e64bda2c6fce42cb7a8f9e8ea11c3741e52b','9b5b19cc30d82add783084c50e6953096d72193fbeab6910185722af3b1fec90'],16:['2ff011eaf2adc363ed336978b004adc09f21372a59bca191dcec2c73dc9e2dff','594cf80d7918963d6c4e2dcc2809659ae70f4e9d6b8abf1d27c7ff7074cdd96e'],17:['597ef07910b308050583b06338fff57ff568dc1d7a30c9375e84f72b1eee8c9a','34a80dfcfd2d12506410b50f65cc8bfb420ded04efe5dd13a34325ffe3e0bef9']}[record.number];
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05CellsHashes
@@ -1341,6 +1355,87 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(i===9){region.slot=[.78,.62,.99,.85];region.font=15;}
     }
   }
+  const s05AccentPages={13:["13778adbedf81479d82dd88108d934830d62f647a587f7d36c92766a6471324e","920c3a7fad5dbcc9fb854bdf07ce2dec8f2020b028f44d0b9b9fd620c6fbcc09",4],14:["ce65cad796ef778d3a1fb8318782093bbfb61a4739f3d1c216e37e409f058a95","280fd331b6dfaa8825b879425ed5d80fa88a45fd4238767e1d3ef39a5e0d18ce",5],15:["218de1606529ad3e8d1f1bc3d3e2e64bda2c6fce42cb7a8f9e8ea11c3741e52b","9b5b19cc30d82add783084c50e6953096d72193fbeab6910185722af3b1fec90",8],16:["2ff011eaf2adc363ed336978b004adc09f21372a59bca191dcec2c73dc9e2dff","594cf80d7918963d6c4e2dcc2809659ae70f4e9d6b8abf1d27c7ff7074cdd96e",14],17:["597ef07910b308050583b06338fff57ff568dc1d7a30c9375e84f72b1eee8c9a","34a80dfcfd2d12506410b50f65cc8bfb420ded04efe5dd13a34325ffe3e0bef9",12]}[record.number];
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05AccentPages
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256===s05AccentPages[0] && layout.translation_sha256===s05AccentPages[1]){
+    for(const region of regions){const i=region.block.source_lines[0];
+      if(i===2)region.manualAccents=[{text:'سوگیری استقرایی',color:'#ffc000'}];
+      if(i===s05AccentPages[2])region.manualAccents=[{text:record.number===13?'طراحی زیستی':'طراحی معماری',color:'#ffc000'},{text:'ساده',color:'#ff40ff'},{text:'پیچیده',color:'#00b050'}];
+    }
+  }
+  const s05NeuronAccents={18:["a7890e6fa0ae769c8c9a26c7e5ab54923b767e4b0460de3058156848d3c773e2","3dbb9396e72e1a1975cc71376627cbb3d6fdb01d3dd5ad6d8cca8a5a712d9746"],19:["d6132ec938b3e68d2abd8f968291b1acb842c7701af2d72003acc6510e9cbce0","3d8158ead05ea9b1e873e9ffb1a349d1c143ccf3d026d437d87a2fdf692e1f11"],20:["7308e64f251373a23d77ed62f1933ff798e745532e17b83df83b7682c2915f56","fbca5d6da922d1f0b7cba9de50b30dbfbd99a6b32510daf7e40b6bb0dbdbe58a"],21:["7a536322fc55e75450801d8cc24e594feaab9978fa55acecaea631d5a17a2313","24630bd3dbddcc5ba1d319b99a8a0b0fb9116ced682ec1ebe85750dbdefc9cf3"],22:["11395c323a1596b4b0fd497fb43b399146914c96898357c85ba82bbe8b00d8e7","91e51d742a5dbc1137fcb1fed5e1be565404846caf671eef8eae9a5d92cb634f"]}[record.number];
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05NeuronAccents
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256===s05NeuronAccents[0] && layout.translation_sha256===s05NeuronAccents[1]){
+    for(const region of regions){const i=region.block.source_lines[0],n=record.number;
+      if(n===18 && i===6){region.color='#ffffff';region.manualAccents=[{text:'معماری',color:'#ffc000'},{text:'ساده',color:'#ff40ff'},{text:'پیچیده',color:'#00b050'}];}
+      if([19,21].includes(n) && i===2)region.manualAccents=[{text:'نورون‌های ساده',color:'#ff40ff'}];
+      if(n===20 && i===2)region.manualAccents=[{text:'نورون‌های پیچیده',color:'#00b050'}];
+      if(n===22 && i===2)region.manualAccents=[{text:'ساده',color:'#ff40ff'},{text:'پیچیده',color:'#00b050'}];
+    }
+  }
+  const s05FilterEmphasis={23:["c1ce961521853cffea4a5c0a4fa447200fd7f602cef6eb1558ad00c235e5977c","4554de9b0bcb59786c8e61863b9a9071d68bd03570f6c3ce692ac94b55e21a73"],24:["3a1ddb29148237045e6ccde4418cfb077dd138c28eeb48818afce7bbdd9e7787","c1956dd88d86fb4183536f39dc0ff667741341483dccfc0f8652c0d0d89f6a0a"],25:["3a1ddb29148237045e6ccde4418cfb077dd138c28eeb48818afce7bbdd9e7787","c1956dd88d86fb4183536f39dc0ff667741341483dccfc0f8652c0d0d89f6a0a"],26:["a675b5fa6248745411523abccc8e55d5a92e58becf39a7fd0f32362e3bbf3034","105a80c9198e64ca01d6ce618a7b8c91f2b4c3daf814413e72e0fc550bb5fb11"],27:["86093944cd0d0f1382f128953d4f21d6b5e4be722ac83454d02c59e6eb738703","4d15b9c2dcac8df9f9db8f7d38e95fe3d0af93652967c85cf382603cc1692d6e"],28:["96f254df9fb6aed925265152feddcad92610a5a263c99d6578147bfdb355a054","dbda397c3893520663076b8c667959ed44ef7bf5399abca269c9d14a9e582a3e"],29:["f99b3bbc274d9be1b619b276b0a277565ac9cabb3ed0fc2337bed3b484ce92bc","def554425466fcccc3aa89fa4b99a5b7afca18d9368103f7613eafa0970595e0"],30:["4f89a8aaceb62d86d58d2c4a8f1e1eb32d5dbf7b3d8648fd45ca8721af50a75e","1b2b8c20ed74451385a92c3002f6ef8251ed0a74a8365a9697d796a2ac8da6a2"],31:["3a2f6d79f2d434b8fc6fdfb00b75a6b4c48768c7ac32fa6797582899162808de","4e43c3f8a26a74f0cc6eb6182fa2c53232fc0bf995d70a44f44cd9bc415f201a"],32:["790d7c1defecba9091c7f164ca9a55d555703fddf677da31025502d069674cc4","027737573ca33fd4f6357f3ab0fb308e35c7794a1ecb553dd63ff27a24c9362a"],33:["591a52d77c8034e0911e249daaea0f8d17b6bb599fd560f0797d0f3e0c285b94","a1a94d126d58b4b56e61e1a23f6c56679194f596a2d4a951eca57e8365aead70"],34:["cdbb7988811e5c31bf82e1f6422e88bb13a27c756ead5a5db343bb0ef02df1b0","cf1dd91c6b9cc15993d84df47855e0e9ae3594297d3009d7fcef7e94b585b119"],35:["52841b2d89d1e0c16c4c26d2aed9020319d749210909852af9d691800bb273bb","f56c3dea3d3e3ae158d13d3f08f83e44450f886572dea8936fabe94a42a40829"],36:["f8ca0fcf853b151de6ace9f96cc62c9d69e335640574077a184811a42459f47c","b5b19865229e0010d71669b320966fec7b2ddacf5978bd49f177ce9a422710bb"],37:["8c3ff0749941d7c49e2a033a2faca0b748f9a6ad9701df0c20bea2cbdc797ec9","6418143f6de8dd3c44599ec7ffd6f3375f99ae6fb7c9e29c98e3bee049c67122"],38:["dca46fb995c07cc89d36ebf1af84b783f60bd95cf9f740ae38182b426250ea7e","81bd9e6e246d2e73f71da8242e1f5fc755671d1fdd0c7e79457b6624601353c0"]}[record.number];
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05FilterEmphasis
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256===s05FilterEmphasis[0] && layout.translation_sha256===s05FilterEmphasis[1]){
+    for(const region of regions){const i=region.block.source_lines[0];
+      if(i===1)region.manualAccents=[{text:'هدف',color:'#ffc000'},{text:'الگوی موردنظر',color:'#ffc000'}];
+      if(i===2)region.manualAccents=[{text:'رویکرد',color:'#ffc000'}];
+      if(record.number===38 && i===3){region.color='#ffffff';region.manualAccents=[{text:'تابعی را با همسایگی‌های محلی',color:'#ffc000'}];}
+      if(record.number===38 && i===4)region.manualAccents=[{text:'فیلتر',color:'#ffc000'}];
+      if(record.number===38 && i===5)region.manualAccents=[{text:'هدف آموزش',color:'#ffc000'}];
+      if(record.number===38 && i===6)region.manualAccents=[{text:'عمل هم‌وردا',color:'#ffc000'}];
+    }
+  }
+  const s05PoolingEmphasis={48:['b2bea7b35e8b44b1513535459ac0eb48d2bd65b2d251e2e63b46ab526b191c4a','f94a683aea744204947b8003d7e78b2aa8e5e2af911ca9bfb97bf8296297785c'],49:['d21fe764db739bc690ada9a61e12f4227e04a07aea5a91db6db797f2f3222ff6','cbf280cb62991772c72f750eaba3c77e8abbb65920f5a53becf3bd0f79fe06de']}[record.number];
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05PoolingEmphasis
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256===s05PoolingEmphasis[0] && layout.translation_sha256===s05PoolingEmphasis[1]){
+    for(const region of regions){const i=region.block.source_lines[0];
+      if(i===1)region.manualAccents=[{text:'هدف',color:'#ffc000'},{text:'الگوی موردنظر',color:'#ffc000'}];
+      if(i===2)region.manualAccents=[{text:'رویکرد',color:'#ffc000'}];
+      if(record.number===49 && i===3)region.manualAccents=[{text:'ناوردایی نسبت به انتقال',color:'#ffc000'}];
+    }
+  }
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===46
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256==='638daa30ae3bd8787283983fb08b08c2b518b1f8dbb303324007f240013020bb'
+      && layout.translation_sha256==='40a7382db00d0c1ac416b33532f6809706e102f59628998c932d1396c9f33dfa'){
+    for(const region of regions)if(region.block.source_lines[0]===3){
+      const term=region.block.fa.startsWith('ورودی تک')?'ورودی تک کاناله':'ورودی سه کاناله';
+      region.color='#ffffff';region.manualAccents=[{text:term,color:'#ffc000'}];
+    }
+  }
+  const s05DesignEmphasis={54:["a98b359288544fd124ef13139dd4302cfd4331dcbbc0d59610380ecef0c8c23a","07b05632d5225a78a41f88ef710b5a8cb8d48837a224a1b592ce026dcd073ce2"],55:["e14e14e2ac5ddff0d10fab34c57e6867b09e71a42c4146eb81997a8d813eb2ee","172fd77f4a049c7c0967ca37538b0ce2142597d941675804e5940bc9e20f434c"],56:["d30cffbc1e282872d51d6d3eb08efa9b3ef79583005efbb13af3f1835d182367","b6bd5ba5e0d62e13c6044c0d19c9cb19dc70ca7fa0b7ef045c16e498fed32da2"],57:["473472ae22a471a42aa5c41ba60f63b2889446d71221a11ab9dc7dc0eb12bdf8","421ca249667bf83c3b966b939a962bea0c186cb713da522a30a6c3654cf07344"]}[record.number];
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05DesignEmphasis
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256===s05DesignEmphasis[0] && layout.translation_sha256===s05DesignEmphasis[1]){
+    for(const region of regions){const i=region.block.source_lines[0],n=record.number;
+      if([54,56].includes(n) && i===1)region.manualAccents=[{text:'ایده',color:'#ffc000'}];
+      if([54,56].includes(n) && i===3)region.manualAccents=[{text:'ملاحظه اصلی',color:'#ffc000'}];
+      if(n===55 && i===1)region.manualAccents=[{text:'یک کرنل (Kernel) 3x3',color:'#ffc000'},{text:'RGB',color:'#ffc000'},{text:'1280 x 720',color:'#ffc000'}];
+      if(n===57 && i===1)region.manualAccents=[{text:'می‌توان',color:'#ffc000'}];
+      if(n===57 && i===5)region.manualAccents=[{text:'سوگیری‌های استقرایی',color:'#ffc000'},{text:'معماری',color:'#ffc000'}];
+    }
+  }
+  const s05LaterEmphasis={63:["5a25640253ad7de3170f0e92e3367cdce3cd40cc32ce549113a77fc7ace5950d","c5cbccfd75ce015765ebbeddc40b2830a0c5f15b362e931da3b0a0edcdce6740"],65:["79a4e503858e23d7629544274527c9eeffd0229b1db2e07f0474f0ce03d0f06b","1cac7cd9e913fa4fd0b7c8190bf78418d77de50bac4d5e8ee1770f9f6bbcc05b"],66:["be27edd94ec0b9c40bd8e3a0811d9d2a40caf4273facf5b16fad79d42d5d7650","cfdb148c2fc546aad6931a28fa1541acd8e135692df03f7d65400e735968aad2"]}[record.number];
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05LaterEmphasis
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256===s05LaterEmphasis[0] && layout.translation_sha256===s05LaterEmphasis[1]){
+    for(const region of regions){const i=region.block.source_lines[0],n=record.number;
+      if(n===63 && i===1)region.manualAccents=[{text:'رویکرد',color:'#ffc000'}];
+      if(n===63 && i===3)region.manualAccents=[{text:'مثلا تجمیع بیشینه',color:'#ffc000'}];
+      if([65,66].includes(n) && i===0)region.manualAccents=[{text:'کاربرد دنیای واقعی',color:'#ffc000'}];
+      if(n===66 && i===1){region.color='#ffffff';region.manualAccents=[{text:'ماهانه میلیون‌ها چک',color:'#ffc000'}];}
+    }
+  }
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===70
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256==='a245e1f78ecb0e38df2ace79c5ea118b9f94e4def8a20471307e9e97ed1392d1' && layout.translation_sha256==='5e3f90e42a133310508945da4d9ce4eb6192079e7291a6a09304e23b0d49fbdb'){
+    const terms={1:'وظیفه',2:'منبع',5:'مجموعه‌داده',9:'معیار ارزیابی'};
+    for(const region of regions){const term=terms[region.block.source_lines[0]];if(term)region.manualAccents=[{text:term,color:'#ffc000'}];}
+  }
   let imageTranslations=[];
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===42
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
@@ -1358,7 +1453,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256==='86093944cd0d0f1382f128953d4f21d6b5e4be722ac83454d02c59e6eb738703'
       && layout.translation_sha256==='4d15b9c2dcac8df9f9db8f7d38e95fe3d0af93652967c85cf382603cc1692d6e'){
     imageTranslations.push(
-      {rect:[.178,.887,.84,.93],text:'\u2066Response = 1×1 + 1×0 + 1×1 + 0×0 + 1×1 + 1×0 + 0×1 + 0×0 + 1×1\u2069',background:'#000',color:'#fff',font:16,align:'left'},
+      {rect:[.05,.887,.95,.93],text:'\u2066Response = 1×1 + 1×0 + 1×1 + 0×0 + 1×1 + 1×0 + 0×1 + 0×0 + 1×1\u2069',background:'#000',color:'#fff',font:20,align:'left'},
       {rect:[.178,.932,.26,.973],text:'پاسخ',background:'#000',color:'#fff',font:16,align:'center'}
     );
   }
@@ -1383,6 +1478,12 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256==='e6deb73627a334bdc6b72f943170ba686622c0d9761e953844751e4c3f024c61'
       && layout.translation_sha256==='a7b28740cc5144424fdc04a0849360b183f4875d15f68d5bc13d765c4411b6d8'){
+    for(const region of regions){
+      if(region.block.source_lines[0]===1){
+        region.block={...region.block,fa:'برای همگرایی آموزش به چند دوره (Epoch) نیاز است؟'};
+        region.keepTermsTogether=true;
+      }
+    }
     imageTranslations.push(
       {rect:[.505,.25,.66,.30],text:'نرخ خطا (%)',background:'#fff',color:'#000',font:19,align:'center'},
       {rect:[.89,.715,.96,.76],text:'آزمون',background:'#fff',color:'#0000ff',font:18,align:'center'},
@@ -2308,7 +2409,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===12
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && layout.translation_sha256==='8208ed79d3771334978ea07f6ccebee1634fa26f3bbf539171aa6eec046b8c23'){
-    for(const region of regions){if(region.block.source_lines[0]===3){region.slot=[.23,.61,.64,.78];region.font=18;region.align='center';}}
+    for(const region of regions){if(region.block.source_lines[0]===3){region.slot=[.23,.61,.64,.78];region.font=18;region.align='center';}if(region.block.source_lines[0]===5)region.manualAccents=[{text:'توانایی بازشناسی الگو مانند انسان',color:'#ffc000'},{text:'دستگاه عصبی دیداری پیشنهادی هوبل و ویزل',color:'#ffc000'}];}
   }
   const s05EarlyReviewed={
     3:['666b30d38aa77ec692a8809766da2c7d0819f8609d3e596ccf462466c4c7df2c','6018e16ffe9ba3659a722df65adaa58ce782e699f1779b78538c91408bfd7992'],
@@ -2349,7 +2450,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
     }
     for(const region of regions){
       const i=region.block.source_lines[0],n=record.number;
-      if(n<=4){region.slot=i===0?[.05,.10,.95,.20]:[.04,.265+(i-1)*.142,.96,.395+(i-1)*.142];region.font=i===0?33:24;region.keepTermsTogether=true;continue;}
+      if(n<=4){region.slot=i===0?[.05,.10,.95,.20]:[.04,.265+(i-1)*.142,.96,.395+(i-1)*.142];region.font=i===0?33:24;region.keepTermsTogether=true;if(i===3)region.block={...region.block,fa:region.block.fa.replace('CNNها','شبکه های CNN')};continue;}
       if(i===0){region.slot=[.04,.10,.96,.21];region.font=33;region.keepTermsTogether=true;}
       if(i===1){region.slot=[.05,.26,.50,.325];region.font=18;}
       if(i===2){region.slot=[.09,.325,.49,.39];region.font=17;}
@@ -2357,7 +2458,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(n===5 && i===10){region.slot=[.025,.885,.44,.99];region.font=18;region.align='center';region.keepTermsTogether=true;}
       if(n===5 && i===13){region.slot=[.49,.89,.98,.99];region.font=18;region.align='center';}
       if(n>=6 && n<=8 && i===10){region.slot=[.02,.65,.175,.765];region.font=19;}
-      if((n===6||n===7) && i===13){region.slot=[.53,.455,.99,.615];region.font=19;}
+      if((n===6||n===7) && i===13){region.slot=[.53,.455,.99,.615];region.font=19;region.color='#ffffff';region.manualAccents=[{text:n===6?'یافته 1: سلول‌های ساده':'یافته 2: سلول‌های پیچیده',color:'#ffc000'}];}
       if(n===9 && i===8){region.slot=[.04,.85,.96,.985];region.font=20;region.keepTermsTogether=true;}
       if(n===10 && i===12){region.slot=[.205,.57,.355,.63];region.font=12;region.align='center';}
       if(n===10 && i===13){region.slot=[.20,.70,.40,.77];region.font=14;}
@@ -2376,7 +2477,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256==='8b164107255622992616ea16711f18e111c483b75c23b15742895f2563ef9b0d'
       && layout.translation_sha256==='5b0285036445feb75055bda9b32a04b0b1113e40467bb2b850bc932a1e56a848'){
     const slots={0:[.04,.22,.96,.48],2:[.12,.60,.88,.68],3:[.08,.685,.92,.745],4:[.20,.75,.80,.80]};
-    for(const region of regions){const i=region.block.source_lines[0];if(slots[i]){region.slot=slots[i];region.align='center';region.font=i===0?35:i===2?25:21;region.keepTermsTogether=true;}}
+    for(const region of regions){const i=region.block.source_lines[0];if(slots[i]){region.slot=slots[i];region.align='center';region.font=i===0?42:i===2?25:21;region.keepTermsTogether=true;}}
   }
   if (sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s04' && record.number===1
       && sourceIdentity.sourceSha256==='4dcd6bb4b6322d6b7e5d30b5f636d2f23678991dfc353b9ca1cbcec41fb41ff5'
@@ -2620,9 +2721,12 @@ export function createSourceLayout(record, plan) {
       }
     }else if(region.ltrSequence && region.block.fa.includes(region.ltrSequence)){
       const [before,after]=region.block.fa.split(region.ltrSequence);
-      addText(node,before,presentation,{sourceColors:true});
-      const sequence=element('bdi');sequence.dir='ltr';sequence.textContent=region.ltrSequence;node.append(sequence);
-      addText(node,after,presentation,{sourceColors:true});
+      let target=node;
+      const highlightAt=region.ltrHighlightFrom?before.indexOf(region.ltrHighlightFrom):-1;
+      if(highlightAt>=0){addText(node,before.slice(0,highlightAt),presentation,{sourceColors:true});target=element('span','reader-emphasis');target.style.color='#ffc000';node.append(target);addText(target,before.slice(highlightAt),presentation,{sourceColors:true});}
+      else addText(node,before,presentation,{sourceColors:true});
+      const sequence=element('bdi');sequence.dir='ltr';sequence.textContent=region.ltrSequence;target.append(sequence);
+      addText(target,after,presentation,{sourceColors:true});
     }else if(region.linkTarget){const link=element('a');link.href=region.linkTarget;link.target='_blank';link.rel='noopener noreferrer';link.textContent=region.block.fa;link.style.color='inherit';node.append(link);}
     else addText(node, region.block.fa, presentation, {sourceColors:true});
     if(region.rotate)node.style.transform=`rotate(${region.rotate}deg)`;

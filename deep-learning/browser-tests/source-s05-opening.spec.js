@@ -1,5 +1,209 @@
 import {test, expect} from '@playwright/test';
 
+test('CNN topic text keeps the English abbreviation isolated', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const number of [3,4,11,58,64,74,75]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const text=page.locator('#persian-page .reader-slide-text[data-source-lines="3"]');
+    await expect(text).toContainText('شبکه های CNN');
+    await expect(text.locator('bdi[dir="ltr"]').filter({hasText:'CNN'})).toHaveCount(1);
+    expect(await text.evaluate(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2)).toBeTruthy();
+  }
+});
+
+test('CNN illustration captions stay below the figure', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const number of [21,22]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const caption=page.locator('#persian-page .reader-slide-text[data-source-lines="2,3"]');
+    await expect(caption).toBeVisible();
+    expect(await caption.evaluate(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2)).toBeTruthy();
+    expect(await caption.evaluate(n=>parseFloat(n.style.top))).toBeGreaterThanOrEqual(.80*540);
+  }
+});
+
+test('convolution comparison title keeps Fully Connected together', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=42');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===42);
+  const title=page.locator('#persian-page .reader-slide-text[data-source-lines="0"]');
+  const term=title.locator('bdi[dir="ltr"]').filter({hasText:'Fully Connected'});
+  await expect(term).toHaveCSS('white-space','nowrap');
+  expect(await title.evaluate(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2)).toBeTruthy();
+});
+
+test('pooling title stays separate from its goal', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=48');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===48);
+  const slide=page.locator('#persian-page');
+  await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+  const title=slide.locator('.reader-slide-text[data-source-lines="0"]');
+  const goal=slide.locator('.reader-slide-text[data-source-lines="1"]');
+  const [a,b]=await Promise.all([title.boundingBox(),goal.boundingBox()]);
+  expect(a.y+a.height).toBeLessThan(b.y);
+  expect(await title.evaluate(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2)).toBeTruthy();
+});
+
+test('LeCun heading and date remain separated', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=59');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===59);
+  const slide=page.locator('#persian-page');
+  await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+  const title=slide.locator('.reader-slide-text[data-source-lines="0"]');
+  await expect(title.locator('bdi[dir="ltr"]').filter({hasText:'Supervised Learning'})).toHaveCSS('white-space','nowrap');
+  const name=slide.locator('.reader-slide-text[data-source-lines="2"]');
+  const date=slide.locator('.reader-slide-text[data-source-lines="3"]');
+  await expect(date).toContainText('۱۹۶۰ تا اکنون');
+  const [a,b]=await Promise.all([name.boundingBox(),date.boundingBox()]);
+  expect(a.y+a.height).toBeLessThanOrEqual(b.y+1);
+});
+
+test('CNN illustration questions stay legible and clear of diagrams', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const number of [19,20]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const slide=page.locator('#persian-page');
+    await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+    for(const lines of ['2,3','4']){
+      const text=slide.locator(`.reader-slide-text[data-source-lines="${lines}"]`);
+      await expect(text).toBeVisible();
+      expect(await text.evaluate(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2)).toBeTruthy();
+      expect(await text.evaluate(n=>parseFloat(n.style.left)+parseFloat(n.style.width))).toBeLessThanOrEqual((number===19?.53:.70)*960+1);
+    }
+  }
+});
+
+test('visual cortex finding highlights only the source emphasis', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const number of [6,7]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const finding=page.locator('#persian-page .reader-slide-text[data-source-lines^="13"]');
+    await expect(finding).toHaveCSS('color','rgb(255, 255, 255)');
+    await expect(finding.locator('.reader-emphasis')).toHaveCSS('color','rgb(255, 192, 0)');
+    expect(await finding.evaluate(n=>n.scrollHeight<=n.clientHeight+2&&n.scrollWidth<=n.clientWidth+2)).toBeTruthy();
+  }
+});
+
+test('CNN architecture explanation retains the source emphasis colors', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const [number,caption] of [[13,'4'],[14,'5'],[15,'8'],[16,'14'],[17,'12']]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const slide=page.locator('#persian-page');
+    await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+    await expect(slide.locator('.reader-slide-text[data-source-lines="2,3"] .reader-emphasis').filter({hasText:'سوگیری استقرایی'})).toHaveCSS('color','rgb(255, 192, 0)');
+    const note=slide.locator(`.reader-slide-text[data-source-lines="${caption}"]`);
+    await expect(note.locator('.reader-emphasis').filter({hasText:'ساده'})).toHaveCSS('color','rgb(255, 64, 255)');
+    await expect(note.locator('.reader-emphasis').filter({hasText:'پیچیده'})).toHaveCSS('color','rgb(0, 176, 80)');
+  }
+});
+
+test('Fukushima quote retains highlighted ideas', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=12');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===12);
+  const quote=page.locator('#persian-page .reader-slide-text[data-source-lines="5,6,7"]');
+  await expect(quote.locator('.reader-emphasis')).toHaveCount(2);
+  expect(await quote.evaluate(n=>n.scrollHeight<=n.clientHeight+2&&n.scrollWidth<=n.clientWidth+2)).toBeTruthy();
+});
+
+test('illustrative neuron labels preserve simple and complex colors', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const [number,lines,term,color] of [[18,'6,7','ساده','rgb(255, 64, 255)'],[19,'2,3','نورون‌های ساده','rgb(255, 64, 255)'],[20,'2,3','نورون‌های پیچیده','rgb(0, 176, 80)'],[21,'2,3','نورون‌های ساده','rgb(255, 64, 255)'],[22,'2,3','پیچیده','rgb(0, 176, 80)']]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const text=page.locator(`#persian-page .reader-slide-text[data-source-lines="${lines}"]`);
+    await expect(text.locator('.reader-emphasis').filter({hasText:term})).toHaveCSS('color',color);
+    expect(await text.evaluate(n=>n.scrollHeight<=n.clientHeight+2&&n.scrollWidth<=n.clientWidth+2)).toBeTruthy();
+  }
+});
+
+test('convolution example preserves goal and approach emphasis', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(let number=23;number<=38;number++){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const slide=page.locator('#persian-page');
+    await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+    await expect(slide.locator('.reader-slide-text[data-source-lines^="1"] .reader-emphasis').filter({hasText:'هدف'})).toHaveCSS('color','rgb(255, 192, 0)');
+    if(number!==23)await expect(slide.locator('.reader-slide-text[data-source-lines^="2"] .reader-emphasis').filter({hasText:'رویکرد'})).toHaveCSS('color','rgb(255, 192, 0)');
+  }
+});
+
+test('convolution summary retains source emphasis', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=38');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===38);
+  const slide=page.locator('#persian-page');
+  for(const [lines,term] of [['3','همسایگی‌های محلی'],['4','فیلتر'],['5','هدف آموزش'],['6,7','عمل هم‌وردا']]){
+    const text=slide.locator(`.reader-slide-text[data-source-lines="${lines}"]`);
+    await expect(text.locator('.reader-emphasis').filter({hasText:term})).toHaveCSS('color','rgb(255, 192, 0)');
+    expect(await text.evaluate(n=>n.scrollHeight<=n.clientHeight+2&&n.scrollWidth<=n.clientWidth+2)).toBeTruthy();
+  }
+});
+
+test('pooling examples retain source emphasis', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const number of [48,49]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const slide=page.locator('#persian-page');
+    for(const [lines,term] of [['1','هدف'],[number===48?'2,3':'2','رویکرد']]){
+      await expect(slide.locator(`.reader-slide-text[data-source-lines="${lines}"] .reader-emphasis`).filter({hasText:term})).toHaveCSS('color','rgb(255, 192, 0)');
+    }
+    if(number===49)await expect(slide.locator('.reader-slide-text[data-source-lines="3"] .reader-emphasis').filter({hasText:'ناوردایی نسبت به انتقال'})).toHaveCSS('color','rgb(255, 192, 0)');
+  }
+});
+
+test('input channel captions retain source emphasis', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=46');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===46);
+  const captions=page.locator('#persian-page .reader-slide-text[data-source-lines="3"]');
+  await expect(captions).toHaveCount(2);
+  for(const term of ['ورودی تک کاناله','ورودی سه کاناله'])await expect(captions.locator('.reader-emphasis').filter({hasText:term})).toHaveCSS('color','rgb(255, 192, 0)');
+});
+
+test('design examples preserve source emphasis', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const [number,lines,term] of [[54,'1','ایده'],[54,'3','ملاحظه اصلی'],[55,'1,2','RGB'],[56,'1','ایده'],[56,'3','ملاحظه اصلی'],[57,'1,2,3','می‌توان'],[57,'5,6,7','سوگیری‌های استقرایی']]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    await expect(page.locator(`#persian-page .reader-slide-text[data-source-lines="${lines}"] .reader-emphasis`).filter({hasText:term})).toHaveCSS('color','rgb(255, 192, 0)');
+  }
+});
+
+test('subsampling and application slides retain source emphasis', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const [number,lines,term] of [[63,'1,2','رویکرد'],[63,'3,4','تجمیع بیشینه'],[65,'0','کاربرد دنیای واقعی'],[66,'0','کاربرد دنیای واقعی'],[66,'1,2','ماهانه میلیون‌ها چک']]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const text=page.locator(`#persian-page .reader-slide-text[data-source-lines="${lines}"]`);
+    await expect(text.locator('.reader-emphasis').filter({hasText:term})).toHaveCSS('color','rgb(255, 192, 0)');
+    expect(await text.evaluate(n=>n.scrollHeight<=n.clientHeight+2&&n.scrollWidth<=n.clientWidth+2)).toBeTruthy();
+  }
+});
+
+test('shared-weight explanation retains yellow emphasis and LTR term', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const number of [60,62]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const text=page.locator('#persian-page .reader-slide-text[data-source-lines="3,4,5,6"]');
+    const highlight=text.locator('.reader-emphasis').filter({hasText:'Weight Sharing'});
+    await expect(highlight).toHaveCSS('color','rgb(255, 192, 0)');
+    await expect(highlight.locator('bdi[dir="ltr"]')).toHaveText('Weight Sharing');
+    await expect(highlight.locator('bdi[dir="ltr"]')).toHaveCSS('white-space','nowrap');
+    expect(await text.evaluate(n=>n.scrollHeight<=n.clientHeight+2&&n.scrollWidth<=n.clientWidth+2)).toBeTruthy();
+  }
+});
+
 test('CNN translation invariance explanation stays outside the diagram', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=16');

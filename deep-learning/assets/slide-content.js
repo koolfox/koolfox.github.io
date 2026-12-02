@@ -1388,6 +1388,16 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(record.number===38 && i===6)region.manualAccents=[{text:'عمل هم‌وردا',color:'#ffc000'}];
     }
   }
+  const s05PoolingEmphasis={48:['b2bea7b35e8b44b1513535459ac0eb48d2bd65b2d251e2e63b46ab526b191c4a','f94a683aea744204947b8003d7e78b2aa8e5e2af911ca9bfb97bf8296297785c'],49:['d21fe764db739bc690ada9a61e12f4227e04a07aea5a91db6db797f2f3222ff6','cbf280cb62991772c72f750eaba3c77e8abbb65920f5a53becf3bd0f79fe06de']}[record.number];
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05PoolingEmphasis
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256===s05PoolingEmphasis[0] && layout.translation_sha256===s05PoolingEmphasis[1]){
+    for(const region of regions){const i=region.block.source_lines[0];
+      if(i===1)region.manualAccents=[{text:'هدف',color:'#ffc000'},{text:'الگوی موردنظر',color:'#ffc000'}];
+      if(i===2)region.manualAccents=[{text:'رویکرد',color:'#ffc000'}];
+      if(record.number===49 && i===3)region.manualAccents=[{text:'ناوردایی نسبت به انتقال',color:'#ffc000'}];
+    }
+  }
   let imageTranslations=[];
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===42
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'

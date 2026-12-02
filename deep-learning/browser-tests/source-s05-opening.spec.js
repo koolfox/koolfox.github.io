@@ -148,6 +148,19 @@ test('convolution summary retains source emphasis', async ({page}) => {
   }
 });
 
+test('pooling examples retain source emphasis', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const number of [48,49]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const slide=page.locator('#persian-page');
+    for(const [lines,term] of [['1','هدف'],[number===48?'2,3':'2','رویکرد']]){
+      await expect(slide.locator(`.reader-slide-text[data-source-lines="${lines}"] .reader-emphasis`).filter({hasText:term})).toHaveCSS('color','rgb(255, 192, 0)');
+    }
+    if(number===49)await expect(slide.locator('.reader-slide-text[data-source-lines="3"] .reader-emphasis').filter({hasText:'ناوردایی نسبت به انتقال'})).toHaveCSS('color','rgb(255, 192, 0)');
+  }
+});
+
 test('CNN translation invariance explanation stays outside the diagram', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=16');

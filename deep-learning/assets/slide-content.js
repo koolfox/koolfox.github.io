@@ -1278,7 +1278,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256===s05GradientHeaders[0] && layout.translation_sha256===s05GradientHeaders[1]){
     for(const region of regions){const i=region.block.source_lines[0];
       if(i===8){region.slot=[.04,.08,.96,.235];region.font=27;region.keepTermsTogether=true;}
-      if(i===3){region.keepTermsTogether=true;region.ltrSequence='Weight Sharing';}
+      if(i===3){region.keepTermsTogether=true;region.ltrSequence='Weight Sharing';region.ltrHighlightFrom='اشتراک وزن';}
     }
   }
   const s05LenetReview={61:['67f768219e48a783e3ca760c364a8dd28ea02013ee2468eda7843e0395379c79','e57d24d900eca856e796380752a52fcd14ad51b25bb28f4c5368f3e4e9333665'],67:['661efe6eb99c60d2540cef55a2eb85e9b345d3bf9102b5c3fe03182087b77d8e','183228a933fe63be130a9fdbdc5e307e3d70a40bad54c2b01217e788b58db3d5'],69:['99069e8ef992315273e975fa9379cdd56b9bcc9fc6f1ad21c9f6cc937e1d4cce','1467e198cbe23ba79cb3f0e4055d39dbdfbdbace4bf121f898f94fecac17a7fa']}[record.number];
@@ -2715,9 +2715,12 @@ export function createSourceLayout(record, plan) {
       }
     }else if(region.ltrSequence && region.block.fa.includes(region.ltrSequence)){
       const [before,after]=region.block.fa.split(region.ltrSequence);
-      addText(node,before,presentation,{sourceColors:true});
-      const sequence=element('bdi');sequence.dir='ltr';sequence.textContent=region.ltrSequence;node.append(sequence);
-      addText(node,after,presentation,{sourceColors:true});
+      let target=node;
+      const highlightAt=region.ltrHighlightFrom?before.indexOf(region.ltrHighlightFrom):-1;
+      if(highlightAt>=0){addText(node,before.slice(0,highlightAt),presentation,{sourceColors:true});target=element('span','reader-emphasis');target.style.color='#ffc000';node.append(target);addText(target,before.slice(highlightAt),presentation,{sourceColors:true});}
+      else addText(node,before,presentation,{sourceColors:true});
+      const sequence=element('bdi');sequence.dir='ltr';sequence.textContent=region.ltrSequence;target.append(sequence);
+      addText(target,after,presentation,{sourceColors:true});
     }else if(region.linkTarget){const link=element('a');link.href=region.linkTarget;link.target='_blank';link.rel='noopener noreferrer';link.textContent=region.block.fa;link.style.color='inherit';node.append(link);}
     else addText(node, region.block.fa, presentation, {sourceColors:true});
     if(region.rotate)node.style.transform=`rotate(${region.rotate}deg)`;

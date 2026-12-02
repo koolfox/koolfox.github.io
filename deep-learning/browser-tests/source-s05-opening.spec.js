@@ -190,6 +190,20 @@ test('subsampling and application slides retain source emphasis', async ({page})
   }
 });
 
+test('shared-weight explanation retains yellow emphasis and LTR term', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const number of [60,62]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const text=page.locator('#persian-page .reader-slide-text[data-source-lines="3,4,5,6"]');
+    const highlight=text.locator('.reader-emphasis').filter({hasText:'Weight Sharing'});
+    await expect(highlight).toHaveCSS('color','rgb(255, 192, 0)');
+    await expect(highlight.locator('bdi[dir="ltr"]')).toHaveText('Weight Sharing');
+    await expect(highlight.locator('bdi[dir="ltr"]')).toHaveCSS('white-space','nowrap');
+    expect(await text.evaluate(n=>n.scrollHeight<=n.clientHeight+2&&n.scrollWidth<=n.clientWidth+2)).toBeTruthy();
+  }
+});
+
 test('CNN translation invariance explanation stays outside the diagram', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=16');

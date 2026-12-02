@@ -1198,6 +1198,15 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && layout.translation_sha256==='39d691be5fb3191d3a895af963907edc71c6a155a23ecad575a0e0b927c645c1'){
     for(const region of regions){if(region.block.source_lines[0]===1){region.slot=[.10,.91,.90,.99];region.font=18;region.align='center';}}
   }
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===38
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256==='dca46fb995c07cc89d36ebf1af84b783f60bd95cf9f740ae38182b426250ea7e'
+      && layout.translation_sha256==='81bd9e6e246d2e73f71da8242e1f5fc755671d1fdd0c7e79457b6624601353c0'){
+    for(const region of regions){const i=region.block.source_lines[0];
+      if(i===0){region.slot=[.04,.08,.96,.23];region.font=27;region.keepTermsTogether=true;}
+      if(i===1){region.slot=[.04,.255,.96,.325];region.font=19;}
+    }
+  }
   const s05Networks={"41":["251c99ab2cd44a32244cf344081e9e3059aeaf0dabf06ab79f132bff7beee917","217cd3dd45fd1179eaf416231996f14a249056c7812e67effb581c15da1206e5"],"42":["780bda5e890d663eddb901d99a49ca468e37eaa728657624da7f8428353f1a15","55b05d12951cbe2ea3f6dd86fa3db5e09c515b9e9d82eaa15db78d07ed6fd996"],"43":["0df77321705824fd65241a1bb8e35baee50c6fd4d0ed8d2c4c6778c11849661c","6e2c0f6a223ba1fef5aebe10fa6f243babc24bcc0f0174c336a8cff0a16615fa"],"44":["9904a2b5880e7af0ed488bf66e20b8362ff6d038b1ef507cc944f22d0fd2ff3c","42463716baaa2313801b0b683649355b71e9e26dc76e4a107ca34f3e58709492"],"45":["e372fb51286c6803aee84a9515c506ec159e0efb4660f4aa574c3bb78997e20c","ac6778cfc6b6138f4a69fd9f07c971e0df1af1792b807d0e693cc5bcb7afe895"]}[record.number];
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05Networks
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'

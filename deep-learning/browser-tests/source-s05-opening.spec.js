@@ -1,5 +1,19 @@
 import {test, expect} from '@playwright/test';
 
+test('CNN summary heading stays separate from the goal', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=38');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===38);
+  const slide=page.locator('#persian-page');
+  await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+  const heading=slide.locator('.reader-slide-text[data-source-lines="0"]');
+  const goal=slide.locator('.reader-slide-text[data-source-lines="1"]');
+  await expect(heading).toBeVisible();await expect(goal).toBeVisible();
+  const a=await heading.boundingBox(),b=await goal.boundingBox();
+  expect(a.bottom??a.y+a.height).toBeLessThan(b.y);
+  expect(await slide.locator('.reader-slide-text').evaluateAll(nodes=>nodes.every(node=>node.scrollHeight<=node.clientHeight+2&&node.scrollWidth<=node.clientWidth+2))).toBeTruthy();
+});
+
 test('CNN goal and approach remain readable above source figures', async ({page}) => {
   test.setTimeout(120000);
   await page.setViewportSize({width:1440,height:900});

@@ -1,14 +1,15 @@
 import {test, expect} from '@playwright/test';
 
 test('CNN goal and approach remain readable above source figures', async ({page}) => {
+  test.setTimeout(120000);
   await page.setViewportSize({width:1440,height:900});
-  for(const number of [23,24,25,26]){
+  for(const number of [23,24,25,26,28,29,30,31,32,33,34,35,36,37]){
     await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
     await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
     const slide=page.locator('#persian-page');
     await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
     const texts=slide.locator('.reader-slide-text');
-    const goal=slide.locator('.reader-slide-text[data-source-lines^="1"]');
+    const goal=slide.locator('.reader-slide-text[data-source-lines="1"],.reader-slide-text[data-source-lines="1,2"]');
     await expect(goal).toBeVisible();
     expect(await goal.evaluate(node=>parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(20);
     if(number!==23){

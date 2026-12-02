@@ -1130,8 +1130,8 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256===s05FilterHashes[0] && layout.translation_sha256===s05FilterHashes[1]){
     for(const region of regions){const i=region.block.source_lines[0];
       if(i===0){region.slot=[.04,.09,.96,.24];region.font=32;}
-      if(i===1){region.slot=[.05,.26,.95,.33];region.font=19;}
-      if(i===2){region.slot=[.05,.33,.95,.435];region.font=19;}
+      if(i===1){region.slot=record.number===27?[.05,.26,.95,.33]:[.025,.245,.975,.325];region.font=record.number===27?19:22;}
+      if(i===2){region.slot=record.number===27?[.05,.33,.95,.435]:[.025,.325,.975,.435];region.font=record.number===27?19:22;}
       if(i===4){region.slot=[.17,.47,.33,.54];region.font=18;region.align='center';}
       if(i===13 && region.block.fa.startsWith('ورودی')){region.slot=[.40,.47,.53,.54];region.font=18;region.align='center';}
       if(i===13 && region.block.fa.startsWith('نقشه')){region.slot=[.66,.47,.84,.54];region.font=18;region.align='center';}
@@ -1185,8 +1185,8 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256===s05FilterContinuation[0] && layout.translation_sha256===s05FilterContinuation[1]){
     for(const region of regions){const i=region.block.source_lines[0];
       if(i===0){region.slot=[.04,.09,.96,.24];region.font=32;}
-      if(i===1){region.slot=[.05,.26,.95,.33];region.font=19;}
-      if(i===2){region.slot=[.05,.33,.95,.435];region.font=19;}
+      if(i===1){region.slot=record.number===27?[.05,.26,.95,.33]:[.025,.245,.975,.325];region.font=record.number===27?19:22;}
+      if(i===2){region.slot=record.number===27?[.05,.33,.95,.435]:[.025,.325,.975,.435];region.font=record.number===27?19:22;}
       if(i===4){region.slot=[.17,.47,.33,.54];region.font=18;region.align='center';}
       if(i===13 && region.block.fa.startsWith('ورودی')){region.slot=[.40,.47,.53,.54];region.font=18;region.align='center';}
       if(i===13 && region.block.fa.startsWith('نقشه')){region.slot=[.66,.47,.84,.54];region.font=18;region.align='center';}

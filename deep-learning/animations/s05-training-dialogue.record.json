@@ -1,0 +1,60 @@
+{
+  "id": "s05-training-dialogue",
+  "title_fa": "آموزش و گرادیان وزن مشترک",
+  "source": {
+    "term": "spring-2026",
+    "session": "s05",
+    "pages": [
+      59,
+      60,
+      61,
+      62,
+      63
+    ],
+    "pdf_sha256": "f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7",
+    "url": "https://home.cs.colorado.edu/~DrG/Courses/2026-Spring-NN/05-Convolutional-Neural-Networks.pdf"
+  },
+  "video": {
+    "path": "assets/media/s05-training-dialogue.mp4",
+    "bytes": 2099812,
+    "sha256": "14bbe4de447634253f2c1de643c9133414a80ec1863b8183775a8c74f4dc8fd2"
+  },
+  "captions": {
+    "path": "assets/media/s05-training-dialogue.fa.vtt",
+    "bytes": 3038,
+    "sha256": "c84ba8ab27372a966401ef06945d31f492ed7e45fd962bd5ce79fc73b4242a9a"
+  },
+  "duration_seconds": 90.25,
+  "transcript_fa": [
+    "استاد: آموزش CNN همان زنجیره آشنا را دارد: پیش بینی، محاسبه زیان، محاسبه گرادیان و به روز کردن پارامترها. نکته تازه این است که یک وزن در چند مکان استفاده شده.",
+    "شاگرد: پس اگر آن وزن در نه پنجره استفاده شده، نه وزن جداگانه را آموزش می دهیم؟",
+    "استاد: نه، هنوز یک پارامتر است. چون همان پارامتر از چند مسیر روی زیان اثر می گذارد، سهم مشتق همه آن مسیرها جمع می شود. صفحه شصت و یک دقیقا روی همین جمع تاکید دارد.",
+    "شاگرد: می شود یک مثال کوچک ببینیم؟",
+    "استاد: دو خروجی فرض کن که هر دو از یک وزن مشترک استفاده می کنند. مشتق زیان نسبت به آن وزن برابر سهم مسیر خروجی اول به اضافه سهم مسیر خروجی دوم است. در کد، گرادیان تحلیلی را با تفاضل محدود هم مقایسه می کنیم.",
+    "شاگرد: تفاضل محدود همان کمی تغییر دادن وزن و دیدن تغییر زیان است؟",
+    "استاد: بله، برای بررسی عددی از زیان در وزن کمی بزرگتر و کمی کوچکتر استفاده می کنیم. این ابزار بررسی است؛ در آموزش معمول، پس انتشار گرادیانها را با قاعده زنجیره حساب می کند.",
+    "شاگرد: با بیشینه گیری چه می کنیم؟ انتخاب بیشینه که ضرب ساده نیست.",
+    "استاد: در یک پنجره با بیشینه یکتا، گرادیان به ورودی برنده می رود و برای بقیه ورودیها صفر می شود. اگر چند مقدار مساوی بیشینه باشند، رفتار دقیق به قرارداد پیاده سازی بستگی دارد؛ نباید بدون خواندن کتابخانه یک رفتار قطعی نسبت بدهیم.",
+    "شاگرد: پس برای اعتماد به آموزش، هم خروجی جلو را چک می کنیم، هم مشتق و اشتراک وزن را. کم شدن زیان به تنهایی ثابت نمی کند تمام کد درست است."
+  ],
+  "chapters": [],
+  "license": "CC BY-NC-SA; source adaptation",
+  "render": {
+    "engine": "FFmpeg and Piper TTS",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 12
+  },
+  "publication_status": "approved",
+  "audio_timing_review_status": "user_waived_audio_timing_review",
+  "listening_review_status": "not_performed_user_waived",
+  "caption_alignment": "measured_turn_boundaries_clause_timings_proportional_review_required",
+  "caption_clause_alignment_status": "proportional_estimate_user_waived_review",
+  "voice_models": {
+    "teacher": "fa_IR-gyro-medium",
+    "student": "fa_IR-mana-medium"
+  },
+  "narration_source": "Piper generated speech; distinct from earlier Gemini recordings"
+}

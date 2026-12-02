@@ -1,4 +1,4 @@
-import {availableApprovedFilms} from './approved-film-catalog.mjs';
+import {availableApprovedFilms,hasNewerFilm} from './approved-film-catalog.mjs?v=2';
 // Additional tools are attached only to their source pages; models load on request.
 const courseRoot=new URL('../',import.meta.url);
 const config=JSON.parse(document.querySelector('#source-reader-config').textContent);
@@ -46,6 +46,7 @@ function update(page){
  host.replaceChildren();
  for(const entry of [...films.map(item=>({...item,kind:'animations'})),...approvedS05Films,...catalog.map(item=>({...item,kind:'models'})),...training]){
   if(config.term!=='spring-2026'||entry.session!==config.session||!entry.pages.includes(page))continue;
+  if(hasNewerFilm(entry,page,approvedS05Films))continue;
   const button=document.createElement('button');button.type='button';button.textContent=entry.title;
   if(entry.kind==='animations'&&(entry.session==='s04'||entry.session==='s05'&&entry.id.startsWith('s05-'))){
    button.classList.add('source-film-button');button.setAttribute('aria-label',entry.title);button.title=entry.title;

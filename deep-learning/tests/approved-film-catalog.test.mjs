@@ -22,3 +22,14 @@ test('rejects malformed ids, paths and pages before requesting assets',async()=>
  assert.deepEqual(await availableApprovedFilms({films:bad},root,request),[]);
  assert.equal(calls,0);
 });
+
+test('short buttons are hidden only on a slide covered by their available replacement',async()=>{
+ const {hasNewerFilm}=await import('../assets/approved-film-catalog.mjs');
+ const replacement={id:'s05-convolution-dialogue',session:'s05',pages:[27]};
+ assert.equal(hasNewerFilm({id:'convolution',session:'s05'},27,[replacement]),true);
+ assert.equal(hasNewerFilm({id:'convolution-code',session:'s05'},27,[replacement]),true);
+ assert.equal(hasNewerFilm({id:'convolution',session:'s05'},28,[replacement]),false);
+ assert.equal(hasNewerFilm({id:'convolution',session:'s05'},27,[]),false);
+ assert.equal(hasNewerFilm({id:'pooling-s05p48',session:'s05'},48,[replacement]),false);
+ assert.equal(hasNewerFilm({id:'convolution',session:'s04'},27,[replacement]),false);
+});

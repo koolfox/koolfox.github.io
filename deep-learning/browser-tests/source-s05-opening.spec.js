@@ -62,6 +62,22 @@ test('LeCun heading and date remain separated', async ({page}) => {
   expect(a.y+a.height).toBeLessThanOrEqual(b.y+1);
 });
 
+test('CNN illustration questions stay legible and clear of diagrams', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const number of [19,20]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const slide=page.locator('#persian-page');
+    await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+    for(const lines of ['2,3','4']){
+      const text=slide.locator(`.reader-slide-text[data-source-lines="${lines}"]`);
+      await expect(text).toBeVisible();
+      expect(await text.evaluate(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2)).toBeTruthy();
+      expect(await text.evaluate(n=>parseFloat(n.style.left)+parseFloat(n.style.width))).toBeLessThanOrEqual((number===19?.53:.70)*960+1);
+    }
+  }
+});
+
 test('CNN translation invariance explanation stays outside the diagram', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=16');

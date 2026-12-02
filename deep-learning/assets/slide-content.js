@@ -1176,8 +1176,8 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256===layout.source_text_sha256 && layout.translation_sha256===s05ExampleHashes[record.number]){
     for(const region of regions){const i=region.block.source_lines[0],n=record.number;
       if(i===0){region.slot=[.04,.10,.96,.21];region.font=32;}
-      if(i===2){region.slot=n===19?[.09,.80,.54,.91]:[.29,.80,.70,.91];region.font=16;region.align='center';}
-      if(i===4){region.slot=n===19?[.08,.90,.56,.98]:[.28,.90,.72,.98];region.font=16;region.align='center';const series='\u2066k=1, k=2, k=3\u2069';region.block={...region.block,fa:n===19?'الگوی هدف برای '+series+' چیست؟':'آیا برای '+series+' شلیک می‌کند؟'};}
+      if(i===2){region.slot=n===19?[.02,.80,.53,.89]:[.02,.80,.70,.89];region.font=19;region.align='center';}
+      if(i===4){region.slot=n===19?[.02,.90,.53,.97]:[.02,.90,.70,.97];region.font=19;region.align='center';const series='\u2066k=1, k=2, k=3\u2069';region.block={...region.block,fa:n===19?'الگوی هدف برای '+series+' چیست؟':'آیا برای '+series+' شلیک می‌کند؟'};}
     }
   }
   const s05FilterContinuation={"31":["3a2f6d79f2d434b8fc6fdfb00b75a6b4c48768c7ac32fa6797582899162808de","4e43c3f8a26a74f0cc6eb6182fa2c53232fc0bf995d70a44f44cd9bc415f201a"],"32":["790d7c1defecba9091c7f164ca9a55d555703fddf677da31025502d069674cc4","027737573ca33fd4f6357f3ab0fb308e35c7794a1ecb553dd63ff27a24c9362a"],"33":["591a52d77c8034e0911e249daaea0f8d17b6bb599fd560f0797d0f3e0c285b94","a1a94d126d58b4b56e61e1a23f6c56679194f596a2d4a951eca57e8365aead70"],"34":["cdbb7988811e5c31bf82e1f6422e88bb13a27c756ead5a5db343bb0ef02df1b0","cf1dd91c6b9cc15993d84df47855e0e9ae3594297d3009d7fcef7e94b585b119"],"35":["52841b2d89d1e0c16c4c26d2aed9020319d749210909852af9d691800bb273bb","f56c3dea3d3e3ae158d13d3f08f83e44450f886572dea8936fabe94a42a40829"],"36":["f8ca0fcf853b151de6ace9f96cc62c9d69e335640574077a184811a42459f47c","b5b19865229e0010d71669b320966fec7b2ddacf5978bd49f177ce9a422710bb"],"37":["8c3ff0749941d7c49e2a033a2faca0b748f9a6ad9701df0c20bea2cbdc797ec9","6418143f6de8dd3c44599ec7ffd6f3375f99ae6fb7c9e29c98e3bee049c67122"]}[record.number];

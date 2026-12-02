@@ -1,5 +1,17 @@
 import {test, expect} from '@playwright/test';
 
+test('CNN topic text keeps the English abbreviation isolated', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const number of [3,4]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const text=page.locator('#persian-page .reader-slide-text[data-source-lines="3"]');
+    await expect(text).toContainText('شبکه های CNN');
+    await expect(text.locator('bdi[dir="ltr"]').filter({hasText:'CNN'})).toHaveCount(1);
+    expect(await text.evaluate(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2)).toBeTruthy();
+  }
+});
+
 test('CNN translation invariance explanation stays outside the diagram', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=16');

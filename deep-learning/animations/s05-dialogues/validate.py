@@ -31,6 +31,10 @@ def inspect_scripts():
         assert all(turn['text_fa'].strip() and turn['visual_action_fa'].strip()
                    and turn['source_page'] in data['source']['pages']
                    for turn in data['turns']), path
+        assert all(len(turn['source_pages']) == 2
+                   and turn['source_pages'][0] <= turn['source_page'] <= turn['source_pages'][1]
+                   and all(page in data['source']['pages'] for page in turn['source_pages'])
+                   for turn in data['turns']), f'{path}: turn page range mismatch'
         scripts.append(data)
     return scripts
 

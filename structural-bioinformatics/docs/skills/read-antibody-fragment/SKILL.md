@@ -31,3 +31,10 @@ description: Read a deposited antibody complex, trace a nominated continuous fra
 ```sh
 python3 structural-bioinformatics/scripts/read_lysozyme_interface.py /path/to/pdb-files
 ```
+
+زمان دریافت نسخه های بررسی شده (UTC، زمان پایان دانلود محلی):
+
+- 1JHL 2026-12-02T04:21:37+00:00
+- 1REI 2026-12-02T04:21:24+00:00
+- 2HFL 2026-12-02T04:21:21+00:00
+- 3HFM 2026-12-02T04:21:23+00:00

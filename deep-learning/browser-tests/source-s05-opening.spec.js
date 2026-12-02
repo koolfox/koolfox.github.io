@@ -32,6 +32,58 @@ for(const width of [1024,1280,1920]) test(`visual hierarchy labels stay inside s
   }
 });
 
+for(const width of [1024,1280,1920]) test(`slide 5 captions clear source addresses at ${width}px`, async ({page}) => {
+  await page.setViewportSize({width,height:1080});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=5');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===5);
+  await page.locator('[data-view-translation]').click();
+  const slide=page.locator('#persian-page');
+  await expect(slide).toHaveAttribute('data-layout','source-canvas-figure-companion');
+  for(const [lines,sourceBottom] of [['10,11',.89298935],['13',.91671343]]){
+    const caption=slide.locator(`.reader-slide-text[data-source-lines="${lines}"]`);
+    await expect(caption).toBeVisible();
+    expect(await caption.evaluate((n,bottom)=>parseFloat(n.style.top)/parseFloat(n.parentElement.style.height)-bottom,sourceBottom)).toBeGreaterThan(0);
+    expect(await caption.evaluate(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2)).toBeTruthy();
+    expect(await caption.evaluate(n=>parseFloat(n.style.fontSize))).toBeGreaterThanOrEqual(18);
+  }
+});
+
+for(const width of [1024,1280,1920]) test(`review and input example retain readable layouts at ${width}px`, async ({page}) => {
+  await page.setViewportSize({width,height:1080});
+  for(const number of [2,10]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    await page.locator('[data-view-translation]').click();
+    const slide=page.locator('#persian-page');
+    await expect(slide).toHaveAttribute('data-layout','source-canvas');
+    expect(await slide.locator('.reader-slide-stage > .reader-slide-text').evaluateAll(nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2))).toBeTruthy();
+    if(number===10){
+      for(const [source,minSize] of [['12',14],['13',16],['15,16',19]]){
+        const label=slide.locator(`.reader-slide-stage > .reader-slide-text[data-source-lines="${source}"]`);
+        await expect(label.first()).toBeVisible();
+        expect(await label.first().evaluate(n=>parseFloat(n.style.fontSize))).toBeGreaterThanOrEqual(minSize);
+      }
+    }
+  }
+});
+
+for(const width of [1024,1280,1920]) test(`CNN architecture slides keep their labels readable at ${width}px`, async ({page}) => {
+  await page.setViewportSize({width,height:1080});
+  for(const number of [13,14,15]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    await page.locator('[data-view-translation]').click();
+    const slide=page.locator('#persian-page');
+    await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+    expect(await slide.locator('.reader-slide-stage > .reader-slide-text').evaluateAll(nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2))).toBeTruthy();
+    if(number===15){
+      const caption=slide.locator('.reader-slide-text[data-source-lines="5,6,7"]');
+      await expect(caption).toBeVisible();
+      expect(await caption.evaluate(n=>parseFloat(n.style.fontSize))).toBeGreaterThanOrEqual(16);
+    }
+  }
+});
+
 test('CNN topic text keeps the English abbreviation isolated', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   for(const number of [3,4,11,58,64,74,75]){

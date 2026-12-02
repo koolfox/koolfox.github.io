@@ -1,4 +1,15 @@
 import {test, expect} from '@playwright/test';
+test('LeNet comparison keeps English terms isolated left to right', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=73');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===73);
+  const comparison=page.locator('#persian-page .reader-slide-text[data-source-lines="2,3,4,5,6"]');
+  for(const term of ['K-NN','Memory Based','Hand-crafted Features','Fully Connected']){
+    await expect(comparison.locator('bdi[dir="ltr"]').filter({hasText:term})).toHaveCount(1);
+  }
+  expect(await comparison.evaluate(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2)).toBeTruthy();
+});
+
 for (const width of [390, 1440]) test(`MNIST data slide fits beside source image at ${width}px`, async ({page}) => {
   await page.setViewportSize({width,height:850});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=70');

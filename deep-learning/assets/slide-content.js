@@ -1304,6 +1304,14 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(i===4 && region.block.fa.startsWith('بین')){region.slot=[.02,.935,.60,.975];region.font=18;}
     }
   }
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===73
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256==='aa7a2aa1c07a2d798e7f25b031544bb406c0d6829274382feb52cdef53f69219'
+      && layout.translation_sha256==='ece05d6aa03951f08d71a8e2761dfaf654188a45cab14a7482684a3ee6f576e2'){
+    for(const region of regions) if(region.block.source_lines[0]===2){
+      region.manualAccents=[{text:'مبتنی بر حافظه',color:'#ff40ff'},{text:'ویژگی‌های دست‌ساز',color:'#00fdff'},{text:'تمام‌متصل',color:'#00b050'}];
+    }
+  }
   const s05CellsHashes={15:['218de1606529ad3e8d1f1bc3d3e2e64bda2c6fce42cb7a8f9e8ea11c3741e52b','9b5b19cc30d82add783084c50e6953096d72193fbeab6910185722af3b1fec90'],16:['2ff011eaf2adc363ed336978b004adc09f21372a59bca191dcec2c73dc9e2dff','594cf80d7918963d6c4e2dcc2809659ae70f4e9d6b8abf1d27c7ff7074cdd96e'],17:['597ef07910b308050583b06338fff57ff568dc1d7a30c9375e84f72b1eee8c9a','34a80dfcfd2d12506410b50f65cc8bfb420ded04efe5dd13a34325ffe3e0bef9']}[record.number];
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05CellsHashes
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'

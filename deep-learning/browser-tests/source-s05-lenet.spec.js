@@ -1,4 +1,19 @@
 import {test, expect} from '@playwright/test';
+
+for(const width of [1024,1280,1920]) test(`LeNet explanations fit at ${width}px`, async ({page}) => {
+  await page.setViewportSize({width,height:1080});
+  for(const [number,text,minSize] of [[67,'تابع فعال سازی',16],[68,'چند فیلتر هست',20],[69,'از چه اندازه همسایگی',22]]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    await page.locator('[data-view-translation]').click();
+    const slide=page.locator('#persian-page');
+    await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+    const note=slide.locator('.reader-slide-stage > .reader-slide-text').filter({hasText:text});
+    await expect(note).toBeVisible();
+    expect(await note.evaluate(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2)).toBeTruthy();
+    expect(await note.evaluate(n=>parseFloat(n.style.fontSize))).toBeGreaterThanOrEqual(minSize);
+  }
+});
 test('LeNet comparison keeps English terms isolated left to right', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=73');

@@ -39,3 +39,31 @@ number. Both PDF identity and individual image hashes are verified. The renderer
 stops on clipped narration rather than silently cropping it. It deliberately
 produces a draft slide/card sequence: topic-specific code/numerical animations
 and final visual/listening acceptance remain work to complete.
+
+## Whole-film multi-speaker audio
+
+One actual narration WAV per film is supported. Listen and mark the ten turn
+boundaries as `[0, end_turn_1, ..., end_turn_10]` in a JSON file, then run:
+
+```
+python3 deep-learning/animations/s05-dialogues/prepare_full_audio.py \
+  --script deep-learning/animations/s05-dialogues/convolution.json \
+  --audio /remote/path/convolution.wav --timings /remote/path/boundaries.json \
+  --output /remote/path/stage
+```
+
+The final boundary must match measured audio length within 0.15 seconds. The
+renderer uses the whole audio without changing its speed. Each narration turn
+has three explicitly mapped animation steps; production directions remain in
+metadata and are not printed on the public video.
+
+`scenes.mjs` draws seven topic-specific canvas scenes. Convolution and pooling
+use the actual source arrays. Translation/local-feature grids and the channel
+and gradient counting examples are marked as educational constructions. The
+LeNet parameter count and standard MNIST counts are source facts. Actual model
+accuracy or training curves are never synthesized here.
+
+Executed numeric checks: convolution matches the page notebook, pooling matches
+the source notebook, and the educational shared-weight gradient of 20 agrees
+with central finite difference. Syntax checks passed. These do not establish
+rendered visual correctness, listening acceptance or completed videos.

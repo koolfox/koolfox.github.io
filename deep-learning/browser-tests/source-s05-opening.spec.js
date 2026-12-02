@@ -19,7 +19,10 @@ for (const width of [390, 1440]) test(`lesson 5 opening retains the source layou
       await expect(slide.locator('.reader-slide-text').filter({hasText:'ناوردایی'})).toBeVisible();
     }
     if (number >= 6 && number <= 8) await expect(slide.locator('.reader-image-translation')).toHaveCount(4);
-    if (number === 9) await expect(slide.locator('.reader-image-translation')).toHaveCount(6);
+    if (number === 9) {
+      const labels=slide.locator('.reader-image-translation');
+      for(const text of ['سلول های فوق پیچیده','سلول های پیچیده','سلول های ساده','سطح بالا','سطح میانی','سطح پایین']) await expect(labels.filter({hasText:text})).toHaveCount(1);
+    }
     if (number === 10) {
       await expect(slide.locator('.reader-slide-text').filter({hasText:'دو ورودی کاملا متفاوت'})).toBeVisible();
       await expect(slide.locator('.reader-slide-text').filter({hasText:'افزایش داده آموزش'})).toBeVisible();
@@ -131,6 +134,11 @@ for (const [width,height] of [[1280,720],[1920,1080],[1024,768]]) test(`CNN exam
   await page.waitForFunction(()=>window.sourceSlideReader?.ready && window.sourceSlideReader.renderedPage===27);
   const labels=page.locator('#persian-page .reader-image-translation');
   await expect(labels).toHaveCount(2);
-  await expect(labels.nth(0)).toHaveText('پاسخ');
+  const equation=labels.nth(0);
+  await expect(equation).toContainText('Response =');
+  const text=await equation.innerText();
+  expect(text.match(/\d×\d/g)).toHaveLength(9);
+  expect(text.replace(/[\u2066-\u2069]/g,'')).toBe('Response = 1×1 + 1×0 + 1×1 + 0×0 + 1×1 + 1×0 + 0×1 + 0×0 + 1×1');
   await expect(labels.nth(1)).toHaveText('پاسخ');
+  expect(await labels.evaluateAll(nodes=>nodes.every(node=>node.scrollHeight<=node.clientHeight+2 && node.scrollWidth<=node.clientWidth+2))).toBeTruthy();
 });

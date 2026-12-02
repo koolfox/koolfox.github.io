@@ -8,6 +8,7 @@ import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
+import {videoEncodingArgs} from './video-encoding.mjs';
 const require=createRequire(new URL('../../browser-tests/package.json',import.meta.url));
 const {chromium}=require('playwright');
 const [timelinePath,slidesDir,output,site]=process.argv.slice(2);
@@ -20,6 +21,7 @@ if(provenance.source_sha256!==timeline.source.pdf_sha256)throw Error('Source sli
 await mkdir(output,{recursive:true});
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const browser=await chromium.launch({headless:true,...(process.env.S05_CHROMIUM_EXECUTABLE ? {executablePath:process.env.S05_CHROMIUM_EXECUTABLE} : {})});
+let browserClosed=false;
 try{
  const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1.5});
  await page.goto(site,{waitUntil:'domcontentloaded'});
@@ -47,6 +49,9 @@ try{
    frames.push({image,seconds:seconds/3});
   }
  }
+ // Close the browser before the synchronous video encoder starts.
+ await browser.close();
+ browserClosed=true;
  const concat=path.resolve(output,'frames.txt');
  const quote=p=>p.replaceAll("'","'\\''");
  await writeFile(concat,frames.map(f=>`file '${quote(f.image)}'\nduration ${f.seconds.toFixed(6)}`).join('\n')+`\nfile '${quote(frames.at(-1).image)}'\n`);
@@ -58,6 +63,6 @@ try{
   execFileSync('ffmpeg',['-y','-hide_banner','-loglevel','error','-f','concat','-safe','0','-i',audioList,'-c:a','pcm_s16le',audio]);
  }
  const video=path.resolve(output,timeline.id+'.mp4');
- execFileSync('ffmpeg',['-y','-hide_banner','-loglevel','error','-f','concat','-safe','0','-i',concat,'-i',audio,'-c:v','libx264','-preset','fast','-r','12','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-t',String(timeline.duration_seconds),'-movflags','+faststart',video]);
+ execFileSync('ffmpeg',videoEncodingArgs(concat,audio,video,timeline.duration_seconds));
  console.log(JSON.stringify({video,measuredNarrationSeconds:timeline.duration_seconds,status:'rendered_draft_needs_visual_and_audio_review'}));
-}finally{await browser.close()}
+}finally{if(!browserClosed)await browser.close()}

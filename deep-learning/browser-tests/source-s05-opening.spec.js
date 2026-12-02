@@ -12,6 +12,18 @@ test('CNN topic text keeps the English abbreviation isolated', async ({page}) =>
   }
 });
 
+test('CNN illustration captions stay below the figure', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const number of [21,22]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const caption=page.locator('#persian-page .reader-slide-text[data-source-lines="2,3"]');
+    await expect(caption).toBeVisible();
+    expect(await caption.evaluate(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2)).toBeTruthy();
+    expect(await caption.evaluate(n=>parseFloat(n.style.top))).toBeGreaterThanOrEqual(.80*540);
+  }
+});
+
 test('CNN translation invariance explanation stays outside the diagram', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=16');

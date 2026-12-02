@@ -1085,8 +1085,8 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256===s05IllustrationHashes[0] && layout.translation_sha256===s05IllustrationHashes[1]){
     for(const region of regions){const i=region.block.source_lines[0],n=record.number;
       if(i===0){region.slot=[.04,.10,.96,.21];region.font=32;}
-      if(i===2){region.slot=n===21?[.35,.80,.74,.91]:[.52,.80,.95,.91];region.font=16;region.align='center';}
-      if(i===4){region.slot=[.35,.91,.74,.97];region.font=16;region.align='center';}
+      if(i===2){region.slot=n===21?[.04,.80,.74,.91]:[.05,.80,.95,.91];region.font=20;region.align='center';}
+      if(i===4){region.slot=[.04,.91,.74,.97];region.font=19;region.align='center';}
     }
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && [24,25].includes(record.number)

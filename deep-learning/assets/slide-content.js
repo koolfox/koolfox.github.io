@@ -1405,6 +1405,10 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
     for(const region of regions)if(region.block.source_lines[0]===3){
       const term=region.block.fa.startsWith('ورودی تک')?'ورودی تک کاناله':'ورودی سه کاناله';
       region.color='#ffffff';region.manualAccents=[{text:term,color:'#ffc000'}];
+      if(region.block.fa.includes('RGB')){
+        region.ltrSequence='RGB';
+        region.sequenceColors=['#ff3030','#37ba37','#3d79ff'];
+      }
     }
   }
   const s05DesignEmphasis={54:["a98b359288544fd124ef13139dd4302cfd4331dcbbc0d59610380ecef0c8c23a","07b05632d5225a78a41f88ef710b5a8cb8d48837a224a1b592ce026dcd073ce2"],55:["e14e14e2ac5ddff0d10fab34c57e6867b09e71a42c4146eb81997a8d813eb2ee","172fd77f4a049c7c0967ca37538b0ce2142597d941675804e5940bc9e20f434c"],56:["d30cffbc1e282872d51d6d3eb08efa9b3ef79583005efbb13af3f1835d182367","b6bd5ba5e0d62e13c6044c0d19c9cb19dc70ca7fa0b7ef045c16e498fed32da2"],57:["473472ae22a471a42aa5c41ba60f63b2889446d71221a11ab9dc7dc0eb12bdf8","421ca249667bf83c3b966b939a962bea0c186cb713da522a30a6c3654cf07344"]}[record.number];
@@ -2725,7 +2729,13 @@ export function createSourceLayout(record, plan) {
       const highlightAt=region.ltrHighlightFrom?before.indexOf(region.ltrHighlightFrom):-1;
       if(highlightAt>=0){addText(node,before.slice(0,highlightAt),presentation,{sourceColors:true});target=element('span','reader-emphasis');target.style.color='#ffc000';node.append(target);addText(target,before.slice(highlightAt),presentation,{sourceColors:true});}
       else addText(node,before,presentation,{sourceColors:true});
-      const sequence=element('bdi');sequence.dir='ltr';sequence.textContent=region.ltrSequence;target.append(sequence);
+      const sequence=element('bdi');sequence.dir='ltr';
+      if(region.sequenceColors){
+        [...region.ltrSequence].forEach((letter,index)=>{
+          const part=element('span');part.style.color=region.sequenceColors[index];part.textContent=letter;sequence.append(part);
+        });
+      }else sequence.textContent=region.ltrSequence;
+      target.append(sequence);
       addText(target,after,presentation,{sourceColors:true});
     }else if(region.linkTarget){const link=element('a');link.href=region.linkTarget;link.target='_blank';link.rel='noopener noreferrer';link.textContent=region.block.fa;link.style.color='inherit';node.append(link);}
     else addText(node, region.block.fa, presentation, {sourceColors:true});

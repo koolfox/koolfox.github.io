@@ -1218,10 +1218,16 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(n>=43 && i===1){region.slot=[.09,.27,.18,.33];region.font=18;region.align='center';}
       if(n===43 && i===3){region.slot=[.30,.35,.42,.41];region.font=18;region.align='center';}
       if(n>=44 && i===4){region.slot=[.30,.20,.42,.26];region.font=18;region.align='center';}
-      if(n===43 && i===5){region.slot=[.64,.36,.99,.55];region.font=18;}
+      if(n===43 && i===5){region.slot=[.55,.32,.99,.55];region.font=20;}
       if(n===44 && i===7){region.slot=[.28,.88,.98,.99];region.font=18;region.align='center';}
       if(n===45 && i===7){region.slot=[.02,.81,.30,.95];region.font=17;region.align='center';}
     }
+  }
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===51
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256==='c6b727416e7f9e5ee84c8c758e26ddfd72db3f807c7c43041f54540ed2a04880'
+      && layout.translation_sha256==='0a235a768dea89bda154ebacc51ab9f94e3bba6587bcdf518772413e5d58626a'){
+    for(const region of regions){if(region.block.source_lines[0]===0){region.slot=[.04,.08,.96,.235];region.font=27;region.keepTermsTogether=true;}}
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===49
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'

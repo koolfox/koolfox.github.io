@@ -1,5 +1,21 @@
 import {test, expect} from '@playwright/test';
 
+test('CNN activation explanation and stacked-layer title fit', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const [number,lines] of [[43,'5,6,7'],[51,'0']]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const slide=page.locator('#persian-page');
+    await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+    const text=slide.locator(`.reader-slide-text[data-source-lines="${lines}"]`);
+    await expect(text).toBeVisible();
+    expect(await text.evaluate(node=>node.scrollWidth<=node.clientWidth+2&&node.scrollHeight<=node.clientHeight+2)).toBeTruthy();
+    const geometry=await text.evaluate(node=>({left:parseFloat(node.style.left),top:parseFloat(node.style.top),width:parseFloat(node.style.width),height:parseFloat(node.style.height)}));
+    if(number===43){expect(geometry.left).toBeGreaterThanOrEqual(.54*960);expect(geometry.top+geometry.height).toBeLessThanOrEqual(.56*540);}
+    else {expect(geometry.left).toBeGreaterThan(0);expect(geometry.left+geometry.width).toBeLessThan(960);expect(geometry.top+geometry.height).toBeLessThan(.273*540);}
+  }
+});
+
 test('CNN input counts align under their Persian questions', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=42');

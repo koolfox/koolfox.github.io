@@ -18,7 +18,7 @@ const provenance=JSON.parse(await readFile(path.join(slidesDir,'manifest.json'),
 if(provenance.source_sha256!==timeline.source.pdf_sha256)throw Error('Source slide identity mismatch');
 await mkdir(output,{recursive:true});
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,...(process.env.S05_CHROMIUM_EXECUTABLE ? {executablePath:process.env.S05_CHROMIUM_EXECUTABLE} : {})});
 try{
  const page=await browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1.5});
  await page.goto(site,{waitUntil:'domcontentloaded'});

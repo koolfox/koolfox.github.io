@@ -11,9 +11,15 @@ from pathlib import Path
 from prepare_timeline import duration, stamp
 
 
-def prepare(script_path, audio, timing_path, output):
+def prepare(script_path, audio, timing_path, output, *, unreviewed=False):
     script = json.loads(script_path.read_text())
     boundaries = json.loads(timing_path.read_text())
+    if unreviewed:
+        if not isinstance(boundaries, dict) or boundaries.get('status') != 'unreviewed_silence_candidates_not_speaker_boundaries':
+            raise ValueError('Expected an explicit unreviewed silence-candidate report')
+        boundaries = boundaries['candidate_seconds']
+    elif not isinstance(boundaries, list):
+        raise ValueError('Reviewed boundaries must be an array, not a candidate report')
     measured = duration(audio)
     if measured <= 90:
         raise ValueError('Actual audio must exceed 90 seconds; no stretching or padding')
@@ -29,7 +35,7 @@ def prepare(script_path, audio, timing_path, output):
     timeline.update(duration_seconds=measured, audio_path=str(audio.resolve()),
                     audio_sha256=hashlib.sha256(audio.read_bytes()).hexdigest(),
                     script_sha256=hashlib.sha256(script_path.read_bytes()).hexdigest(),
-                    caption_alignment='manually_marked_turn_boundaries', turns=[])
+                    caption_alignment=('unreviewed_silence_candidates' if unreviewed else 'manually_marked_turn_boundaries'), turns=[])
     captions = ['WEBVTT', '']
     for index, turn in enumerate(script['turns']):
         start, end = boundaries[index:index+2]
@@ -48,8 +54,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('script', 'audio', 'timings', 'output'):
         parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument('--unreviewed-candidates', action='store_true',
+                        help='Generate an explicitly unreviewed draft from silence suggestions')
     args = parser.parse_args()
-    print(json.dumps(prepare(args.script,args.audio,args.timings,args.output),ensure_ascii=False,indent=2))
+    print(json.dumps(prepare(args.script,args.audio,args.timings,args.output,
+                             unreviewed=args.unreviewed_candidates),ensure_ascii=False,indent=2))
 
 
 if __name__ == '__main__':

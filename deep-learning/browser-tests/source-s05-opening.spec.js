@@ -104,6 +104,15 @@ test('CNN architecture explanation retains the source emphasis colors', async ({
   }
 });
 
+test('Fukushima quote retains highlighted ideas', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=12');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===12);
+  const quote=page.locator('#persian-page .reader-slide-text[data-source-lines="5,6,7"]');
+  await expect(quote.locator('.reader-emphasis')).toHaveCount(2);
+  expect(await quote.evaluate(n=>n.scrollHeight<=n.clientHeight+2&&n.scrollWidth<=n.clientWidth+2)).toBeTruthy();
+});
+
 test('CNN translation invariance explanation stays outside the diagram', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=16');

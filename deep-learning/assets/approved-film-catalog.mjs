@@ -15,16 +15,3 @@ export async function availableApprovedFilms(data, courseRoot, request = fetch) 
  }));
  return checked.filter(Boolean);
 }
-
-// Keep the older page playable directly; hide its button only where its
-// verified replacement is available on this specific slide.
-const replacements = {
-  'convolution':'s05-convolution-dialogue',
-  'convolution-code':'s05-convolution-dialogue',
-  'pooling-s05p48':'s05-pooling-dialogue',
-};
-export function hasNewerFilm(entry, page, approvedFilms) {
- const replacement=replacements[entry.id];
- return entry.session==='s05' && Boolean(replacement) && approvedFilms.some(
-  film=>film.id===replacement && film.session==='s05' && film.pages.includes(page));
-}

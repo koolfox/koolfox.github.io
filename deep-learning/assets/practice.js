@@ -1,4 +1,5 @@
 import {mountNotebook} from './notebook.js';
+import {availableApprovedFilms} from './approved-film-catalog.mjs?v=3';
 import {runAttentionGPU} from './webgpu-attention.js';
 import {renderNotebookResult} from './notebook-results.js';
 
@@ -58,50 +59,31 @@ const book = mountNotebook(document.querySelector('#practice-notebook'), {
 });
 document.querySelector('#practice-notebook .nb-cells').before(gpuPanel);
 book.setReady(true); window.studentNotebook = book;
-if(config.key==='spring-2026/s05/source-convolution'&&config.starter_sha256==='6b411c2a1e630fb97e8f78a871b7ec0c464417f57db0a5bccfe1164ba262fe7c'&&config.cells.length===3&&config.cells.map(cell=>cell.source).join('')===config.starter){
-  // The film illustrates the same calculation with different code; links are by topic.
+if(config.key==='spring-2026/s05/source-convolution'){
   const root=document.querySelector('#practice-notebook'),list=root.querySelector('.nb-cells');
-  const panel=document.createElement('details'),summary=document.createElement('summary');
+  const panel=document.createElement('div'),button=document.createElement('button');
   const note=document.createElement('p'),frame=document.createElement('iframe');
-  panel.className='nb-film';summary.textContent='فیلم و بخش مرتبط کد';
+  panel.className='nb-film';button.type='button';button.className='source-film-button';
+  button.setAttribute('aria-label','ویدیوی کانولوشن');button.setAttribute('aria-expanded','false');
+  button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM10 9l5 3-5 3z"/></svg><span>ویدیو</span>';
   note.className='nb-film-note';note.setAttribute('role','status');note.setAttribute('aria-live','polite');
-  frame.title='فیلم کد کانولوشن';frame.dataset.notebookFilm='';frame.loading='lazy';frame.allowFullscreen=true;
-  panel.append(summary,note,frame);list.before(panel);
-  const relatedCells=[0,0,1,1,2],relatedChapters=[0,2,4];
-  let pendingChapter=null;
-  const unchanged=()=>{const cells=book.cells;return cells.length===config.cells.length&&cells.every((cell,index)=>cell.source===config.cells[index].source);};
-  function updateLinks(){
-    const enabled=unchanged();
-    note.textContent=enabled?'بخش‌های فیلم به سلول‌های مرتبط اشاره می‌کنند.':'کد تغییر کرده؛ پرش به بخش مرتبط تا بازگرداندن کد اولیه غیرفعال است.';
-    for(const cell of list.querySelectorAll('[data-notebook-cell]')){
-      const index=Number(cell.dataset.notebookCell),bar=cell.querySelector('.nb-cell-bar');
-      if(!bar||!Number.isInteger(index)||index>=relatedChapters.length)continue;
-      let button=bar.querySelector('[data-film-jump]');
-      if(!button){button=document.createElement('button');button.type='button';button.dataset.filmJump=String(index);button.textContent='بخش مرتبط فیلم';
-        button.setAttribute('aria-label',`بخش مرتبط فیلم برای سلول ${index+1}`);
-        button.addEventListener('click',()=>{if(!unchanged())return;pendingChapter=relatedChapters[index];panel.open=true;loadFilm();sendPending();});bar.append(button);}
-      button.disabled=!enabled;
-      if(!enabled)cell.removeAttribute('data-film-related');
-    }
-  }
-  function sendPending(){
-    if(pendingChapter===null||!frame.dataset.loaded||!unchanged())return;
-    frame.contentWindow.postMessage({type:'danna-film-seek',film:'convolution-code',chapter:pendingChapter},location.origin);
-    pendingChapter=null;
-  }
-  function loadFilm(){if(!frame.getAttribute('src')){delete frame.dataset.loaded;frame.src='/deep-learning/animations/convolution-code/?notebook=1';}}
-  panel.addEventListener('toggle',()=>{if(panel.open)loadFilm();});
-  frame.addEventListener('load',()=>{if(frame.getAttribute('src')){frame.dataset.loaded='true';sendPending();}});
-  window.addEventListener('message',event=>{
-    if(event.origin!==location.origin||event.source!==frame.contentWindow||event.data?.type!=='danna-film-chapter'||event.data.film!=='convolution-code'||!Number.isInteger(event.data.chapter)||event.data.chapter<0||event.data.chapter>=relatedCells.length||!unchanged())return;
-    const index=relatedCells[event.data.chapter],cell=list.querySelector(`[data-notebook-cell="${index}"]`);if(!cell)return;
-    for(const item of list.querySelectorAll('[data-film-related]'))item.removeAttribute('data-film-related');
-    cell.dataset.filmRelated='';note.textContent=`بخش مرتبط: سلول ${index+1}`;
-    list.scrollTo({top:cell.offsetTop-list.offsetTop,behavior:'auto'});
+  frame.title='ویدیوی کانولوشن';frame.dataset.notebookFilm='';frame.loading='lazy';frame.allowFullscreen=true;frame.hidden=true;
+  panel.append(button,note,frame);list.before(panel);
+  button.addEventListener('click',async()=>{
+    if(!frame.hidden){frame.hidden=true;frame.removeAttribute('src');button.setAttribute('aria-expanded','false');return;}
+    button.disabled=true;note.textContent='در حال بارگیری ویدیو...';
+    try{
+      const rootURL=new URL('/deep-learning/',location.origin);
+      const response=await fetch(new URL('animations/approved-s05-films.json',rootURL));
+      if(!response.ok)throw Error('catalog unavailable');
+      const entries=await availableApprovedFilms(await response.json(),rootURL);
+      const film=entries.find(entry=>entry.id==='s05-convolution-dialogue'&&entry.pages.includes(returnPage));
+      if(!film)throw Error('film unavailable');
+      frame.src=new URL(`animations/${film.id}/?notebook=1`,rootURL).href;frame.hidden=false;
+      button.setAttribute('aria-expanded','true');note.textContent='';
+    }catch{note.textContent='ویدیو در دسترس نیست';}
+    finally{button.disabled=false;}
   });
-  new MutationObserver(updateLinks).observe(list,{childList:true});
-  list.addEventListener('input',()=>queueMicrotask(updateLinks));
-  updateLinks();
 }
 const lessonOneFilm=config.key==='spring-2026/s01/boundary-functions'?{id:'capacity-boundary',title:'فیلم مرز تصمیم و ظرفیت مدل',summary:'فیلم مرز تصمیم'}:config.key==='spring-2026/s01/training-validation'?{id:'train-test',title:'فیلم آموزش و آزمون',summary:'فیلم آموزش و آزمون'}:null;
 if(lessonOneFilm){

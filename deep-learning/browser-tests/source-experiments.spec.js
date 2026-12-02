@@ -1,54 +1,30 @@
 import {test,expect} from '@playwright/test';
 
-test('convolution film and matching notebook chapters navigate without executing or editing code',async({page})=>{
+test('long convolution film opens beside unchanged notebook cells',async({page})=>{
  await page.goto('/deep-learning/terms/spring-2026/s05/practice/?source-page=27#code');
  const cells=page.locator('[data-notebook-cell]');await expect(cells).toHaveCount(3);
  const before=await page.evaluate(()=>({cells:studentNotebook.cells,record:studentNotebook.record}));
- expect(before.record).toBeNull();
- const first=page.locator('[data-film-jump="1"]');await first.click();
+ const button=page.getByRole('button',{name:'ویدیوی کانولوشن'});
+ await expect(button).toHaveClass(/source-film-button/);
+ await expect(button).toHaveText('ویدیو');
+ expect(await button.evaluate(el=>getComputedStyle(el,'::after').animationName)).toBe('film-ripple');
+ await button.click();
  const frame=page.frameLocator('[data-notebook-film]'),video=frame.locator('video');
  await expect(video).toBeVisible();
- await expect.poll(()=>video.evaluate(node=>node.currentTime)).toBeCloseTo(6.8,1);
- expect(await video.evaluate(node=>node.paused)).toBe(true);
+ await expect(frame.locator('source')).toHaveAttribute('src',/s05-convolution-dialogue\.mp4/);
+ await expect.poll(()=>video.evaluate(node=>node.duration)).toBeGreaterThan(90);
+ await expect(frame.locator('track')).toHaveAttribute('srclang','fa');
  expect(await page.evaluate(()=>studentNotebook.cells)).toEqual(before.cells);
  expect(await page.evaluate(()=>studentNotebook.record)).toBeNull();
- for(const [label,index] of [['ورودی',0],['فیلتر',0],['حلقه ها',1],['ضرب و جمع',1],['خروجی',2]]){
-  await frame.getByRole('button',{name:label,exact:true}).click();
-  await expect(cells.nth(index)).toHaveAttribute('data-film-related','');
-  expect(await frame.getByRole('button',{name:label,exact:true}).evaluate(node=>document.activeElement===node)).toBe(true);
- }
- expect(await video.evaluate(node=>node.paused)).toBe(true);
- for(const [index,time] of [[0,.1],[1,6.8],[2,13.5]]){
-  await page.locator(`[data-film-jump="${index}"]`).click();
-  await expect.poll(()=>video.evaluate(node=>node.currentTime)).toBeCloseTo(time,1);
-  expect(await video.evaluate(node=>node.paused)).toBe(true);
- }
- await video.evaluate(node=>node.play());
- await frame.getByRole('button',{name:'فیلتر',exact:true}).click();
- expect(await video.evaluate(node=>node.paused)).toBe(false);
- await video.evaluate(node=>node.pause());
- expect(await page.evaluate(()=>studentNotebook.cells)).toEqual(before.cells);
- expect(await page.evaluate(()=>studentNotebook.record)).toBeNull();
- await page.evaluate(()=>window.dispatchEvent(new MessageEvent('message',{origin:location.origin,data:{type:'danna-film-chapter',film:'convolution-code',chapter:4}})));
- await expect(cells.nth(0)).toHaveAttribute('data-film-related','');
- await cells.first().locator('.cm-content').click();await page.keyboard.insertText('# edit\n');
- await expect(page.locator('[data-film-jump="1"]')).toBeDisabled();
- await expect(page.locator('.nb-film-note')).toContainText('کد تغییر کرده');
- expect(await video.evaluate(node=>node.paused)).toBe(true);
- await cells.first().getByRole('button',{name:'بازگرداندن سلول ۱'}).click();
- await expect(page.locator('[data-film-jump="1"]')).toBeEnabled();
- await page.locator('[data-notebook-add]').click();
- await expect(page.locator('[data-film-jump="1"]')).toBeDisabled();
+ await expect(page.locator('[data-film-jump]')).toHaveCount(0);
+ await button.click();await expect(page.locator('[data-notebook-film]')).toBeHidden();
 });
 
-test('convolution notebook keeps film and cells usable on a phone',async({page})=>{
+test('convolution notebook keeps long film and cells usable on a phone',async({page})=>{
  await page.setViewportSize({width:390,height:844});
  await page.goto('/deep-learning/terms/spring-2026/s05/practice/?source-page=27#code');
- await page.locator('[data-film-jump="0"]').click();
- const frame=page.frameLocator('[data-notebook-film]');
- await expect(frame.locator('video')).toBeVisible();
- await frame.getByRole('button',{name:'حلقه ها'}).click();
- await expect(page.locator('[data-notebook-cell="1"]')).toHaveAttribute('data-film-related','');
+ await page.getByRole('button',{name:'ویدیوی کانولوشن'}).click();
+ await expect(page.frameLocator('[data-notebook-film]').locator('video')).toBeVisible();
  const list=page.locator('.nb-cells');expect((await list.boundingBox()).height).toBeGreaterThan(60);
 });
 
@@ -105,28 +81,26 @@ test('long film replaces the duplicate slide button while the notebook film stay
  await page.locator('[data-page-experiment]').click();
  const notebook=page.frameLocator('[data-reader-tools-frame]');
  await expect(notebook.locator('[data-notebook-cell]')).toHaveCount(3);
- await notebook.locator('[data-film-jump="1"]').click();
+ await notebook.getByRole('button',{name:'ویدیوی کانولوشن'}).click();
  const film=notebook.frameLocator('[data-notebook-film]');
  await expect(film.locator('track')).toHaveAttribute('srclang','fa');
- await expect.poll(()=>film.locator('video').evaluate(node=>node.currentTime)).toBeCloseTo(6.8,1);
+ await expect(film.locator('source')).toHaveAttribute('src',/s05-convolution-dialogue\.mp4/);
+ await expect.poll(()=>film.locator('video').evaluate(node=>node.duration)).toBeGreaterThan(90);
  await page.locator('[data-return-slide]').click();
  await expect.poll(()=>page.evaluate(()=>window.sourceSlideReader.page)).toBe(27);
 });
 
-test('short convolution film remains a fallback if the long film is unavailable',async({page})=>{
+test('unavailable long films report an error without exposing short films',async({page})=>{
  await page.route('**/animations/approved-s05-films.json',route=>route.fulfill({status:503,body:''}));
  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=27');
- const button=page.getByRole('button',{name:'فیلم کد کانولوشن'});
- await expect(button).toBeVisible();
- await button.click();
- const film=page.frameLocator('[data-reader-tools-frame]');
- await expect(film.getByRole('heading',{name:'کد کانولوشن (Convolution)'})).toBeVisible();
- await expect(film.locator('track')).toHaveAttribute('srclang','fa');
- await film.getByRole('button',{name:'ضرب و جمع'}).click();
- await expect.poll(()=>film.locator('video').evaluate(node=>node.currentTime)).toBeCloseTo(9.4,1);
- await page.locator('[data-return-slide]').click();
- await page.locator('[data-page-select]').selectOption('38');
- await expect(button).toHaveCount(0);
+ await expect(page.getByRole('status').filter({hasText:'ویدیو در دسترس نیست'})).toBeVisible();
+ await expect(page.locator('[data-source-interactive="convolution-code"]')).toHaveCount(0);
+ await page.locator('[data-page-experiment]').click();
+ const notebook=page.frameLocator('[data-reader-tools-frame]');
+ await notebook.getByRole('button',{name:'ویدیوی کانولوشن'}).click();
+ await expect(notebook.getByRole('status').filter({hasText:'ویدیو در دسترس نیست'})).toBeVisible();
+ await expect(notebook.locator('[data-notebook-film]')).toBeHidden();
+ await expect(notebook.locator('[data-notebook-cell]')).toHaveCount(3);
 });
 
 test('full model entry is source-bound and does not download weights on entry',async({page})=>{

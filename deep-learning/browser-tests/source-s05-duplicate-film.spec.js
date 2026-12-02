@@ -1,27 +1,25 @@
 import {test,expect} from '@playwright/test';
 
-test('covered slides show only the longer film and old routes remain accessible',async({page,request})=>{
+test('covered slides show long films and no short-film buttons',async({page})=>{
   for(const [slide,id,old] of [[27,'s05-convolution-dialogue',['convolution','convolution-code']],
                                 [48,'s05-pooling-dialogue',['pooling-s05p48']]]){
     await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${slide}`);
     await page.waitForFunction(()=>window.sourceSlideReader?.ready);
     await expect(page.locator(`[data-source-interactive="${id}"]`)).toBeVisible();
-    for(const name of old){
-      await expect(page.locator(`[data-source-interactive="${name}"]`)).toHaveCount(0);
-      expect((await request.get(`/deep-learning/animations/${name}/`)).ok()).toBeTruthy();
-    }
+    for(const name of old)await expect(page.locator(`[data-source-interactive="${name}"]`)).toHaveCount(0);
   }
 });
 
-test('old buttons remain on slides not covered by an available replacement',async({page})=>{
+test('uncovered slides never show old short buttons',async({page})=>{
   const id='s05-convolution-dialogue';
   const film={id,session:'s05',title:'فیلم آزمایشی',pages:[27],video:`assets/media/${id}.mp4`,captions:`assets/media/${id}.fa.vtt`};
   await page.route('**/animations/approved-s05-films.json',route=>route.fulfill({json:{films:[film]}}));
   await page.route(`**/assets/media/${id}*`,route=>route.fulfill({status:200,body:''}));
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=28');
   await page.waitForFunction(()=>window.sourceSlideReader?.ready);
-  await expect(page.locator('[data-source-interactive="convolution"]')).toBeVisible();
-  await expect(page.locator('[data-source-interactive="convolution-code"]')).toBeVisible();
+  await expect(page.getByRole('status').filter({hasText:'ویدیو در دسترس نیست'})).toBeVisible();
+  await expect(page.locator('[data-source-interactive="convolution"]')).toHaveCount(0);
+  await expect(page.locator('[data-source-interactive="convolution-code"]')).toHaveCount(0);
   await expect(page.locator(`[data-source-interactive="${id}"]`)).toHaveCount(0);
 });
 

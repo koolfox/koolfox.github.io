@@ -1,4 +1,4 @@
-import {availableApprovedFilms,hasNewerFilm} from './approved-film-catalog.mjs?v=2';
+import {availableApprovedFilms} from './approved-film-catalog.mjs?v=3';
 // Additional tools are attached only to their source pages; models load on request.
 const courseRoot=new URL('../',import.meta.url);
 const config=JSON.parse(document.querySelector('#source-reader-config').textContent);
@@ -14,14 +14,11 @@ const films=[
  {id:'capacity-boundary',session:'s01',pages:[53],title:'فیلم مرز تصمیم'},
  {id:'train-test',session:'s01',pages:[39,40,41,42,43],title:'فیلم آموزش و آزمون'},
  {id:'backpropagation',session:'s03',pages:Array.from({length:16},(_,i)=>69+i),title:'پخش پس‌انتشار'},
- {id:'convolution',session:'s05',pages:Array.from({length:11},(_,i)=>27+i),title:'پخش کانولوشن'},
- {id:'convolution-code',session:'s05',pages:Array.from({length:11},(_,i)=>27+i),title:'فیلم کد کانولوشن'},
- {id:'pooling-s05p48',session:'s05',pages:[48],title:'فیلم بیشینه‌گیری'},
  {id:'attention',session:'s13',pages:Array.from({length:9},(_,i)=>21+i),title:'پخش محاسبه توجه'},
 ];
 // Model source pages are read from the same pinned catalog as the execution UI.
 const training=[{id:'mnist-training',session:'s05',pages:[70],title:'آموزش CNN با MNIST',route:'playgrounds/cnn-mnist/train/'}];
-let catalog=[],approvedS05Films=[];
+let catalog=[],approvedS05Films=[],s05CatalogSettled=false;
 const host=document.createElement('span');host.className='source-page-tools';
 document.querySelector('.reader-toolbar').append(host);
 const filmNavigation=document.createElement('div');
@@ -46,7 +43,6 @@ function update(page){
  host.replaceChildren();
  for(const entry of [...films.map(item=>({...item,kind:'animations'})),...approvedS05Films,...catalog.map(item=>({...item,kind:'models'})),...training]){
   if(config.term!=='spring-2026'||entry.session!==config.session||!entry.pages.includes(page))continue;
-  if(hasNewerFilm(entry,page,approvedS05Films))continue;
   const button=document.createElement('button');button.type='button';button.textContent=entry.title;
   if(entry.kind==='animations'&&(entry.session==='s04'||entry.session==='s05'&&entry.id.startsWith('s05-'))){
    button.classList.add('source-film-button');button.setAttribute('aria-label',entry.title);button.title=entry.title;
@@ -56,6 +52,11 @@ function update(page){
   button.addEventListener('click',()=>{if(entry.kind==='animations'&&(entry.session==='s04'||entry.session==='s05'&&entry.id.startsWith('s05-')))openFilm(entry);else{filmNavigation.hidden=true;window.sourceSlideReader.openTool(new URL(entry.route||`${entry.kind}/${entry.id}/`,courseRoot).href);}});
   host.append(button);
  }
+ const filmPage=(page>=5&&page<=57)||(page>=59&&page<=63)||(page>=65&&page<=73);
+ if(config.term==='spring-2026'&&config.session==='s05'&&s05CatalogSettled&&filmPage&&
+    !approvedS05Films.some(entry=>entry.pages.includes(page))){
+  const status=document.createElement('span');status.setAttribute('role','status');status.textContent='ویدیو در دسترس نیست';host.append(status);
+ }
 }
 window.addEventListener('danna:source-page',event=>update(event.detail.page));
 update(window.sourceSlideReader?.page||1);
@@ -63,8 +64,8 @@ if(config.term==='spring-2026'&&config.session==='s05'){
  fetch(new URL('animations/approved-s05-films.json',courseRoot)).then(response=>{
   if(!response.ok)throw Error('Film catalog unavailable');return response.json();
  }).then(data=>availableApprovedFilms(data,courseRoot)).then(entries=>{
-  approvedS05Films=entries;update(window.sourceSlideReader?.page||1);
- }).catch(()=>{});
+  approvedS05Films=entries;s05CatalogSettled=true;update(window.sourceSlideReader?.page||1);
+ }).catch(()=>{s05CatalogSettled=true;update(window.sourceSlideReader?.page||1);});
 }
 fetch(new URL('models/source-models.json',courseRoot)).then(response=>{
  if(!response.ok)throw Error('Model catalog unavailable');return response.json();

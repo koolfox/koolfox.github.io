@@ -1364,6 +1364,17 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(i===s05AccentPages[2])region.manualAccents=[{text:record.number===13?'طراحی زیستی':'طراحی معماری',color:'#ffc000'},{text:'ساده',color:'#ff40ff'},{text:'پیچیده',color:'#00b050'}];
     }
   }
+  const s05NeuronAccents={18:["a7890e6fa0ae769c8c9a26c7e5ab54923b767e4b0460de3058156848d3c773e2","3dbb9396e72e1a1975cc71376627cbb3d6fdb01d3dd5ad6d8cca8a5a712d9746"],19:["d6132ec938b3e68d2abd8f968291b1acb842c7701af2d72003acc6510e9cbce0","3d8158ead05ea9b1e873e9ffb1a349d1c143ccf3d026d437d87a2fdf692e1f11"],20:["7308e64f251373a23d77ed62f1933ff798e745532e17b83df83b7682c2915f56","fbca5d6da922d1f0b7cba9de50b30dbfbd99a6b32510daf7e40b6bb0dbdbe58a"],21:["7a536322fc55e75450801d8cc24e594feaab9978fa55acecaea631d5a17a2313","24630bd3dbddcc5ba1d319b99a8a0b0fb9116ced682ec1ebe85750dbdefc9cf3"],22:["11395c323a1596b4b0fd497fb43b399146914c96898357c85ba82bbe8b00d8e7","91e51d742a5dbc1137fcb1fed5e1be565404846caf671eef8eae9a5d92cb634f"]}[record.number];
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05NeuronAccents
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256===s05NeuronAccents[0] && layout.translation_sha256===s05NeuronAccents[1]){
+    for(const region of regions){const i=region.block.source_lines[0],n=record.number;
+      if(n===18 && i===6){region.color='#ffffff';region.manualAccents=[{text:'معماری',color:'#ffc000'},{text:'ساده',color:'#ff40ff'},{text:'پیچیده',color:'#00b050'}];}
+      if([19,21].includes(n) && i===2)region.manualAccents=[{text:'نورون‌های ساده',color:'#ff40ff'}];
+      if(n===20 && i===2)region.manualAccents=[{text:'نورون‌های پیچیده',color:'#00b050'}];
+      if(n===22 && i===2)region.manualAccents=[{text:'ساده',color:'#ff40ff'},{text:'پیچیده',color:'#00b050'}];
+    }
+  }
   let imageTranslations=[];
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===42
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'

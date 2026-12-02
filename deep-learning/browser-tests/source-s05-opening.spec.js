@@ -113,6 +113,17 @@ test('Fukushima quote retains highlighted ideas', async ({page}) => {
   expect(await quote.evaluate(n=>n.scrollHeight<=n.clientHeight+2&&n.scrollWidth<=n.clientWidth+2)).toBeTruthy();
 });
 
+test('illustrative neuron labels preserve simple and complex colors', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const [number,lines,term,color] of [[18,'6,7','ساده','rgb(255, 64, 255)'],[19,'2,3','نورون‌های ساده','rgb(255, 64, 255)'],[20,'2,3','نورون‌های پیچیده','rgb(0, 176, 80)'],[21,'2,3','نورون‌های ساده','rgb(255, 64, 255)'],[22,'2,3','پیچیده','rgb(0, 176, 80)']]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const text=page.locator(`#persian-page .reader-slide-text[data-source-lines="${lines}"]`);
+    await expect(text.locator('.reader-emphasis').filter({hasText:term})).toHaveCSS('color',color);
+    expect(await text.evaluate(n=>n.scrollHeight<=n.clientHeight+2&&n.scrollWidth<=n.clientWidth+2)).toBeTruthy();
+  }
+});
+
 test('CNN translation invariance explanation stays outside the diagram', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=16');

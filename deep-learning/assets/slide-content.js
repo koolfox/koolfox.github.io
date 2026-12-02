@@ -2341,7 +2341,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
     }
     for(const region of regions){
       const i=region.block.source_lines[0],n=record.number;
-      if(n<=4){region.slot=i===0?[.05,.10,.95,.20]:[.04,.265+(i-1)*.142,.96,.395+(i-1)*.142];region.font=i===0?33:20;region.keepTermsTogether=true;continue;}
+      if(n<=4){region.slot=i===0?[.05,.10,.95,.20]:[.04,.265+(i-1)*.142,.96,.395+(i-1)*.142];region.font=i===0?33:24;region.keepTermsTogether=true;continue;}
       if(i===0){region.slot=[.04,.10,.96,.21];region.font=33;region.keepTermsTogether=true;}
       if(i===1){region.slot=[.05,.26,.50,.325];region.font=18;}
       if(i===2){region.slot=[.09,.325,.49,.39];region.font=17;}

@@ -12,13 +12,13 @@
       "number": 2,
       "observed": true,
       "status": "observed_no_obvious_clipping_readability_open",
-      "notes": "Lead agent rechecked the current single-language desktop view: no obvious clipping on pages 1–4; text on pages 2 and 3 remains small."
+      "notes": "Lead agent confirmed the source canvas after restoring the previous font size; text remains small and further readability work is open."
     },
     {
       "number": 3,
       "observed": true,
-      "status": "observed_no_obvious_clipping_readability_open",
-      "notes": "Lead agent rechecked the current single-language desktop view: no obvious clipping on pages 1–4; text on pages 2 and 3 remains small."
+      "status": "readability_improved_visual_checked",
+      "notes": "Lead agent observed the enlarged Persian text without visible overlap; projector acceptance remains open."
     },
     {
       "number": 4,
@@ -254,12 +254,13 @@
     "Chrome Playwright: 8 selected tests passed for LeNet layouts at 390 and 1440 pixels, LeNet training graph at 1280x720, 1920x1080 and 1024x768, and selected CNN slides; final slide 69 color change followed those tests and was visually checked separately.",
     "Chrome Playwright: dedicated page 16 and page 17 readability/geometry tests passed separately.",
     "Earlier selected slide geometry tests and 114 source unit tests passed for previously reported commits; later edits were verified by selected targeted tests, not by rerunning that entire suite.",
-    "Opening pages 3–10: desktop 1440-pixel source-layout browser test passed after the page 5–7 revision. Six additional earlier checks across 1280x720, 1920x1080 and 1024x768 passed before that revision, including assertions that the experiment setup labels appear on pages 6 and 7."
+    "Opening pages 3–10: desktop 1440-pixel source-layout browser test passed after the page 5–7 revision. Six additional earlier checks across 1280x720, 1920x1080 and 1024x768 passed before that revision, including assertions that the experiment setup labels appear on pages 6 and 7.",
+    "Selected browser checks for page 3 source layout at 1440 and page 2 section grouping at 1280 passed; page 2 font-size experiment was rolled back after the lead observed a fallback, and the restored source canvas was visually confirmed."
   ],
   "limitations": [
     "Observations are limited to pages and findings explicitly reported by the lead agent; this does not establish a complete page-by-page comparison of all 76 slides.",
     "A browser preview or geometry check cannot guarantee font readability on an actual projector, exact reference equivalence, scientific correctness, or absence of all RTL and spelling errors.",
-    "Pages not named in later_desktop_observations have no new visual claim in this report; pages 2 and 3 still have small text in the single-language desktop view.",
+    "Pages not named in later_desktop_observations have no new visual claim in this report; page 2 still has small text in the single-language desktop view.",
     "Merge, CI, deployment and live-site acceptance are separate checks and are not asserted here."
   ]
 }

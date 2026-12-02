@@ -170,6 +170,23 @@ test('input channel captions retain source emphasis', async ({page}) => {
   for(const term of ['ورودی تک کاناله','ورودی سه کاناله'])await expect(captions.locator('.reader-emphasis').filter({hasText:term})).toHaveCSS('color','rgb(255, 192, 0)');
 });
 
+for(const width of [1024,1280,1920]) test(`RGB caption keeps colored letters in LTR order at ${width}px`, async ({page}) => {
+  await page.setViewportSize({width,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=46');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===46);
+  const slide=page.locator('#persian-page');
+  await expect(slide).toHaveAttribute('data-layout','source-canvas-figure-companion');
+  const caption=slide.locator('.reader-slide-text[data-source-lines="3"]').filter({hasText:'RGB'});
+  const rgb=caption.locator('bdi[dir="ltr"]');
+  await expect(rgb).toHaveText('RGB');
+  const letters=rgb.locator('span');
+  await expect(letters).toHaveCount(3);
+  for(const [i,color] of ['rgb(255, 48, 48)','rgb(55, 186, 55)','rgb(61, 121, 255)'].entries())
+    await expect(letters.nth(i)).toHaveCSS('color',color);
+  expect(await rgb.evaluate(node=>[...node.children].every((child,i,all)=>i===0||all[i-1].getBoundingClientRect().right<=child.getBoundingClientRect().left+1))).toBeTruthy();
+  expect(await caption.evaluate(node=>node.scrollWidth<=node.clientWidth+2&&node.scrollHeight<=node.clientHeight+2)).toBeTruthy();
+});
+
 test('design examples preserve source emphasis', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   for(const [number,lines,term] of [[54,'1','ایده'],[54,'3','ملاحظه اصلی'],[55,'1,2','RGB'],[56,'1','ایده'],[56,'3','ملاحظه اصلی'],[57,'1,2,3','می‌توان'],[57,'5,6,7','سوگیری‌های استقرایی']]){

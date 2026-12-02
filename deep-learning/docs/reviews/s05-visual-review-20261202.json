@@ -115,5 +115,150 @@
     74,
     75,
     76
+  ],
+  "remaining_pages_note": "Historical snapshot before later observations below; not a current list of unobserved pages.",
+  "later_desktop_observations": [
+    {
+      "pages": [
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        31,
+        37,
+        38,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "evidence": "Lead agent reported observing these specific pages in previews; observation is not full text/source or projection acceptance."
+    },
+    {
+      "pages": [
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        19,
+        20,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        31,
+        37,
+        38,
+        42,
+        43,
+        51,
+        57,
+        60,
+        61,
+        62,
+        68,
+        69
+      ],
+      "evidence": "Lead agent reported seeing the corresponding revisions; fixes addressed selected text sizing, alignment, clipping, equation or direction issues."
+    },
+    {
+      "pages": [
+        16,
+        17
+      ],
+      "evidence": "Lead agent visually approved moving complete explanatory text below diagrams, retaining captions at the side, for improved readability."
+    },
+    {
+      "pages": [
+        44,
+        45
+      ],
+      "evidence": "Lead agent observed no title/filter overlap; page 45 question remained tiny in constrained space."
+    },
+    {
+      "pages": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        52,
+        73,
+        74,
+        75,
+        76
+      ],
+      "evidence": "Lead agent reported no obvious clipping or collision on these views; no comprehensive source-fidelity conclusion."
+    }
+  ],
+  "reviewed_fix_commits": [
+    "c6e7ea67",
+    "a934720b",
+    "ca2dc9f2",
+    "191b2a55",
+    "141f4d19",
+    "3c21132e",
+    "05f7de79",
+    "ed9966a1",
+    "adbecafc",
+    "1e27d1fa",
+    "f6b3e0c5",
+    "ab1db68e",
+    "c175f3a5"
+  ],
+  "verification": [
+    "Chrome Playwright: 8 selected tests passed for LeNet layouts at 390 and 1440 pixels, LeNet training graph at 1280x720, 1920x1080 and 1024x768, and selected CNN slides; final slide 69 color change followed those tests and was visually checked separately.",
+    "Chrome Playwright: dedicated page 16 and page 17 readability/geometry tests passed separately.",
+    "Earlier selected slide geometry tests and 114 source unit tests passed for previously reported commits; later edits were verified by selected targeted tests, not by rerunning that entire suite."
+  ],
+  "limitations": [
+    "Observations are limited to pages and findings explicitly reported by the lead agent; this does not establish a complete page-by-page comparison of all 76 slides.",
+    "A browser preview or geometry check cannot guarantee font readability on an actual projector, exact reference equivalence, scientific correctness, or absence of all RTL and spelling errors.",
+    "Pages not named in later_desktop_observations have no new visual claim in this report; the earlier pages 1–7 retain their recorded unresolved findings until rechecked.",
+    "Merge, CI, deployment and live-site acceptance are separate checks and are not asserted here."
   ]
 }

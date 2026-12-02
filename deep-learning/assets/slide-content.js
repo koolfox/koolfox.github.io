@@ -1263,7 +1263,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256==='666b30d38aa77ec692a8809766da2c7d0819f8609d3e596ccf462466c4c7df2c'
       && layout.translation_sha256==='6018e16ffe9ba3659a722df65adaa58ce782e699f1779b78538c91408bfd7992'){
-    for(const region of regions){const i=region.block.source_lines[0];region.slot=i===0?[.05,.10,.95,.20]:[.04,.265+(i-1)*.142,.96,.395+(i-1)*.142];region.font=i===0?33:20;region.keepTermsTogether=true;}
+    for(const region of regions){const i=region.block.source_lines[0];region.slot=i===0?[.05,.10,.95,.20]:[.04,.265+(i-1)*.142,.96,.395+(i-1)*.142];region.font=i===0?33:20;region.keepTermsTogether=true;if(i===3)region.block={...region.block,fa:region.block.fa.replace('CNNها','شبکه های CNN')};}
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===70
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
@@ -1318,6 +1318,13 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256==='b2bea7b35e8b44b1513535459ac0eb48d2bd65b2d251e2e63b46ab526b191c4a'
       && layout.translation_sha256==='f94a683aea744204947b8003d7e78b2aa8e5e2af911ca9bfb97bf8296297785c'){
     for(const region of regions)if(region.block.source_lines[0]===0){region.slot=[.04,.09,.96,.23];region.font=30;region.keepTermsTogether=true;}
+  }
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===59
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256==='deb49d1be3782a0f2fe9860017ef7109821533e35dd7e0757824ac18732bb977'
+      && layout.translation_sha256==='b8d5429f7a338068d0635bb761478ab891b19e01d0f0140c8df8a215fdc9af16'){
+    const slots={2:[.02,.70,.32,.75],3:[.02,.75,.32,.80],4:[.02,.80,.32,.90],6:[.02,.90,.32,.97]};
+    for(const region of regions){const i=region.block.source_lines[0],slot=slots[i];if(i===0){region.slot=[.04,.09,.96,.23];region.font=27;region.keepTermsTogether=true;}if(slot){region.slot=slot;region.font=16;region.align='center';}}
   }
   const s05CellsHashes={15:['218de1606529ad3e8d1f1bc3d3e2e64bda2c6fce42cb7a8f9e8ea11c3741e52b','9b5b19cc30d82add783084c50e6953096d72193fbeab6910185722af3b1fec90'],16:['2ff011eaf2adc363ed336978b004adc09f21372a59bca191dcec2c73dc9e2dff','594cf80d7918963d6c4e2dcc2809659ae70f4e9d6b8abf1d27c7ff7074cdd96e'],17:['597ef07910b308050583b06338fff57ff568dc1d7a30c9375e84f72b1eee8c9a','34a80dfcfd2d12506410b50f65cc8bfb420ded04efe5dd13a34325ffe3e0bef9']}[record.number];
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05CellsHashes

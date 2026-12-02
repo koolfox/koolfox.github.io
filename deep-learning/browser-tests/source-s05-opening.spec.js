@@ -2,7 +2,7 @@ import {test, expect} from '@playwright/test';
 
 test('CNN topic text keeps the English abbreviation isolated', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
-  for(const number of [3,4,11,58]){
+  for(const number of [3,4,11,58,64,74,75]){
     await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
     await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
     const text=page.locator('#persian-page .reader-slide-text[data-source-lines="3"]');
@@ -45,6 +45,21 @@ test('pooling title stays separate from its goal', async ({page}) => {
   const [a,b]=await Promise.all([title.boundingBox(),goal.boundingBox()]);
   expect(a.y+a.height).toBeLessThan(b.y);
   expect(await title.evaluate(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2)).toBeTruthy();
+});
+
+test('LeCun heading and date remain separated', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=59');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===59);
+  const slide=page.locator('#persian-page');
+  await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+  const title=slide.locator('.reader-slide-text[data-source-lines="0"]');
+  await expect(title.locator('bdi[dir="ltr"]').filter({hasText:'Supervised Learning'})).toHaveCSS('white-space','nowrap');
+  const name=slide.locator('.reader-slide-text[data-source-lines="2"]');
+  const date=slide.locator('.reader-slide-text[data-source-lines="3"]');
+  await expect(date).toContainText('۱۹۶۰ تا اکنون');
+  const [a,b]=await Promise.all([name.boundingBox(),date.boundingBox()]);
+  expect(a.y+a.height).toBeLessThanOrEqual(b.y+1);
 });
 
 test('CNN translation invariance explanation stays outside the diagram', async ({page}) => {

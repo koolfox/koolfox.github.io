@@ -264,9 +264,9 @@
     "Merge, CI, deployment and live-site acceptance are separate checks and are not asserted here."
   ],
   "independent_followup": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "branch": "codex/s05-visual-repair",
-    "scope": "Persian reader screenshots for pages 1–76 in source order, viewport 1440x900; English source PDF was not independently rendered side-by-side for every page. Screenshots 1–58 were recaptured with a source payload rebuilt from this branch; pages 59–76 also used that current payload. Local preview reused previously built reader shell and assets except slide-content.js and page data overridden from this branch.",
+    "scope": "Pages 1–76 were visually sampled in source order against rasterized English PDF pages and current Persian reader screenshots at a 1440x900 viewport (paired images scaled to 680 px per slide). The preview used a previously built reader shell with current branch slide-content.js, rebuilt translation payload and per-page data. Changed pages were rechecked after corrections. This visual pass is not a line-by-line or scientific certification.",
     "fixes": {
       "3,4,11,58,64,74,75": "Clarified CNN abbreviation in Persian topic text, isolated LTR.",
       "19,20,21,22": "Expanded illustration captions into safe space under diagrams.",
@@ -274,14 +274,21 @@
       "42": "Kept Fully Connected together in title.",
       "48": "Separated pooling heading from goal.",
       "59": "Separated caption/name/date and kept Supervised Learning together.",
-      "73": "Kept English comparison terms together."
+      "73": "Kept English comparison terms together.",
+      "46": "Restored yellow emphasis to channel captions; per-letter RGB colors remain open.",
+      "60,62,63,65,66,70": "Restored selected yellow emphasis present in source.",
+      "71": "Restored source question about epochs; graph axis still says training-set iterations. The terms are not assumed equivalent."
     },
     "remaining": [
-      "Page 2 has small text on narrow views; a conservative width-specific size retains fallback protection.",
-      "Some figure labels and embedded English source image text remain small, especially pages 5, 9, 10, 13–15, 26, 45, 52, 57 and 67–73.",
-      "The review does not establish exact line-by-line English/Persian alignment, complete scientific/translation accuracy, real projector readability, or absence of all spelling and RTL defects.",
-      "Actual final publication and merged branch require separate CI, merge, deployment and live-site checks."
+      "Page 2: body remains small at narrow widths; earlier aggressive enlargement caused fallback and was reverted.",
+      "Page 5: picture captions and URL are close together; safe rearrangement is not established.",
+      "Page 9: labels were moved beside original figure to improve size; colored boxes are empty and source attribution is close to the summary.",
+      "Pages 10, 13–15, 26, 45, 52, 57 and 67–69: some figure labels or explanations remain small. Image and shape placement constrain safe enlargement; projector readability is not established.",
+      "Page 46: RGB letters in the caption are not separately red, green and blue; a naive accent attempt failed the existing word-boundary behavior and was reverted. Diagram channels remain colored.",
+      "Page 71: source asks about epochs while its graph labels iterations; displayed translation preserves both terms without equating them.",
+      "The visual pass does not establish exhaustive translation and scientific correctness, exact line-by-line fidelity, real projector readability, or absence of all spelling and bidi defects.",
+      "CI, merge, deployment and live-site acceptance must be checked independently on the final SHA."
     ],
-    "tests": "Targeted Chrome tests were run for each modified group; 27 equation was tested at 1024x768, 1280x720 and 1920x1080. Tests do not replace visual projector review."
+    "tests": "51 opening and LeNet Playwright tests passed on source commit 6f64e3d1 against the local hybrid preview, including 390, 1024, 1280, 1440 and 1920 pixel viewport cases. These tests do not replace visual projector review."
   }
 }

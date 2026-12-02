@@ -97,7 +97,24 @@ test('film chapters show loading while a slow download is in progress',async({pa
  await expect(page.locator('.film-status')).toBeEmpty({timeout:30000});
 });
 
-test('convolution code film is available only on the matching source pages',async({page})=>{
+test('long film replaces the duplicate slide button while the notebook film stays usable',async({page})=>{
+ await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=27');
+ await page.waitForFunction(()=>window.sourceSlideReader?.ready);
+ await expect(page.locator('[data-source-interactive="s05-convolution-dialogue"]')).toBeVisible();
+ await expect(page.locator('[data-source-interactive="convolution-code"]')).toHaveCount(0);
+ await page.locator('[data-page-experiment]').click();
+ const notebook=page.frameLocator('[data-reader-tools-frame]');
+ await expect(notebook.locator('[data-notebook-cell]')).toHaveCount(3);
+ await notebook.locator('[data-film-jump="1"]').click();
+ const film=notebook.frameLocator('[data-notebook-film]');
+ await expect(film.locator('track')).toHaveAttribute('srclang','fa');
+ await expect.poll(()=>film.locator('video').evaluate(node=>node.currentTime)).toBeCloseTo(6.8,1);
+ await page.locator('[data-return-slide]').click();
+ await expect.poll(()=>page.evaluate(()=>window.sourceSlideReader.page)).toBe(27);
+});
+
+test('short convolution film remains a fallback if the long film is unavailable',async({page})=>{
+ await page.route('**/animations/approved-s05-films.json',route=>route.fulfill({status:503,body:''}));
  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=27');
  const button=page.getByRole('button',{name:'فیلم کد کانولوشن'});
  await expect(button).toBeVisible();
@@ -107,6 +124,7 @@ test('convolution code film is available only on the matching source pages',asyn
  await expect(film.locator('track')).toHaveAttribute('srclang','fa');
  await film.getByRole('button',{name:'ضرب و جمع'}).click();
  await expect.poll(()=>film.locator('video').evaluate(node=>node.currentTime)).toBeCloseTo(9.4,1);
+ await page.locator('[data-return-slide]').click();
  await page.locator('[data-page-select]').selectOption('38');
  await expect(button).toHaveCount(0);
 });

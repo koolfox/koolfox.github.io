@@ -1155,7 +1155,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && layout.translation_sha256==='920c3a7fad5dbcc9fb854bdf07ce2dec8f2020b028f44d0b9b9fd620c6fbcc09'){
     for(const region of regions){const i=region.block.source_lines[0];
       if(i===0){region.slot=[.04,.08,.96,.235];region.font=27;region.keepTermsTogether=true;}
-      if(i===1){region.slot=[.04,.26,.96,.325];region.font=19;}
+      if(i===1){region.slot=[.04,.26,.96,.325];region.font=20;}
       if(i===2){region.slot=[.05,.33,.95,.48];region.font=17;}
     }
   }
@@ -1166,7 +1166,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
     for(const region of regions){
       const i=region.block.source_lines[0];
       if(i===0){region.slot=[.04,.08,.96,.235];region.font=27;region.keepTermsTogether=true;}
-      if(i===1){region.slot=[.04,.26,.96,.335];region.font=19;}
+      if(i===1){region.slot=[.04,.26,.96,.335];region.font=20;}
       if(i===2){region.slot=[.05,.335,.95,.445];region.font=17;}
     }
   }
@@ -1332,15 +1332,15 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256===s05CellsHashes[0] && layout.translation_sha256===s05CellsHashes[1]){
     for(const region of regions){const i=region.block.source_lines[0],n=record.number;
       if(i===0){region.slot=[.04,.08,.96,.235];region.font=27;region.keepTermsTogether=true;}
-      if(i===1){region.slot=[.04,.26,.96,.33];region.font=18;}
-      if(i===2){region.slot=[.04,.33,.96,.43];region.font=16;}
+      if(i===1){region.slot=[.04,.26,.96,.33];region.font=n===15?20:18;}
+      if(i===2){region.slot=[.04,.33,.96,.43];region.font=n===15?18:16;}
       if(i===4){region.slot=[.78,.95,.99,.995];region.font=13;}
-      if(n===15 && i===5){region.slot=[.008,.70,.21,.85];region.font=15;region.align='center';}
+      if(n===15 && i===5){region.slot=[.008,.70,.215,.85];region.font=16;region.align='center';}
       if(n===16 && i===5){region.slot=[.02,.885,.76,.995];region.font=18;}
       if(n===17 && i===5){region.slot=[.76,.48,.99,.56];region.font=15;}
       if(n===17 && i===6){region.slot=[.02,.885,.82,.935];region.font=18;}
       if(n===17 && i===9){region.slot=[.02,.935,.82,.985];region.font=18;}
-      if(n===15 && i===8){region.slot=[.21,.91,.80,.99];region.font=16;region.align='center';}
+      if(n===15 && i===8){region.slot=[.21,.91,.80,.99];region.font=18;region.align='center';}
       if(n===17 && i===12){region.slot=[.76,.58,.99,.80];region.font=16;region.align='center';}
       if(n===16 && i===14){region.slot=[.77,.49,.99,.70];region.font=16;region.align='center';}
     }

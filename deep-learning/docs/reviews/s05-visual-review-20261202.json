@@ -5,44 +5,44 @@
     {
       "number": 1,
       "observed": true,
-      "status": "needs_readability_review",
-      "notes": "Persian bilingual copy is smaller than English; preserve source geometry while improving readable font size."
+      "status": "observed_no_obvious_clipping_readability_open",
+      "notes": "Lead agent rechecked the current single-language desktop view: no obvious clipping on pages 1–4; text on pages 2 and 3 remains small."
     },
     {
       "number": 2,
       "observed": true,
-      "status": "needs_readability_review",
-      "notes": "Persian bilingual copy is smaller than English; preserve source geometry while improving readable font size."
+      "status": "observed_no_obvious_clipping_readability_open",
+      "notes": "Lead agent rechecked the current single-language desktop view: no obvious clipping on pages 1–4; text on pages 2 and 3 remains small."
     },
     {
       "number": 3,
       "observed": true,
-      "status": "needs_readability_review",
-      "notes": "Persian bilingual copy is smaller than English; preserve source geometry while improving readable font size."
+      "status": "observed_no_obvious_clipping_readability_open",
+      "notes": "Lead agent rechecked the current single-language desktop view: no obvious clipping on pages 1–4; text on pages 2 and 3 remains small."
     },
     {
       "number": 4,
       "observed": true,
-      "status": "needs_readability_review",
-      "notes": "Persian bilingual copy is smaller than English; preserve source geometry while improving readable font size."
+      "status": "observed_no_obvious_clipping_readability_open",
+      "notes": "Lead agent rechecked the current single-language desktop view: no obvious clipping on pages 1–4; text on pages 2 and 3 remains small."
     },
     {
       "number": 5,
       "observed": true,
-      "status": "needs_readability_review",
-      "notes": "Persian bilingual copy is smaller than English; preserve source geometry while improving readable font size. Small figure captions need projection review."
+      "status": "readability_improved_visual_checked",
+      "notes": "Lead agent rechecked the revision: both captions below figures are larger and remain separate from the images; projector acceptance remains open."
     },
     {
       "number": 6,
       "observed": true,
-      "status": "needs_correction",
-      "notes": "Experiment Set-up label absent in Persian; figure labels and finding caption too small for projection. Source diagrams retained."
+      "status": "label_and_readability_improved_visual_checked",
+      "notes": "Lead agent confirmed the Persian experiment setup label is present; revised yellow finding text is larger and separate from the image; projector acceptance remains open."
     },
     {
       "number": 7,
       "observed": true,
-      "status": "needs_correction",
-      "notes": "Experiment Set-up label absent in Persian; figure labels and finding caption too small for projection. Source diagrams retained."
+      "status": "label_and_readability_improved_visual_checked",
+      "notes": "Lead agent confirmed the Persian experiment setup label is present; revised yellow finding text is larger and separate from the image; projector acceptance remains open."
     }
   ],
   "remaining_pages": [
@@ -253,12 +253,13 @@
   "verification": [
     "Chrome Playwright: 8 selected tests passed for LeNet layouts at 390 and 1440 pixels, LeNet training graph at 1280x720, 1920x1080 and 1024x768, and selected CNN slides; final slide 69 color change followed those tests and was visually checked separately.",
     "Chrome Playwright: dedicated page 16 and page 17 readability/geometry tests passed separately.",
-    "Earlier selected slide geometry tests and 114 source unit tests passed for previously reported commits; later edits were verified by selected targeted tests, not by rerunning that entire suite."
+    "Earlier selected slide geometry tests and 114 source unit tests passed for previously reported commits; later edits were verified by selected targeted tests, not by rerunning that entire suite.",
+    "Opening pages 3–10: desktop 1440-pixel source-layout browser test passed after the page 5–7 revision. Six additional earlier checks across 1280x720, 1920x1080 and 1024x768 passed before that revision, including assertions that the experiment setup labels appear on pages 6 and 7."
   ],
   "limitations": [
     "Observations are limited to pages and findings explicitly reported by the lead agent; this does not establish a complete page-by-page comparison of all 76 slides.",
     "A browser preview or geometry check cannot guarantee font readability on an actual projector, exact reference equivalence, scientific correctness, or absence of all RTL and spelling errors.",
-    "Pages not named in later_desktop_observations have no new visual claim in this report; the earlier pages 1–7 retain their recorded unresolved findings until rechecked.",
+    "Pages not named in later_desktop_observations have no new visual claim in this report; pages 2 and 3 still have small text in the single-language desktop view.",
     "Merge, CI, deployment and live-site acceptance are separate checks and are not asserted here."
   ]
 }

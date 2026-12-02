@@ -2346,10 +2346,10 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(i===1){region.slot=[.05,.26,.50,.325];region.font=18;}
       if(i===2){region.slot=[.09,.325,.49,.39];region.font=17;}
       if(i===3){region.slot=n===10?[.04,.45,.96,.52]:[.04,.385,.96,.45];region.font=17;}
-      if(n===5 && i===10){region.slot=[.05,.89,.42,.98];region.font=14;region.align='center';region.keepTermsTogether=true;}
-      if(n===5 && i===13){region.slot=[.50,.925,.97,.985];region.font=14;region.align='center';}
+      if(n===5 && i===10){region.slot=[.025,.885,.44,.99];region.font=18;region.align='center';region.keepTermsTogether=true;}
+      if(n===5 && i===13){region.slot=[.49,.89,.98,.99];region.font=18;region.align='center';}
       if(n>=6 && n<=8 && i===10){region.slot=[.02,.65,.175,.765];region.font=19;}
-      if((n===6||n===7) && i===13){region.slot=[.55,.47,.96,.615];region.font=15;}
+      if((n===6||n===7) && i===13){region.slot=[.53,.455,.99,.615];region.font=19;}
       if(n===9 && i===8){region.slot=[.04,.85,.96,.985];region.font=20;region.keepTermsTogether=true;}
       if(n===10 && i===12){region.slot=[.205,.57,.355,.63];region.font=12;region.align='center';}
       if(n===10 && i===13){region.slot=[.20,.70,.40,.77];region.font=14;}

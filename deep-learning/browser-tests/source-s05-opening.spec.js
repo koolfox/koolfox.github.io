@@ -183,6 +183,7 @@ for (const [width,height] of [[1280,720],[1920,1080],[1024,768]]) test(`visual-c
     await expect(slide).toHaveAttribute('data-layout','source-canvas-figure-companion');
     const labels=slide.locator('.reader-image-translation');
     await expect(labels).toHaveCount(4);
+    if(number===6||number===7) await expect(slide.locator('.reader-slide-text[data-source-lines="10"]')).toContainText('چیدمان آزمایش:');
     await expect.poll(async () => labels.evaluateAll(nodes => nodes.every(node => {
       const rect=node.getBoundingClientRect();
       const scale=node.offsetWidth ? rect.width/node.offsetWidth : 0;

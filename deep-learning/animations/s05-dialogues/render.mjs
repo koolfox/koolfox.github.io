@@ -42,7 +42,7 @@ try{
   if(!(seconds>0))throw Error(`Invalid measured turn ${number}`);
   for(let beat=0;beat<3;beat++){
    const step=turn.animation_steps?.[beat];
-   if(!Number.isInteger(step)||step<0||step>8)throw Error(`Unreviewed animation step for turn ${number}`);
+   if(!Number.isInteger(step)||step<0||step>11)throw Error(`Unreviewed animation step for turn ${number}`);
    await page.evaluate(({id,step})=>drawScene(document.querySelector('#teaching-scene'),{id,step}),{id:timeline.id,step});
    const image=path.resolve(output,`${String(number).padStart(3,'0')}-${beat}.png`);
    await page.screenshot({path:image});

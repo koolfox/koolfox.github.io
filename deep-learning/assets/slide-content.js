@@ -1316,9 +1316,10 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(n===15 && i===5){region.slot=[.008,.70,.21,.85];region.font=15;region.align='center';}
       if(n===16 && i===5){region.slot=[.02,.885,.76,.995];region.font=18;}
       if(n===17 && i===5){region.slot=[.76,.48,.99,.56];region.font=15;}
-      if(n===17 && i===6){region.slot=[.76,.55,.99,.70];region.font=13;}
-      if(n===17 && i===9){region.slot=[.76,.70,.99,.88];region.font=13;}
-      if((n===15 && i===8)||(n===17 && i===12)){region.slot=[.21,.91,.80,.99];region.font=16;region.align='center';}
+      if(n===17 && i===6){region.slot=[.02,.885,.82,.935];region.font=18;}
+      if(n===17 && i===9){region.slot=[.02,.935,.82,.985];region.font=18;}
+      if(n===15 && i===8){region.slot=[.21,.91,.80,.99];region.font=16;region.align='center';}
+      if(n===17 && i===12){region.slot=[.76,.58,.99,.80];region.font=16;region.align='center';}
       if(n===16 && i===14){region.slot=[.77,.49,.99,.70];region.font=16;region.align='center';}
     }
   }

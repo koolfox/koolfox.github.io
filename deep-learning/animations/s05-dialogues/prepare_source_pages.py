@@ -16,8 +16,9 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def prepare(pdf, output, scripts=HERE):
-    films = [json.loads(path.read_text()) for path in sorted(scripts.glob('*.json'))]
+def prepare(pdf, output, scripts=HERE, films=None):
+    if films is None:
+        films = [json.loads(path.read_text()) for path in sorted(scripts.glob('*.json'))]
     if not films:
         raise ValueError('No lesson scripts found')
     actual = digest(pdf)

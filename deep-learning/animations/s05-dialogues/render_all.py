@@ -1,4 +1,4 @@
-"""Render seven lesson-five drafts on a machine with FFmpeg, Poppler and Chromium.
+"""Render selected lesson-five drafts on a machine with FFmpeg, Poppler and Chromium.
 
 Provide ten real narration WAVs per film under AUDIO/<film-id>/001.wav ... .
 The resulting media is draft output, pending scientific and visual review.
@@ -18,9 +18,15 @@ from validate import inspect_media, inspect_scripts
 HERE = Path(__file__).resolve().parent
 
 
-def render_all(pdf, audio, work, site, timings=None):
+def render_all(pdf, audio, work, site, timings=None, selected=None):
     films = inspect_scripts()
-    # Check the complete input set before generating any media.
+    if selected:
+        known = {film['id'] for film in films}
+        unknown = set(selected) - known
+        if unknown:
+            raise ValueError(f'Unknown film IDs: {sorted(unknown)}')
+        films = [film for film in films if film['id'] in selected]
+    # Check all selected inputs before generating any media.
     for film in films:
         name = film['id']
         paths = ([audio / f'{name}.wav', timings / f'{name}.json'] if timings else
@@ -40,7 +46,7 @@ def render_all(pdf, audio, work, site, timings=None):
                                timings / f"{film['id']}.json", timelines)
         else:
             prepare_timeline(script, audio, timelines)
-    prepare_pages(pdf, pages)
+    prepare_pages(pdf, pages, films=films)
     for film in films:
         name = film['id']
         subprocess.run(['node', str(HERE / 'render.mjs'), str(timelines / f'{name}.timeline.json'),
@@ -58,8 +64,9 @@ def main():
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--site', required=True, help='URL of locally served checked-out site')
     parser.add_argument('--timings', type=Path, help='Reviewed boundaries for whole-film audio')
+    parser.add_argument('--film', action='append', help='Render one film ID; repeat to select more')
     args = parser.parse_args()
-    print(json.dumps(render_all(args.pdf, args.audio, args.work, args.site, args.timings), ensure_ascii=False, indent=2))
+    print(json.dumps(render_all(args.pdf, args.audio, args.work, args.site, args.timings, args.film), ensure_ascii=False, indent=2))
 
 
 if __name__ == '__main__':

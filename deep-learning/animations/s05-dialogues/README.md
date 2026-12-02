@@ -100,3 +100,6 @@ save the array separately.
 optional offline draft generator using separately supplied Gyro and Mana Piper
 models. This does not establish that they match any approved Gemini voices;
 check model licensing and voice quality before using its output.
+
+Use `--film s05-translation-dialogue` to render one completed film independently;
+repeat `--film` to select multiple films. Omit it to require all seven.

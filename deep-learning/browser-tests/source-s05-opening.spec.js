@@ -136,6 +136,18 @@ test('convolution example preserves goal and approach emphasis', async ({page}) 
   }
 });
 
+test('convolution summary retains source emphasis', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=38');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===38);
+  const slide=page.locator('#persian-page');
+  for(const [lines,term] of [['3','همسایگی‌های محلی'],['4','فیلتر'],['5','هدف آموزش'],['6,7','عمل هم‌وردا']]){
+    const text=slide.locator(`.reader-slide-text[data-source-lines="${lines}"]`);
+    await expect(text.locator('.reader-emphasis').filter({hasText:term})).toHaveCSS('color','rgb(255, 192, 0)');
+    expect(await text.evaluate(n=>n.scrollHeight<=n.clientHeight+2&&n.scrollWidth<=n.clientWidth+2)).toBeTruthy();
+  }
+});
+
 test('CNN translation invariance explanation stays outside the diagram', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=16');

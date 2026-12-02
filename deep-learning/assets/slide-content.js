@@ -1382,6 +1382,10 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
     for(const region of regions){const i=region.block.source_lines[0];
       if(i===1)region.manualAccents=[{text:'هدف',color:'#ffc000'},{text:'الگوی موردنظر',color:'#ffc000'}];
       if(i===2)region.manualAccents=[{text:'رویکرد',color:'#ffc000'}];
+      if(record.number===38 && i===3){region.color='#ffffff';region.manualAccents=[{text:'تابعی را با همسایگی‌های محلی',color:'#ffc000'}];}
+      if(record.number===38 && i===4)region.manualAccents=[{text:'فیلتر',color:'#ffc000'}];
+      if(record.number===38 && i===5)region.manualAccents=[{text:'هدف آموزش',color:'#ffc000'}];
+      if(record.number===38 && i===6)region.manualAccents=[{text:'عمل هم‌وردا',color:'#ffc000'}];
     }
   }
   let imageTranslations=[];

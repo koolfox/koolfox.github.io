@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>از آدالیموماب تا نامزد پپتیدی</title>
+  <link rel="stylesheet" href="bioml-ui.css">
+  <style>
+    @font-face {
+      font-family: arad;
+      src: url("../../assets/fonts/arad.woff2") format("woff2");
+      font-display: swap;
+    }
+    @page { size: 13.3333in 7.5in; margin: 0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.55; }
+    h1, h2, p, ol { margin: 0; }
+    a { color: inherit; text-underline-offset: .17em; }
+    .slide {
+      width: min(100%, 1280px);
+      min-height: 720px;
+      margin-inline: auto;
+      padding: 35px 50px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+      background: var(--bio-surface);
+      border-block-start: 7px solid var(--bio-accent);
+      font-size: 20px;
+    }
+    .kicker { color: var(--bio-accent); font-size: 18px; font-weight: 700; }
+    h1 { font-size: 51px; line-height: 1.3; letter-spacing: -.025em; }
+    .question { margin-block-start: 7px; color: var(--bio-muted); font-size: 23px; }
+    .evidence { display: grid; gap: 12px; }
+    h2 { font-size: 22px; margin-block-end: 4px; }
+    .evidence p { font-size: 18px; }
+    .evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .evidence section { padding: 12px 15px; background: var(--bio-code); border-radius: 8px; }
+    .decision { padding: 11px 16px; background: var(--bio-accent-strong); color: var(--bio-inverse); border-radius: 8px; }
+    .decision h2 { font-size: 20px; }
+    .decision p { font-size: 19px; }
+    footer { margin-block-start: auto; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 15px; color: var(--bio-muted); }
+    @media (max-width: 850px) {
+      .slide { padding: 24px; min-height: 100svh; }
+      h1 { font-size: clamp(32px, 6.2vw, 51px); }
+      .question { font-size: 20px; }
+    }
+    @media (max-width: 500px) {
+      .slide { padding: 20px; }
+      .evidence { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .slide { width: 100%; min-height: 0; height: 7.499in; padding: 35px 50px 26px; }
+      .evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .slide + .slide { margin-block-start: 18px; }
+    .jump { max-width: 1280px; margin-inline: auto; padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    figure { margin: 0; }
+    figure img { width: 100%; max-height: 325px; object-fit: contain; display: block; }
+    figcaption { font-size: 16px; text-align: center; }
+    .detail { padding-inline-start: 24px; }
+    .detail li { margin-block: 13px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border-block-end: 1px solid var(--bio-line); text-align: start; padding: 8px 14px; }
+    th { background: var(--bio-accent-soft); }
+    bdi.code { font-family: var(--bio-mono); display: inline-block; margin-inline-end: 10px; }
+    #slide-5 th, #slide-5 td { padding-block: 4px; }
+    .number { margin-inline-start: auto; font-weight: 700; }
+    @media (max-width: 650px) {
+      .columns, .three { grid-template-columns: 1fr; }
+      th, td { padding: 6px; font-size: 16px; }
+      bdi.code { margin-inline-end: 5px; }
+    }
+    @media print {
+      .jump { display: none; }
+      .slide { break-inside: avoid; }
+      .slide + .slide { break-before: page; margin-block-start: 0; }
+    }
+  </style>
+</head>
+<body class="bio-ui">
+<nav class="jump" aria-label="فهرست اسلایدها"><a href="#slide-1">مساله</a><a href="#slide-2">پیدا کردن داده</a><a href="#slide-3">باز کردن ساختار</a><a href="#slide-4">شاهد انتخاب</a><a href="#slide-5">شمارش دستی</a><a href="#slide-6">آزمایش دستی</a><a href="#slide-7">وضعیت شواهد</a><a href="#slide-8">اتوماسیون و مقاله</a><a href="#slide-9">تایید استاد</a></nav>
+<main>
+  <article id="slide-1" class="slide" aria-labelledby="title-1">
+    <header><p class="kicker">مساله · BioML Amin</p><h1 id="title-1">از آدالیموماب تا نامزد پپتیدی</h1><p class="question">طرح پژوهش درس بیوانفورماتیک ساختاری</p></header>
+    <div class="evidence "><section><h2>پرسش روش</h2><p>آیا می‌توان از یک ساختار آنتی بادی، قطعه‌ای با منشا روشن انتخاب کرد و بررسی محاسباتی آن را در محیط دیگری بازاجرا کرد؟</p></section><section><h2>مطالعه موردی</h2><p>آدالیموماب و هدف انسانی آن TNF. ابتدا انتخاب و بررسی را دستی انجام می‌دهیم. سپس همان مراحل و کنترل‌ها را در برنامه پیاده می‌کنیم.</p></section></div><section class="decision"><h2>تحویل مرحله اول</h2><p>شناسنامه ورودی، جدول همه گزینه‌های تعریف‌شده، فایل‌های سه‌بعدی و گزارش قابل بازاجرا. ارزیابی مدل زبانی مرحله دوم است.</p></section>
+    <footer><a href="https://koolfox.github.io/structural-bioinformatics/research.html?document=manual-peptide-study.fa.md&amp;chapter=all#reading">راهنمای اجرای دستی</a> <a href="https://pubmed.ncbi.nlm.nih.gov/23943614/">Hu و همکاران، ۲۰۱۳</a><span class="number">۱ از ۹</span></footer>
+  </article>
+  <article id="slide-2" class="slide" aria-labelledby="title-2">
+    <header><p class="kicker">پیدا کردن داده · BioML Amin</p><h1 id="title-2">از نام دارو تا فایل مختصات</h1><p class="question">سه رکورد به سه سوال متفاوت جواب می‌دهند.</p></header>
+    <div class="evidence three"><section><h2>نام دارو · DrugBank</h2><p>عبارت <bdi>adalimumab</bdi> را جستجو می‌کنیم. شناسه <bdi>DB00051</bdi> و هدف گزارش‌شده <bdi>TNF</bdi> را ثبت می‌کنیم.</p></section><section><h2>هویت هدف · UniProt</h2><p>رکورد انسانی <bdi>P01375</bdi> را می‌خوانیم. این توالی مرجع TNF است و شماره‌های آن را با شماره‌گذاری PDB تطبیق می‌دهیم.</p></section><section><h2>کمپلکس · RCSB PDB</h2><p>عبارت <bdi>adalimumab TNF</bdi> را جستجو می‌کنیم. رکورد <bdi>3WD5</bdi> شامل بخش Fab آدالیموماب همراه TNF است.</p></section></div><section class="decision"><h2>فایلی که برمی‌داریم</h2><p>مختصات PDB یا mmCIF، شناسه ساختار، زنجیره‌ها و مقاله پیوندخورده. 3WD5 ساختار بلوری با تفکیک‌پذیری ۳٫۱۰ آنگستروم است.</p></section>
+    <footer><a href="https://go.drugbank.com/drugs/DB00051">DrugBank · DB00051</a> <a href="https://www.uniprot.org/uniprotkb/P01375/entry">UniProt · P01375</a> <a href="https://www.rcsb.org/structure/3WD5">RCSB · 3WD5</a> <a href="https://pubmed.ncbi.nlm.nih.gov/23943614/">Hu و همکاران، ۲۰۱۳</a><span class="number">۲ از ۹</span></footer>
+  </article>
+  <article id="slide-3" class="slide" aria-labelledby="title-3">
+    <header><p class="kicker">باز کردن ساختار · BioML Amin</p><h1 id="title-3">در فایل سه‌بعدی چه دیدیم؟</h1><p class="question">در PyMOL فایل 3WD5 را باز می‌کنیم و رابط Fab و TNF را پیدا می‌کنیم.</p></header>
+    <div class="evidence columns"><figure><img src="complex-preview.png" alt="نمای مختصات تجربی کمپلکس 3WD5 شامل TNF و دو زنجیره Fab"><figcaption>نمای ثبت‌شده 3WD5 · یک زیرواحد TNF و دو زنجیره Fab</figcaption></figure><ol class="detail"><li>در فایل PDB، شناسه نویسنده <bdi>A</bdi> برای TNF و <bdi>H/L</bdi> برای زنجیره سنگین و سبک Fab است.</li><li>زنجیره H را کنار A می‌بینیم. در پنجره توالی، باقی‌مانده‌های ۵۲ تا ۵۹ را انتخاب می‌کنیم.</li><li>در فایل متنی، پیوستگی و اشغال اتم‌ها را بررسی می‌کنیم. در PyMOL از Wizard و Measurement برای خواندن فاصله دو اتم استفاده می‌کنیم.</li></ol></div>
+    <footer><a href="https://files.rcsb.org/download/3WD5.pdb">فایل PDB</a> <a href="https://koolfox.github.io/structural-bioinformatics/structures.html">نمای تعاملی پروژه</a> <a href="https://www.rcsb.org/structure/3WD5">RCSB · 3WD5</a><span class="number">۳ از ۹</span></footer>
+  </article>
+  <article id="slide-4" class="slide" aria-labelledby="title-4">
+    <header><p class="kicker">شاهد انتخاب · BioML Amin</p><h1 id="title-4">چرا بازه ۵۲ تا ۵۹؟</h1><p class="question">قطعه هشت‌تایی از یک بازه پیوسته روی رابط Fab و TNF آمده است.</p></header>
+    <div class="evidence "><section><h2>قطعه انتخابی</h2><p>زنجیره سنگین H، از ۵۲ تا ۵۹ با شماره‌گذاری نویسنده. توالی از ابتدا به انتها <bdi class="code">TWNSGHID</bdi> است.</p></section><section><h2>مشاهده قابل بازبینی</h2><p>در 3WD5، میان اتم‌های سنگین قطعه و زنجیره A در آستانه ۴٫۵ آنگستروم، ۳۲ جفت نزدیک شمردیم. نمونه، فاصله ۳٫۰۵ آنگستروم بین اتم‌های <bdi>H:His57 NE2</bdi> و <bdi>A:Ala145 O</bdi> است.</p></section></div><section class="decision"><h2>معنی عدد ۳۲</h2><p>۳۲ جفت نزدیک از چهار باقی‌مانده قطعه می‌آیند. سهم جایگاه‌های ۵۲، ۵۶، ۵۷ و ۵۹ به‌ترتیب ۴، ۱، ۲۶ و ۱ جفت است. طول هشت از شمارش جایگاه‌های ۵۲ تا ۵۹ به دست می‌آید. این فاصله‌ها شاهد هندسی برای مقایسه‌اند.</p></section>
+    <footer><a href="https://koolfox.github.io/structural-bioinformatics/data/processed/manual-adalimumab.json">گزارش تماس و انتخاب</a> <a href="https://koolfox.github.io/structural-bioinformatics/research.html?document=manual-peptide-study.fa.md&amp;chapter=all#reading">راهنمای اجرای دستی</a><span class="number">۴ از ۹</span></footer>
+  </article>
+  <article id="slide-5" class="slide" aria-labelledby="title-5">
+    <header><p class="kicker">شمارش دستی · BioML Amin</p><h1 id="title-5">اگر طول را از ۶ تا ۸ تغییر دهیم</h1><p class="question">پیشنهاد مرحله اول · فقط قطعه‌های پیوسته در همان بازه H:52–59 را بررسی می‌کنیم.</p></header>
+    <table><thead><tr><th scope="col">طول</th><th scope="col">بازه زنجیره H</th><th scope="col">توالی</th><th scope="col">جفت اتم نزدیک</th></tr></thead><tbody>
+<tr><td>۶</td><td>۵۲ تا ۵۷</td><td><bdi class="code">TWNSGH</bdi></td><td>۳۱</td></tr>
+<tr><td>۶</td><td>۵۳ تا ۵۸</td><td><bdi class="code">WNSGHI</bdi></td><td>۲۷</td></tr>
+<tr><td>۶</td><td>۵۴ تا ۵۹</td><td><bdi class="code">NSGHID</bdi></td><td>۲۸</td></tr>
+<tr><td>۷</td><td>۵۲ تا ۵۸</td><td><bdi class="code">TWNSGHI</bdi></td><td>۳۱</td></tr>
+<tr><td>۷</td><td>۵۳ تا ۵۹</td><td><bdi class="code">WNSGHID</bdi></td><td>۲۸</td></tr>
+<tr><td>۸</td><td>۵۲ تا ۵۹</td><td><bdi class="code">TWNSGHID</bdi></td><td>۳۲</td></tr>
+</tbody></table><section class="decision"><h2>چرا ۶ تا ۸؟</h2><p>قطعه ۸تایی مرجع است. با حذف یک یا دو جایگاه از دو انتها، اثر کوتاه کردن قطعه را بررسی می‌کنیم. شمار گزینه‌ها ۳ + ۲ + ۱ است. ستون آخر از ساختار بلوری خوانده شده است. جانشینی یک جایگاه در قطعه مرجع، ۱۵۲ توالی دیگر می‌دهد و در این مرحله بررسی نمی‌شود.</p></section>
+    <footer><a href="https://koolfox.github.io/structural-bioinformatics/research.html?document=manual-peptide-study.fa.md&amp;chapter=all#reading">راهنمای اجرای دستی</a><span class="number">۵ از ۹</span></footer>
+  </article>
+  <article id="slide-6" class="slide" aria-labelledby="title-6">
+    <header><p class="kicker">آزمایش دستی · BioML Amin</p><h1 id="title-6">از توالی تا گزارش قابل بررسی</h1><p class="question">همه نامزدها و کنترل‌ها باید با قرارداد یکسان مقایسه شوند.</p></header>
+    <div class="evidence "><section><h2>ساخت و وارسی فایل</h2><p>قطعه استخراج‌شده مختصات حالت متصل را نگه می‌دارد. مدل مستقل از روی توالی ساخته می‌شود. هر دو را در PyMOL باز و هویت، طول و هندسه را بررسی می‌کنیم.</p></section><section><h2>آزمون و کنترل</h2><p>برای اجرای پیشنهادی، گیرنده، تنظیمات و تعداد تکرار ثابت‌اند. قطعه هشت‌تایی مرجع و یک توالی هم‌ترکیب با ترتیب متفاوت را ثبت می‌کنیم. کنترل هم‌ترکیب امکان مقایسه دو ترتیب با ترکیب یکسان را می‌دهد.</p></section></div><section class="decision"><h2>جدول خروجی هر مورد</h2><p>توالی، منشا، وضعیت فایل، نتیجه کنترل کیفیت و رتبه محاسباتی کنار هم ثبت می‌شوند. فایل ناقص و شکست اجرا هم سطر مستقل دارند.</p></section>
+    <footer><a href="https://koolfox.github.io/structural-bioinformatics/assets/manual-adalimumab-bound-fragment.pdb">قطعه استخراج‌شده (PDB)</a> <a href="https://koolfox.github.io/structural-bioinformatics/assets/manual-adalimumab-sequence-model.sdf">مدل ساخته‌شده (SDF)</a> <a href="https://www.rcsb.org/structure/7TA3">RCSB · 7TA3</a><span class="number">۶ از ۹</span></footer>
+  </article>
+  <article id="slide-7" class="slide" aria-labelledby="title-7">
+    <header><p class="kicker">وضعیت شواهد · BioML Amin</p><h1 id="title-7">تا امروز چه چیزی داریم؟</h1><p class="question">خروجی محاسباتی را با همان سوالی می‌سنجیم که داده برای آن ساخته شده است.</p></header>
+    <div class="evidence "><section><h2>داریم</h2><p>قطعه هشت‌تایی را از ساختار متصل استخراج کردیم، تماس‌ها را شمردیم و یک مدل از روی توالی ساختیم. اجرای اکتشافی روی یک زیرواحد TNF برگرفته از 7TA3، رتبه پایداری میان قطعه و کنترل نشان نداد.</p></section><section><h2>پیشنهاد برای تایید</h2><p>شش گزینه پیشنهادی با هم آزمایش شوند. پژوهشگر دوم از روی ورودی و نسخه ابزار گزارش را بازسازی کند. توافق در هویت، شمار خروجی‌ها و حدود اختلاف عددی پیش از اجرا مشخص شود.</p></section></div><section class="decision"><h2>حد تفسیر</h2><p>امتیاز داکینگ و شکل سه‌بعدی، مقایسه محاسباتی را ممکن می‌کنند. اتصال و مهار زیستی پپتید آزاد اندازه‌گیری تجربی می‌خواهد.</p></section>
+    <footer><a href="https://koolfox.github.io/structural-bioinformatics/research.html?document=manual-peptide-study.fa.md&amp;chapter=all#reading">راهنمای اجرای دستی</a> <a href="https://www.rcsb.org/structure/7TA3">RCSB · 7TA3</a><span class="number">۷ از ۹</span></footer>
+  </article>
+  <article id="slide-8" class="slide" aria-labelledby="title-8">
+    <header><p class="kicker">اتوماسیون و مقاله · BioML Amin</p><h1 id="title-8">همین کار دستی چگونه خودکار می‌شود؟</h1><p class="question">اول نرم افزار، سپس آزمون ارزش مدل زبانی.</p></header>
+    <div class="evidence three"><section><h2>برنامه ثابت</h2><p>مدل و زنجیره را تایید می‌کند، همان پنجره‌ها را می‌سازد، فایل‌ها را وارسی می‌کند و گزارش اجرا یا خطا را با نسخه و شناسه منابع ذخیره می‌کند.</p></section><section><h2>داده برای Qwen</h2><p>هر مورد شامل درخواست، ورودی تاییدشده، تصمیم، خروجی ابزار و پاسخ بازبینی‌شده است. موارد ناقص و شکست‌ها هم ثبت می‌شوند. خانواده‌های ساختاری میان آموزش و آزمون جدا می‌مانند.</p></section><section><h2>مقاله روش</h2><p>روش دستی و بازاجرای مستقل را مستند می‌کنیم. سپس مسیر ثابت، Qwen پایه و نسخه تنظیم‌شده را روی موارد یکسان از نظر تصمیم، صحت گزارش و زمان اصلاح مقایسه می‌کنیم.</p></section></div><section class="decision"><h2>ترتیب کار</h2><p>ابتدا نمونه دستی و برنامه ثابت را تایید می‌کنیم. آموزش مدل پس از بازبینی داده و تعریف آزمون مستقل انجام می‌شود.</p></section>
+    <footer><a href="https://koolfox.github.io/structural-bioinformatics/docs/peptide-agent-research.fa.md">طرح ارزیابی دستیار</a> <a href="https://koolfox.github.io/structural-bioinformatics/research.html?document=manual-peptide-study.fa.md&amp;chapter=all#reading">راهنمای اجرای دستی</a><span class="number">۸ از ۹</span></footer>
+  </article>
+  <article id="slide-9" class="slide" aria-labelledby="title-9">
+    <header><p class="kicker">تایید استاد · BioML Amin</p><h1 id="title-9">سه تصمیم پیش از شروع مرحله بعد</h1><p class="question">خروجی این جلسه می‌تواند تایید یا اصلاح دقیق همین سه تصمیم باشد.</p></header>
+    <div class="evidence three"><section><h2>دامنه</h2><p>آدالیموماب و TNF انسانی. بازه ۵۲ تا ۵۹ و طول‌های ۶ تا ۸ را برای شروع تایید می‌کنید؟</p></section><section><h2>کنترل</h2><p>قطعه اصلی و کنترل هم‌ترکیب با ترتیب متفاوت برای این بررسی مقدماتی کافی‌اند؟ چه کنترل دیگری لازم است؟</p></section><section><h2>معیار پذیرش</h2><p>تطبیق منشا، شمار گزینه‌ها و خروجی‌ها، گزارش خطا و توافق عددی در بازاجرای مستقل. چه سنجه یا تلرانسی را ثبت کنیم؟</p></section></div><section class="decision"><h2>تحویل بعد از تایید</h2><p>جدول شش گزینه، فایل‌های ساختاری، نتیجه کنترل‌ها و نسخه قابل بازاجرای کار. سپس طراحی آزمون دستیار روی پرونده‌های جداگانه.</p></section>
+    <footer><a href="https://koolfox.github.io/structural-bioinformatics/research.html?document=manual-peptide-study.fa.md&amp;chapter=all#reading">راهنمای اجرای دستی</a> <a href="https://pubmed.ncbi.nlm.nih.gov/23943614/">Hu و همکاران، ۲۰۱۳</a><span class="number">۹ از ۹</span></footer>
+  </article>
+</main>
+</body>
+</html>

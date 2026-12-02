@@ -348,3 +348,53 @@ test('slide shortcuts and keyboard respect interactive controls', async ({page})
   expect(new URL(page.url()).hash).toBe(before);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+
+test('every course slide has a timed review and navigation resets playback', async ({page}) => {
+  test.setTimeout(120000);
+  await page.goto(root + 'assets/course-slides.html?topic=1');
+  const picker = page.locator('#lesson-select');
+  await expect(picker).toBeEnabled();
+  const sessions = await picker.locator('option').evaluateAll(options => options.map(o => o.value));
+  let count = 0;
+  for (const session of sessions) {
+    if (session !== '1') await picker.selectOption(session);
+    await expect(page.locator('#lesson-deck')).toHaveAttribute('aria-busy', 'false');
+    count += await page.evaluate(() => {
+      const select = document.querySelector('#slide-select');
+      for (const option of select.options) {
+        select.value = option.value;
+        select.dispatchEvent(new Event('change'));
+        const review = document.querySelector('.slide-review');
+        const seek = review.querySelector('input');
+        if (!review.querySelector('.review-card').textContent || Number(seek.max) <= 3) throw Error(location.href);
+        seek.value = seek.max;
+        seek.dispatchEvent(new Event('input'));
+        if (!review.querySelector('.review-card').textContent.includes('مکث کنید')) throw Error(location.href);
+      }
+      return select.length;
+    });
+  }
+  console.log('Verified reviews:', count, 'sessions:', sessions.length);
+  const panel = page.locator('.slide-review');
+  await panel.locator('summary').click();
+  await panel.getByRole('button').click();
+  await expect.poll(() => panel.locator('input').inputValue()).not.toBe('0');
+  await expect(panel.getByRole('button')).toHaveText('مکث');
+  await panel.getByRole('button').click();
+  await expect(panel.getByRole('button')).toHaveText('پخش');
+  await page.locator('#previous-slide').click();
+  await expect(panel.locator('input')).toHaveValue('0');
+});
+
+test('open lesson resources follow the selected topic including shared URLs', async ({page}) => {
+  await page.goto(root + 'assets/course-slides.html?topic=1');
+  const catalog = await (await page.request.get(root + 'data/metadata/course-slide-sources.json')).json();
+  await page.locator('.lesson-resources summary').click();
+  const citation = page.locator('#selected-lesson-source a');
+  for (const entry of [...catalog.sessions, catalog.sessions[0]]) {
+    await page.locator('#lesson-select').selectOption(String(entry.session));
+    await expect(citation).toBeVisible();
+    await expect(citation).toHaveAttribute('href', entry.lesson_source.url);
+    await expect(citation).toHaveText(entry.lesson_source.supports);
+  }
+});

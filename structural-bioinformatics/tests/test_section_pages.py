@@ -39,6 +39,27 @@ def test_published_pages_match_their_content_fragments_and_navigation():
     assert 'id="epitope-lab"' not in pages["structures.html"]
 
 
+def test_landing_cards_link_directly_to_course_and_research():
+    from html.parser import HTMLParser
+
+    class CardLinks(HTMLParser):
+        in_card = False
+
+        def handle_starttag(self, tag, attrs):
+            if tag == "article":
+                self.in_card = True
+            elif self.in_card and tag == "a":
+                links.append(dict(attrs)["href"])
+
+        def handle_endtag(self, tag):
+            if tag == "article":
+                self.in_card = False
+
+    links = []
+    CardLinks().feed((PROJECT / "index.html").read_text())
+    assert links == ["course.html", "research.html"]
+
+
 def test_topic_sources_separate_lessons_practice_research_and_speaker_notes():
     course = json.loads((PROJECT / "data/metadata/learning-course.json").read_text())
     for topic in course["sessions"]:

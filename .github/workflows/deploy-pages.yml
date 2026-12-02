@@ -37,6 +37,8 @@ jobs:
           uv run --project deep-learning/playgrounds python deep-learning/scripts/export_playgrounds.py --output deep-learning/results/shinylive
           uv sync --project structural-bioinformatics/playgrounds --frozen
           uv run --project structural-bioinformatics/playgrounds python structural-bioinformatics/scripts/export_course_lab.py --output structural-bioinformatics/results/shinylive
+      - name: Prepare pinned Persian speech runtime
+        run: bash structural-bioinformatics/scripts/prepare_course_voice.sh structural-bioinformatics/results
       - name: Check publication boundaries
         run: python3 -m unittest discover -s scripts/tests -v
       - name: Check scientific code and curated data

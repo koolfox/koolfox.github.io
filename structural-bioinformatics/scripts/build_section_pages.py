@@ -140,7 +140,8 @@ def render_pages(project=PROJECT):
     pages["index.html"] = shell(
         "home",
         "بیوانفورماتیک ساختاری",
-        "درسنامه و آزمایشهای آموزشی، در کنار یک مطالعه محاسباتی از آدالیموماب تا پپتید.",
+        "برای یادگیری مفاهیم از سرفصل آموزشی شروع کنید. "
+        "برای بررسی یک نمونه با داده‌های واقعی، وارد بخش پژوهش شوید.",
         home,
         ["legacy-routes.js"],
     )
@@ -274,7 +275,8 @@ href="research.html?document=manual-peptide-study.fa.md&amp;chapter=all#reading"
 <li><span class="workflow-number" aria-hidden="true">۴</span><div>
 <a href="research.html?document=peptide-agent-research.fa.md&amp;chapter=all#reading">
 طرح مقاله و ارزیابی مدل</a>
-<p>ثبت آزمایش و معیار ارزیابی مدل</p></div></li>
+<p><a href="research.html?document=workflow-evaluation-manuscript.fa.md&amp;chapter=all#reading">
+پیش نویس مقاله و داده های بازاجرا</a></p></div></li>
 </ol></section></div>"""
                 + reader(section)
                 + fragment("peptide-notebook")
@@ -363,6 +365,8 @@ href="research.html?document=manual-peptide-study.fa.md&amp;chapter=all#reading"
                 )
             body = (
                 "<p>"
+                + link("روش پژوهش آدالیموماب", "assets/research-method-slide.html")
+                + "</p><p>"
                 + link("بازکردن ارائهٔ کامل", "presentation.html#slide-1", 'class="primary-link"')
                 + '</p><section id="presentation-catalog" class="section-directory">'
                 + "".join(items)

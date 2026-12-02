@@ -17,6 +17,22 @@ for(const width of [1024,1280,1920]) test(`CNN architecture slides keep their la
   }
 });
 
+for(const width of [1024,1280,1920]) test(`visual hierarchy labels stay inside source figure frames at ${width}px`, async ({page}) => {
+  await page.setViewportSize({width,height:1080});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=9');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===9);
+  await page.locator('[data-view-translation]').click();
+  const slide=page.locator('#persian-page');
+  await expect(slide).toHaveAttribute('data-layout','source-canvas-figure-companion');
+  const labels=slide.locator('.reader-image-translation');
+  for(const [text,left] of [['سلول های فوق پیچیده',.301],['سلول های پیچیده',.302],['سلول های ساده',.302]]){
+    const label=labels.filter({hasText:text});
+    await expect(label).toHaveCount(1);
+    expect(await label.evaluate((node,expected)=>Math.abs(parseFloat(node.style.left)/960-expected),left)).toBeLessThan(.001);
+    expect(await label.evaluate(node=>node.scrollWidth<=node.clientWidth+2&&node.scrollHeight<=node.clientHeight+2)).toBeTruthy();
+  }
+});
+
 test('CNN topic text keeps the English abbreviation isolated', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   for(const number of [3,4,11,58,64,74,75]){

@@ -1372,7 +1372,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256==='86093944cd0d0f1382f128953d4f21d6b5e4be722ac83454d02c59e6eb738703'
       && layout.translation_sha256==='4d15b9c2dcac8df9f9db8f7d38e95fe3d0af93652967c85cf382603cc1692d6e'){
     imageTranslations.push(
-      {rect:[.178,.887,.84,.93],text:'\u2066Response = 1×1 + 1×0 + 1×1 + 0×0 + 1×1 + 1×0 + 0×1 + 0×0 + 1×1\u2069',background:'#000',color:'#fff',font:16,align:'left'},
+      {rect:[.05,.887,.95,.93],text:'\u2066Response = 1×1 + 1×0 + 1×1 + 0×0 + 1×1 + 1×0 + 0×1 + 0×0 + 1×1\u2069',background:'#000',color:'#fff',font:20,align:'left'},
       {rect:[.178,.932,.26,.973],text:'پاسخ',background:'#000',color:'#fff',font:16,align:'center'}
     );
   }

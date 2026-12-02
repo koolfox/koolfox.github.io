@@ -138,6 +138,16 @@ for (const width of [390, 1440]) test(`lesson 5 opening retains the source layou
   }
 });
 
+test('CNN review retains its source canvas after desktop to mobile resize', async ({page}) => {
+  await page.setViewportSize({width:1440,height:850});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=2');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===2);
+  await expect(page.locator('#persian-page')).toHaveAttribute('data-layout','source-canvas');
+  await page.setViewportSize({width:390,height:850});
+  await page.locator('[data-view-translation]').click();
+  await expect(page.locator('#persian-page')).toHaveAttribute('data-layout','source-canvas');
+});
+
 for (const width of [390, 1440]) test(`CNN review retains its source canvas at ${width}px`, async ({page}, testInfo) => {
   await page.setViewportSize({width, height:850});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=2');

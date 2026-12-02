@@ -1,5 +1,17 @@
 import {test, expect} from '@playwright/test';
 
+test('CNN summary and training slides keep headings and explanations within their panels', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const number of [57,60,61,62]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const slide=page.locator('#persian-page');
+    await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+    await expect(slide.locator('.reader-slide-background')).toBeVisible();
+    expect(await slide.locator('.reader-slide-text').evaluateAll(nodes=>nodes.every(node=>node.scrollWidth<=node.clientWidth+2&&node.scrollHeight<=node.clientHeight+2))).toBeTruthy();
+  }
+});
+
 test('CNN activation explanation and stacked-layer title fit', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   for(const [number,lines] of [[43,'5,6,7'],[51,'0']]){

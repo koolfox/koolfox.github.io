@@ -1253,8 +1253,9 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256===s05StrideHashes[0] && layout.translation_sha256===s05StrideHashes[1]){
     for(const region of regions){const i=region.block.source_lines[0];
       if(record.number===56 && i===3){region.slot=[.05,.85,.77,.97];region.font=17;}
-      if(record.number===57 && i===1){region.slot=[.02,.79,.39,.98];region.font=15;region.align='center';}
-      if(record.number===57 && i===5){region.slot=[.41,.79,.99,.98];region.font=15;region.align='center';}
+      if(record.number===57 && i===0){region.slot=[.04,.08,.96,.235];region.font=27;region.keepTermsTogether=true;region.block={...region.block,fa:region.block.fa.replace('CNNها','شبکه های \u2066CNN\u2069')};}
+      if(record.number===57 && i===1){region.slot=[.02,.775,.395,.99];region.font=17;region.align='center';}
+      if(record.number===57 && i===5){region.slot=[.405,.775,.99,.99];region.font=17;region.align='center';}
     }
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && [64,74,75].includes(record.number)
@@ -1270,6 +1271,15 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
     const slots={0:[.04,.09,.96,.22],1:[.02,.295,.435,.38],2:[.02,.385,.435,.53],5:[.02,.535,.435,.76],9:[.02,.765,.435,.88]};
     for(const region of regions){const i=region.block.source_lines[0];if(slots[i]){region.slot=slots[i];region.font=i===0?32:18;}}
   }
+  const s05GradientHeaders={60:['62d77b6db650f29fab1eb08c85e667dac35fc64847463670b71cfa319d0bfd2b','2b1de0d6897abf802e03474d3ac1e42c292f822cf2ad0246b523d68847d4e8fb'],62:['d939f6b63b5a74b901f6ca192d495b3b062e83aa572c7c779e5fb0f2622c2553','31f596c68db078e346d48478403ee030bd38e106d0faf9539e31d3ca433fa796']}[record.number];
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05GradientHeaders
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256===s05GradientHeaders[0] && layout.translation_sha256===s05GradientHeaders[1]){
+    for(const region of regions){const i=region.block.source_lines[0];
+      if(i===8){region.slot=[.04,.08,.96,.235];region.font=27;region.keepTermsTogether=true;}
+      if(i===3){region.keepTermsTogether=true;region.ltrSequence='Weight Sharing';}
+    }
+  }
   const s05LenetReview={61:['67f768219e48a783e3ca760c364a8dd28ea02013ee2468eda7843e0395379c79','e57d24d900eca856e796380752a52fcd14ad51b25bb28f4c5368f3e4e9333665'],67:['661efe6eb99c60d2540cef55a2eb85e9b345d3bf9102b5c3fe03182087b77d8e','183228a933fe63be130a9fdbdc5e307e3d70a40bad54c2b01217e788b58db3d5'],69:['99069e8ef992315273e975fa9379cdd56b9bcc9fc6f1ad21c9f6cc937e1d4cce','1467e198cbe23ba79cb3f0e4055d39dbdfbdbace4bf121f898f94fecac17a7fa']}[record.number];
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05LenetReview
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
@@ -1277,18 +1287,22 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
     for(const region of regions){const i=region.block.source_lines[0],n=record.number;
       if(n===61 && i===1){region.slot=region.block.fa.startsWith('ورودی')?[.04,.65,.12,.73]:[.21,.65,.30,.73];region.font=18;region.align='center';}
       if(n===61 && i===2){region.slot=[.39,.62,.49,.73];region.font=17;region.align='center';}
-      if(n===61 && i===5){region.slot=[.40,.76,.71,.96];region.font=16;}
+      if(n===61 && i===5){region.slot=[.04,.76,.71,.96];region.font=20;region.align='center';}
       if(n===67 && i===2){region.slot=[.66,.36,.95,.43];region.font=18;region.align='center';}
       if(n===67 && i===3){region.slot=[.20,.83,.60,.875];region.font=14;region.align='center';}
       if(n===67 && i===4){region.slot=[.76,.46,.96,.59];region.font=16;region.align='center';}
-      if(n===69 && i===2){region.slot=[.20,.82,.68,.90];region.font=16;region.align='center';}
+      if(n===69 && i===2){region.slot=[.04,.88,.96,.96];region.font=20;region.align='center';region.color='#73e69b';}
     }
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===68
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256==='9d79b648542fb6d1647656e2cd1c09d68d1f37d1a9d335b3cc90080bf7725eb4'
       && layout.translation_sha256==='4b1fba13da2dbe5752589751ec21f7fff5bc0bafa359c474a2069a5e4f4e3e68'){
-    for(const region of regions){if(region.block.source_lines[0]===4 && region.block.fa.startsWith('بین')){region.slot=[.04,.958,.60,.998];region.font=16;}}
+    for(const region of regions){const i=region.block.source_lines[0];
+      if(i===2){region.slot=[.02,.875,.67,.93];region.font=18;}
+      if(i===3){region.slot=[.67,.875,.98,.93];region.font=18;}
+      if(i===4 && region.block.fa.startsWith('بین')){region.slot=[.02,.935,.60,.975];region.font=18;}
+    }
   }
   const s05CellsHashes={15:['218de1606529ad3e8d1f1bc3d3e2e64bda2c6fce42cb7a8f9e8ea11c3741e52b','9b5b19cc30d82add783084c50e6953096d72193fbeab6910185722af3b1fec90'],16:['2ff011eaf2adc363ed336978b004adc09f21372a59bca191dcec2c73dc9e2dff','594cf80d7918963d6c4e2dcc2809659ae70f4e9d6b8abf1d27c7ff7074cdd96e'],17:['597ef07910b308050583b06338fff57ff568dc1d7a30c9375e84f72b1eee8c9a','34a80dfcfd2d12506410b50f65cc8bfb420ded04efe5dd13a34325ffe3e0bef9']}[record.number];
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05CellsHashes

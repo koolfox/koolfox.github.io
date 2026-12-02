@@ -625,7 +625,8 @@
       "question_coverage": "complete",
       "question_ids": [
         "kernel-x-pattern",
-        "source-convolution-first-response"
+        "source-convolution-first-response",
+        "source-expansion-nine-products-27"
       ],
       "example_ids": [
         "source-convolution"
@@ -977,7 +978,8 @@
       ],
       "question_coverage": "partial",
       "question_ids": [
-        "filters-identity-39"
+        "filters-identity-39",
+        "filter-effects-39"
       ],
       "example_ids": [],
       "source_material_state": "public_pdf_available",
@@ -1078,7 +1080,9 @@
       "review_status": "reviewed",
       "candidate_signals": [],
       "question_coverage": "not_applicable",
-      "question_ids": [],
+      "question_ids": [
+        "activation-bias-order-43"
+      ],
       "example_ids": [],
       "source_material_state": "public_pdf_available",
       "private_material_refs": [],
@@ -1097,7 +1101,9 @@
       "review_status": "reviewed",
       "candidate_signals": [],
       "question_coverage": "not_applicable",
-      "question_ids": [],
+      "question_ids": [
+        "standard-layer-filter-size-44"
+      ],
       "example_ids": [],
       "source_material_state": "public_pdf_available",
       "private_material_refs": [],
@@ -1227,7 +1233,9 @@
         "worked_example_text"
       ],
       "question_coverage": "not_applicable",
-      "question_ids": [],
+      "question_ids": [
+        "pooling-invariance-counterexample-49"
+      ],
       "example_ids": [],
       "source_material_state": "public_pdf_available",
       "private_material_refs": [],
@@ -1392,7 +1400,8 @@
       ],
       "question_coverage": "partial",
       "question_ids": [
-        "page-56-detail"
+        "page-56-detail",
+        "stride-output-dimension-56"
       ],
       "example_ids": [],
       "source_material_state": "public_pdf_available",
@@ -1538,7 +1547,9 @@
         "worked_example_text"
       ],
       "question_coverage": "not_applicable",
-      "question_ids": [],
+      "question_ids": [
+        "max-pooling-gradient-63"
+      ],
       "example_ids": [],
       "source_material_state": "public_pdf_available",
       "private_material_refs": [],
@@ -3184,6 +3195,146 @@
           "فقط وقتی همه پنج نوع ویژگی در یک نقطه باشند"
         ],
         "correct_index": 1
+      },
+      "reviewed": true
+    },
+    {
+      "id": "source-expansion-nine-products-27",
+      "source_kind": "original",
+      "source_page": 27,
+      "pages": [
+        27
+      ],
+      "prompt_fa": "در محاسبه درست پاسخ یک پنجره ۳×۳، چند حاصل ضرب درایه ای داریم؟",
+      "solution_fa": "هر یک از ۹ درایه پنجره در درایه متناظر فیلتر ضرب میشود. پنج وزن این مثال ۱ و چهار وزن صفر است. بسط چاپ شده منبع دو جمله اضافی دارد؛ پاسخ درست پنجره اول همچنان ۴ است.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "۹ حاصل ضرب",
+          "۱۱ حاصل ضرب",
+          "۵ حاصل ضرب"
+        ],
+        "correct_index": 0
+      },
+      "reviewed": true
+    },
+    {
+      "id": "filter-effects-39",
+      "source_kind": "original",
+      "source_page": 39,
+      "pages": [
+        39
+      ],
+      "prompt_fa": "در مقایسه فیلترها، کدام توصیف درست است؟",
+      "solution_fa": "همانی فقط پیکسل مرکز را عبور میدهد؛ محو میانگین اطلاعات همسایگی را میگیرد و تغییرات سریع را کاهش میدهد. تیزکننده اختلاف با همسایه ها را برجسته میکند. پاسخ فیلتر لبه نیز شدت تغییرات محلی را آشکار میکند؛ این پاسخ با تصویر اولیه یکسان نیست.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "همانی تصویر را عبور میدهد، محو جزئیات را نرم میکند و تیزکننده تغییرات محلی را برجسته میکند",
+          "فیلتر همانی همه پیکسلها را صفر میکند",
+          "فیلتر محو همیشه همه لبه ها را تیزتر میکند"
+        ],
+        "correct_index": 0
+      },
+      "reviewed": true
+    },
+    {
+      "id": "activation-bias-order-43",
+      "source_kind": "original",
+      "source_page": 43,
+      "pages": [
+        43
+      ],
+      "prompt_fa": "در توضیح آموزشی این لایه، ترتیب استاندارد اعمال بایاس و سیگموید کدام است؟",
+      "solution_fa": "ابتدا حاصل ضربها جمع میشوند، سپس بایاس اضافه میشود و نتیجه وارد تابع فعال ساز میشود: y = sigmoid(z + b). نوشته فشرده داخل شکل نباید به معنی افزودن بایاس بعد از تابع خوانده شود.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "sigmoid(sum(x*w) + b)",
+          "sigmoid(sum(x*w)) + b",
+          "sigmoid(b) + sum(x*w)"
+        ],
+        "correct_index": 0
+      },
+      "reviewed": true
+    },
+    {
+      "id": "standard-layer-filter-size-44",
+      "source_kind": "original",
+      "source_page": 44,
+      "pages": [
+        44
+      ],
+      "prompt_fa": "در یک لایه کانولوشن استاندارد، اندازه مکانی فیلترهای خروجی چگونه تعیین میشود؟",
+      "solution_fa": "در لایه استاندارد یک kernel size برای همه فیلترهای آن لایه تعیین میشود. هر فیلتر بایاس خودش را دارد و عمق آن با کانالهای ورودی برابر است. ترکیب اندازه های مختلف با چند شاخه یا چند لایه انجام میشود؛ عبارت کلی منبع نباید این تفاوت را پنهان کند.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "همه یک اندازه مکانی دارند؛ اندازه های متفاوت به شاخه های جدا نیاز دارند",
+          "هر وزن داخل یک فیلتر اندازه مکانی مستقلی دارد",
+          "تعداد کانال ورودی به اندازه فیلتر مربوط نیست"
+        ],
+        "correct_index": 0
+      },
+      "reviewed": true
+    },
+    {
+      "id": "pooling-invariance-counterexample-49",
+      "source_kind": "original",
+      "source_page": 49,
+      "pages": [
+        49
+      ],
+      "prompt_fa": "در مثال آموزشی یک بعدی، بیشینه گیری با پنجره و گام ۲ روی [۰،۱،۰،۰] برابر [۱،۰] است. اگر ورودی یک خانه به راست برود و [۰،۰،۱،۰] شود، خروجی چیست؟",
+      "solution_fa": "بیشینه دو خانه اول صفر و بیشینه دو خانه بعد یک است. پس pooling برای همه جابجاییها ناوردایی کامل نمیسازد؛ نتیجه یکسان در مثال اسلاید به همان الگو، پنجره و جابجایی مربوط است.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "[۰،۱]",
+          "[۱،۰]",
+          "[۱،۱]"
+        ],
+        "correct_index": 0
+      },
+      "reviewed": true
+    },
+    {
+      "id": "stride-output-dimension-56",
+      "source_kind": "original",
+      "source_page": 56,
+      "pages": [
+        56
+      ],
+      "prompt_fa": "در مثال آموزشی جدا از شکل، برای ورودی ۵×۵، فیلتر ۳×۳، بدون حاشیه و گام ۲، ابعاد خروجی چیست؟",
+      "solution_fa": "در هر بعد floor((5-3)/2)+1=2 مکان معتبر داریم. بنابراین چهار پنجره محاسبه میشود. این مثال آموزشی است و پاسخ حدسی به اعداد پوشیده شکل نیست.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "۲×۲",
+          "۳×۳",
+          "۵×۵"
+        ],
+        "correct_index": 0
+      },
+      "reviewed": true
+    },
+    {
+      "id": "max-pooling-gradient-63",
+      "source_kind": "original",
+      "source_page": 63,
+      "pages": [
+        63
+      ],
+      "prompt_fa": "در یک پنجره [۱،۶،۲،۳] با بیشینه یکتا و گرادیان ورودی از لایه بعد برابر ۲، گرادیان چهار خانه چیست؟",
+      "solution_fa": "فقط خانه دارای بیشینه ۶ در گذر رو به جلو انتخاب شده است؛ مشتق نسبت به آن ۱ و برای سه خانه دیگر صفر است. گرادیان ۲ فقط از همان مسیر عبور میکند. خود max pooling پارامتر آموختنی ندارد. در حالت تساوی بیشینه ها، قرارداد پیاده سازی باید مشخص شود.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "[۰،۲،۰،۰]",
+          "[۲،۲،۲،۲]",
+          "[۱،۶،۲،۳]"
+        ],
+        "correct_index": 0
       },
       "reviewed": true
     }

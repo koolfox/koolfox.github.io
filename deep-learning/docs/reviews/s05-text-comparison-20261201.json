@@ -536,5 +536,29 @@
       "visual_review": "not_performed_in_this_agent",
       "notes_fa": "فقط متن تصویر پایان دارد؛ متن native ندارد."
     }
-  ]
+  ],
+  "activities_review": {
+    "question_count_before": 67,
+    "question_count_after": 74,
+    "new_explanatory_questions_pages": [
+      27,
+      39,
+      43,
+      44,
+      49,
+      56,
+      63
+    ],
+    "existing_questions_review": "All 67 question prompts, keyed options and explanations read. Numeric examples recalculated for convolution map, first window, LeNet first-layer156 and RGB24883200. Source image-dependent claims on pages16,18–21,40,67–73 are not newly visually verified. Existing partial coverage markers retained.",
+    "numerical_checks": [
+      "Convolution feature map [[4,3,4],[2,4,3],[2,3,4]]",
+      "First response4 from9 pairwise products",
+      "Pooling shift counterexample [0,1,0,0]->[1,0] versus [0,0,1,0]->[0,1]",
+      "Valid convolution5 kernel3 stride2 gives2x2",
+      "LeNet6*5*5+6=156",
+      "RGB1280*720*3*3*3=24883200"
+    ],
+    "validation": "114 source unittest cases passed; git diff --check passed",
+    "open": "Full visual approval and source-image-dependent answers require root browser audit. No source question marked complete based only on these added explanatory questions."
+  }
 }

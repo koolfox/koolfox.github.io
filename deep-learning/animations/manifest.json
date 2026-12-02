@@ -1370,15 +1370,15 @@
       },
       "video": {
         "path": "assets/media/s05-training-dialogue.mp4",
-        "bytes": 2533131,
-        "sha256": "934fc564fa9d1e1970b148905acea0634e249144a8dbeb72739882e013013306"
+        "bytes": 2813058,
+        "sha256": "d32bedc4b169cfedfd58a5166df9127bb82a74528ddc3eb206f9e286c4a19d24"
       },
       "captions": {
         "path": "assets/media/s05-training-dialogue.fa.vtt",
         "bytes": 3038,
-        "sha256": "c84ba8ab27372a966401ef06945d31f492ed7e45fd962bd5ce79fc73b4242a9a"
+        "sha256": "a205556ec25d826533ce4260f25166997dd5a5ed20ee455a26fa856705d29bdc"
       },
-      "duration_seconds": 90.25,
+      "duration_seconds": 101.583333,
       "transcript_fa": [
         "استاد: آموزش CNN همان زنجیره آشنا را دارد: پیش بینی، محاسبه زیان، محاسبه گرادیان و به روز کردن پارامترها. نکته تازه این است که یک وزن در چند مکان استفاده شده.",
         "شاگرد: پس اگر آن وزن در نه پنجره استفاده شده، نه وزن جداگانه را آموزش می دهیم؟",
@@ -1394,7 +1394,7 @@
       "chapters": [],
       "license": "CC BY-NC-SA; source adaptation",
       "render": {
-        "engine": "FFmpeg and Piper TTS",
+        "engine": "FFmpeg and Gemini 2.5 Flash Preview TTS",
         "resolution": [
           1920,
           1080
@@ -1402,15 +1402,15 @@
         "fps": 12
       },
       "publication_status": "approved",
-      "audio_timing_review_status": "user_waived_audio_timing_review",
-      "listening_review_status": "not_performed_user_waived",
-      "caption_alignment": "measured_turn_boundaries_clause_timings_proportional_review_required",
-      "caption_clause_alignment_status": "proportional_estimate_user_waived_review",
+      "audio_timing_review_status": "not_reviewed",
+      "listening_review_status": "not_performed",
+      "caption_alignment": "unreviewed_automatic_whisper_tiny_alignment_clause_timings_proportional",
+      "caption_clause_alignment_status": "proportional_estimate_not_reviewed",
       "voice_models": {
-        "teacher": "fa_IR-gyro-medium",
-        "student": "fa_IR-mana-medium"
+        "teacher": "Zephyr",
+        "student": "Puck"
       },
-      "narration_source": "Piper generated speech; distinct from earlier Gemini recordings"
+      "narration_source": "Gemini 2.5 Flash Preview TTS; audio not independently listened or verified"
     },
     {
       "id": "s05-lenet-dialogue",

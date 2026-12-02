@@ -1398,6 +1398,15 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(record.number===49 && i===3)region.manualAccents=[{text:'ناوردایی نسبت به انتقال',color:'#ffc000'}];
     }
   }
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===46
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256==='638daa30ae3bd8787283983fb08b08c2b518b1f8dbb303324007f240013020bb'
+      && layout.translation_sha256==='40a7382db00d0c1ac416b33532f6809706e102f59628998c932d1396c9f33dfa'){
+    for(const region of regions)if(region.block.source_lines[0]===3){
+      const term=region.block.fa.startsWith('ورودی تک')?'ورودی تک کاناله':'ورودی سه کاناله';
+      region.color='#ffffff';region.manualAccents=[{text:term,color:'#ffc000'}];
+    }
+  }
   let imageTranslations=[];
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===42
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'

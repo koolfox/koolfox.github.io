@@ -161,6 +161,15 @@ test('pooling examples retain source emphasis', async ({page}) => {
   }
 });
 
+test('input channel captions retain source emphasis', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=46');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===46);
+  const captions=page.locator('#persian-page .reader-slide-text[data-source-lines="3"]');
+  await expect(captions).toHaveCount(2);
+  for(const term of ['ورودی تک کاناله','ورودی سه کاناله'])await expect(captions.locator('.reader-emphasis').filter({hasText:term})).toHaveCSS('color','rgb(255, 192, 0)');
+});
+
 test('CNN translation invariance explanation stays outside the diagram', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=16');

@@ -6,6 +6,7 @@ test('LeNet comparison keeps English terms isolated left to right', async ({page
   const comparison=page.locator('#persian-page .reader-slide-text[data-source-lines="2,3,4,5,6"]');
   for(const term of ['K-NN','Memory Based','Hand-crafted Features','Fully Connected']){
     await expect(comparison.locator('bdi[dir="ltr"]').filter({hasText:term})).toHaveCount(1);
+    await expect(comparison.locator('bdi[dir="ltr"]').filter({hasText:term})).toHaveCSS('white-space','nowrap');
   }
   expect(await comparison.evaluate(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2)).toBeTruthy();
 });

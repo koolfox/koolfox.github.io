@@ -1111,7 +1111,17 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(i===2){region.slot=[.05,.33,.95,.41];region.font=19;}
       if(i===4){region.slot=[.25,.47,.36,.53];region.font=18;}
       if(i===5 && region.block.fa.startsWith('نتیجه')){region.slot=[.55,.52,.68,.64];region.font=17;}
-      if(i===5 && region.block.fa.startsWith('توجه')){region.slot=[.72,.60,.99,.78];region.font=15;}
+      if(i===6 && region.block.fa.startsWith('توجه')){region.slot=[.72,.60,.99,.88];region.font=17;}
+    }
+  }
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===23
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256===layout.source_text_sha256){
+    for(const region of regions){const i=region.block.source_lines[0];
+      if(i===0){region.slot=[.04,.09,.96,.24];region.font=32;}
+      if(i===1){region.slot=[.05,.26,.95,.397];region.font=19;}
+      if(i===3){region.slot=[.02,.59,.205,.75];region.font=19;region.align='center';}
+      if(i===5){region.slot=[.34,.59,.484,.75];region.font=19;region.align='center';}
     }
   }
   const s05FilterHashes={27:['86093944cd0d0f1382f128953d4f21d6b5e4be722ac83454d02c59e6eb738703','65028ef7c0310c6cc3e47eda034987144cac2b6e0ef07a3a535509b07a8dbacd'],28:['96f254df9fb6aed925265152feddcad92610a5a263c99d6578147bfdb355a054','dbda397c3893520663076b8c667959ed44ef7bf5399abca269c9d14a9e582a3e'],29:['f99b3bbc274d9be1b619b276b0a277565ac9cabb3ed0fc2337bed3b484ce92bc','def554425466fcccc3aa89fa4b99a5b7afca18d9368103f7613eafa0970595e0'],30:['4f89a8aaceb62d86d58d2c4a8f1e1eb32d5dbf7b3d8648fd45ca8721af50a75e','1b2b8c20ed74451385a92c3002f6ef8251ed0a74a8365a9697d796a2ac8da6a2']}[record.number];
@@ -1119,6 +1129,9 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256===s05FilterHashes[0] && layout.translation_sha256===s05FilterHashes[1]){
     for(const region of regions){const i=region.block.source_lines[0];
+      if(i===0){region.slot=[.04,.09,.96,.24];region.font=32;}
+      if(i===1){region.slot=[.05,.26,.95,.33];region.font=19;}
+      if(i===2){region.slot=[.05,.33,.95,.435];region.font=19;}
       if(i===4){region.slot=[.17,.47,.33,.54];region.font=18;region.align='center';}
       if(i===13 && region.block.fa.startsWith('ورودی')){region.slot=[.40,.47,.53,.54];region.font=18;region.align='center';}
       if(i===13 && region.block.fa.startsWith('نقشه')){region.slot=[.66,.47,.84,.54];region.font=18;region.align='center';}
@@ -2226,9 +2239,9 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
     3:['666b30d38aa77ec692a8809766da2c7d0819f8609d3e596ccf462466c4c7df2c','6018e16ffe9ba3659a722df65adaa58ce782e699f1779b78538c91408bfd7992'],
     4:['666b30d38aa77ec692a8809766da2c7d0819f8609d3e596ccf462466c4c7df2c','6018e16ffe9ba3659a722df65adaa58ce782e699f1779b78538c91408bfd7992'],
     5:['f35a98f5c3c9fc8ed5a48e49d69cabbf596426a115cc4a373e593d9c908b38e8','a833a18278cc3c2692c853046f614a78aa5a5377d1f833a55743cf5cadc9427c'],
-    6:['781f14ef69e01b46b6c1e8120a11a47c628a6c1a40df30439ff331155f7677f0','e02d7633c5ea671223da7ca47df36e82dc79044277c05b5e72826ff900265c62'],
-    7:['1db08da2466e4949c4ef9f51bb66a1090e5a592398e0d87356e836f21346b589','971be62cbda927817c17dcb6dfcd839bc3a6c1f2c096426a134dc4d1b69f1624'],
-    8:['e7abb0bb16c1b7b50dcd599dfccea0a3e10caf961f0bdce7995a5e45d1d74194','2e93fcbcf16d426371eea4b6213d36826beb9387aeb3094523e9b1319842cdcf'],
+    6:['781f14ef69e01b46b6c1e8120a11a47c628a6c1a40df30439ff331155f7677f0','f1b17d2c14701878bc8e6aa0da27127da1255f5c7f0debdfad39be85db2f7a76'],
+    7:['1db08da2466e4949c4ef9f51bb66a1090e5a592398e0d87356e836f21346b589','bce097ddaa42c5611a60e035b475c4bbb45fec6c668a93da64fd14a430ce4308'],
+    8:['e7abb0bb16c1b7b50dcd599dfccea0a3e10caf961f0bdce7995a5e45d1d74194','92263388ca3e66392e5364a45db2812ad079a6f5c25f560a4dbf368b1ee9400e'],
     9:['718f97086e49e6b621ed3be173fe60d9bba909b54c2d60e566bb8ea5f82b543b','29dea48b3edb115fca3a9f1145e520047843caaedb42257cb6c8bcdc7c4d1eab'],
     10:['e668330f831023bb82d46ddff5dc59e97a8d598bc0a5851f50d5a14183f3fe2a','767054d45ad013fb0fa9b5790aa68cf2deeb04dccf3a9fcac0532dcb4bde62c0'],
   }[record.number];
@@ -2237,10 +2250,10 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256===s05EarlyReviewed[0] && layout.translation_sha256===s05EarlyReviewed[1]){
     if(record.number>=6 && record.number<=8){
       imageTranslations.push(
-        {rect:[.390,.490,.520,.550],text:'سیگنال الکتریکی مغز',background:'#fff',color:'#000',font:12,align:'center'},
-        {rect:[.300,.552,.435,.600],text:'الکترود ثبت',background:'#fff',color:'#000',font:12,align:'center'},
-        {rect:[.315,.605,.420,.670],text:'ناحیه دیداری مغز',background:'#fff',color:'#000',font:12,align:'center'},
-        {rect:[.300,.820,.375,.875],text:'محرک',background:'#fff',color:'#000',font:12,align:'center'},
+        {rect:[.355,.480,.522,.555],text:'سیگنال الکتریکی مغز',background:'#fff',color:'#000',font:16,align:'center'},
+        {rect:[.292,.552,.440,.610],text:'الکترود ثبت',background:'#fff',color:'#000',font:16,align:'center'},
+        {rect:[.300,.610,.445,.690],text:'ناحیه دیداری مغز',background:'#fff',color:'#000',font:16,align:'center'},
+        {rect:[.292,.818,.390,.883],text:'محرک',background:'#fff',color:'#000',font:16,align:'center'},
       );
     }
     if(record.number===9){
@@ -2262,7 +2275,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(i===3){region.slot=n===10?[.04,.45,.96,.52]:[.04,.385,.96,.45];region.font=17;}
       if(n===5 && i===10){region.slot=[.05,.89,.42,.98];region.font=14;region.align='center';region.keepTermsTogether=true;}
       if(n===5 && i===13){region.slot=[.50,.925,.97,.985];region.font=14;region.align='center';}
-      if(n>=6 && n<=8 && i===10){region.slot=[.07,.65,.30,.72];region.font=17;}
+      if(n>=6 && n<=8 && i===10){region.slot=[.02,.65,.175,.765];region.font=19;}
       if((n===6||n===7) && i===13){region.slot=[.55,.47,.96,.615];region.font=15;}
       if(n===9 && i===8){region.slot=[.15,.85,.85,.98];region.font=17;region.keepTermsTogether=true;}
       if(n===10 && i===12){region.slot=[.205,.57,.355,.63];region.font=12;region.align='center';}

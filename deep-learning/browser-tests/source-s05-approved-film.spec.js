@@ -11,6 +11,10 @@ test('approved film fixture returns to its slide and advances past its topic', a
   await page.waitForFunction(()=>window.sourceSlideReader?.ready);
   const button=page.locator(`[data-source-interactive="${id}"]`);
   await expect(button).toBeVisible();
+  await expect(button).toHaveClass(/source-film-button/);
+  await expect(button).toHaveText('ویدیو');
+  await expect(button.locator('svg')).toBeVisible();
+  expect(await button.evaluate(el=>getComputedStyle(el,'::after').animationName)).toBe('film-ripple');
   await button.click();
   await expect(page.locator('.source-film-navigation')).toBeVisible();
   await expect(page.locator('[data-return-slide]')).toBeVisible();

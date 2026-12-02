@@ -1111,7 +1111,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(i===2){region.slot=[.025,.325,.975,.425];region.font=22;}
       if(i===4){region.slot=[.25,.47,.36,.53];region.font=18;}
       if(i===5 && region.block.fa.startsWith('نتیجه')){region.slot=[.55,.52,.68,.64];region.font=17;}
-      if(i===6 && region.block.fa.startsWith('توجه')){region.slot=[.72,.60,.99,.88];region.font=17;}
+      if(i===6 && region.block.fa.startsWith('توجه')){region.slot=[.72,.60,.99,.88];region.font=20;region.keepTermsTogether=true;}
     }
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===23
@@ -1221,7 +1221,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(n>=44 && i===4){region.slot=[.30,.20,.42,.26];region.font=18;region.align='center';}
       if(n===43 && i===5){region.slot=[.55,.32,.99,.55];region.font=20;}
       if(n===44 && i===7){region.slot=[.28,.88,.98,.99];region.font=18;region.align='center';}
-      if(n===45 && i===7){region.slot=[.02,.81,.30,.95];region.font=17;region.align='center';}
+      if(n===45 && i===7){region.slot=[.02,.81,.30,.99];region.font=20;region.align='center';}
     }
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===51

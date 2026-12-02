@@ -67,3 +67,23 @@ Executed numeric checks: convolution matches the page notebook, pooling matches
 the source notebook, and the educational shared-weight gradient of 20 agrees
 with central finite difference. Syntax checks passed. These do not establish
 rendered visual correctness, listening acceptance or completed videos.
+
+## Remote batch render with individual turns
+
+On a remote runner with Node, Chromium, FFmpeg and Poppler, serve the checked-out
+repository root over HTTP and run the batch driver after all 70 narration files
+are available:
+
+```sh
+python3 deep-learning/animations/s05-dialogues/render_all.py \
+  --pdf deep-learning/assets/danna/spring-2026/s05.pdf \
+  --audio /path/to/audio --work /path/to/render-work \
+  --site http://127.0.0.1:8000
+```
+
+`prepare_source_pages.py` checks the PDF hash against every script and renders
+only referenced pages. Each output PNG receives an individual SHA-256 in the
+manifest checked by the renderer. The driver checks that every turn file exists,
+measures every turn and fails if the combined narration does not exceed 90
+seconds. Its `media` folder contains seven MP4 and VTT pairs; the technical
+report does not replace a review of narration, source fidelity or visual timing.

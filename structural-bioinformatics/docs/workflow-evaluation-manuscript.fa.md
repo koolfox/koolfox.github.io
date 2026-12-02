@@ -97,6 +97,6 @@ uv run --frozen python scripts/analyze_structural_feasibility.py \
 | انتخاب آزاد از ۲۰ حرف در هر جایگاه، طول ۲ تا ۸ | ۲۶٬۹۴۷٬۳۶۸٬۴۰۰ توالی | شمار نظری. اجرای داکینگ برای این فضا گزارش نشده است. |
 | قطعه مرجع TWNSGHID | یک توالی مشخص | مدل مستقل و خروجی سه بعدی داکینگ اکتشافی روی یک زیرواحد TNF از 7TA3 ثبت شده است. محل جستجو از ساختار متصل معلوم بود. |
 
-این ردیف ها همپوشانی دارند و نباید با هم جمع شوند. [گزارش مدل از روی توالی](../data/processed/manual-adalimumab-model.json) · [گزارش اجرای داکینگ](../data/processed/manual-adalimumab-docking/report.json)
+این ردیف ها همپوشانی دارند و نباید با هم جمع شوند. [گزارش مدل از روی توالی](../data/processed/manual-adalimumab-model.json) · [گزارش اجرای داکینگ](https://github.com/koolfox/koolfox.github.io/blob/2ad0a789/structural-bioinformatics/data/processed/manual-adalimumab-docking/report.json)
 
 روال ثابت، توالی مشاهده شده را از مختصات می‌خواند و ابزار ساختاری فایل مختصات تولید می‌کند. نقش پیشنهادی Qwen انتخاب مرحله مجاز، تشخیص ورودی ناکافی و ارجاع هر نتیجه به فایل آن است. ابتدا عملکرد همین روال ثابت ثبت می‌شود؛ ارزش آموزش مدل با کاهش خطا یا زمان اصلاح روی پرونده های مستقل سنجیده خواهد شد.

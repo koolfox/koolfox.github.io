@@ -2464,9 +2464,9 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(n>=6 && n<=8 && i===10){region.slot=[.02,.65,.175,.765];region.font=19;}
       if((n===6||n===7) && i===13){region.slot=[.53,.455,.99,.615];region.font=19;region.color='#ffffff';region.manualAccents=[{text:n===6?'یافته 1: سلول‌های ساده':'یافته 2: سلول‌های پیچیده',color:'#ffc000'}];}
       if(n===9 && i===8){region.slot=[.04,.85,.96,.985];region.font=20;region.keepTermsTogether=true;}
-      if(n===10 && i===12){region.slot=[.205,.57,.355,.63];region.font=12;region.align='center';}
-      if(n===10 && i===13){region.slot=[.20,.70,.40,.77];region.font=14;}
-      if(n===10 && i===15){region.slot=region.block.fa.startsWith('دو ورودی')?[.035,.865,.48,.98]:[.51,.865,.985,.985];region.font=17;region.keepTermsTogether=true;}
+      if(n===10 && i===12){region.slot=[.19,.56,.37,.63];region.font=14;region.align='center';}
+      if(n===10 && i===13){region.slot=[.20,.70,.40,.77];region.font=16;}
+      if(n===10 && i===15){region.slot=region.block.fa.startsWith('دو ورودی')?[.035,.865,.48,.98]:[.51,.865,.985,.985];region.font=19;region.keepTermsTogether=true;}
     }
   }
   if (sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===2
@@ -2474,7 +2474,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256==='a425071cd8ba09ee16114db96fd45c9c4f8c57fc0c1fd1cd594e4dfce778c365'
       && layout.translation_sha256==='78d218563ac84b82badb80f5e303c4b397fec09f49093ea7537ee56aaf569279'){
     const y={0:[.10,.21],1:[.25,.31],2:[.31,.37],3:[.37,.43],4:[.43,.51],5:[.53,.59],6:[.63,.68],7:[.68,.735],8:[.735,.79],9:[.855,.92]};
-    for(const region of regions){const i=region.block.source_lines[0];if(y[i]){const nested=[2,3,4,5,7,8].includes(i);region.slot=[.04,y[i][0],nested?.92:.96,y[i][1]];region.font=i===0?35:(window.matchMedia('(min-width: 1200px)').matches?21:20);region.keepTermsTogether=true;}}
+    for(const region of regions){const i=region.block.source_lines[0];if(y[i]){const nested=[2,3,4,5,7,8].includes(i);region.slot=[.04,y[i][0],nested?.92:.96,y[i][1]];region.font=i===0?35:(window.matchMedia('(min-width: 1200px)').matches?22:20);region.keepTermsTogether=true;}}
   }
   if (sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===1
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'

@@ -1419,6 +1419,17 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(n===57 && i===5)region.manualAccents=[{text:'سوگیری‌های استقرایی',color:'#ffc000'},{text:'معماری',color:'#ffc000'}];
     }
   }
+  const s05LaterEmphasis={63:["5a25640253ad7de3170f0e92e3367cdce3cd40cc32ce549113a77fc7ace5950d","c5cbccfd75ce015765ebbeddc40b2830a0c5f15b362e931da3b0a0edcdce6740"],65:["79a4e503858e23d7629544274527c9eeffd0229b1db2e07f0474f0ce03d0f06b","1cac7cd9e913fa4fd0b7c8190bf78418d77de50bac4d5e8ee1770f9f6bbcc05b"],66:["be27edd94ec0b9c40bd8e3a0811d9d2a40caf4273facf5b16fad79d42d5d7650","cfdb148c2fc546aad6931a28fa1541acd8e135692df03f7d65400e735968aad2"]}[record.number];
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05LaterEmphasis
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256===s05LaterEmphasis[0] && layout.translation_sha256===s05LaterEmphasis[1]){
+    for(const region of regions){const i=region.block.source_lines[0],n=record.number;
+      if(n===63 && i===1)region.manualAccents=[{text:'رویکرد',color:'#ffc000'}];
+      if(n===63 && i===3)region.manualAccents=[{text:'مثلا تجمیع بیشینه',color:'#ffc000'}];
+      if([65,66].includes(n) && i===0)region.manualAccents=[{text:'کاربرد دنیای واقعی',color:'#ffc000'}];
+      if(n===66 && i===1){region.color='#ffffff';region.manualAccents=[{text:'ماهانه میلیون‌ها چک',color:'#ffc000'}];}
+    }
+  }
   let imageTranslations=[];
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===42
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'

@@ -179,6 +179,17 @@ test('design examples preserve source emphasis', async ({page}) => {
   }
 });
 
+test('subsampling and application slides retain source emphasis', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const [number,lines,term] of [[63,'1,2','رویکرد'],[63,'3,4','تجمیع بیشینه'],[65,'0','کاربرد دنیای واقعی'],[66,'0','کاربرد دنیای واقعی'],[66,'1,2','ماهانه میلیون‌ها چک']]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const text=page.locator(`#persian-page .reader-slide-text[data-source-lines="${lines}"]`);
+    await expect(text.locator('.reader-emphasis').filter({hasText:term})).toHaveCSS('color','rgb(255, 192, 0)');
+    expect(await text.evaluate(n=>n.scrollHeight<=n.clientHeight+2&&n.scrollWidth<=n.clientWidth+2)).toBeTruthy();
+  }
+});
+
 test('CNN translation invariance explanation stays outside the diagram', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=16');

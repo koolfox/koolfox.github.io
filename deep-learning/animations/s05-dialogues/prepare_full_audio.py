@@ -14,8 +14,9 @@ from prepare_timeline import duration, stamp
 def prepare(script_path, audio, timing_path, output, *, unreviewed=False):
     script = json.loads(script_path.read_text())
     boundaries = json.loads(timing_path.read_text())
+    candidate_status = boundaries.get('status') if isinstance(boundaries, dict) else None
     if unreviewed:
-        if not isinstance(boundaries, dict) or boundaries.get('status') != 'unreviewed_silence_candidates_not_speaker_boundaries':
+        if not isinstance(boundaries, dict) or boundaries.get('status') not in {'unreviewed_silence_candidates_not_speaker_boundaries', 'unreviewed_whisper_candidates_not_speaker_boundaries'}:
             raise ValueError('Expected an explicit unreviewed silence-candidate report')
         boundaries = boundaries['candidate_seconds']
     elif not isinstance(boundaries, list):
@@ -35,7 +36,7 @@ def prepare(script_path, audio, timing_path, output, *, unreviewed=False):
     timeline.update(duration_seconds=measured, audio_path=str(audio.resolve()),
                     audio_sha256=hashlib.sha256(audio.read_bytes()).hexdigest(),
                     script_sha256=hashlib.sha256(script_path.read_bytes()).hexdigest(),
-                    caption_alignment=('unreviewed_silence_candidates' if unreviewed else 'manually_marked_turn_boundaries'), turns=[])
+                    caption_alignment=(('unreviewed_whisper_candidates' if candidate_status == 'unreviewed_whisper_candidates_not_speaker_boundaries' else 'unreviewed_silence_candidates') if unreviewed else 'manually_marked_turn_boundaries'), turns=[])
     captions = ['WEBVTT', '']
     for index, turn in enumerate(script['turns']):
         start, end = boundaries[index:index+2]

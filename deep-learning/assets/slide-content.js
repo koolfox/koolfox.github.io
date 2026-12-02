@@ -1430,6 +1430,12 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(n===66 && i===1){region.color='#ffffff';region.manualAccents=[{text:'ماهانه میلیون‌ها چک',color:'#ffc000'}];}
     }
   }
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===70
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256==='a245e1f78ecb0e38df2ace79c5ea118b9f94e4def8a20471307e9e97ed1392d1' && layout.translation_sha256==='5e3f90e42a133310508945da4d9ce4eb6192079e7291a6a09304e23b0d49fbdb'){
+    const terms={1:'وظیفه',2:'منبع',5:'مجموعه‌داده',9:'معیار ارزیابی'};
+    for(const region of regions){const term=terms[region.block.source_lines[0]];if(term)region.manualAccents=[{text:term,color:'#ffc000'}];}
+  }
   let imageTranslations=[];
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===42
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'

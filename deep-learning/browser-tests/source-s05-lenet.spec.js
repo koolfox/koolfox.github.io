@@ -22,6 +22,7 @@ for (const width of [390, 1440]) test(`MNIST data slide fits beside source image
     const normalized=await slide.innerText();
     expect(normalized.replace(/60,000/g,'۶۰,۰۰۰').replace(/10,000/g,'۱۰,۰۰۰')).toContain(text);
   }
+  for(const term of ['وظیفه','منبع','مجموعه‌داده','معیار ارزیابی']) await expect(slide.locator('.reader-emphasis').filter({hasText:term})).toHaveCSS('color','rgb(255, 192, 0)');
   const nodes=slide.locator('.reader-slide-text');
   expect(await nodes.evaluateAll(items=>items.every(node=>node.scrollHeight<=node.clientHeight+2&&node.scrollWidth<=node.clientWidth+2))).toBeTruthy();
   const boxes=await nodes.evaluateAll(items=>items.filter(node=>['1','2,3,4','5,6,7,8','9'].includes(node.dataset.sourceLines)).map(node=>({right:parseFloat(node.style.left)+parseFloat(node.style.width),top:parseFloat(node.style.top),bottom:parseFloat(node.style.top)+parseFloat(node.style.height)})));

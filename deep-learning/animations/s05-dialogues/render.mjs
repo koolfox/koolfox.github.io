@@ -13,7 +13,7 @@ const {chromium}=require('playwright');
 const [timelinePath,slidesDir,output,site]=process.argv.slice(2);
 if(!site||!output)throw Error('Provide timeline, slides directory, output and site URL');
 const timeline=JSON.parse(await readFile(timelinePath,'utf8'));
-const unreviewed=timeline.caption_alignment==='unreviewed_silence_candidates';
+const unreviewed=timeline.caption_alignment!=='manually_marked_turn_boundaries';
 if(!(timeline.duration_seconds>90)||timeline.turns.length<10)throw Error('Incomplete measured narration');
 const provenance=JSON.parse(await readFile(path.join(slidesDir,'manifest.json'),'utf8'));
 if(provenance.source_sha256!==timeline.source.pdf_sha256)throw Error('Source slide identity mismatch');

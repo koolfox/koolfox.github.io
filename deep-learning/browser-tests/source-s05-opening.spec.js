@@ -170,6 +170,15 @@ test('input channel captions retain source emphasis', async ({page}) => {
   for(const term of ['ورودی تک کاناله','ورودی سه کاناله'])await expect(captions.locator('.reader-emphasis').filter({hasText:term})).toHaveCSS('color','rgb(255, 192, 0)');
 });
 
+test('design examples preserve source emphasis', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const [number,lines,term] of [[54,'1','ایده'],[54,'3','ملاحظه اصلی'],[55,'1,2','RGB'],[56,'1','ایده'],[56,'3','ملاحظه اصلی'],[57,'1,2,3','می‌توان'],[57,'5,6,7','سوگیری‌های استقرایی']]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    await expect(page.locator(`#persian-page .reader-slide-text[data-source-lines="${lines}"] .reader-emphasis`).filter({hasText:term})).toHaveCSS('color','rgb(255, 192, 0)');
+  }
+});
+
 test('CNN translation invariance explanation stays outside the diagram', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=16');

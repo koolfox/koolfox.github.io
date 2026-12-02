@@ -1407,6 +1407,18 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       region.color='#ffffff';region.manualAccents=[{text:term,color:'#ffc000'}];
     }
   }
+  const s05DesignEmphasis={54:["a98b359288544fd124ef13139dd4302cfd4331dcbbc0d59610380ecef0c8c23a","07b05632d5225a78a41f88ef710b5a8cb8d48837a224a1b592ce026dcd073ce2"],55:["e14e14e2ac5ddff0d10fab34c57e6867b09e71a42c4146eb81997a8d813eb2ee","172fd77f4a049c7c0967ca37538b0ce2142597d941675804e5940bc9e20f434c"],56:["d30cffbc1e282872d51d6d3eb08efa9b3ef79583005efbb13af3f1835d182367","b6bd5ba5e0d62e13c6044c0d19c9cb19dc70ca7fa0b7ef045c16e498fed32da2"],57:["473472ae22a471a42aa5c41ba60f63b2889446d71221a11ab9dc7dc0eb12bdf8","421ca249667bf83c3b966b939a962bea0c186cb713da522a30a6c3654cf07344"]}[record.number];
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05DesignEmphasis
+      && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
+      && record.source_text_sha256===s05DesignEmphasis[0] && layout.translation_sha256===s05DesignEmphasis[1]){
+    for(const region of regions){const i=region.block.source_lines[0],n=record.number;
+      if([54,56].includes(n) && i===1)region.manualAccents=[{text:'ایده',color:'#ffc000'}];
+      if([54,56].includes(n) && i===3)region.manualAccents=[{text:'ملاحظه اصلی',color:'#ffc000'}];
+      if(n===55 && i===1)region.manualAccents=[{text:'یک کرنل (Kernel) 3x3',color:'#ffc000'},{text:'RGB',color:'#ffc000'},{text:'1280 x 720',color:'#ffc000'}];
+      if(n===57 && i===1)region.manualAccents=[{text:'می‌توان',color:'#ffc000'}];
+      if(n===57 && i===5)region.manualAccents=[{text:'سوگیری‌های استقرایی',color:'#ffc000'},{text:'معماری',color:'#ffc000'}];
+    }
+  }
   let imageTranslations=[];
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===42
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'

@@ -73,8 +73,14 @@ for (const number of [3,14,24,26]) test(`slide ${number} aligns its Persian head
   const slide=page.locator('#persian-page'), heading=slide.locator('.reader-slide-text[data-source-lines="0"]');
   await expect(heading).toHaveCSS('direction','rtl');
   await expect(heading).toHaveCSS('text-align','right');
-  const [outer,box]=await Promise.all([slide.locator('.reader-slide-stage').boundingBox(),heading.boundingBox()]);
-  expect(box.x+box.width).toBeGreaterThan(outer.x+outer.width*.9);
+  await expect.poll(()=>slide.evaluate(root=>{
+    const stage=root.querySelector('.reader-slide-stage');
+    const title=stage?.querySelector('.reader-slide-text[data-source-lines="0"]');
+    if(!stage || !title)return -1;
+    const outer=stage.getBoundingClientRect(),box=title.getBoundingClientRect();
+    if(!outer.width || !box.width || !box.height)return -1;
+    return (box.right-outer.left)/outer.width;
+  }),{timeout:15000}).toBeGreaterThan(.9);
 });
 
 for (const number of [41,43,45]) test(`slide ${number} aligns the four RTL training steps`, async ({page}) => {

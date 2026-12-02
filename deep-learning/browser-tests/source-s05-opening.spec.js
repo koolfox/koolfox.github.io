@@ -124,6 +124,18 @@ test('illustrative neuron labels preserve simple and complex colors', async ({pa
   }
 });
 
+test('convolution example preserves goal and approach emphasis', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(let number=23;number<=38;number++){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const slide=page.locator('#persian-page');
+    await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+    await expect(slide.locator('.reader-slide-text[data-source-lines^="1"] .reader-emphasis').filter({hasText:'هدف'})).toHaveCSS('color','rgb(255, 192, 0)');
+    if(number!==23)await expect(slide.locator('.reader-slide-text[data-source-lines^="2"] .reader-emphasis').filter({hasText:'رویکرد'})).toHaveCSS('color','rgb(255, 192, 0)');
+  }
+});
+
 test('CNN translation invariance explanation stays outside the diagram', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=16');

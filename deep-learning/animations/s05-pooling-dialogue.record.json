@@ -21,15 +21,15 @@
   },
   "video": {
     "path": "assets/media/s05-pooling-dialogue.mp4",
-    "bytes": 2664067,
-    "sha256": "758ec885cc49ae40d8a5d8fd2a1d17f5f601709eb7c92d2e88ad97f0f90ba793"
+    "bytes": 3083051,
+    "sha256": "f5e42955d595b1509b831ebe8eefb875b2a943f933d96b94d3430af9fa713d23"
   },
   "captions": {
     "path": "assets/media/s05-pooling-dialogue.fa.vtt",
     "bytes": 3567,
-    "sha256": "ee9d40fe28870a3b2442685f448f9649d6d9a261bb3cfb8cdd33f14804429e4e"
+    "sha256": "7a1602453f5724c28a72aa6b4e48d7c5bd7550196cf1fb852337944bed3b64df"
   },
-  "duration_seconds": 101.666667,
+  "duration_seconds": 120.0,
   "transcript_fa": [
     "استاد: در بیشینه گیری، از هر پنجره بزرگترین مقدار را نگه می داریم. مثال صفحه چهل و هشت پنجره دو در دو و گام دو دارد.",
     "شاگرد: اولین پنجره یک، یک، پنج و شش است؛ پس خروجی آن شش می شود؟",
@@ -47,7 +47,7 @@
   "chapters": [],
   "license": "CC BY-NC-SA; source adaptation",
   "render": {
-    "engine": "FFmpeg and Piper TTS",
+    "engine": "FFmpeg and Gemini 2.5 Flash Preview TTS",
     "resolution": [
       1920,
       1080
@@ -55,13 +55,13 @@
     "fps": 12
   },
   "publication_status": "approved",
-  "audio_timing_review_status": "user_waived_audio_timing_review",
-  "listening_review_status": "not_performed_user_waived",
-  "caption_alignment": "measured_turn_boundaries_clause_timings_proportional_review_required",
-  "caption_clause_alignment_status": "proportional_estimate_user_waived_review",
+  "audio_timing_review_status": "not_reviewed",
+  "listening_review_status": "not_performed",
+  "caption_alignment": "unreviewed_whisper_tiny_with_manual_tail_estimates_clause_timings_proportional",
+  "caption_clause_alignment_status": "proportional_estimate_not_reviewed",
   "voice_models": {
-    "teacher": "fa_IR-gyro-medium",
-    "student": "fa_IR-mana-medium"
+    "teacher": "Zephyr",
+    "student": "Puck"
   },
-  "narration_source": "Piper generated speech; distinct from earlier Gemini recordings"
+  "narration_source": "Gemini 2.5 Flash Preview TTS; audio not independently listened or verified"
 }

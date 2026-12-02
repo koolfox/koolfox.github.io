@@ -78,6 +78,18 @@ test('CNN illustration questions stay legible and clear of diagrams', async ({pa
   }
 });
 
+test('visual cortex finding highlights only the source emphasis', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const number of [6,7]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const finding=page.locator('#persian-page .reader-slide-text[data-source-lines^="13"]');
+    await expect(finding).toHaveCSS('color','rgb(255, 255, 255)');
+    await expect(finding.locator('.reader-emphasis')).toHaveCSS('color','rgb(255, 192, 0)');
+    expect(await finding.evaluate(n=>n.scrollHeight<=n.clientHeight+2&&n.scrollWidth<=n.clientWidth+2)).toBeTruthy();
+  }
+});
+
 test('CNN translation invariance explanation stays outside the diagram', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=16');

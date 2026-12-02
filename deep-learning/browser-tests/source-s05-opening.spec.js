@@ -1,5 +1,20 @@
 import {test, expect} from '@playwright/test';
 
+test('CNN translation invariance explanation stays outside the diagram', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=16');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===16);
+  const slide=page.locator('#persian-page');
+  const description=slide.locator('.reader-slide-text[data-source-lines="5,6,7,8"]');
+  const caption=slide.locator('.reader-slide-text[data-source-lines="14"]');
+  for(const item of [description,caption]){
+    await expect(item).toBeVisible();
+    expect(await item.evaluate(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2)).toBeTruthy();
+  }
+  expect(await description.evaluate(n=>parseFloat(n.style.top))).toBeGreaterThan(.8816*540);
+  expect(await caption.evaluate(n=>parseFloat(n.style.left))).toBeGreaterThan(.7547*960);
+});
+
 test('CNN summary and training slides keep headings and explanations within their panels', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   for(const number of [57,60,61,62]){

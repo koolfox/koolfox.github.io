@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 
-test('pooling film is linked only to the source example slide', async ({ page }) => {
+test('short pooling film remains available when the longer film is unavailable', async ({ page }) => {
+  await page.route('**/animations/approved-s05-films.json', route => route.fulfill({json:{films:[]}}));
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=48');
   await page.waitForFunction(() => window.sourceSlideReader?.ready && window.sourceSlideReader.page === 48);
   const button = page.locator('[data-source-interactive="pooling-s05p48"]');

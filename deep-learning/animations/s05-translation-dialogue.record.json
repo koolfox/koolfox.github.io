@@ -1,0 +1,63 @@
+{
+  "id": "s05-translation-dialogue",
+  "title_fa": "جابجایی تصویر و نمایش تخت",
+  "source": {
+    "term": "spring-2026",
+    "session": "s05",
+    "pages": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "pdf_sha256": "f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7",
+    "url": "https://home.cs.colorado.edu/~DrG/Courses/2026-Spring-NN/05-Convolutional-Neural-Networks.pdf"
+  },
+  "video": {
+    "path": "assets/media/s05-translation-dialogue.mp4",
+    "bytes": 2238541,
+    "sha256": "5ce875c51296392203042e0ce9e44a9793d60e234b715277a6b7112ea5db976a"
+  },
+  "captions": {
+    "path": "assets/media/s05-translation-dialogue.fa.vtt",
+    "bytes": 3309,
+    "sha256": "1973f636888998dff83b11a006c0040812a5e1e51ed2fe4d40d4684b47354ff0"
+  },
+  "duration_seconds": 92.916667,
+  "transcript_fa": [
+    "استاد: به این رقم نگاه کن. اگر همان رقم را چند خانه جابجا کنیم، برای ما هنوز همان رقم است. اما آیا ورودی عددی یک شبکه هم دقیقا همان می ماند؟",
+    "شاگرد: برای چشم من فرقی ندارد. پس چرا شبکه باید دو جواب متفاوت بدهد؟ مگر شکل رقم عوض شده؟",
+    "استاد: شکل ثابت مانده، ولی آدرس پیکسلها عوض شده. در اسلاید ده تصویر را به یک بردار تخت تبدیل می کنیم. هر خانه تصویر در یک جای مشخص از آن بردار قرار می گیرد.",
+    "شاگرد: یعنی وقتی رقم جابجا می شود، مقدارها هم بین خانه های بردار جابجا می شوند و شبکه دو بردار متفاوت می بیند؟",
+    "استاد: دقیقا. تفاوت ورودی به خودی خود به معنی شکست قطعی شبکه تمام متصل نیست. چنین شبکه ای می تواند با داده و آموزش مناسب یاد بگیرد. مساله این است که ساختارش اشتراک دانش بین مکانها را به شکل مستقیم تضمین نمی کند.",
+    "شاگرد: پس می توانیم همه جابجاییها را به داده آموزش اضافه کنیم؟",
+    "استاد: این همان ایده افزایش داده است که در اسلاید آمده. پیش پردازش و مرکز کردن تصویر هم می تواند کمک کند. هر کدام فرض و هزینه خودش را دارد؛ مثلا اگر مکان خودش معنی داشته باشد نباید بی حساب آن را حذف کنیم.",
+    "شاگرد: و کانولوشن کمک می کند یک الگو را با همان فیلتر در جاهای مختلف پیدا کنیم؟",
+    "استاد: بله، این پل ما به بخش بعدی است. ولی خروجی کانولوشن معمولا با جابجایی ورودی جابجا می شود. این رفتار را با بی تفاوت شدن کامل خروجی نسبت به جابجایی یکی نگیریم.",
+    "شاگرد: پس تمرین من این است که اول دو بردار اسلاید را مقایسه کنم، بعد در کاوش جابجایی ببینم پاسخ فیلتر چطور حرکت می کند؛ نه اینکه فقط اسم CNN را حفظ کنم."
+  ],
+  "chapters": [],
+  "license": "CC BY-NC-SA; source adaptation",
+  "render": {
+    "engine": "FFmpeg and Piper TTS",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 12
+  },
+  "publication_status": "approved",
+  "audio_timing_review_status": "user_waived_audio_timing_review",
+  "listening_review_status": "not_performed_user_waived",
+  "caption_alignment": "measured_turn_boundaries_clause_timings_proportional_review_required",
+  "caption_clause_alignment_status": "proportional_estimate_user_waived_review",
+  "voice_models": {
+    "teacher": "fa_IR-gyro-medium",
+    "student": "fa_IR-mana-medium"
+  },
+  "narration_source": "Piper generated speech; distinct from earlier Gemini recordings"
+}

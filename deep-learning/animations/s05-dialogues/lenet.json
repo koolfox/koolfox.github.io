@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "id": "s05-lenet-dialogue",
+  "status": "script_draft_pending_source_and_voice_review",
+  "title_fa": "LeNet و ارزیابی با MNIST",
+  "source": {
+    "term": "spring-2026",
+    "session": "s05",
+    "pages": [
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73
+    ],
+    "pdf_sha256": "f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7",
+    "url": "https://home.cs.colorado.edu/~DrG/Courses/2026-Spring-NN/05-Convolutional-Neural-Networks.pdf"
+  },
+  "minimum_duration_seconds_exclusive": 90,
+  "target_seconds": 120,
+  "voice_audio": null,
+  "measured_duration_seconds": null,
+  "turns": [
+    {
+      "speaker": "استاد",
+      "text_fa": "حالا معماری LeNet پنج را در شکل مرجع ببینیم. این معماری تاریخی را با CNN کوچکی که در آزمایشگاه مرورگر آموزش می دهیم یکی نگیریم.",
+      "visual_action_fa": "نمایش معماری تاریخی و برچسب مدل آزمایشگاه",
+      "source_pages": [
+        65,
+        73
+      ],
+      "source_page": 65,
+      "animation_steps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "speaker": "شاگرد",
+      "text_fa": "چرا با اینکه هر دو رقم تشخیص می دهند، نمی توانیم بگوییم همان مدل است؟",
+      "visual_action_fa": "مقایسه تعداد لایه و نوع فعال سازی",
+      "source_pages": [
+        65,
+        73
+      ],
+      "source_page": 66,
+      "animation_steps": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "speaker": "استاد",
+      "text_fa": "چون نوع لایه، اتصالها، فعال سازی و پیش پردازش می توانند فرق کنند. اسلاید برای LeNet از تانژانت هایپربولیک نام می برد. هر ادعای معماری باید با خود شکل و پیاده سازی همان مدل سازگار باشد.",
+      "visual_action_fa": "اشاره به tanh در صفحه ۶۷",
+      "source_pages": [
+        65,
+        73
+      ],
+      "source_page": 67,
+      "animation_steps": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "speaker": "شاگرد",
+      "text_fa": "در لایه اول چند پارامتر داریم؟",
+      "visual_action_fa": "برجسته کردن سوال صفحه ۶۸",
+      "source_pages": [
+        65,
+        73
+      ],
+      "source_page": 68,
+      "animation_steps": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "speaker": "استاد",
+      "text_fa": "شش فیلتر پنج در پنج برای ورودی تک کاناله، به اضافه شش بایاس. شش ضربدر پنج ضربدر پنج به اضافه شش برابر صد و پنجاه و شش است؛ تعداد مکانهای اعمال فیلتر را دوباره ضرب نمی کنیم.",
+      "visual_action_fa": "نمایش محاسبه ۶×۵×۵+۶=۱۵۶",
+      "source_pages": [
+        65,
+        73
+      ],
+      "source_page": 68,
+      "animation_steps": [
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "speaker": "شاگرد",
+      "text_fa": "داده MNIST چطور تقسیم شده؟",
+      "visual_action_fa": "نمایش صفحه ۷۰ و نمونه رقمها",
+      "source_pages": [
+        65,
+        73
+      ],
+      "source_page": 70,
+      "animation_steps": [
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "speaker": "استاد",
+      "text_fa": "نسخه استاندارد شصت هزار تصویر آموزش و ده هزار تصویر آزمون دارد. اگر برای انتخاب مدل اعتبارسنجی لازم داریم، آن را از بخش آموزش جدا می کنیم. داده آزمون را برای انتخاب اپوک یا تنظیم پارامترها مصرف نمی کنیم.",
+      "visual_action_fa": "نمایش سه مجموعه با نقش مشخص",
+      "source_pages": [
+        65,
+        73
+      ],
+      "source_page": 70,
+      "animation_steps": [
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "speaker": "شاگرد",
+      "text_fa": "از نمودار صفحه هفتاد و یک می توان گفت مدل دقیقا در یک اپوک مشخص همگرا شده؟",
+      "visual_action_fa": "اشاره به محور Training set Iterations",
+      "source_pages": [
+        65,
+        73
+      ],
+      "source_page": 71,
+      "animation_steps": [
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "speaker": "استاد",
+      "text_fa": "محور شکل تکرارهای مجموعه آموزش را نشان می دهد. منحنی آموزش در بخش پایانی نسبتا تخت می شود، ولی نمودار آستانه ریاضی همگرایی تعریف نکرده. خطای آزمون هم رفتار یکسان با خطای آموزش ندارد.",
+      "visual_action_fa": "برجسته کردن دو منحنی و محور",
+      "source_pages": [
+        65,
+        73
+      ],
+      "source_page": 71,
+      "animation_steps": [
+        7,
+        7,
+        7
+      ]
+    },
+    {
+      "speaker": "شاگرد",
+      "text_fa": "پس در آزمایشگاه اول نمونه ها و تقسیم داده را می بینیم، آموزش را دنبال می کنیم، مدل منتخب را با اعتبارسنجی انتخاب می کنیم و نتیجه آزمون را جدا گزارش می دهیم. نتیجه مدل خودمان را هم به مقاله تاریخی نسبت نمی دهیم.",
+      "visual_action_fa": "نمایش آموزش، اعتبارسنجی و آزمون واقعی",
+      "source_pages": [
+        65,
+        73
+      ],
+      "source_page": 73,
+      "animation_steps": [
+        8,
+        8,
+        8
+      ]
+    }
+  ]
+}

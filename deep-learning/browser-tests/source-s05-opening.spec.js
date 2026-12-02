@@ -1,5 +1,110 @@
 import {test, expect} from '@playwright/test';
 
+test('CNN translation invariance explanation stays outside the diagram', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=16');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===16);
+  const slide=page.locator('#persian-page');
+  const description=slide.locator('.reader-slide-text[data-source-lines="5,6,7,8"]');
+  const caption=slide.locator('.reader-slide-text[data-source-lines="14"]');
+  for(const item of [description,caption]){
+    await expect(item).toBeVisible();
+    expect(await item.evaluate(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2)).toBeTruthy();
+  }
+  expect(await description.evaluate(n=>parseFloat(n.style.top))).toBeGreaterThan(.8816*540);
+  expect(await caption.evaluate(n=>parseFloat(n.style.left))).toBeGreaterThan(.7547*960);
+});
+
+test('CNN later-stage explanations fit beneath the diagram', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=17');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===17);
+  const slide=page.locator('#persian-page');
+  for(const lines of ['6,7,8','9,10,11','12']){
+    const item=slide.locator(`.reader-slide-text[data-source-lines="${lines}"]`);
+    await expect(item).toBeVisible();
+    expect(await item.evaluate(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2)).toBeTruthy();
+    if(lines!=='12') expect(await item.evaluate(n=>parseFloat(n.style.top))).toBeGreaterThan(.8816*540);
+  }
+});
+
+test('CNN summary and training slides keep headings and explanations within their panels', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const number of [57,60,61,62]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const slide=page.locator('#persian-page');
+    await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+    await expect(slide.locator('.reader-slide-background')).toBeVisible();
+    expect(await slide.locator('.reader-slide-text').evaluateAll(nodes=>nodes.every(node=>node.scrollWidth<=node.clientWidth+2&&node.scrollHeight<=node.clientHeight+2))).toBeTruthy();
+  }
+});
+
+test('CNN activation explanation and stacked-layer title fit', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  for(const [number,lines] of [[43,'5,6,7'],[51,'0']]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const slide=page.locator('#persian-page');
+    await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+    const text=slide.locator(`.reader-slide-text[data-source-lines="${lines}"]`);
+    await expect(text).toBeVisible();
+    expect(await text.evaluate(node=>node.scrollWidth<=node.clientWidth+2&&node.scrollHeight<=node.clientHeight+2)).toBeTruthy();
+    const geometry=await text.evaluate(node=>({left:parseFloat(node.style.left),top:parseFloat(node.style.top),width:parseFloat(node.style.width),height:parseFloat(node.style.height)}));
+    if(number===43){expect(geometry.left).toBeGreaterThanOrEqual(.54*960);expect(geometry.top+geometry.height).toBeLessThanOrEqual(.56*540);}
+    else {expect(geometry.left).toBeGreaterThan(0);expect(geometry.left+geometry.width).toBeLessThan(960);expect(geometry.top+geometry.height).toBeLessThan(.273*540);}
+  }
+});
+
+test('CNN input counts align under their Persian questions', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=42');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===42);
+  const slide=page.locator('#persian-page');
+  await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+  for(const answer of ['۴','۹']){
+    const label=slide.locator('.reader-image-translation').filter({hasText:answer});
+    await expect(label).toHaveCount(1);
+    expect(await label.evaluate(node=>parseFloat(node.style.left))).toBeGreaterThan(0.5*960);
+    expect(await label.evaluate(node=>node.scrollWidth<=node.clientWidth+2&&node.scrollHeight<=node.clientHeight+2)).toBeTruthy();
+  }
+});
+
+test('CNN summary heading stays separate from the goal', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=38');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===38);
+  const slide=page.locator('#persian-page');
+  await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+  const heading=slide.locator('.reader-slide-text[data-source-lines="0"]');
+  const goal=slide.locator('.reader-slide-text[data-source-lines="1"]');
+  await expect(heading).toBeVisible();await expect(goal).toBeVisible();
+  const a=await heading.boundingBox(),b=await goal.boundingBox();
+  expect(a.bottom??a.y+a.height).toBeLessThan(b.y);
+  expect(await slide.locator('.reader-slide-text').evaluateAll(nodes=>nodes.every(node=>node.scrollHeight<=node.clientHeight+2&&node.scrollWidth<=node.clientWidth+2))).toBeTruthy();
+});
+
+test('CNN goal and approach remain readable above source figures', async ({page}) => {
+  test.setTimeout(120000);
+  await page.setViewportSize({width:1440,height:900});
+  for(const number of [23,24,25,26,28,29,30,31,32,33,34,35,36,37]){
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+    const slide=page.locator('#persian-page');
+    await expect(slide).toHaveAttribute('data-layout',/source-canvas/);
+    const texts=slide.locator('.reader-slide-text');
+    const goal=slide.locator('.reader-slide-text[data-source-lines="1"],.reader-slide-text[data-source-lines="1,2"]');
+    await expect(goal).toBeVisible();
+    expect(await goal.evaluate(node=>parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(20);
+    if(number!==23){
+      const approach=texts.filter({hasText:'رویکرد:'});
+      await expect(approach).toBeVisible();
+      expect(await approach.evaluate(node=>parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(20);
+    }
+    expect(await texts.evaluateAll(nodes=>nodes.every(node=>node.scrollHeight<=node.clientHeight+2&&node.scrollWidth<=node.clientWidth+2))).toBeTruthy();
+  }
+});
+
 for (const width of [390, 1440]) test(`lesson 5 opening retains the source layout at ${width}px`, async ({page}, testInfo) => {
   await page.setViewportSize({width, height: 850});
   for (let number = 3; number <= 10; number++) {
@@ -19,7 +124,10 @@ for (const width of [390, 1440]) test(`lesson 5 opening retains the source layou
       await expect(slide.locator('.reader-slide-text').filter({hasText:'ناوردایی'})).toBeVisible();
     }
     if (number >= 6 && number <= 8) await expect(slide.locator('.reader-image-translation')).toHaveCount(4);
-    if (number === 9) await expect(slide.locator('.reader-image-translation')).toHaveCount(6);
+    if (number === 9) {
+      const labels=slide.locator('.reader-image-translation');
+      for(const text of ['سلول های فوق پیچیده','سلول های پیچیده','سلول های ساده','سطح بالا','سطح میانی','سطح پایین']) await expect(labels.filter({hasText:text})).toHaveCount(1);
+    }
     if (number === 10) {
       await expect(slide.locator('.reader-slide-text').filter({hasText:'دو ورودی کاملا متفاوت'})).toBeVisible();
       await expect(slide.locator('.reader-slide-text').filter({hasText:'افزایش داده آموزش'})).toBeVisible();
@@ -28,6 +136,16 @@ for (const width of [390, 1440]) test(`lesson 5 opening retains the source layou
       node.scrollHeight <= node.clientHeight + 2 && node.scrollWidth <= node.clientWidth + 2))).toBeTruthy();
     await page.screenshot({path:testInfo.outputPath(`s05-page-${number}-${width}.png`)});
   }
+});
+
+test('CNN review retains its source canvas after desktop to mobile resize', async ({page}) => {
+  await page.setViewportSize({width:1440,height:850});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=2');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===2);
+  await expect(page.locator('#persian-page')).toHaveAttribute('data-layout','source-canvas');
+  await page.setViewportSize({width:390,height:850});
+  await page.locator('[data-view-translation]').click();
+  await expect(page.locator('#persian-page')).toHaveAttribute('data-layout','source-canvas');
 });
 
 for (const width of [390, 1440]) test(`CNN review retains its source canvas at ${width}px`, async ({page}, testInfo) => {
@@ -75,6 +193,7 @@ for (const [width,height] of [[1280,720],[1920,1080],[1024,768]]) test(`visual-c
     await expect(slide).toHaveAttribute('data-layout','source-canvas-figure-companion');
     const labels=slide.locator('.reader-image-translation');
     await expect(labels).toHaveCount(4);
+    if(number===6||number===7) await expect(slide.locator('.reader-slide-text[data-source-lines="10"]')).toContainText('چیدمان آزمایش:');
     await expect.poll(async () => labels.evaluateAll(nodes => nodes.every(node => {
       const rect=node.getBoundingClientRect();
       const scale=node.offsetWidth ? rect.width/node.offsetWidth : 0;
@@ -131,6 +250,11 @@ for (const [width,height] of [[1280,720],[1920,1080],[1024,768]]) test(`CNN exam
   await page.waitForFunction(()=>window.sourceSlideReader?.ready && window.sourceSlideReader.renderedPage===27);
   const labels=page.locator('#persian-page .reader-image-translation');
   await expect(labels).toHaveCount(2);
-  await expect(labels.nth(0)).toHaveText('پاسخ');
+  const equation=labels.nth(0);
+  await expect(equation).toContainText('Response =');
+  const text=await equation.innerText();
+  expect(text.match(/\d×\d/g)).toHaveLength(9);
+  expect(text.replace(/[\u2066-\u2069]/g,'')).toBe('Response = 1×1 + 1×0 + 1×1 + 0×0 + 1×1 + 1×0 + 0×1 + 0×0 + 1×1');
   await expect(labels.nth(1)).toHaveText('پاسخ');
+  expect(await labels.evaluateAll(nodes=>nodes.every(node=>node.scrollHeight<=node.clientHeight+2 && node.scrollWidth<=node.clientWidth+2))).toBeTruthy();
 });

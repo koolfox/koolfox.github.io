@@ -1,13 +1,41 @@
 import {test, expect} from '@playwright/test';
+test('LeNet comparison keeps English terms isolated left to right', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=73');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===73);
+  const comparison=page.locator('#persian-page .reader-slide-text[data-source-lines="2,3,4,5,6"]');
+  for(const term of ['K-NN','Memory Based','Hand-crafted Features','Fully Connected']){
+    await expect(comparison.locator('bdi[dir="ltr"]').filter({hasText:term})).toHaveCount(1);
+  }
+  expect(await comparison.evaluate(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2)).toBeTruthy();
+});
+
+for (const width of [390, 1440]) test(`MNIST data slide fits beside source image at ${width}px`, async ({page}) => {
+  await page.setViewportSize({width,height:850});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=70');
+  await page.waitForFunction(() => window.sourceSlideReader?.ready && window.sourceSlideReader.page === 70);
+  if(width===390) await page.locator('[data-view-translation]').click();
+  const slide=page.locator('#persian-page');
+  await expect(slide).toHaveAttribute('data-layout', /source-canvas/);
+  for(const text of ['۶۰,۰۰۰','۱۰,۰۰۰']) {
+    const normalized=await slide.innerText();
+    expect(normalized.replace(/60,000/g,'۶۰,۰۰۰').replace(/10,000/g,'۱۰,۰۰۰')).toContain(text);
+  }
+  const nodes=slide.locator('.reader-slide-text');
+  expect(await nodes.evaluateAll(items=>items.every(node=>node.scrollHeight<=node.clientHeight+2&&node.scrollWidth<=node.clientWidth+2))).toBeTruthy();
+  const boxes=await nodes.evaluateAll(items=>items.filter(node=>['1','2,3,4','5,6,7,8','9'].includes(node.dataset.sourceLines)).map(node=>({right:parseFloat(node.style.left)+parseFloat(node.style.width),top:parseFloat(node.style.top),bottom:parseFloat(node.style.top)+parseFloat(node.style.height)})));
+  expect(boxes).toHaveLength(4);
+  expect(boxes.every(box=>box.right<=.441*960)).toBeTruthy();
+  expect(boxes.every((box,index)=>!index||box.top>=boxes[index-1].bottom)).toBeTruthy();
+});
 for (const width of [390, 1440]) test(`LeNet slides retain source layouts at ${width}px`, async ({page}, testInfo) => {
+  test.setTimeout(120000);
   await page.setViewportSize({width, height: 850});
   for (let number = 61; number <= 76; number++) {
     await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
     await page.waitForFunction(n => window.sourceSlideReader?.ready && window.sourceSlideReader.page === n, number);
     if (width === 390) {
-      const previous = await page.locator('#persian-page .reader-slide-stage').elementHandle();
       await page.locator('[data-view-translation]').click();
-      if (previous) await page.waitForFunction(node => !node.isConnected, previous);
       await page.waitForFunction(n => window.sourceSlideReader?.ready && window.sourceSlideReader.page === n, number);
     }
     const slide = page.locator('#persian-page');

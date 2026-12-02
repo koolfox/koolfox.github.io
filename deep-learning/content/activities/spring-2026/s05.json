@@ -428,9 +428,13 @@
         "question_text",
         "worked_example_text"
       ],
-      "question_coverage": "partial",
+      "question_coverage": "complete",
       "question_ids": [
-        "neo-k1-pattern-19"
+        "neo-k1-pattern-19",
+        "neo-k2-pattern-19",
+        "neo-k3-pattern-19",
+        "neo-k4-pattern-19",
+        "neo-k5-pattern-19"
       ],
       "example_ids": [],
       "source_material_state": "public_pdf_available",
@@ -442,8 +446,8 @@
         ],
         "image_label_indices": []
       },
-      "review_basis": "source_pdf_figure_visual_review_original_study_question",
-      "prompt_reconciliation": "source_question_partially_addressed_by_original_study_question"
+      "review_basis": "source_pdf_figure_visual_review_all_five_feature_planes",
+      "prompt_reconciliation": "all_five_visible_feature_rows_addressed_by_original_study_questions"
     },
     {
       "number": 20,
@@ -455,9 +459,13 @@
         "question_text",
         "worked_example_text"
       ],
-      "question_coverage": "partial",
+      "question_coverage": "complete",
       "question_ids": [
-        "neo-k1-complex-20"
+        "neo-k1-complex-20",
+        "neo-k2-complex-20",
+        "neo-k3-complex-20",
+        "neo-k4-complex-20",
+        "neo-k5-complex-20"
       ],
       "example_ids": [],
       "source_material_state": "public_pdf_available",
@@ -469,8 +477,8 @@
         ],
         "image_label_indices": []
       },
-      "review_basis": "source_pdf_figure_visual_review_original_study_question",
-      "prompt_reconciliation": "source_question_partially_addressed_by_original_study_question"
+      "review_basis": "source_pdf_figure_visual_review_all_five_feature_planes",
+      "prompt_reconciliation": "all_five_visible_feature_rows_addressed_by_original_study_questions"
     },
     {
       "number": 21,
@@ -617,7 +625,8 @@
       "question_coverage": "complete",
       "question_ids": [
         "kernel-x-pattern",
-        "source-convolution-first-response"
+        "source-convolution-first-response",
+        "source-expansion-nine-products-27"
       ],
       "example_ids": [
         "source-convolution"
@@ -969,7 +978,8 @@
       ],
       "question_coverage": "partial",
       "question_ids": [
-        "filters-identity-39"
+        "filters-identity-39",
+        "filter-effects-39"
       ],
       "example_ids": [],
       "source_material_state": "public_pdf_available",
@@ -1070,7 +1080,9 @@
       "review_status": "reviewed",
       "candidate_signals": [],
       "question_coverage": "not_applicable",
-      "question_ids": [],
+      "question_ids": [
+        "activation-bias-order-43"
+      ],
       "example_ids": [],
       "source_material_state": "public_pdf_available",
       "private_material_refs": [],
@@ -1089,7 +1101,9 @@
       "review_status": "reviewed",
       "candidate_signals": [],
       "question_coverage": "not_applicable",
-      "question_ids": [],
+      "question_ids": [
+        "standard-layer-filter-size-44"
+      ],
       "example_ids": [],
       "source_material_state": "public_pdf_available",
       "private_material_refs": [],
@@ -1219,7 +1233,9 @@
         "worked_example_text"
       ],
       "question_coverage": "not_applicable",
-      "question_ids": [],
+      "question_ids": [
+        "pooling-invariance-counterexample-49"
+      ],
       "example_ids": [],
       "source_material_state": "public_pdf_available",
       "private_material_refs": [],
@@ -1384,7 +1400,8 @@
       ],
       "question_coverage": "partial",
       "question_ids": [
-        "page-56-detail"
+        "page-56-detail",
+        "stride-output-dimension-56"
       ],
       "example_ids": [],
       "source_material_state": "public_pdf_available",
@@ -1530,7 +1547,9 @@
         "worked_example_text"
       ],
       "question_coverage": "not_applicable",
-      "question_ids": [],
+      "question_ids": [
+        "max-pooling-gradient-63"
+      ],
       "example_ids": [],
       "source_material_state": "public_pdf_available",
       "private_material_refs": [],
@@ -1710,7 +1729,7 @@
         "source_question_index",
         "question_text"
       ],
-      "question_coverage": "partial",
+      "question_coverage": "complete",
       "question_ids": [
         "lenet-training-convergence-71"
       ],
@@ -1725,7 +1744,7 @@
         "image_label_indices": []
       },
       "review_basis": "source_text_and_rendered_figure_original_study_question",
-      "prompt_reconciliation": "source_question_partially_addressed_by_original_study_question"
+      "prompt_reconciliation": "source_question_reworded_to_match_iterations_axis_and_answered_approximately"
     },
     {
       "number": 72,
@@ -2927,11 +2946,11 @@
         71
       ],
       "prompt_fa": "با نگاه تقریبی به نمودار اسلاید، خطای آموزش در کدام بازه به بخش نسبتا تخت منحنی رسیده است؟",
-      "solution_fa": "در نمودار، حدود تکرارهای ۱۴ تا ۲۰ منحنی آموزش نسبت به ابتدای کار تغییر اندکی دارد؛ این خواندن تقریبی نمودار است و آستانه ریاضی همگرایی را ثابت نمیکند.",
+      "solution_fa": "در نمودار، حدود ۱۴ تا ۲۰ تکرار مجموعه آموزش (Training-set iterations) خطای آموزش نسبت به ابتدای کار تغییر اندکی دارد؛ این خواندن تقریبی نمودار است و آستانه ریاضی همگرایی را ثابت نمیکند.",
       "answer": {
         "kind": "choice",
         "options_fa": [
-          "حدود ۱۴ تا ۲۰ تکرار مجموعه آموزش",
+          "حدود ۱۴ تا ۲۰ تکرار مجموعه آموزش (Training-set iterations)",
           "فقط تکرار ۱ تا ۲",
           "پیش از نخستین تکرار"
         ],
@@ -3014,6 +3033,306 @@
           "خیر، چون مقدار خانه ها مشخص نیست",
           "بله، حتما یک ردیف فقط ۱ دارد",
           "خیر، چون همه خانه ها صفر هستند"
+        ],
+        "correct_index": 0
+      },
+      "reviewed": true
+    },
+    {
+      "id": "neo-k2-pattern-19",
+      "source_kind": "original",
+      "source_page": 19,
+      "pages": [
+        19
+      ],
+      "prompt_fa": "در شکل اسلاید، الگوی هدف ردیف k=2 کدام بخش از حرف A است؟",
+      "solution_fa": "در ردیف k=2، خطوط اتصال از محل اتصال خط میانی A به ساقه مایل سمت چپ در ورودی به صفحه ویژگی متناظر میرسند. دایره دور نماد، مرز نمایش سلول است.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "محل اتصال خط میانی A به ساقه مایل سمت چپ",
+          "زاویه بالای حرف A",
+          "کل حرف A در مرحله بالاتر"
+        ],
+        "correct_index": 0
+      },
+      "reviewed": true
+    },
+    {
+      "id": "neo-k2-complex-20",
+      "source_kind": "original",
+      "source_page": 20,
+      "pages": [
+        20
+      ],
+      "prompt_fa": "در ردیف k=2 شکل، آیا الگو در ناحیه هدف مشخص شده با دایره بزرگ قرار دارد و پاسخ متناظر را ایجاد میکند؟",
+      "solution_fa": "الگوی محل اتصال خط میانی A به ساقه مایل سمت چپ درون دایره بزرگ ناحیه هدف قرار دارد. پس شرط وجود ویژگی در این ناحیه برقرار است.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "بله، ویژگی متناظر درون ناحیه هدف است",
+          "خیر، ویژگی متناظر بیرون ناحیه هدف است",
+          "فقط وقتی همه پنج نوع ویژگی در یک نقطه باشند"
+        ],
+        "correct_index": 0
+      },
+      "reviewed": true
+    },
+    {
+      "id": "neo-k3-pattern-19",
+      "source_kind": "original",
+      "source_page": 19,
+      "pages": [
+        19
+      ],
+      "prompt_fa": "در شکل اسلاید، الگوی هدف ردیف k=3 کدام بخش از حرف A است؟",
+      "solution_fa": "در ردیف k=3، خطوط اتصال از محل اتصال خط میانی A به ساقه مایل سمت راست در ورودی به صفحه ویژگی متناظر میرسند. دایره دور نماد، مرز نمایش سلول است.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "محل اتصال خط میانی A به ساقه مایل سمت راست",
+          "زاویه بالای حرف A",
+          "کل حرف A در مرحله بالاتر"
+        ],
+        "correct_index": 0
+      },
+      "reviewed": true
+    },
+    {
+      "id": "neo-k3-complex-20",
+      "source_kind": "original",
+      "source_page": 20,
+      "pages": [
+        20
+      ],
+      "prompt_fa": "در ردیف k=3 شکل، آیا الگو در ناحیه هدف مشخص شده با دایره بزرگ قرار دارد و پاسخ متناظر را ایجاد میکند؟",
+      "solution_fa": "الگوی محل اتصال خط میانی A به ساقه مایل سمت راست درون دایره بزرگ ناحیه هدف قرار دارد. پس شرط وجود ویژگی در این ناحیه برقرار است.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "بله، ویژگی متناظر درون ناحیه هدف است",
+          "خیر، ویژگی متناظر بیرون ناحیه هدف است",
+          "فقط وقتی همه پنج نوع ویژگی در یک نقطه باشند"
+        ],
+        "correct_index": 0
+      },
+      "reviewed": true
+    },
+    {
+      "id": "neo-k4-pattern-19",
+      "source_kind": "original",
+      "source_page": 19,
+      "pages": [
+        19
+      ],
+      "prompt_fa": "در شکل اسلاید، الگوی هدف ردیف k=4 کدام بخش از حرف A است؟",
+      "solution_fa": "در ردیف k=4، خطوط اتصال از بخش پایین ساقه مایل سمت چپ A در ورودی به صفحه ویژگی متناظر میرسند. دایره دور نماد، مرز نمایش سلول است.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "بخش پایین ساقه مایل سمت چپ A",
+          "زاویه بالای حرف A",
+          "کل حرف A در مرحله بالاتر"
+        ],
+        "correct_index": 0
+      },
+      "reviewed": true
+    },
+    {
+      "id": "neo-k4-complex-20",
+      "source_kind": "original",
+      "source_page": 20,
+      "pages": [
+        20
+      ],
+      "prompt_fa": "در ردیف k=4 شکل، آیا الگو در ناحیه هدف مشخص شده با دایره بزرگ قرار دارد و پاسخ متناظر را ایجاد میکند؟",
+      "solution_fa": "الگوی بخش پایین ساقه مایل سمت چپ A بیرون دایره بزرگ ناحیه هدف قرار دارد. پس برای این ناحیه پاسخ ایجاد نمیکند. این نتیجه به معنی نبود ویژگی در کل تصویر یا بی پاسخ بودن همه سلول های آن صفحه نیست.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "بله، ویژگی متناظر درون ناحیه هدف است",
+          "خیر، ویژگی متناظر بیرون ناحیه هدف است",
+          "فقط وقتی همه پنج نوع ویژگی در یک نقطه باشند"
+        ],
+        "correct_index": 1
+      },
+      "reviewed": true
+    },
+    {
+      "id": "neo-k5-pattern-19",
+      "source_kind": "original",
+      "source_page": 19,
+      "pages": [
+        19
+      ],
+      "prompt_fa": "در شکل اسلاید، الگوی هدف ردیف k=5 کدام بخش از حرف A است؟",
+      "solution_fa": "در ردیف k=5، خطوط اتصال از بخش پایین ساقه مایل سمت راست A در ورودی به صفحه ویژگی متناظر میرسند. دایره دور نماد، مرز نمایش سلول است.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "بخش پایین ساقه مایل سمت راست A",
+          "زاویه بالای حرف A",
+          "کل حرف A در مرحله بالاتر"
+        ],
+        "correct_index": 0
+      },
+      "reviewed": true
+    },
+    {
+      "id": "neo-k5-complex-20",
+      "source_kind": "original",
+      "source_page": 20,
+      "pages": [
+        20
+      ],
+      "prompt_fa": "در ردیف k=5 شکل، آیا الگو در ناحیه هدف مشخص شده با دایره بزرگ قرار دارد و پاسخ متناظر را ایجاد میکند؟",
+      "solution_fa": "الگوی بخش پایین ساقه مایل سمت راست A بیرون دایره بزرگ ناحیه هدف قرار دارد. پس برای این ناحیه پاسخ ایجاد نمیکند. این نتیجه به معنی نبود ویژگی در کل تصویر یا بی پاسخ بودن همه سلول های آن صفحه نیست.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "بله، ویژگی متناظر درون ناحیه هدف است",
+          "خیر، ویژگی متناظر بیرون ناحیه هدف است",
+          "فقط وقتی همه پنج نوع ویژگی در یک نقطه باشند"
+        ],
+        "correct_index": 1
+      },
+      "reviewed": true
+    },
+    {
+      "id": "source-expansion-nine-products-27",
+      "source_kind": "original",
+      "source_page": 27,
+      "pages": [
+        27
+      ],
+      "prompt_fa": "در محاسبه درست پاسخ یک پنجره ۳×۳، چند حاصل ضرب درایه ای داریم؟",
+      "solution_fa": "هر یک از ۹ درایه پنجره در درایه متناظر فیلتر ضرب میشود. پنج وزن این مثال ۱ و چهار وزن صفر است. بسط چاپ شده منبع دو جمله اضافی دارد؛ پاسخ درست پنجره اول همچنان ۴ است.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "۹ حاصل ضرب",
+          "۱۱ حاصل ضرب",
+          "۵ حاصل ضرب"
+        ],
+        "correct_index": 0
+      },
+      "reviewed": true
+    },
+    {
+      "id": "filter-effects-39",
+      "source_kind": "original",
+      "source_page": 39,
+      "pages": [
+        39
+      ],
+      "prompt_fa": "در مقایسه فیلترها، کدام توصیف درست است؟",
+      "solution_fa": "همانی فقط پیکسل مرکز را عبور میدهد؛ محو میانگین اطلاعات همسایگی را میگیرد و تغییرات سریع را کاهش میدهد. تیزکننده اختلاف با همسایه ها را برجسته میکند. پاسخ فیلتر لبه نیز شدت تغییرات محلی را آشکار میکند؛ این پاسخ با تصویر اولیه یکسان نیست.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "همانی تصویر را عبور میدهد، محو جزییات را نرم میکند و تیزکننده تغییرات محلی را برجسته میکند",
+          "فیلتر همانی همه پیکسلها را صفر میکند",
+          "فیلتر محو همیشه همه لبه ها را تیزتر میکند"
+        ],
+        "correct_index": 0
+      },
+      "reviewed": true
+    },
+    {
+      "id": "activation-bias-order-43",
+      "source_kind": "original",
+      "source_page": 43,
+      "pages": [
+        43
+      ],
+      "prompt_fa": "در توضیح آموزشی این لایه، ترتیب استاندارد اعمال بایاس و سیگموید کدام است؟",
+      "solution_fa": "ابتدا حاصل ضربها جمع میشوند، سپس بایاس اضافه میشود و نتیجه وارد تابع فعال ساز میشود: y = sigmoid(z + b). نوشته فشرده داخل شکل نباید به معنی افزودن بایاس بعد از تابع خوانده شود.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "sigmoid(sum(x*w) + b)",
+          "sigmoid(sum(x*w)) + b",
+          "sigmoid(b) + sum(x*w)"
+        ],
+        "correct_index": 0
+      },
+      "reviewed": true
+    },
+    {
+      "id": "standard-layer-filter-size-44",
+      "source_kind": "original",
+      "source_page": 44,
+      "pages": [
+        44
+      ],
+      "prompt_fa": "در یک لایه کانولوشن استاندارد، اندازه مکانی فیلترهای خروجی چگونه تعیین میشود؟",
+      "solution_fa": "در لایه استاندارد یک kernel size برای همه فیلترهای آن لایه تعیین میشود. هر فیلتر بایاس خودش را دارد و عمق آن با کانالهای ورودی برابر است. ترکیب اندازه های مختلف با چند شاخه یا چند لایه انجام میشود؛ عبارت کلی منبع نباید این تفاوت را پنهان کند.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "همه یک اندازه مکانی دارند؛ اندازه های متفاوت به شاخه های جدا نیاز دارند",
+          "هر وزن داخل یک فیلتر اندازه مکانی مستقلی دارد",
+          "تعداد کانال ورودی به اندازه فیلتر مربوط نیست"
+        ],
+        "correct_index": 0
+      },
+      "reviewed": true
+    },
+    {
+      "id": "pooling-invariance-counterexample-49",
+      "source_kind": "original",
+      "source_page": 49,
+      "pages": [
+        49
+      ],
+      "prompt_fa": "در مثال آموزشی یک بعدی، بیشینه گیری با پنجره و گام ۲ روی [۰،۱،۰،۰] برابر [۱،۰] است. اگر ورودی یک خانه به راست برود و [۰،۰،۱،۰] شود، خروجی چیست؟",
+      "solution_fa": "بیشینه دو خانه اول صفر و بیشینه دو خانه بعد یک است. پس pooling برای همه جابجاییها ناوردایی کامل نمیسازد؛ نتیجه یکسان در مثال اسلاید به همان الگو، پنجره و جابجایی مربوط است.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "[۰،۱]",
+          "[۱،۰]",
+          "[۱،۱]"
+        ],
+        "correct_index": 0
+      },
+      "reviewed": true
+    },
+    {
+      "id": "stride-output-dimension-56",
+      "source_kind": "original",
+      "source_page": 56,
+      "pages": [
+        56
+      ],
+      "prompt_fa": "در مثال آموزشی جدا از شکل، برای ورودی ۵×۵، فیلتر ۳×۳، بدون حاشیه و گام ۲، ابعاد خروجی چیست؟",
+      "solution_fa": "در هر بعد floor((5-3)/2)+1=2 مکان معتبر داریم. بنابراین چهار پنجره محاسبه میشود. این مثال آموزشی است و پاسخ حدسی به اعداد پوشیده شکل نیست.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "۲×۲",
+          "۳×۳",
+          "۵×۵"
+        ],
+        "correct_index": 0
+      },
+      "reviewed": true
+    },
+    {
+      "id": "max-pooling-gradient-63",
+      "source_kind": "original",
+      "source_page": 63,
+      "pages": [
+        63
+      ],
+      "prompt_fa": "در یک پنجره [۱،۶،۲،۳] با بیشینه یکتا و گرادیان ورودی از لایه بعد برابر ۲، گرادیان چهار خانه چیست؟",
+      "solution_fa": "فقط خانه دارای بیشینه ۶ در گذر رو به جلو انتخاب شده است؛ مشتق نسبت به آن ۱ و برای سه خانه دیگر صفر است. گرادیان ۲ فقط از همان مسیر عبور میکند. خود max pooling پارامتر آموختنی ندارد. در حالت تساوی بیشینه ها، قرارداد پیاده سازی باید مشخص شود.",
+      "answer": {
+        "kind": "choice",
+        "options_fa": [
+          "[۰،۲،۰،۰]",
+          "[۲،۲،۲،۲]",
+          "[۱،۶،۲،۳]"
         ],
         "correct_index": 0
       },

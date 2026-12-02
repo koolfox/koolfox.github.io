@@ -81,6 +81,8 @@ def main():
     published.append(json.loads((ROOT / 'animations/convolution-code.record.json').read_text()))
     for name in ('s04-parity-dialogue', 's04-rnn-overview', 's04-character-dialogue', 's04-gates-dialogue', 's04-sequences-dialogue', 's04-hidden-dialogue'):
         published.append(json.loads((ROOT / f'animations/{name}.record.json').read_text()))
+    for name in ('translation', 'local-features', 'convolution', 'channels', 'pooling', 'training', 'lenet'):
+        published.append(json.loads((ROOT / f'animations/s05-{name}-dialogue.record.json').read_text()))
     published.append(json.loads((ROOT / 'animations/train-test.record.json').read_text()))
     published.append(json.loads((ROOT / 'animations/capacity-boundary.record.json').read_text()))
     published.append(json.loads((ROOT / 'animations/perceptron-steps.record.json').read_text()))

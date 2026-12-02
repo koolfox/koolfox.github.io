@@ -24,6 +24,16 @@ test('CNN illustration captions stay below the figure', async ({page}) => {
   }
 });
 
+test('convolution comparison title keeps Fully Connected together', async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=42');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===42);
+  const title=page.locator('#persian-page .reader-slide-text[data-source-lines="0"]');
+  const term=title.locator('bdi[dir="ltr"]').filter({hasText:'Fully Connected'});
+  await expect(term).toHaveCSS('white-space','nowrap');
+  expect(await title.evaluate(n=>n.scrollWidth<=n.clientWidth+2&&n.scrollHeight<=n.clientHeight+2)).toBeTruthy();
+});
+
 test('CNN translation invariance explanation stays outside the diagram', async ({page}) => {
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=16');

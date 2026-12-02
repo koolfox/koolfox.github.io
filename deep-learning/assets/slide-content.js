@@ -2390,7 +2390,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256==='8b164107255622992616ea16711f18e111c483b75c23b15742895f2563ef9b0d'
       && layout.translation_sha256==='5b0285036445feb75055bda9b32a04b0b1113e40467bb2b850bc932a1e56a848'){
     const slots={0:[.04,.22,.96,.48],2:[.12,.60,.88,.68],3:[.08,.685,.92,.745],4:[.20,.75,.80,.80]};
-    for(const region of regions){const i=region.block.source_lines[0];if(slots[i]){region.slot=slots[i];region.align='center';region.font=i===0?35:i===2?25:21;region.keepTermsTogether=true;}}
+    for(const region of regions){const i=region.block.source_lines[0];if(slots[i]){region.slot=slots[i];region.align='center';region.font=i===0?42:i===2?25:21;region.keepTermsTogether=true;}}
   }
   if (sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s04' && record.number===1
       && sourceIdentity.sourceSha256==='4dcd6bb4b6322d6b7e5d30b5f636d2f23678991dfc353b9ca1cbcec41fb41ff5'

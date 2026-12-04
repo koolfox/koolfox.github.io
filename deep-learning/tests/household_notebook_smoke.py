@@ -38,6 +38,6 @@ with tempfile.TemporaryDirectory() as directory:
     assert scope['hourly'].isna().sum() == 1
     assert scope['X_train'].shape[1:] == (24, 1)
     assert set(scope['models']) == {'LSTM', 'GRU'}
-    assert set(scope['predictions']) == {'آخرین ساعت', 'LSTM', 'GRU'}
+    assert set(scope['predictions']) == {'Persistence', 'LSTM', 'GRU'}
     assert all(len(value) == len(scope['truth']) for value in scope['predictions'].values())
     print('Synthetic notebook smoke passed; real dataset results were not measured.')

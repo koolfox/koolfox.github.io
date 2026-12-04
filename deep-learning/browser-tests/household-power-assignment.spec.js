@@ -12,4 +12,8 @@ test('course links to the household power exercise and its notebook', async ({ p
   const content = await notebook.json();
   expect(content.nbformat).toBe(4);
   expect(content.cells.some(cell => cell.cell_type === 'code')).toBeTruthy();
+  const kaggle = await request.get('/deep-learning/assignments/household-power/household-power-kaggle.ipynb');
+  expect(kaggle.ok()).toBeTruthy();
+  expect((await kaggle.json()).nbformat).toBe(4);
+  await expect(page.getByRole('link', { name: 'نوتبوک شخصی Kaggle (خصوصی)' })).toHaveAttribute('href', 'https://www.kaggle.com/code/lakookoo/household-power-forecasting-lstm-and-gru');
 });

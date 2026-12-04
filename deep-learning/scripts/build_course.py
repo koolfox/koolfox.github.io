@@ -735,6 +735,7 @@ def build(output, root=ROOT):
     assignment_html = (assignment_dir / "household-power.html").read_text(encoding="utf-8")
     pages["assignments/household-power/index.html"] = page("تمرین پیش بینی برق", assignment_html)
     pages["assignments/household-power/household-power.ipynb"] = (assignment_dir / "household-power.ipynb").read_text(encoding="utf-8")
+    pages["assignments/household-power/household-power-kaggle.ipynb"] = (assignment_dir / "household-power-kaggle.ipynb").read_text(encoding="utf-8")
     initial = BASE + "/terms/spring-2026/s01/slides/"
     enabled = json.dumps(list(readers.get("spring-2026", {})))
     pages["index.html"] = f'''<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>یادگیری ژرف · اسلایدها</title><script>

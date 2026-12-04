@@ -1,5 +1,23 @@
 import {test,expect} from '@playwright/test';
 
+for(let start=1;start<=76;start+=8)test(`lesson five Persian slide font on pages ${start}–${Math.min(start+7,76)}`,async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${start}`);
+ await page.locator('[data-view-translation]').click();
+ for(let number=start;number<=Math.min(start+7,76);number++){
+  if(number>start)await page.evaluate(n=>{location.hash=`#page=${n}`},number);
+  await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,number);
+  const result=await page.locator('#persian-page').evaluate(async root=>{
+   await document.fonts.ready;
+   const nodes=[...root.querySelectorAll('.reader-slide-text,.reader-figure-labels')];
+   return {families:nodes.map(node=>getComputedStyle(node).fontFamily),overflow:nodes.some(node=>node.scrollHeight>node.clientHeight+2||node.scrollWidth>node.clientWidth+2)};
+  });
+  expect(result.families.every(family=>family.includes('VazirmatnSlide'))).toBeTruthy();
+  expect(result.overflow,`slide ${number}`).toBe(false);
+ }
+ expect(await page.evaluate(()=>document.fonts.check('16px VazirmatnSlide'))).toBe(true);
+});
+
 test('session two scientist dates keep chronological left-to-right order',async({page})=>{
  for(const [number,dates] of [[6,['1852-1934','1889-1977']],[10,['1928-1971']],[12,['1898-1969','1923-1969']],[39,['1927-2016','1928-2016']]]){
   await page.goto(`/deep-learning/terms/spring-2026/s02/slides/#page=${number}`);

@@ -1,0 +1,73 @@
+{
+  "id": "s05-convolution-dialogue",
+  "title_fa": "کانولوشن با عددهای مثال",
+  "source": {
+    "term": "spring-2026",
+    "session": "s05",
+    "pages": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "pdf_sha256": "f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7",
+    "url": "https://home.cs.colorado.edu/~DrG/Courses/2026-Spring-NN/05-Convolutional-Neural-Networks.pdf"
+  },
+  "video": {
+    "path": "assets/media/s05-convolution-dialogue.mp4",
+    "bytes": 2951623,
+    "sha256": "62f82da460cdaab3434a9acf045b51d766fa7f8278800ae34090c9a62bbe0a03"
+  },
+  "captions": {
+    "path": "assets/media/s05-convolution-dialogue.fa.vtt",
+    "bytes": 3546,
+    "sha256": "2bb5248754fdcd48234b06a3815ead4b193239c55bbfa604b7a94c3912837a84"
+  },
+  "duration_seconds": 113.25,
+  "transcript_fa": [
+    "استاد: حالا مثال عددی درس را باز کنیم. ورودی پنج در پنج است و فیلتر سه در سه. گام یک، بدون حاشیه و بدون بایاس را برای همین مثال در نظر می گیریم.",
+    "شاگرد: اولین خانه خروجی از کدام عددها ساخته می شود؟",
+    "استاد: از همان نه خانه پنجره بالا و چپ. هر مقدار را در وزن هم مکانش ضرب می کنیم، بعد هر نه حاصل ضرب را جمع می کنیم. در این مثال پاسخ اول چهار است.",
+    "شاگرد: این ضرب ماتریسی معمولی است که سطر را در ستون ضرب می کنیم؟",
+    "استاد: عملی که اینجا اجرا می کنیم ضرب درایه به درایه و جمع حاصلهاست. در کتابخانه های CNN معمولا فیلتر هم برعکس نمی شود؛ از نظر ریاضی به آن همبستگی متقابل می گویند، گرچه نام رایج لایه کانولوشن است.",
+    "شاگرد: برای خانه بعدی وزن تازه می سازیم یا همان نه وزن را جابجا می کنیم؟",
+    "استاد: همان وزنها را استفاده می کنیم. این اشتراک وزن است. پنجره در سه مکان افقی و سه مکان عمودی جا می شود، بنابراین خروجی سه در سه داریم.",
+    "شاگرد: چطور مطمئن شویم کد با اسلاید یکی است؟",
+    "استاد: خروجی مرجع ردیف اول چهار، سه، چهار است؛ ردیف دوم دو، چهار، سه و ردیف سوم دو، سه، چهار. این نه مقدار را با محاسبه مستقل و خروجی برنامه مقابله می کنیم. به عدد اول اکتفا نمی کنیم.",
+    "شاگرد: و درباره وجود یا نبود الگو، چون آستانه مشخص نشده فقط پاسخها را مقایسه می کنیم. بعد با تغییر یک وزن می بینیم کدام خانه های خروجی و چرا عوض می شوند.",
+    "شاگرد: اگر فقط یکی از نه وزن فیلتر را عوض کنم، آیا فقط یک خانه خروجی تغییر می کند؟",
+    "استاد: نه لزوما. همان وزن در تمام موقعیتها به کار میرود. تغییر آن میتواند هر خانه خروجی را که مقدار ورودی متناظر آن صفر نیست تغییر دهد. پس باید اثر وزن را در همه پنجره ها با همان ورودی بررسی کنیم."
+  ],
+  "chapters": [],
+  "license": "CC BY-NC-SA; source adaptation",
+  "render": {
+    "engine": "FFmpeg and Gemini 2.5 Flash Preview TTS",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 12
+  },
+  "publication_status": "approved",
+  "audio_timing_review_status": "not_reviewed",
+  "listening_review_status": "not_performed",
+  "caption_alignment": "unreviewed_automatic_whisper_tiny_alignment_clause_timings_proportional",
+  "caption_clause_alignment_status": "proportional_estimate_not_reviewed",
+  "voice_models": {
+    "teacher": "Zephyr",
+    "student": "Puck"
+  },
+  "narration_source": "Gemini 2.5 Flash Preview TTS; audio not independently listened or verified"
+}

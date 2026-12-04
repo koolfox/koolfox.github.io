@@ -261,7 +261,7 @@ def term_page(term):
     body = f"""<div class="term-heading"><h1>{e(term["title_fa"])}</h1>
 <p class="lead">{e(TERM_SUMMARIES[term["id"]])}</p><div class="inline-links">
 {link(term["course_url"], "برنامه رسمی این ترم ", True)}{link(term["syllabus_url"], "سیلابس اصلی ", True)}
-{link(term_url(term) + "foundations/", "مرور پیش‌نیازها")}{link(term_url(term) + "project/", "پروژه پایانی")}{inventory_link}{bundle}</div></div>
+{link(term_url(term) + "foundations/", "مرور پیش‌نیازها")}{link(term_url(term) + "project/", "پروژه پایانی")}{link(BASE + "/assignments/household-power/", "تمرین پیش بینی برق") if term["id"] == "spring-2026" else ""}{inventory_link}{bundle}</div></div>
 <ol class="session-list">{"".join(items)}</ol>{progress_tools()}"""
     return page(
         term["title_fa"],
@@ -728,9 +728,14 @@ def build(output, root=ROOT):
     output.mkdir(parents=True, exist_ok=True)
     registry_path = root / 'data/metadata/source-readers.json'
     registered_terms = json.loads(registry_path.read_text()).get('terms', {}) if registry_path.exists() else {}
-    reader_version = hashlib.sha256(b"".join((root / "assets" / name).read_bytes() for name in ("source-reader.js", "slide-offline-cache.js", "reader-fullscreen.js", "slide-content.js", "source-reader.css", "practice.css", "notebook.js", "practice.js", "webgpu-attention.js", "source-interactives.js", "source-model-app.js", "source-model-app.css", "model-runtime.js", "model-image.js", "model-tokenizer.js", "mnist-training.js", "mnist-training.css", "mnist-training-runtime.js"))).hexdigest()[:16]
+    reader_version = hashlib.sha256(b"".join((root / "assets" / name).read_bytes() for name in ("source-reader.js", "slide-offline-cache.js", "reader-fullscreen.js", "slide-content.js", "source-reader.css", "practice.css", "notebook.js", "practice.js", "webgpu-attention.js", "source-interactives.js", "approved-film-catalog.mjs", "source-model-app.js", "source-model-app.css", "model-runtime.js", "model-image.js", "model-tokenizer.js", "mnist-training.js", "mnist-training.css", "mnist-training-runtime.js"))).hexdigest()[:16]
     pages = {"catalog/index.html": hub(course), "sources/index.html": sources_page(course),
              "knowledge/index.html": knowledge_page(course["concepts"])}
+    assignment_dir = root / "content/assignments"
+    assignment_html = (assignment_dir / "household-power.html").read_text(encoding="utf-8")
+    pages["assignments/household-power/index.html"] = page("تمرین پیش بینی برق", assignment_html)
+    pages["assignments/household-power/household-power.ipynb"] = (assignment_dir / "household-power.ipynb").read_text(encoding="utf-8")
+    pages["assignments/household-power/household-power-kaggle.ipynb"] = (assignment_dir / "household-power-kaggle.ipynb").read_text(encoding="utf-8")
     initial = BASE + "/terms/spring-2026/s01/slides/"
     enabled = json.dumps(list(readers.get("spring-2026", {})))
     pages["index.html"] = f'''<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>یادگیری ژرف · اسلایدها</title><script>

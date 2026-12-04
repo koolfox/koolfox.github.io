@@ -7,9 +7,9 @@ import hashlib
 import json
 from pathlib import PurePosixPath
 
-from source_animations import animation_files
+from source_animations import animation_files, available_films
 
-ASSETS = ('source-interactives.js', 'source-model-app.js', 'source-model-app.css',
+ASSETS = ('source-interactives.js', 'approved-film-catalog.mjs', 'source-model-app.js', 'source-model-app.css',
           'model-runtime.js', 'model-image.js', 'model-tokenizer.js',
           'mnist-training.js', 'mnist-training-runtime.js', 'mnist-training.css')
 REFERENCES = ('bert-base.json', 'bert-tokenizer-cases.json', 'bert-vocab.txt',
@@ -59,7 +59,9 @@ def experiment_files(root, *, generated=False):
     if generated:
         files.append('playgrounds/cnn-mnist/train/index.html')
         models = json.loads((root / 'models/source-models.json').read_text())['models']
-        films = json.loads((root / 'animations/manifest.json').read_text())['films']
+        manifest = json.loads((root / 'animations/manifest.json').read_text())
+        films = available_films(root, manifest)
+        files.append('animations/approved-s05-films.json')
         files += [f'models/{model["id"]}/index.html' for model in models]
         files += [f'animations/{film["id"]}/index.html' for film in films]
     return files

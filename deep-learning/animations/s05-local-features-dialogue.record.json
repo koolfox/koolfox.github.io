@@ -1,0 +1,66 @@
+{
+  "id": "s05-local-features-dialogue",
+  "title_fa": "اتصال محلی و اشتراک وزن",
+  "source": {
+    "term": "spring-2026",
+    "session": "s05",
+    "pages": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "pdf_sha256": "f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7",
+    "url": "https://home.cs.colorado.edu/~DrG/Courses/2026-Spring-NN/05-Convolutional-Neural-Networks.pdf"
+  },
+  "video": {
+    "path": "assets/media/s05-local-features-dialogue.mp4",
+    "bytes": 3241625,
+    "sha256": "8d8bd1c80a4b3202c393785b264f614df886d918fb108f0b56698e9174188202"
+  },
+  "captions": {
+    "path": "assets/media/s05-local-features-dialogue.fa.vtt",
+    "bytes": 3377,
+    "sha256": "7aa60ded834661fc88cf24c79479c7e449ec547533d0eaa797d412f00a4931db"
+  },
+  "duration_seconds": 108.083333,
+  "transcript_fa": [
+    "استاد: هدف این بخش پیدا کردن الگوی مشابه در مکانهای مختلف تصویر است. به جای اینکه هر نورون همه تصویر را ببیند، می توانیم از یک ناحیه محلی شروع کنیم.",
+    "شاگرد: یعنی نورون فقط یک پنجره کوچک را می بیند؟ پس بیرون آن پنجره چه می شود؟",
+    "استاد: بقیه مکانها هم با پنجره های دیگر بررسی می شوند. نکته دوم این است که برای تشخیص همان الگو، مجموعه وزن یکسانی را در همه این مکانها به کار می بریم. این همان اشتراک وزن است.",
+    "شاگرد: پس اتصال محلی و اشتراک وزن دو تصمیم جدا هستند؟ ممکن است محلی باشد ولی وزن هر مکان فرق کند؟",
+    "استاد: بله. محلی بودن می گوید کدام ورودیها به یک خروجی وصل شوند. اشتراک وزن می گوید چند اتصال از یک پارامتر مشترک استفاده کنند. کانولوشن این دو ایده را کنار هم دارد.",
+    "شاگرد: در شکلهای قدیمی درس که چند الگوی هدف داریم، هر فیلتر دنبال یک الگوست؟",
+    "استاد: در مثال توضیحی این طور تفسیرشان می کنیم. برای تعیین شکل دقیق هر الگوی هدف باید خود تصویر مرجع را بخوانیم. از یک عنوان یا شماره فیلتر نمی شود شکل را حدس زد. در شبکه آموزش پذیر، خود وزنها از داده یاد گرفته می شوند.",
+    "شاگرد: وقتی پاسخ بزرگ شد حتما آن الگو وجود دارد؟",
+    "استاد: پاسخ بزرگ یعنی سازگاری بیشتر با وزنهای این فیلتر در همین محاسبه. تصمیم قطعی به مقیاس ورودی، بایاس، تابع فعال سازی و تعریف آستانه بستگی دارد. هر جا درس آستانه نداده، ما هم آستانه ای را به آن نسبت نمی دهیم.",
+    "شاگرد: پس در کارگاه پنجره را حرکت می دهم، وزنها را ثابت نگه می دارم و می بینم نقشه پاسخ ساخته می شود. بعد می توانم وزنها را عوض کنم و اثر واقعی آن را مقایسه کنم."
+  ],
+  "chapters": [],
+  "license": "CC BY-NC-SA; source adaptation",
+  "render": {
+    "engine": "FFmpeg and Gemini 2.5 Flash Preview TTS",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 12
+  },
+  "publication_status": "approved",
+  "audio_timing_review_status": "not_reviewed",
+  "listening_review_status": "not_performed",
+  "caption_alignment": "unreviewed_automatic_whisper_tiny_alignment_clause_timings_proportional",
+  "caption_clause_alignment_status": "proportional_estimate_not_reviewed",
+  "voice_models": {
+    "teacher": "Zephyr",
+    "student": "Puck"
+  },
+  "narration_source": "Gemini 2.5 Flash Preview TTS; audio not independently listened or verified"
+}

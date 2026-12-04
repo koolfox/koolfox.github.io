@@ -1,0 +1,64 @@
+{
+  "id": "s05-lenet-dialogue",
+  "title_fa": "LeNet و ارزیابی با MNIST",
+  "source": {
+    "term": "spring-2026",
+    "session": "s05",
+    "pages": [
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73
+    ],
+    "pdf_sha256": "f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7",
+    "url": "https://home.cs.colorado.edu/~DrG/Courses/2026-Spring-NN/05-Convolutional-Neural-Networks.pdf"
+  },
+  "video": {
+    "path": "assets/media/s05-lenet-dialogue.mp4",
+    "bytes": 2959356,
+    "sha256": "6358789055602c9839565edc701c08bb9641154a5ce8c9bc2f7a3f077275dd34"
+  },
+  "captions": {
+    "path": "assets/media/s05-lenet-dialogue.fa.vtt",
+    "bytes": 3107,
+    "sha256": "f5d3d9033d1dec312fe3e144697373324e953083b5d21ac18e0cbe3338b0eab9"
+  },
+  "duration_seconds": 112.75,
+  "transcript_fa": [
+    "استاد: حالا معماری LeNet پنج را در شکل مرجع ببینیم. این معماری تاریخی را با CNN کوچکی که در آزمایشگاه مرورگر آموزش می دهیم یکی نگیریم.",
+    "شاگرد: چرا با اینکه هر دو رقم تشخیص می دهند، نمی توانیم بگوییم همان مدل است؟",
+    "استاد: چون نوع لایه، اتصالها، فعال سازی و پیش پردازش می توانند فرق کنند. اسلاید برای LeNet از تانژانت هایپربولیک نام می برد. هر ادعای معماری باید با خود شکل و پیاده سازی همان مدل سازگار باشد.",
+    "شاگرد: در لایه اول چند پارامتر داریم؟",
+    "استاد: شش فیلتر پنج در پنج برای ورودی تک کاناله، به اضافه شش بایاس. شش ضربدر پنج ضربدر پنج به اضافه شش برابر صد و پنجاه و شش است؛ تعداد مکانهای اعمال فیلتر را دوباره ضرب نمی کنیم.",
+    "شاگرد: داده MNIST چطور تقسیم شده؟",
+    "استاد: نسخه استاندارد شصت هزار تصویر آموزش و ده هزار تصویر آزمون دارد. اگر برای انتخاب مدل اعتبارسنجی لازم داریم، آن را از بخش آموزش جدا می کنیم. داده آزمون را برای انتخاب اپوک یا تنظیم پارامترها مصرف نمی کنیم.",
+    "شاگرد: از نمودار صفحه هفتاد و یک می توان گفت مدل دقیقا در یک اپوک مشخص همگرا شده؟",
+    "استاد: محور شکل تکرارهای مجموعه آموزش را نشان می دهد. منحنی آموزش در بخش پایانی نسبتا تخت می شود، ولی نمودار آستانه ریاضی همگرایی تعریف نکرده. خطای آزمون هم رفتار یکسان با خطای آموزش ندارد.",
+    "شاگرد: پس در آزمایشگاه اول نمونه ها و تقسیم داده را می بینیم، آموزش را دنبال می کنیم، مدل منتخب را با اعتبارسنجی انتخاب می کنیم و نتیجه آزمون را جدا گزارش می دهیم. نتیجه مدل خودمان را هم به مقاله تاریخی نسبت نمی دهیم."
+  ],
+  "chapters": [],
+  "license": "CC BY-NC-SA; source adaptation",
+  "render": {
+    "engine": "FFmpeg and Gemini 2.5 Flash Preview TTS",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 12
+  },
+  "publication_status": "approved",
+  "audio_timing_review_status": "not_reviewed",
+  "listening_review_status": "not_performed",
+  "caption_alignment": "measured_turn_boundaries_clause_timings_proportional_review_required",
+  "caption_clause_alignment_status": "proportional_estimate_not_reviewed",
+  "voice_models": {
+    "teacher": "Zephyr",
+    "student": "Puck"
+  },
+  "narration_source": "Gemini 2.5 Flash Preview TTS; audio not independently listened or verified"
+}

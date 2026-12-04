@@ -1016,6 +1016,465 @@
         ],
         "fps": 12
       }
+    },
+    {
+      "id": "s05-translation-dialogue",
+      "title_fa": "جابجایی تصویر و نمایش تخت",
+      "source": {
+        "term": "spring-2026",
+        "session": "s05",
+        "pages": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "pdf_sha256": "f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7",
+        "url": "https://home.cs.colorado.edu/~DrG/Courses/2026-Spring-NN/05-Convolutional-Neural-Networks.pdf"
+      },
+      "video": {
+        "path": "assets/media/s05-translation-dialogue.mp4",
+        "bytes": 3168178,
+        "sha256": "07bc109ae6244166faf56edc0bf86023afaf397c78c9be6db7ca23404f5226e9"
+      },
+      "captions": {
+        "path": "assets/media/s05-translation-dialogue.fa.vtt",
+        "bytes": 3309,
+        "sha256": "59cef1baa513a9d51353f46e3cedb83a2fd25d2849feb336104f9553c1e3c090"
+      },
+      "duration_seconds": 103.916667,
+      "transcript_fa": [
+        "استاد: به این رقم نگاه کن. اگر همان رقم را چند خانه جابجا کنیم، برای ما هنوز همان رقم است. اما آیا ورودی عددی یک شبکه هم دقیقا همان می ماند؟",
+        "شاگرد: برای چشم من فرقی ندارد. پس چرا شبکه باید دو جواب متفاوت بدهد؟ مگر شکل رقم عوض شده؟",
+        "استاد: شکل ثابت مانده، ولی آدرس پیکسلها عوض شده. در اسلاید ده تصویر را به یک بردار تخت تبدیل می کنیم. هر خانه تصویر در یک جای مشخص از آن بردار قرار می گیرد.",
+        "شاگرد: یعنی وقتی رقم جابجا می شود، مقدارها هم بین خانه های بردار جابجا می شوند و شبکه دو بردار متفاوت می بیند؟",
+        "استاد: دقیقا. تفاوت ورودی به خودی خود به معنی شکست قطعی شبکه تمام متصل نیست. چنین شبکه ای می تواند با داده و آموزش مناسب یاد بگیرد. مساله این است که ساختارش اشتراک دانش بین مکانها را به شکل مستقیم تضمین نمی کند.",
+        "شاگرد: پس می توانیم همه جابجاییها را به داده آموزش اضافه کنیم؟",
+        "استاد: این همان ایده افزایش داده است که در اسلاید آمده. پیش پردازش و مرکز کردن تصویر هم می تواند کمک کند. هر کدام فرض و هزینه خودش را دارد؛ مثلا اگر مکان خودش معنی داشته باشد نباید بی حساب آن را حذف کنیم.",
+        "شاگرد: و کانولوشن کمک می کند یک الگو را با همان فیلتر در جاهای مختلف پیدا کنیم؟",
+        "استاد: بله، این پل ما به بخش بعدی است. ولی خروجی کانولوشن معمولا با جابجایی ورودی جابجا می شود. این رفتار را با بی تفاوت شدن کامل خروجی نسبت به جابجایی یکی نگیریم.",
+        "شاگرد: پس تمرین من این است که اول دو بردار اسلاید را مقایسه کنم، بعد در کاوش جابجایی ببینم پاسخ فیلتر چطور حرکت می کند؛ نه اینکه فقط اسم CNN را حفظ کنم."
+      ],
+      "chapters": [],
+      "license": "CC BY-NC-SA; source adaptation",
+      "render": {
+        "engine": "FFmpeg and Gemini 2.5 Flash Preview TTS",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "fps": 12
+      },
+      "publication_status": "approved",
+      "audio_timing_review_status": "not_reviewed",
+      "listening_review_status": "not_performed",
+      "caption_alignment": "unreviewed_automatic_whisper_tiny_alignment_clause_timings_proportional",
+      "caption_clause_alignment_status": "proportional_estimate_not_reviewed",
+      "voice_models": {
+        "teacher": "Zephyr",
+        "student": "Puck"
+      },
+      "narration_source": "Gemini 2.5 Flash Preview TTS; audio not independently listened or verified"
+    },
+    {
+      "id": "s05-local-features-dialogue",
+      "title_fa": "اتصال محلی و اشتراک وزن",
+      "source": {
+        "term": "spring-2026",
+        "session": "s05",
+        "pages": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "pdf_sha256": "f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7",
+        "url": "https://home.cs.colorado.edu/~DrG/Courses/2026-Spring-NN/05-Convolutional-Neural-Networks.pdf"
+      },
+      "video": {
+        "path": "assets/media/s05-local-features-dialogue.mp4",
+        "bytes": 3241625,
+        "sha256": "8d8bd1c80a4b3202c393785b264f614df886d918fb108f0b56698e9174188202"
+      },
+      "captions": {
+        "path": "assets/media/s05-local-features-dialogue.fa.vtt",
+        "bytes": 3377,
+        "sha256": "7aa60ded834661fc88cf24c79479c7e449ec547533d0eaa797d412f00a4931db"
+      },
+      "duration_seconds": 108.083333,
+      "transcript_fa": [
+        "استاد: هدف این بخش پیدا کردن الگوی مشابه در مکانهای مختلف تصویر است. به جای اینکه هر نورون همه تصویر را ببیند، می توانیم از یک ناحیه محلی شروع کنیم.",
+        "شاگرد: یعنی نورون فقط یک پنجره کوچک را می بیند؟ پس بیرون آن پنجره چه می شود؟",
+        "استاد: بقیه مکانها هم با پنجره های دیگر بررسی می شوند. نکته دوم این است که برای تشخیص همان الگو، مجموعه وزن یکسانی را در همه این مکانها به کار می بریم. این همان اشتراک وزن است.",
+        "شاگرد: پس اتصال محلی و اشتراک وزن دو تصمیم جدا هستند؟ ممکن است محلی باشد ولی وزن هر مکان فرق کند؟",
+        "استاد: بله. محلی بودن می گوید کدام ورودیها به یک خروجی وصل شوند. اشتراک وزن می گوید چند اتصال از یک پارامتر مشترک استفاده کنند. کانولوشن این دو ایده را کنار هم دارد.",
+        "شاگرد: در شکلهای قدیمی درس که چند الگوی هدف داریم، هر فیلتر دنبال یک الگوست؟",
+        "استاد: در مثال توضیحی این طور تفسیرشان می کنیم. برای تعیین شکل دقیق هر الگوی هدف باید خود تصویر مرجع را بخوانیم. از یک عنوان یا شماره فیلتر نمی شود شکل را حدس زد. در شبکه آموزش پذیر، خود وزنها از داده یاد گرفته می شوند.",
+        "شاگرد: وقتی پاسخ بزرگ شد حتما آن الگو وجود دارد؟",
+        "استاد: پاسخ بزرگ یعنی سازگاری بیشتر با وزنهای این فیلتر در همین محاسبه. تصمیم قطعی به مقیاس ورودی، بایاس، تابع فعال سازی و تعریف آستانه بستگی دارد. هر جا درس آستانه نداده، ما هم آستانه ای را به آن نسبت نمی دهیم.",
+        "شاگرد: پس در کارگاه پنجره را حرکت می دهم، وزنها را ثابت نگه می دارم و می بینم نقشه پاسخ ساخته می شود. بعد می توانم وزنها را عوض کنم و اثر واقعی آن را مقایسه کنم."
+      ],
+      "chapters": [],
+      "license": "CC BY-NC-SA; source adaptation",
+      "render": {
+        "engine": "FFmpeg and Gemini 2.5 Flash Preview TTS",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "fps": 12
+      },
+      "publication_status": "approved",
+      "audio_timing_review_status": "not_reviewed",
+      "listening_review_status": "not_performed",
+      "caption_alignment": "unreviewed_automatic_whisper_tiny_alignment_clause_timings_proportional",
+      "caption_clause_alignment_status": "proportional_estimate_not_reviewed",
+      "voice_models": {
+        "teacher": "Zephyr",
+        "student": "Puck"
+      },
+      "narration_source": "Gemini 2.5 Flash Preview TTS; audio not independently listened or verified"
+    },
+    {
+      "id": "s05-convolution-dialogue",
+      "title_fa": "کانولوشن با عددهای مثال",
+      "source": {
+        "term": "spring-2026",
+        "session": "s05",
+        "pages": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "pdf_sha256": "f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7",
+        "url": "https://home.cs.colorado.edu/~DrG/Courses/2026-Spring-NN/05-Convolutional-Neural-Networks.pdf"
+      },
+      "video": {
+        "path": "assets/media/s05-convolution-dialogue.mp4",
+        "bytes": 2951623,
+        "sha256": "62f82da460cdaab3434a9acf045b51d766fa7f8278800ae34090c9a62bbe0a03"
+      },
+      "captions": {
+        "path": "assets/media/s05-convolution-dialogue.fa.vtt",
+        "bytes": 3546,
+        "sha256": "2bb5248754fdcd48234b06a3815ead4b193239c55bbfa604b7a94c3912837a84"
+      },
+      "duration_seconds": 113.25,
+      "transcript_fa": [
+        "استاد: حالا مثال عددی درس را باز کنیم. ورودی پنج در پنج است و فیلتر سه در سه. گام یک، بدون حاشیه و بدون بایاس را برای همین مثال در نظر می گیریم.",
+        "شاگرد: اولین خانه خروجی از کدام عددها ساخته می شود؟",
+        "استاد: از همان نه خانه پنجره بالا و چپ. هر مقدار را در وزن هم مکانش ضرب می کنیم، بعد هر نه حاصل ضرب را جمع می کنیم. در این مثال پاسخ اول چهار است.",
+        "شاگرد: این ضرب ماتریسی معمولی است که سطر را در ستون ضرب می کنیم؟",
+        "استاد: عملی که اینجا اجرا می کنیم ضرب درایه به درایه و جمع حاصلهاست. در کتابخانه های CNN معمولا فیلتر هم برعکس نمی شود؛ از نظر ریاضی به آن همبستگی متقابل می گویند، گرچه نام رایج لایه کانولوشن است.",
+        "شاگرد: برای خانه بعدی وزن تازه می سازیم یا همان نه وزن را جابجا می کنیم؟",
+        "استاد: همان وزنها را استفاده می کنیم. این اشتراک وزن است. پنجره در سه مکان افقی و سه مکان عمودی جا می شود، بنابراین خروجی سه در سه داریم.",
+        "شاگرد: چطور مطمئن شویم کد با اسلاید یکی است؟",
+        "استاد: خروجی مرجع ردیف اول چهار، سه، چهار است؛ ردیف دوم دو، چهار، سه و ردیف سوم دو، سه، چهار. این نه مقدار را با محاسبه مستقل و خروجی برنامه مقابله می کنیم. به عدد اول اکتفا نمی کنیم.",
+        "شاگرد: و درباره وجود یا نبود الگو، چون آستانه مشخص نشده فقط پاسخها را مقایسه می کنیم. بعد با تغییر یک وزن می بینیم کدام خانه های خروجی و چرا عوض می شوند.",
+        "شاگرد: اگر فقط یکی از نه وزن فیلتر را عوض کنم، آیا فقط یک خانه خروجی تغییر می کند؟",
+        "استاد: نه لزوما. همان وزن در تمام موقعیتها به کار میرود. تغییر آن میتواند هر خانه خروجی را که مقدار ورودی متناظر آن صفر نیست تغییر دهد. پس باید اثر وزن را در همه پنجره ها با همان ورودی بررسی کنیم."
+      ],
+      "chapters": [],
+      "license": "CC BY-NC-SA; source adaptation",
+      "render": {
+        "engine": "FFmpeg and Gemini 2.5 Flash Preview TTS",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "fps": 12
+      },
+      "publication_status": "approved",
+      "audio_timing_review_status": "not_reviewed",
+      "listening_review_status": "not_performed",
+      "caption_alignment": "unreviewed_automatic_whisper_tiny_alignment_clause_timings_proportional",
+      "caption_clause_alignment_status": "proportional_estimate_not_reviewed",
+      "voice_models": {
+        "teacher": "Zephyr",
+        "student": "Puck"
+      },
+      "narration_source": "Gemini 2.5 Flash Preview TTS; audio not independently listened or verified"
+    },
+    {
+      "id": "s05-channels-dialogue",
+      "title_fa": "فیلترها و کانالهای ورودی",
+      "source": {
+        "term": "spring-2026",
+        "session": "s05",
+        "pages": [
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ],
+        "pdf_sha256": "f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7",
+        "url": "https://home.cs.colorado.edu/~DrG/Courses/2026-Spring-NN/05-Convolutional-Neural-Networks.pdf"
+      },
+      "video": {
+        "path": "assets/media/s05-channels-dialogue.mp4",
+        "bytes": 3011259,
+        "sha256": "841dcbeca2347a280d326ef19158a42ace432b9e3f931bfa1470c6f3727097aa"
+      },
+      "captions": {
+        "path": "assets/media/s05-channels-dialogue.fa.vtt",
+        "bytes": 3650,
+        "sha256": "d5aab898c720f3331027c35f2fc13c649e4ab275686eac4e02ca664a3f945ea7"
+      },
+      "duration_seconds": 109.416667,
+      "transcript_fa": [
+        "استاد: تا اینجا ورودی را یک ماتریس دیدیم. تصویر رنگی معمولا چند کانال دارد. برای RGB سه کانال قرمز، سبز و آبی داریم.",
+        "شاگرد: پس برای هر کانال جدا کانولوشن می کنیم و سه جواب نهایی داریم؟",
+        "استاد: برای ساخت یک کانال خروجی، فیلتر در عمق همه کانالهای ورودی امتداد دارد. حاصل ضربها را در هر کانال حساب می کنیم و سپس روی کانالها هم جمع می کنیم. بعد یک بایاس برای همان کانال خروجی اضافه می شود.",
+        "شاگرد: یعنی اندازه فضایی سه در سه به تنهایی اندازه کامل فیلتر را نمی گوید؟",
+        "استاد: دقیقا. یک فیلتر سه در سه برای ورودی RGB، بیست و هفت وزن دارد؛ با یک بایاس می شود بیست و هشت پارامتر. این عدد یک مثال آموزشی ساده برای شمارش است و اندازه مدل تاریخی درس نیست.",
+        "شاگرد: اگر چهار کانال خروجی بخواهیم چه؟",
+        "استاد: چهار مجموعه وزن مستقل می خواهیم، هر کدام با عمق سه کانال ورودی. با همین فرضها چهار ضربدر بیست و هشت پارامتر داریم. تعداد مکانهای تصویر تعداد پارامترهای فیلتر را بیشتر نمی کند.",
+        "شاگرد: فیلترهای صفحه سی و نه هم هر کدام اثر متفاوت دارند؟",
+        "استاد: بله، فیلتر همانی، لبه، تیز کردن و محو کردن را از روی وزن و نتیجه می توان بررسی کرد. نام فیلتر جای محاسبه را نمی گیرد. برای محو نرمال شده باید مجموع وزنها و اثرش بر شدت ثابت را هم ببینیم.",
+        "شاگرد: پس در کد کانال را با تعداد فیلتر قاطی نمی کنم. شکل ورودی، شکل وزن و شکل خروجی را چاپ می کنم و بعد عددها را بررسی می کنم.",
+        "شاگرد: در مثال چهار فیلتر، آیا چهار بایاس داریم یا فقط یک بایاس برای همه خروجیها؟",
+        "استاد: با فرض استفاده از بایاس، هر فیلتر یک بایاس خودش را دارد. بنابراین چهار ضربدر بیست و هفت وزن، به اضافه چهار بایاس، برابر صد و دوازده پارامتر میشود. این شمارش به تعداد مکانهای نقشه خروجی وابسته نیست."
+      ],
+      "chapters": [],
+      "license": "CC BY-NC-SA; source adaptation",
+      "render": {
+        "engine": "FFmpeg and Gemini 2.5 Flash Preview TTS",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "fps": 12
+      },
+      "publication_status": "approved",
+      "audio_timing_review_status": "not_reviewed",
+      "listening_review_status": "not_performed",
+      "caption_alignment": "unreviewed_whisper_tiny_with_manual_tail_estimates_clause_timings_proportional",
+      "caption_clause_alignment_status": "proportional_estimate_not_reviewed",
+      "voice_models": {
+        "teacher": "Zephyr",
+        "student": "Puck"
+      },
+      "narration_source": "Gemini 2.5 Flash Preview TTS; audio not independently listened or verified"
+    },
+    {
+      "id": "s05-pooling-dialogue",
+      "title_fa": "بیشینه گیری و اندازه خروجی",
+      "source": {
+        "term": "spring-2026",
+        "session": "s05",
+        "pages": [
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "pdf_sha256": "f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7",
+        "url": "https://home.cs.colorado.edu/~DrG/Courses/2026-Spring-NN/05-Convolutional-Neural-Networks.pdf"
+      },
+      "video": {
+        "path": "assets/media/s05-pooling-dialogue.mp4",
+        "bytes": 3083051,
+        "sha256": "f5e42955d595b1509b831ebe8eefb875b2a943f933d96b94d3430af9fa713d23"
+      },
+      "captions": {
+        "path": "assets/media/s05-pooling-dialogue.fa.vtt",
+        "bytes": 3567,
+        "sha256": "7a1602453f5724c28a72aa6b4e48d7c5bd7550196cf1fb852337944bed3b64df"
+      },
+      "duration_seconds": 120.0,
+      "transcript_fa": [
+        "استاد: در بیشینه گیری، از هر پنجره بزرگترین مقدار را نگه می داریم. مثال صفحه چهل و هشت پنجره دو در دو و گام دو دارد.",
+        "شاگرد: اولین پنجره یک، یک، پنج و شش است؛ پس خروجی آن شش می شود؟",
+        "استاد: بله. پنجره بعدی دو، چهار، هفت و هشت است و خروجی هشت می شود. پایین و چپ سه، دو، یک و دو داریم که بیشینه اش سه است. پایین و راست یک، صفر، سه و چهار داریم که خروجی چهار می شود.",
+        "شاگرد: در این لایه هم فیلتر آموزش پذیر داریم؟",
+        "استاد: بیشینه گیری استاندارد این مثال وزن آموزش پذیر ندارد. اندازه پنجره و گام تنظیمات لایه اند. کاهش اندازه ممکن است به تحمل جابجاییهای کوچک کمک کند، ولی تضمین ناوردایی کامل برای هر جابجایی نیست.",
+        "شاگرد: حاشیه و گام چه فرقی دارند؟",
+        "استاد: حاشیه به دور ورودی خانه اضافه می کند. گام فاصله دو جای متوالی پنجره است. در حالت ساده، بدون اتساع، اندازه خروجی در هر محور برابر کفِ تقسیم اندازه ورودی به اضافه دو برابر حاشیه منهای اندازه فیلتر بر گام، به اضافه یک است.",
+        "شاگرد: برای فیلتر پنج در پنج و گام یک، چقدر حاشیه می خواهیم تا اندازه ثابت بماند؟",
+        "استاد: اگر حاشیه دوطرف یکسان باشد، دو خانه در هر طرف. این پاسخ برای همین فرضهاست. با گام بزرگتر یا قرارداد حاشیه متفاوت باید دوباره اندازه را حساب کنیم.",
+        "شاگرد: پس خروجی صفحه پنجاه و شش را هم از پنجره های واقعی حساب می کنیم؛ اول پارامترها را می خوانیم، بعد اندازه و عدد خروجی را با کد مقایسه می کنیم.",
+        "شاگرد: اگر در همان پنجره اول فقط عدد یک را به دو عوض کنیم، آیا خروجی بیشینه هم عوض میشود؟",
+        "استاد: نه، چون در پنجره یک، یک، پنج و شش، عدد شش همچنان بزرگترین مقدار است. البته اگر شش را تغییر بدهیم، باید همه اعضای پنجره را دوباره مقایسه کنیم؛ پاسخ را نمیشود بدون دیدن چهار مقدار حدس زد."
+      ],
+      "chapters": [],
+      "license": "CC BY-NC-SA; source adaptation",
+      "render": {
+        "engine": "FFmpeg and Gemini 2.5 Flash Preview TTS",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "fps": 12
+      },
+      "publication_status": "approved",
+      "audio_timing_review_status": "not_reviewed",
+      "listening_review_status": "not_performed",
+      "caption_alignment": "unreviewed_whisper_tiny_with_manual_tail_estimates_clause_timings_proportional",
+      "caption_clause_alignment_status": "proportional_estimate_not_reviewed",
+      "voice_models": {
+        "teacher": "Zephyr",
+        "student": "Puck"
+      },
+      "narration_source": "Gemini 2.5 Flash Preview TTS; audio not independently listened or verified"
+    },
+    {
+      "id": "s05-training-dialogue",
+      "title_fa": "آموزش و گرادیان وزن مشترک",
+      "source": {
+        "term": "spring-2026",
+        "session": "s05",
+        "pages": [
+          59,
+          60,
+          61,
+          62,
+          63
+        ],
+        "pdf_sha256": "f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7",
+        "url": "https://home.cs.colorado.edu/~DrG/Courses/2026-Spring-NN/05-Convolutional-Neural-Networks.pdf"
+      },
+      "video": {
+        "path": "assets/media/s05-training-dialogue.mp4",
+        "bytes": 2813058,
+        "sha256": "d32bedc4b169cfedfd58a5166df9127bb82a74528ddc3eb206f9e286c4a19d24"
+      },
+      "captions": {
+        "path": "assets/media/s05-training-dialogue.fa.vtt",
+        "bytes": 3038,
+        "sha256": "a205556ec25d826533ce4260f25166997dd5a5ed20ee455a26fa856705d29bdc"
+      },
+      "duration_seconds": 101.583333,
+      "transcript_fa": [
+        "استاد: آموزش CNN همان زنجیره آشنا را دارد: پیش بینی، محاسبه زیان، محاسبه گرادیان و به روز کردن پارامترها. نکته تازه این است که یک وزن در چند مکان استفاده شده.",
+        "شاگرد: پس اگر آن وزن در نه پنجره استفاده شده، نه وزن جداگانه را آموزش می دهیم؟",
+        "استاد: نه، هنوز یک پارامتر است. چون همان پارامتر از چند مسیر روی زیان اثر می گذارد، سهم مشتق همه آن مسیرها جمع می شود. صفحه شصت و یک دقیقا روی همین جمع تاکید دارد.",
+        "شاگرد: می شود یک مثال کوچک ببینیم؟",
+        "استاد: دو خروجی فرض کن که هر دو از یک وزن مشترک استفاده می کنند. مشتق زیان نسبت به آن وزن برابر سهم مسیر خروجی اول به اضافه سهم مسیر خروجی دوم است. در کد، گرادیان تحلیلی را با تفاضل محدود هم مقایسه می کنیم.",
+        "شاگرد: تفاضل محدود همان کمی تغییر دادن وزن و دیدن تغییر زیان است؟",
+        "استاد: بله، برای بررسی عددی از زیان در وزن کمی بزرگتر و کمی کوچکتر استفاده می کنیم. این ابزار بررسی است؛ در آموزش معمول، پس انتشار گرادیانها را با قاعده زنجیره حساب می کند.",
+        "شاگرد: با بیشینه گیری چه می کنیم؟ انتخاب بیشینه که ضرب ساده نیست.",
+        "استاد: در یک پنجره با بیشینه یکتا، گرادیان به ورودی برنده می رود و برای بقیه ورودیها صفر می شود. اگر چند مقدار مساوی بیشینه باشند، رفتار دقیق به قرارداد پیاده سازی بستگی دارد؛ نباید بدون خواندن کتابخانه یک رفتار قطعی نسبت بدهیم.",
+        "شاگرد: پس برای اعتماد به آموزش، هم خروجی جلو را چک می کنیم، هم مشتق و اشتراک وزن را. کم شدن زیان به تنهایی ثابت نمی کند تمام کد درست است."
+      ],
+      "chapters": [],
+      "license": "CC BY-NC-SA; source adaptation",
+      "render": {
+        "engine": "FFmpeg and Gemini 2.5 Flash Preview TTS",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "fps": 12
+      },
+      "publication_status": "approved",
+      "audio_timing_review_status": "not_reviewed",
+      "listening_review_status": "not_performed",
+      "caption_alignment": "unreviewed_automatic_whisper_tiny_alignment_clause_timings_proportional",
+      "caption_clause_alignment_status": "proportional_estimate_not_reviewed",
+      "voice_models": {
+        "teacher": "Zephyr",
+        "student": "Puck"
+      },
+      "narration_source": "Gemini 2.5 Flash Preview TTS; audio not independently listened or verified"
+    },
+    {
+      "id": "s05-lenet-dialogue",
+      "title_fa": "LeNet و ارزیابی با MNIST",
+      "source": {
+        "term": "spring-2026",
+        "session": "s05",
+        "pages": [
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73
+        ],
+        "pdf_sha256": "f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7",
+        "url": "https://home.cs.colorado.edu/~DrG/Courses/2026-Spring-NN/05-Convolutional-Neural-Networks.pdf"
+      },
+      "video": {
+        "path": "assets/media/s05-lenet-dialogue.mp4",
+        "bytes": 2959356,
+        "sha256": "6358789055602c9839565edc701c08bb9641154a5ce8c9bc2f7a3f077275dd34"
+      },
+      "captions": {
+        "path": "assets/media/s05-lenet-dialogue.fa.vtt",
+        "bytes": 3107,
+        "sha256": "f5d3d9033d1dec312fe3e144697373324e953083b5d21ac18e0cbe3338b0eab9"
+      },
+      "duration_seconds": 112.75,
+      "transcript_fa": [
+        "استاد: حالا معماری LeNet پنج را در شکل مرجع ببینیم. این معماری تاریخی را با CNN کوچکی که در آزمایشگاه مرورگر آموزش می دهیم یکی نگیریم.",
+        "شاگرد: چرا با اینکه هر دو رقم تشخیص می دهند، نمی توانیم بگوییم همان مدل است؟",
+        "استاد: چون نوع لایه، اتصالها، فعال سازی و پیش پردازش می توانند فرق کنند. اسلاید برای LeNet از تانژانت هایپربولیک نام می برد. هر ادعای معماری باید با خود شکل و پیاده سازی همان مدل سازگار باشد.",
+        "شاگرد: در لایه اول چند پارامتر داریم؟",
+        "استاد: شش فیلتر پنج در پنج برای ورودی تک کاناله، به اضافه شش بایاس. شش ضربدر پنج ضربدر پنج به اضافه شش برابر صد و پنجاه و شش است؛ تعداد مکانهای اعمال فیلتر را دوباره ضرب نمی کنیم.",
+        "شاگرد: داده MNIST چطور تقسیم شده؟",
+        "استاد: نسخه استاندارد شصت هزار تصویر آموزش و ده هزار تصویر آزمون دارد. اگر برای انتخاب مدل اعتبارسنجی لازم داریم، آن را از بخش آموزش جدا می کنیم. داده آزمون را برای انتخاب اپوک یا تنظیم پارامترها مصرف نمی کنیم.",
+        "شاگرد: از نمودار صفحه هفتاد و یک می توان گفت مدل دقیقا در یک اپوک مشخص همگرا شده؟",
+        "استاد: محور شکل تکرارهای مجموعه آموزش را نشان می دهد. منحنی آموزش در بخش پایانی نسبتا تخت می شود، ولی نمودار آستانه ریاضی همگرایی تعریف نکرده. خطای آزمون هم رفتار یکسان با خطای آموزش ندارد.",
+        "شاگرد: پس در آزمایشگاه اول نمونه ها و تقسیم داده را می بینیم، آموزش را دنبال می کنیم، مدل منتخب را با اعتبارسنجی انتخاب می کنیم و نتیجه آزمون را جدا گزارش می دهیم. نتیجه مدل خودمان را هم به مقاله تاریخی نسبت نمی دهیم."
+      ],
+      "chapters": [],
+      "license": "CC BY-NC-SA; source adaptation",
+      "render": {
+        "engine": "FFmpeg and Gemini 2.5 Flash Preview TTS",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "fps": 12
+      },
+      "publication_status": "approved",
+      "audio_timing_review_status": "not_reviewed",
+      "listening_review_status": "not_performed",
+      "caption_alignment": "measured_turn_boundaries_clause_timings_proportional_review_required",
+      "caption_clause_alignment_status": "proportional_estimate_not_reviewed",
+      "voice_models": {
+        "teacher": "Zephyr",
+        "student": "Puck"
+      },
+      "narration_source": "Gemini 2.5 Flash Preview TTS; audio not independently listened or verified"
     }
   ]
 }

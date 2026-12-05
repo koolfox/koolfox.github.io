@@ -1445,6 +1445,12 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
     for(const region of regions){const term=terms[region.block.source_lines[0]];if(term)region.manualAccents=[{text:term,color:'#ffc000'}];}
   }
   let imageTranslations=[];
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===49 && record.source_text_sha256==='d21fe764db739bc690ada9a61e12f4227e04a07aea5a91db6db797f2f3222ff6' && layout.translation_sha256==='cbf280cb62991772c72f750eaba3c77e8abbb65920f5a53becf3bd0f79fe06de'){
+    for(const [y,label] of [[.645,'تصویر حرف C'],[.895,'تصویر حرف C با جابجایی به پایین']]){
+      for(const [x0,x1,text] of [[.175,.31,label],[.405,.49,'فیلتر ۴×۴'],[.60,.69,'خروجی کانولوشن'],[.775,.865,'خروجی بیشینه گیری']])
+        imageTranslations.push({rect:[x0,y,x1,y+.065],text,background:'#fff',color:'#111',font:12,align:'center'});
+    }
+  }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===42
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256==='780bda5e890d663eddb901d99a49ca468e37eaa728657624da7f8428353f1a15'

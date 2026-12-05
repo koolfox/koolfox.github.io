@@ -56,13 +56,22 @@ test('review slide aligns Persian groups from the right with nested items indent
   const title = slide.locator('.reader-slide-text[data-source-lines="0"]');
   const parent = slide.locator('.reader-slide-text[data-source-lines="1"]');
   const child = slide.locator('.reader-slide-text[data-source-lines="2"]');
-  for (const node of [title,parent,child]) {
-    await expect(node).toHaveCSS('direction','rtl');
-    await expect(node).toHaveCSS('text-align','right');
-  }
-  const bounds = await Promise.all([title,parent,child].map(node=>node.boundingBox()));
-  expect(Math.abs((bounds[0].x+bounds[0].width)-(bounds[1].x+bounds[1].width))).toBeLessThan(2);
-  expect(bounds[2].x+bounds[2].width).toBeLessThan(bounds[1].x+bounds[1].width-5);
+  await expect(async () => {
+    for (const node of [title,parent,child]) {
+      await expect(node).toHaveCSS('direction','rtl');
+      await expect(node).toHaveCSS('text-align','right');
+      await expect(node).toBeVisible();
+    }
+    const bounds = await slide.evaluate(root => ['0','1','2'].map(lines => {
+      const node=root.querySelector(`.reader-slide-text[data-source-lines="${lines}"]`);
+      if(!node || !node.getClientRects().length)return null;
+      const box=node.getBoundingClientRect();
+      return box.width && box.height ? {right:box.right} : null;
+    }));
+    expect(bounds.every(Boolean)).toBeTruthy();
+    expect(Math.abs(bounds[0].right-bounds[1].right)).toBeLessThan(2);
+    expect(bounds[2].right).toBeLessThan(bounds[1].right-5);
+  }).toPass({timeout:15000});
 });
 
 for (const number of [3,14,24,26]) test(`slide ${number} aligns its Persian heading right`, async ({page}) => {

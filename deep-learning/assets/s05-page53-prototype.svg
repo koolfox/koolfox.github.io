@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="540" viewBox="0 0 1400 540" preserveAspectRatio="none" role="img" aria-labelledby="title desc">
+  <metadata>Experimental redraw of Spring 2026 CNN lecture 05 page 53; source PDF SHA-256 f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7. Source credits Stanford CS231n 2019 lecture 05: http://cs231n.stanford.edu/slides/2019/cs231n_2019_lecture05.pdf. Experimental integration; subject to visual review.</metadata>
+  <title id="title">تغییر اندازه در لایه های کانولوشن</title>
+  <desc id="desc">سه حجم با ابعاد مکانی ۳۲، ۲۸ و ۲۴ و تعداد کانال ۳، ۶ و ۱۰. بین حجم نخست و دوم شش فیلتر ۵ در ۵ در ۳ و بین دوم و سوم ده فیلتر ۵ در ۵ در ۶، هر دو با کانولوشن و ReLU نمایش داده شده است.</desc>
+  <defs><style>@font-face{font-family:VazirSlide;src:url('./vazirmatn-slide.woff2') format('woff2');font-weight:100 900;font-display:swap}</style><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#555"/></marker></defs>
+  <rect width="1400" height="540" fill="white"/>
+  <g stroke="#111" stroke-width="3" stroke-linejoin="round">
+    <path d="M72 190 L185 77 L216 77 L104 190Z" fill="#f9ecec"/><path d="M72 190 L104 190 L104 478 L72 478Z" fill="#f9e6e6"/><path d="M104 190 L216 77 L216 365 L104 478Z" fill="#ded2d2"/>
+    <path d="M455 190 L568 77 L599 77 L487 190Z" fill="#dae4f6"/><path d="M455 190 L487 190 L487 478 L455 478Z" fill="#d3def2"/><path d="M487 190 L599 77 L599 365 L487 478Z" fill="#a2aec8"/>
+    <path d="M838 190 L951 77 L982 77 L870 190Z" fill="#e5efdf"/><path d="M838 190 L870 190 L870 478 L838 478Z" fill="#dcead5"/><path d="M870 190 L982 77 L982 365 L870 478Z" fill="#abb9a5"/>
+  </g>
+  <g fill="none" stroke="#f00" stroke-width="12"><rect x="193" y="100" width="850" height="66" rx="12"/><rect x="143" y="420" width="850" height="66" rx="12"/></g>
+  <g font-family="VazirSlide, Vazirmatn, Vazir, Arial, sans-serif" font-size="38" fill="#111">
+    <text x="235" y="143">32</text><text x="620" y="143">28</text><text x="990" y="143">24</text>
+    <text x="180" y="465">32</text><text x="565" y="465">28</text><text x="950" y="465">24</text>
+    <text x="76" y="520">3</text><text x="458" y="520">6</text><text x="840" y="520">10</text>
+  </g>
+  <g stroke="#555" stroke-width="2.5" marker-end="url(#arrow)"><path d="M255 250 H415"/><path d="M640 250 H800"/><path d="M1020 250 H1180"/></g>
+  <g font-family="VazirSlide, Vazirmatn, Vazir, Arial, sans-serif" text-anchor="middle" font-size="38" direction="rtl">
+    <text x="335" y="292" textLength="205" lengthAdjust="spacingAndGlyphs">کانولوشن، ReLU</text><text x="335" y="332" textLength="205" lengthAdjust="spacingAndGlyphs" fill="#0034d9">۶ فیلتر <tspan direction="ltr" unicode-bidi="isolate">5×5×3</tspan></text>
+    <text x="720" y="292" textLength="205" lengthAdjust="spacingAndGlyphs">کانولوشن، ReLU</text><text x="720" y="332" textLength="205" lengthAdjust="spacingAndGlyphs" fill="#327b2b">۱۰ فیلتر <tspan direction="ltr" unicode-bidi="isolate">5×5×6</tspan></text>
+    <text x="1100" y="292" textLength="205" lengthAdjust="spacingAndGlyphs">کانولوشن، ReLU</text><text x="1235" y="250" direction="ltr">…</text>
+  </g>
+</svg>

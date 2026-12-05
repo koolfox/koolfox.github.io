@@ -1445,6 +1445,16 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
     for(const region of regions){const term=terms[region.block.source_lines[0]];if(term)region.manualAccents=[{text:term,color:'#ffc000'}];}
   }
   let imageTranslations=[];
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===67 && record.source_text_sha256==='661efe6eb99c60d2540cef55a2eb85e9b345d3bf9102b5c3fe03182087b77d8e' && layout.translation_sha256==='183228a933fe63be130a9fdbdc5e307e3d70a40bad54c2b01217e788b58db3d5'){
+    for(const [x0,x1,text] of [[.165,.26,'کانولوشن'],[.325,.42,'زیرنمونه گیری'],[.455,.55,'کانولوشن'],[.565,.655,'زیرنمونه گیری']])
+      imageTranslations.push({rect:[x0,.78,x1,.815],text,background:'#fff',color:'#111',font:11,align:'center'});
+  }
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===49 && record.source_text_sha256==='d21fe764db739bc690ada9a61e12f4227e04a07aea5a91db6db797f2f3222ff6' && layout.translation_sha256==='cbf280cb62991772c72f750eaba3c77e8abbb65920f5a53becf3bd0f79fe06de'){
+    for(const [y,label] of [[.645,'تصویر حرف C'],[.895,'تصویر حرف C با جابجایی به پایین']]){
+      for(const [x0,x1,text] of [[.175,.31,label],[.405,.49,'فیلتر ۴×۴'],[.60,.69,'خروجی کانولوشن'],[.775,.865,'خروجی بیشینه گیری']])
+        imageTranslations.push({rect:[x0,y,x1,y+.065],text,background:'#fff',color:'#111',font:12,align:'center'});
+    }
+  }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===42
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256==='780bda5e890d663eddb901d99a49ca468e37eaa728657624da7f8428353f1a15'
@@ -2671,7 +2681,9 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       const box=region.slot||region.rect;region.slot=[.04,box[1],.96,box[3]];region.align='right';
     }
   }
-  return {reason: null, regions, layout, imageTranslations, figureLabels: record.image_text || [], tables:record.tables || [], nativeMath:record.blocks.filter(block=>block.kind!=='not_visible'&&block.latex&&(!persian.test(block.fa||'')||block.source_fragments))};
+  const replacementFigure=sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===53 && record.source_text_sha256==='8279d72c325cd717ecd34f956503501a3f5836092e68fe069347ce67f278f1cb' && layout.translation_sha256==='f32b1f334b4de8b042d96a2e494a521b0aa198e0dc4de80025b99357ab649757' ? {rect:[.068,.32,.866,.87],url:new URL('./s05-page53-prototype.svg',import.meta.url).href} : null;
+  if(replacementFigure)imageTranslations=[];
+  return {reason: null, regions, layout, imageTranslations, replacementFigure, figureLabels: record.image_text || [], tables:record.tables || [], nativeMath:record.blocks.filter(block=>block.kind!=='not_visible'&&block.latex&&(!persian.test(block.fa||'')||block.source_fragments))};
 }
 
 export function expandSourceLayout(plan) {
@@ -2702,6 +2714,11 @@ export function createSourceLayout(record, plan) {
   stage.style.width = width + 'px'; stage.style.height = height + 'px';
   const background = element('canvas', 'reader-slide-background');
   background.setAttribute('aria-hidden', 'true'); stage.append(background);
+  if(plan.replacementFigure){
+    const [x0,y0,x1,y1]=plan.replacementFigure.rect, img=element('img');
+    img.src=plan.replacementFigure.url; img.alt='ابعاد مکانی ۳۲، ۲۸ و ۲۴ و تعداد کانال ۳، ۶ و ۱۰؛ بین دو لایه اول ۶ فیلتر ۵ در ۵ در ۳ و بین دو لایه بعد ۱۰ فیلتر ۵ در ۵ در ۶.';
+    Object.assign(img.style,{position:'absolute',left:x0*width+'px',top:y0*height+'px',width:(x1-x0)*width+'px',height:(y1-y0)*height+'px'});stage.append(img);
+  }
   for (const region of plan.regions) {
     if(region.clearRect){const [l,t,r,b]=region.clearRect,mask=element('div');Object.assign(mask.style,{position:'absolute',left:l*width+'px',top:t*height+'px',width:(r-l)*width+'px',height:(b-t)*height+'px',background:'#000'});stage.append(mask);}
     const node = element('div', 'reader-slide-text');

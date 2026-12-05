@@ -527,13 +527,26 @@ for (const [width,height] of [[1280,720],[1920,1080],[1024,768]]) test(`CNN revi
 
 for (const [width,height] of [[1280,720],[1920,1080],[1024,768]]) test(`CNN figure labels and text regions fit at ${width}x${height}`, async ({page}) => {
   await page.setViewportSize({width,height});
-  for (const [number,count] of [[39,4],[46,3],[47,6],[53,3]]) {
+  for (const [number,count] of [[39,4],[46,3],[47,6]]) {
     await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
     await page.waitForFunction(n=>window.sourceSlideReader?.ready && window.sourceSlideReader.renderedPage===n,number);
     const labels=page.locator('#persian-page .reader-image-translation');
     await expect(labels).toHaveCount(count);
     expect(await labels.evaluateAll(nodes=>nodes.every(node=>node.scrollWidth<=node.clientWidth+2 && node.scrollHeight<=node.clientHeight+2))).toBeTruthy();
   }
+  // Page 53 uses a source-matched SVG instead of three text overlays.
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=53');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready && window.sourceSlideReader.renderedPage===53);
+  await page.locator('[data-view-translation]').click();
+  const figure=page.locator('#persian-page img[src*="s05-page53-prototype.svg"]');
+  await expect(figure).toBeVisible();
+  await expect.poll(()=>figure.evaluate(img=>img.complete && img.naturalWidth>0 && img.getBoundingClientRect().width>400)).toBe(true);
+  const response=await page.request.get(new URL(await figure.getAttribute('src'),page.url()).href);
+  expect(response.ok()).toBeTruthy();
+  const svg=await response.text();
+  for (const label of ['کانولوشن، ReLU','۶ فیلتر','۱۰ فیلتر','5×5×3','5×5×6']) expect(svg).toContain(label);
+  for (const value of ['>32</text>','>28</text>','>24</text>','>3</text>','>6</text>','>10</text>']) expect(svg).toContain(value);
+  expect(svg).toContain('font-size="38" direction="rtl"');
   for (const [number,a,b] of [[57,'1,2,3','5,6,7'],[62,'7','9,10,11']]) {
     await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
     await page.waitForFunction(n=>window.sourceSlideReader?.ready && window.sourceSlideReader.renderedPage===n,number);

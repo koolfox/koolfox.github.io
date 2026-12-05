@@ -1309,8 +1309,11 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256==='aa7a2aa1c07a2d798e7f25b031544bb406c0d6829274382feb52cdef53f69219'
       && layout.translation_sha256==='ece05d6aa03951f08d71a8e2761dfaf654188a45cab14a7482684a3ee6f576e2'){
-    for(const region of regions) if(region.block.source_lines[0]===2){
-      region.manualAccents=[{text:'مبتنی بر حافظه',color:'#ff40ff'},{text:'ویژگی‌های دست‌ساز',color:'#00fdff'},{text:'تمام‌متصل',color:'#00b050'}];region.keepTermsTogether=true;
+    for(const region of regions){
+      if(region.block.source_lines[0]===0){region.slot=[.04,.08,.66,.19];region.font=32;}
+      if(region.block.source_lines[0]===2){
+        region.manualAccents=[{text:'مبتنی بر حافظه',color:'#ff40ff'},{text:'ویژگی‌های دست‌ساز',color:'#00fdff'},{text:'تمام‌متصل',color:'#00b050'}];region.keepTermsTogether=true;
+      }
     }
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===48

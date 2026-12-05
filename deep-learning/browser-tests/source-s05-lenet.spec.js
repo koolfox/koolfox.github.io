@@ -77,3 +77,16 @@ for (const [width,height] of [[1280,720],[1920,1080],[1024,768]]) test(`LeNet tr
   expect(await labels.evaluateAll(nodes=>nodes.every(node=>node.scrollHeight<=node.clientHeight+2 && node.scrollWidth<=node.clientWidth+2))).toBeTruthy();
   await expect(slide.locator('.reader-slide-background')).toBeVisible();
 });
+
+test('slide 67 offers the original architecture figure in a readable expandable view', async ({page}) => {
+  await page.setViewportSize({width: 1440, height: 900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=67');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready && window.sourceSlideReader.renderedPage===67);
+  await page.locator('[data-view-translation]').click();
+  const details=page.locator('#persian-page details.reader-figure-labels');
+  await details.locator('summary').click();
+  const image=details.getByRole('img',{name:'شکل معماری LeNet-5'});
+  await expect(image).toBeVisible();
+  await expect.poll(()=>image.evaluate(img=>img.complete && img.naturalWidth===2500 && img.naturalHeight===900)).toBe(true);
+  expect(await image.evaluate(img=>img.getBoundingClientRect().width<=img.parentElement.getBoundingClientRect().width+1)).toBeTruthy();
+});

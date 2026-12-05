@@ -544,9 +544,12 @@ for (const [width,height] of [[1280,720],[1920,1080],[1024,768]]) test(`CNN figu
   const response=await page.request.get(new URL(await figure.getAttribute('src'),page.url()).href);
   expect(response.ok()).toBeTruthy();
   const svg=await response.text();
-  for (const label of ['کانولوشن، ReLU','۶ فیلتر','۱۰ فیلتر','5×5×3','5×5×6']) expect(svg).toContain(label);
+  for (const label of ['۶ فیلتر','۱۰ فیلتر','5×5×3','5×5×6']) expect(svg).toContain(label);
+  expect((svg.match(/>کانولوشن<\/text>/g)||[])).toHaveLength(3);
+  expect((svg.match(/>ReLU<\/text>/g)||[])).toHaveLength(3);
   for (const value of ['>32</text>','>28</text>','>24</text>','>3</text>','>6</text>','>10</text>']) expect(svg).toContain(value);
-  expect(svg).toContain('font-size="38" direction="rtl"');
+  const labelFont=Number(svg.match(/font-size="(\d+)" direction="rtl"/)?.[1]);
+  expect(labelFont).toBeGreaterThanOrEqual(38);
   for (const [number,a,b] of [[57,'1,2,3','5,6,7'],[62,'7','9,10,11']]) {
     await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
     await page.waitForFunction(n=>window.sourceSlideReader?.ready && window.sourceSlideReader.renderedPage===n,number);

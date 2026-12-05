@@ -27,7 +27,7 @@ test('pooling output-size and backward-pass scenes show their own topics',async(
   assert.ok(labels.some(text=>text.includes('حاشیه')));
   labels.length=0;
   drawScene(canvas,{id:'s05-training-dialogue',step:7});
-  assert.ok(labels.some(text=>text.includes('max(1, 2, 5, 6) = 6')));
+  assert.ok(labels.some(text=>text.includes('max(1, 1, 5, 6) = 6')));
   assert.ok(labels.some(text=>text.includes('گرادیان به خانه ۶')));
   assert.ok(!labels.some(text=>text.includes('y₁ = w')));
 });

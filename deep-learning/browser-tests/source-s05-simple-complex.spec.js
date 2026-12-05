@@ -18,3 +18,15 @@ for (const width of [390, 1440]) test(`simple and complex cell slides stay reada
       node.scrollHeight <= node.clientHeight + 2 && node.scrollWidth <= node.clientWidth + 2))).toBeTruthy();
   }
 });
+
+test('the filter explanation and equivariance summary have readable text on desktop', async ({page}) => {
+  await page.setViewportSize({width: 1440, height: 900});
+  for (const [number, term] of [[26, 'همبستگی متقابل'], [38, 'هم‌وردا']]) {
+    await page.goto(`/deep-learning/terms/spring-2026/s05/slides/#page=${number}`);
+    await page.waitForFunction(n => window.sourceSlideReader?.ready && window.sourceSlideReader.page === n, number);
+    const reading = page.locator('#persian-page .reader-desktop-transcript');
+    await expect(reading).toBeVisible();
+    await reading.locator('summary').click();
+    await expect(reading.locator('.reader-mobile-transcript-content')).toContainText(term);
+  }
+});

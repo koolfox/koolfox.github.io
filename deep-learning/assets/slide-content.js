@@ -1471,6 +1471,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05FigureLabelHashes
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256===s05FigureLabelHashes[0] && layout.translation_sha256===s05FigureLabelHashes[1]){
+    if(record.number===39){for(const region of regions){if(region.block.source_lines[0]===0){region.slot=[.04,.08,.96,.19];region.font=32;}}}
     const labels={
       39:[[[.455,.32,.565,.36],'همانی'],[[.455,.49,.565,.53],'تشخیص لبه'],[[.455,.67,.565,.71],'تیز کردن'],[[.455,.825,.565,.895],'محو جعبه ای\n(نرمال شده)']],
       46:[[[.905,.47,.99,.52],'کانال آبی'],[[.90,.625,.99,.68],'کانال سبز'],[[.52,.76,.65,.795],'کانال قرمز']],

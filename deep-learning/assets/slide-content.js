@@ -1352,7 +1352,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
     for(const region of regions){
       const i=region.block.source_lines[0];
       if(i===7){region.slot=[.08,.87,.75,.96];region.font=18;}
-      if(i===9){region.slot=[.78,.62,.99,.85];region.font=15;}
+      if(i===9){region.slot=[.78,.60,.99,.85];region.font=17;}
     }
   }
   const s05AccentPages={13:["13778adbedf81479d82dd88108d934830d62f647a587f7d36c92766a6471324e","920c3a7fad5dbcc9fb854bdf07ce2dec8f2020b028f44d0b9b9fd620c6fbcc09",4],14:["ce65cad796ef778d3a1fb8318782093bbfb61a4739f3d1c216e37e409f058a95","280fd331b6dfaa8825b879425ed5d80fa88a45fd4238767e1d3ef39a5e0d18ce",5],15:["218de1606529ad3e8d1f1bc3d3e2e64bda2c6fce42cb7a8f9e8ea11c3741e52b","9b5b19cc30d82add783084c50e6953096d72193fbeab6910185722af3b1fec90",8],16:["2ff011eaf2adc363ed336978b004adc09f21372a59bca191dcec2c73dc9e2dff","594cf80d7918963d6c4e2dcc2809659ae70f4e9d6b8abf1d27c7ff7074cdd96e",14],17:["597ef07910b308050583b06338fff57ff568dc1d7a30c9375e84f72b1eee8c9a","34a80dfcfd2d12506410b50f65cc8bfb420ded04efe5dd13a34325ffe3e0bef9",12]}[record.number];

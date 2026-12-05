@@ -1428,6 +1428,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256===s05LaterEmphasis[0] && layout.translation_sha256===s05LaterEmphasis[1]){
     for(const region of regions){const i=region.block.source_lines[0],n=record.number;
+      if(n===63 && i===0){region.slot=[.04,.08,.96,.235];region.font=29;region.keepTermsTogether=true;}
       if(n===63 && i===1)region.manualAccents=[{text:'رویکرد',color:'#ffc000'}];
       if(n===63 && i===3)region.manualAccents=[{text:'مثلا تجمیع بیشینه',color:'#ffc000'}];
       if([65,66].includes(n) && i===0)region.manualAccents=[{text:'کاربرد دنیای واقعی',color:'#ffc000'}];

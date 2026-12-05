@@ -2683,7 +2683,8 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
   }
   const replacementFigure=sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===53 && record.source_text_sha256==='8279d72c325cd717ecd34f956503501a3f5836092e68fe069347ce67f278f1cb' && layout.translation_sha256==='f32b1f334b4de8b042d96a2e494a521b0aa198e0dc4de80025b99357ab649757' ? {rect:[.068,.32,.866,.87],url:new URL('./s05-page53-prototype.svg',import.meta.url).href} : null;
   if(replacementFigure)imageTranslations=[];
-  return {reason: null, regions, layout, imageTranslations, replacementFigure, figureLabels: record.image_text || [], tables:record.tables || [], nativeMath:record.blocks.filter(block=>block.kind!=='not_visible'&&block.latex&&(!persian.test(block.fa||'')||block.source_fragments))};
+  const focusImage=sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===46 && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7' && record.source_text_sha256==='638daa30ae3bd8787283983fb08b08c2b518b1f8dbb303324007f240013020bb' ? new URL('./s05-page46-pixel-matrix.png',import.meta.url).href : null;
+  return {reason: null, regions, layout, imageTranslations, replacementFigure, focusImage, figureLabels: record.image_text || [], tables:record.tables || [], nativeMath:record.blocks.filter(block=>block.kind!=='not_visible'&&block.latex&&(!persian.test(block.fa||'')||block.source_fragments))};
 }
 
 export function expandSourceLayout(plan) {
@@ -2782,6 +2783,11 @@ export function createSourceLayout(record, plan) {
     details.open = Boolean(plan.tables.length);
     const summary = element('summary'); summary.textContent = plan.tables.length ? 'جدول و نوشته‌های شکل' : (plan.figureLabels.length ? (plan.nativeMath.length?'نوشته‌ها و فرمول‌های شکل':rects.length>1?'نوشته‌های شکل‌ها':'نوشته‌های شکل') : 'فرمول‌ها'); details.append(summary);
     const content = element('div','reader-figure-content');
+    if(plan.focusImage){
+      summary.textContent='ماتریس پیکسل و نوشته‌های شکل';
+      const figure=element('img','reader-focus-image');figure.src=plan.focusImage;figure.alt='ماتریس شدت پیکسل های تصویر خاکستری';
+      Object.assign(figure.style,{display:'block',width:'min(100%, 600px)',height:'auto',margin:'1rem auto',imageRendering:'auto'});content.append(figure);
+    }
     for(const block of plan.nativeMath)math(content,block);
     const imageTables=plan.tables.filter(table=>table.image_text_indices?.length);
     const tableAt=new Map(imageTables.map(table=>[table.image_text_indices[0],table]));

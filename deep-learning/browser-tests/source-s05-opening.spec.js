@@ -576,3 +576,17 @@ for (const [width,height] of [[1280,720],[1920,1080],[1024,768]]) test(`CNN exam
   await expect(labels.nth(1)).toHaveText('پاسخ');
   expect(await labels.evaluateAll(nodes=>nodes.every(node=>node.scrollHeight<=node.clientHeight+2 && node.scrollWidth<=node.clientWidth+2))).toBeTruthy();
 });
+
+for (const width of [1024, 1440]) test(`slide 46 pixel matrix opens without horizontal overflow at ${width}px`, async ({page}) => {
+  await page.setViewportSize({width, height: 900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=46');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready && window.sourceSlideReader.renderedPage===46);
+  await page.locator('[data-view-translation]').click();
+  const details=page.locator('#persian-page details.reader-figure-labels');
+  await details.locator('summary').click();
+  const figure=details.getByRole('img',{name:'ماتریس شدت پیکسل های تصویر خاکستری'});
+  await expect(figure).toBeVisible();
+  await expect.poll(()=>figure.evaluate(img=>img.complete && img.naturalWidth===249 && img.naturalHeight===333)).toBe(true);
+  const fits=await figure.evaluate(img=>img.getBoundingClientRect().width<=img.parentElement.getBoundingClientRect().width+1);
+  expect(fits).toBeTruthy();
+});

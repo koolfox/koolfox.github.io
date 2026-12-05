@@ -1255,8 +1255,8 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
     for(const region of regions){const i=region.block.source_lines[0];
       if(record.number===56 && i===3){region.slot=[.05,.85,.77,.97];region.font=17;}
       if(record.number===57 && i===0){region.slot=[.04,.08,.96,.235];region.font=27;region.keepTermsTogether=true;region.block={...region.block,fa:region.block.fa.replace('CNNها','شبکه های \u2066CNN\u2069')};}
-      if(record.number===57 && i===1){region.slot=[.02,.775,.395,.99];region.font=17;region.align='center';}
-      if(record.number===57 && i===5){region.slot=[.405,.775,.99,.99];region.font=17;region.align='center';}
+      if(record.number===57 && i===1){region.slot=[.02,.775,.395,.99];region.font=19;region.align='center';}
+      if(record.number===57 && i===5){region.slot=[.405,.775,.99,.99];region.font=19;region.align='center';}
     }
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && [64,74,75].includes(record.number)

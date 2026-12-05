@@ -1300,9 +1300,9 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256==='9d79b648542fb6d1647656e2cd1c09d68d1f37d1a9d335b3cc90080bf7725eb4'
       && layout.translation_sha256==='4b1fba13da2dbe5752589751ec21f7fff5bc0bafa359c474a2069a5e4f4e3e68'){
     for(const region of regions){const i=region.block.source_lines[0];
-      if(i===2){region.slot=[.02,.875,.67,.93];region.font=20;}
-      if(i===3){region.slot=[.67,.875,.98,.93];region.font=20;}
-      if(i===4 && region.block.fa.startsWith('بین')){region.slot=[.02,.935,.60,.975];region.font=20;}
+      if(i===2){region.slot=[.02,.875,.97,.91];region.font=16;}
+      if(i===3){region.slot=[.02,.91,.97,.945];region.font=16;}
+      if(i===4 && region.block.fa.startsWith('بین')){region.slot=[.02,.945,.60,.985];region.font=16;}
     }
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===73

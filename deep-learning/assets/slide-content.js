@@ -1213,7 +1213,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256===s05Networks[0] && layout.translation_sha256===s05Networks[1]){
     for(const region of regions){const i=region.block.source_lines[0],n=record.number;
-      if(i===0){region.slot=[.04,.09,.96,.23];region.font=n===42?27:32;if(n===42)region.keepTermsTogether=true;}
+      if(i===0){region.slot=n===45?[.04,.08,.96,.20]:[.04,.09,.96,.23];region.font=n===42?27:n===45?29:32;if(n===42||n===45)region.keepTermsTogether=true;}
       if(n===41 && i===1){region.slot=region.block.fa.startsWith('ورودی')?[.04,.65,.12,.73]:[.21,.65,.30,.73];region.font=18;region.align='center';}
       if(n===41 && i===2){region.slot=[.39,.62,.49,.73];region.font=17;region.align='center';}
       if(n>=43 && i===1){region.slot=[.09,.27,.18,.33];region.font=18;region.align='center';}

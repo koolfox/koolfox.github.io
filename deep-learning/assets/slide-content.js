@@ -2681,7 +2681,8 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       const box=region.slot||region.rect;region.slot=[.04,box[1],.96,box[3]];region.align='right';
     }
   }
-  const replacementFigure=sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===53 && record.source_text_sha256==='8279d72c325cd717ecd34f956503501a3f5836092e68fe069347ce67f278f1cb' && layout.translation_sha256==='f32b1f334b4de8b042d96a2e494a521b0aa198e0dc4de80025b99357ab649757' ? {rect:[.068,.32,.866,.87],url:new URL('./s05-page53-prototype.svg',import.meta.url).href} : null;
+  let replacementFigure=sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===53 && record.source_text_sha256==='8279d72c325cd717ecd34f956503501a3f5836092e68fe069347ce67f278f1cb' && layout.translation_sha256==='f32b1f334b4de8b042d96a2e494a521b0aa198e0dc4de80025b99357ab649757' ? {rect:[.068,.32,.866,.87],url:new URL('./s05-page53-prototype.svg',import.meta.url).href} : null;
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===49 && record.source_text_sha256==='d21fe764db739bc690ada9a61e12f4227e04a07aea5a91db6db797f2f3222ff6' && layout.translation_sha256==='cbf280cb62991772c72f750eaba3c77e8abbb65920f5a53becf3bd0f79fe06de') replacementFigure={rect:[.175,.465,.865,.965],url:new URL('./s05-page49-vector.svg',import.meta.url).href};
   if(replacementFigure)imageTranslations=[];
   return {reason: null, regions, layout, imageTranslations, replacementFigure, figureLabels: record.image_text || [], tables:record.tables || [], nativeMath:record.blocks.filter(block=>block.kind!=='not_visible'&&block.latex&&(!persian.test(block.fa||'')||block.source_fragments))};
 }
@@ -2716,8 +2717,8 @@ export function createSourceLayout(record, plan) {
   background.setAttribute('aria-hidden', 'true'); stage.append(background);
   if(plan.replacementFigure){
     const [x0,y0,x1,y1]=plan.replacementFigure.rect, img=element('img');
-    img.src=plan.replacementFigure.url; img.alt='ابعاد مکانی ۳۲، ۲۸ و ۲۴ و تعداد کانال ۳، ۶ و ۱۰؛ بین دو لایه اول ۶ فیلتر ۵ در ۵ در ۳ و بین دو لایه بعد ۱۰ فیلتر ۵ در ۵ در ۶.';
-    Object.assign(img.style,{position:'absolute',left:x0*width+'px',top:y0*height+'px',width:(x1-x0)*width+'px',height:(y1-y0)*height+'px'});stage.append(img);
+    img.src=plan.replacementFigure.url; img.alt=record.number===49 ? 'دو تصویر حرف C و خروجی کانولوشن و بیشینه گیری پیش و پس از جابجایی.' : 'ابعاد مکانی ۳۲، ۲۸ و ۲۴ و تعداد کانال ۳، ۶ و ۱۰؛ بین دو لایه اول ۶ فیلتر ۵ در ۵ در ۳ و بین دو لایه بعد ۱۰ فیلتر ۵ در ۵ در ۶.';
+    Object.assign(img.style,{position:'absolute',left:x0*width+'px',top:y0*height+'px',width:(x1-x0)*width+'px',height:(y1-y0)*height+'px',background:'#fff'});stage.append(img);
   }
   for (const region of plan.regions) {
     if(region.clearRect){const [l,t,r,b]=region.clearRect,mask=element('div');Object.assign(mask.style,{position:'absolute',left:l*width+'px',top:t*height+'px',width:(r-l)*width+'px',height:(b-t)*height+'px',background:'#000'});stage.append(mask);}

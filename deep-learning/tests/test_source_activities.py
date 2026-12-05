@@ -33,12 +33,28 @@ class SourceActivityTests(unittest.TestCase):
             for identity in page["question_ids"]:
                 self.assertEqual(questions[identity]["source_page"], number)
                 self.assertTrue(questions[identity]["reviewed"])
-        for k in range(2, 6):
-            answer = questions[f"neo-k{k}-complex-20"]["answer"]
-            self.assertEqual(answer["correct_index"], 0 if k < 4 else 1)
+        for k in range(1, 6):
+            question = questions[f"neo-k{k}-complex-20"]
+            answer = question["answer"]
+            correct = answer["options_fa"][answer["correct_index"]]
+            self.assertIn("درون" if k <= 3 else "بیرون", correct)
+            self.assertIn("پاسخ عددی قطعی نیست", correct)
+            self.assertIn("وزن", question["solution_fa"])
+            self.assertIn("آستانه", question["solution_fa"])
         for k, side in ((2, "چپ"), (3, "راست"), (4, "چپ"), (5, "راست")):
             answer = questions[f"neo-k{k}-pattern-19"]["answer"]
             self.assertIn(side, answer["options_fa"][answer["correct_index"]])
+
+    def test_neocognitron_page_20_does_not_claim_unavailable_numeric_answer(self):
+        document = load_activities(ROOT, "spring-2026", "s05")
+        question = next(q for q in document["questions"] if q["id"] == "neo-k1-complex-20")
+        self.assertIn(question["id"], document["pages"][19]["question_ids"])
+        self.assertEqual(question["source_page"], 20)
+        correct = question["answer"]["options_fa"][question["answer"]["correct_index"]]
+        self.assertIn("پاسخ عددی قطعی نیست", correct)
+        self.assertIn("وزن", question["solution_fa"])
+        self.assertIn("آستانه", question["solution_fa"])
+        self.assertIn("نمیتوان پاسخ عددی", question["solution_fa"])
 
     def test_lesson_four_sequence_input_question_is_linked_to_source_page(self):
         document = load_activities(ROOT, "spring-2026", "s04")

@@ -7,6 +7,7 @@ const lesson='/deep-learning/terms/spring-2026/s02/';
 const practice=lesson+'practice/';
 const terms={'spring-2026':32,'spring-2025':33,'spring-2024':32,'fall-2022':33,'spring-2022':33};
 const oldProgress={schema_version:1,sessions:{'spring-2026/s02':{complete:true}},answers:{}};
+function resolveDocumentLinks(){return Array.from(document.querySelectorAll('a[href]'),a=>new URL(a.getAttribute('href'),document.baseURI).href);}
 async function answerFirst(page){
  const correct=await page.locator('#practice-config').evaluate(n=>JSON.parse(n.textContent).questions[0].correct);
  const form=page.locator('.nb-question').first();await form.locator(`input[value="${correct}"]`).check();await form.locator('button[type=submit]').click();return form;
@@ -22,11 +23,18 @@ test('five calendars retain only slide links and compact historical notes',async
   if(term==='spring-2026')await expect(page.locator('[data-source-citation]')).toHaveAttribute('href',/colorado.edu/);
   else await expect(page.locator('.source-link')).toHaveAttribute('href',/colorado.edu/);
   await expect(page.locator('.concept')).toHaveCount(0);
-  for(const href of new Set(await page.locator('a[href]').evaluateAll(nodes=>nodes.map(a=>a.href)))){
+  const hrefs=await page.evaluate(resolveDocumentLinks);
+  for(const href of new Set(hrefs)){
    const url=new URL(href);if(url.origin!==new URL(page.url()).origin)continue;
    expect((await request.get(href)).ok(),href).toBeTruthy();
   }
  }
+});
+
+test('link collection rejects malformed URLs',async({page})=>{
+ await page.goto('/deep-learning/catalog/');
+ await page.setContent('<a href="http://[">bad link</a>');
+ await expect(page.evaluate(resolveDocumentLinks)).rejects.toThrow();
 });
 
 test('multiple choice answers persist independently for each slide session',async({page})=>{

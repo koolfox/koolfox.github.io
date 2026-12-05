@@ -1219,7 +1219,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(n>=43 && i===1){region.slot=[.09,.27,.18,.33];region.font=18;region.align='center';}
       if(n===43 && i===3){region.slot=[.30,.35,.42,.41];region.font=18;region.align='center';}
       if(n>=44 && i===4){region.slot=[.30,.20,.42,.26];region.font=18;region.align='center';}
-      if(n===43 && i===5){region.slot=[.55,.32,.99,.55];region.font=20;}
+      if(n===43 && i===5){region.slot=[.55,.32,.99,.55];region.font=20;region.manualAccents=[{text:'بایاس',color:'#ff00ff'},{text:'تابع فعال‌سازی (Activation Function)',color:'#00ffff'}];}
       if(n===44 && i===7){region.slot=[.28,.88,.98,.99];region.font=18;region.align='center';}
       if(n===45 && i===7){region.slot=[.02,.81,.30,.99];region.font=20;region.align='center';}
     }

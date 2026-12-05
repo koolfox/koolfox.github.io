@@ -1445,6 +1445,10 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
     for(const region of regions){const term=terms[region.block.source_lines[0]];if(term)region.manualAccents=[{text:term,color:'#ffc000'}];}
   }
   let imageTranslations=[];
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===67 && record.source_text_sha256==='661efe6eb99c60d2540cef55a2eb85e9b345d3bf9102b5c3fe03182087b77d8e' && layout.translation_sha256==='183228a933fe63be130a9fdbdc5e307e3d70a40bad54c2b01217e788b58db3d5'){
+    for(const [x0,x1,text] of [[.165,.26,'کانولوشن'],[.325,.42,'زیرنمونه گیری'],[.455,.55,'کانولوشن'],[.565,.655,'زیرنمونه گیری']])
+      imageTranslations.push({rect:[x0,.78,x1,.815],text,background:'#fff',color:'#111',font:11,align:'center'});
+  }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===49 && record.source_text_sha256==='d21fe764db739bc690ada9a61e12f4227e04a07aea5a91db6db797f2f3222ff6' && layout.translation_sha256==='cbf280cb62991772c72f750eaba3c77e8abbb65920f5a53becf3bd0f79fe06de'){
     for(const [y,label] of [[.645,'تصویر حرف C'],[.895,'تصویر حرف C با جابجایی به پایین']]){
       for(const [x0,x1,text] of [[.175,.31,label],[.405,.49,'فیلتر ۴×۴'],[.60,.69,'خروجی کانولوشن'],[.775,.865,'خروجی بیشینه گیری']])

@@ -356,7 +356,7 @@ test('CNN activation explanation and stacked-layer title fit', async ({page}) =>
     await expect(text).toBeVisible();
     expect(await text.evaluate(node=>node.scrollWidth<=node.clientWidth+2&&node.scrollHeight<=node.clientHeight+2)).toBeTruthy();
     const geometry=await text.evaluate(node=>({left:parseFloat(node.style.left),top:parseFloat(node.style.top),width:parseFloat(node.style.width),height:parseFloat(node.style.height)}));
-    if(number===43){expect(geometry.left).toBeGreaterThanOrEqual(.54*960);expect(geometry.top+geometry.height).toBeLessThanOrEqual(.56*540);}
+    if(number===43){expect(geometry.left).toBeGreaterThanOrEqual(.54*960);expect(geometry.top+geometry.height).toBeLessThanOrEqual(.56*540);const term=text.locator('bdi[dir="ltr"]').filter({hasText:'Activation Function'});await expect(term).toHaveCount(1);await expect(term).toHaveText('(Activation Function)');await expect(term).toHaveCSS('color','rgb(0, 255, 255)');}
     else {expect(geometry.left).toBeGreaterThan(0);expect(geometry.left+geometry.width).toBeLessThan(960);expect(geometry.top+geometry.height).toBeLessThan(.273*540);}
   }
 });

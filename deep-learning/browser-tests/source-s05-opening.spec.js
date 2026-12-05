@@ -32,6 +32,14 @@ for(const width of [1024,1280,1920]) test(`visual hierarchy labels stay inside s
   }
 });
 
+test('slide 9 summary retains source emphasis color', async ({page}) => {
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=9');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready && window.sourceSlideReader.renderedPage===9);
+  const summary=page.locator('#persian-page .reader-slide-text[data-source-lines="8,9"]');
+  const accent=summary.locator('span').filter({hasText:'جمع‌بندی'});
+  await expect(accent).toHaveCSS('color','rgb(255, 192, 0)');
+});
+
 for(const width of [1024,1280,1920]) test(`slide 5 captions clear source addresses at ${width}px`, async ({page}) => {
   await page.setViewportSize({width,height:1080});
   await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=5');

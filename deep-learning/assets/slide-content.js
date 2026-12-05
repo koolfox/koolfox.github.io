@@ -2475,7 +2475,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(n===5 && i===13){region.slot=[.49,.925,.98,1];region.font=18;region.align='center';}
       if(n>=6 && n<=8 && i===10){region.slot=[.02,.65,.175,.765];region.font=19;}
       if((n===6||n===7) && i===13){region.slot=[.53,.455,.99,.615];region.font=19;region.color='#ffffff';region.manualAccents=[{text:n===6?'یافته 1: سلول‌های ساده':'یافته 2: سلول‌های پیچیده',color:'#ffc000'}];}
-      if(n===9 && i===8){region.slot=[.04,.88,.96,.985];region.font=18;region.keepTermsTogether=true;}
+      if(n===9 && i===8){region.slot=[.04,.88,.96,.985];region.font=18;region.keepTermsTogether=true;region.manualAccents=[{text:'جمع‌بندی',color:'#ffc000'}];}
       if(n===10 && i===12){region.slot=[.19,.56,.37,.63];region.font=14;region.align='center';}
       if(n===10 && i===13){region.slot=[.20,.70,.40,.77];region.font=16;}
       if(n===10 && i===15){region.slot=region.block.fa.startsWith('دو ورودی')?[.035,.865,.48,.98]:[.51,.865,.985,.985];region.font=19;region.keepTermsTogether=true;}

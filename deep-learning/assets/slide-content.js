@@ -1213,7 +1213,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256===s05Networks[0] && layout.translation_sha256===s05Networks[1]){
     for(const region of regions){const i=region.block.source_lines[0],n=record.number;
-      if(i===0){region.slot=[.04,.09,.96,.23];region.font=n===42?27:32;if(n===42)region.keepTermsTogether=true;}
+      if(i===0){region.slot=n===45?[.04,.08,.96,.20]:[.04,.09,.96,.23];region.font=n===42?27:n===45?29:32;if(n===42||n===45)region.keepTermsTogether=true;}
       if(n===41 && i===1){region.slot=region.block.fa.startsWith('ورودی')?[.04,.65,.12,.73]:[.21,.65,.30,.73];region.font=18;region.align='center';}
       if(n===41 && i===2){region.slot=[.39,.62,.49,.73];region.font=17;region.align='center';}
       if(n>=43 && i===1){region.slot=[.09,.27,.18,.33];region.font=18;region.align='center';}
@@ -1255,8 +1255,8 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
     for(const region of regions){const i=region.block.source_lines[0];
       if(record.number===56 && i===3){region.slot=[.05,.85,.77,.97];region.font=17;}
       if(record.number===57 && i===0){region.slot=[.04,.08,.96,.235];region.font=27;region.keepTermsTogether=true;region.block={...region.block,fa:region.block.fa.replace('CNNها','شبکه های \u2066CNN\u2069')};}
-      if(record.number===57 && i===1){region.slot=[.02,.775,.395,.99];region.font=17;region.align='center';}
-      if(record.number===57 && i===5){region.slot=[.405,.775,.99,.99];region.font=17;region.align='center';}
+      if(record.number===57 && i===1){region.slot=[.02,.775,.395,.99];region.font=19;region.align='center';}
+      if(record.number===57 && i===5){region.slot=[.405,.775,.99,.99];region.font=19;region.align='center';}
     }
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && [64,74,75].includes(record.number)
@@ -1268,7 +1268,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===70
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256==='a245e1f78ecb0e38df2ace79c5ea118b9f94e4def8a20471307e9e97ed1392d1'
-      && layout.translation_sha256==='5e3f90e42a133310508945da4d9ce4eb6192079e7291a6a09304e23b0d49fbdb'){
+      && layout.translation_sha256==='9105dfa45447c08c21cff5a22fb5b332bac2d416fe44ce0848091e3a5c02a7b3'){
     const slots={0:[.04,.09,.96,.22],1:[.02,.295,.435,.38],2:[.02,.385,.435,.53],5:[.02,.535,.435,.76],9:[.02,.765,.435,.88]};
     for(const region of regions){const i=region.block.source_lines[0];if(slots[i]){region.slot=slots[i];region.font=i===0?32:18;}}
   }
@@ -1300,23 +1300,26 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256==='9d79b648542fb6d1647656e2cd1c09d68d1f37d1a9d335b3cc90080bf7725eb4'
       && layout.translation_sha256==='4b1fba13da2dbe5752589751ec21f7fff5bc0bafa359c474a2069a5e4f4e3e68'){
     for(const region of regions){const i=region.block.source_lines[0];
-      if(i===2){region.slot=[.02,.875,.67,.93];region.font=20;}
-      if(i===3){region.slot=[.67,.875,.98,.93];region.font=20;}
-      if(i===4 && region.block.fa.startsWith('بین')){region.slot=[.02,.935,.60,.975];region.font=20;}
+      if(i===2){region.slot=[.02,.875,.97,.915];region.font=20;}
+      if(i===3){region.slot=[.02,.915,.97,.95];region.font=16;}
+      if(i===4 && region.block.fa.startsWith('بین')){region.slot=[.02,.95,.60,.99];region.font=16;}
     }
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===73
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256==='aa7a2aa1c07a2d798e7f25b031544bb406c0d6829274382feb52cdef53f69219'
       && layout.translation_sha256==='ece05d6aa03951f08d71a8e2761dfaf654188a45cab14a7482684a3ee6f576e2'){
-    for(const region of regions) if(region.block.source_lines[0]===2){
-      region.manualAccents=[{text:'مبتنی بر حافظه',color:'#ff40ff'},{text:'ویژگی‌های دست‌ساز',color:'#00fdff'},{text:'تمام‌متصل',color:'#00b050'}];region.keepTermsTogether=true;
+    for(const region of regions){
+      if(region.block.source_lines[0]===0){region.slot=[.04,.08,.66,.19];region.font=32;}
+      if(region.block.source_lines[0]===2){
+        region.manualAccents=[{text:'مبتنی بر حافظه',color:'#ff40ff'},{text:'ویژگی‌های دست‌ساز',color:'#00fdff'},{text:'تمام‌متصل',color:'#00b050'}];region.keepTermsTogether=true;
+      }
     }
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===48
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256==='b2bea7b35e8b44b1513535459ac0eb48d2bd65b2d251e2e63b46ab526b191c4a'
-      && layout.translation_sha256==='f94a683aea744204947b8003d7e78b2aa8e5e2af911ca9bfb97bf8296297785c'){
+      && layout.translation_sha256==='2faed627be563b4f2a6c244ffe420ac17c343927c5aee0e748981b703b021316'){
     for(const region of regions)if(region.block.source_lines[0]===0){region.slot=[.04,.09,.96,.23];region.font=30;region.keepTermsTogether=true;}
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===59
@@ -1352,7 +1355,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
     for(const region of regions){
       const i=region.block.source_lines[0];
       if(i===7){region.slot=[.08,.87,.75,.96];region.font=18;}
-      if(i===9){region.slot=[.78,.62,.99,.85];region.font=15;}
+      if(i===9){region.slot=[.78,.60,.99,.85];region.font=17;}
     }
   }
   const s05AccentPages={13:["13778adbedf81479d82dd88108d934830d62f647a587f7d36c92766a6471324e","920c3a7fad5dbcc9fb854bdf07ce2dec8f2020b028f44d0b9b9fd620c6fbcc09",4],14:["ce65cad796ef778d3a1fb8318782093bbfb61a4739f3d1c216e37e409f058a95","280fd331b6dfaa8825b879425ed5d80fa88a45fd4238767e1d3ef39a5e0d18ce",5],15:["218de1606529ad3e8d1f1bc3d3e2e64bda2c6fce42cb7a8f9e8ea11c3741e52b","9b5b19cc30d82add783084c50e6953096d72193fbeab6910185722af3b1fec90",8],16:["2ff011eaf2adc363ed336978b004adc09f21372a59bca191dcec2c73dc9e2dff","594cf80d7918963d6c4e2dcc2809659ae70f4e9d6b8abf1d27c7ff7074cdd96e",14],17:["597ef07910b308050583b06338fff57ff568dc1d7a30c9375e84f72b1eee8c9a","34a80dfcfd2d12506410b50f65cc8bfb420ded04efe5dd13a34325ffe3e0bef9",12]}[record.number];
@@ -1388,7 +1391,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(record.number===38 && i===6)region.manualAccents=[{text:'عمل هم‌وردا',color:'#ffc000'}];
     }
   }
-  const s05PoolingEmphasis={48:['b2bea7b35e8b44b1513535459ac0eb48d2bd65b2d251e2e63b46ab526b191c4a','f94a683aea744204947b8003d7e78b2aa8e5e2af911ca9bfb97bf8296297785c'],49:['d21fe764db739bc690ada9a61e12f4227e04a07aea5a91db6db797f2f3222ff6','cbf280cb62991772c72f750eaba3c77e8abbb65920f5a53becf3bd0f79fe06de']}[record.number];
+  const s05PoolingEmphasis={48:['b2bea7b35e8b44b1513535459ac0eb48d2bd65b2d251e2e63b46ab526b191c4a','2faed627be563b4f2a6c244ffe420ac17c343927c5aee0e748981b703b021316'],49:['d21fe764db739bc690ada9a61e12f4227e04a07aea5a91db6db797f2f3222ff6','cbf280cb62991772c72f750eaba3c77e8abbb65920f5a53becf3bd0f79fe06de']}[record.number];
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05PoolingEmphasis
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256===s05PoolingEmphasis[0] && layout.translation_sha256===s05PoolingEmphasis[1]){
@@ -1401,7 +1404,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===46
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256==='638daa30ae3bd8787283983fb08b08c2b518b1f8dbb303324007f240013020bb'
-      && layout.translation_sha256==='40a7382db00d0c1ac416b33532f6809706e102f59628998c932d1396c9f33dfa'){
+      && layout.translation_sha256==='9bfb351a7351f5d14c4f655eff172c3ad73b2a949c5dd131cf88b8682279fd78'){
     for(const region of regions)if(region.block.source_lines[0]===3){
       const term=region.block.fa.startsWith('ورودی تک')?'ورودی تک کاناله':'ورودی سه کاناله';
       region.color='#ffffff';region.manualAccents=[{text:term,color:'#ffc000'}];
@@ -1428,6 +1431,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256===s05LaterEmphasis[0] && layout.translation_sha256===s05LaterEmphasis[1]){
     for(const region of regions){const i=region.block.source_lines[0],n=record.number;
+      if(n===63 && i===0){region.slot=[.04,.08,.96,.235];region.font=29;region.keepTermsTogether=true;}
       if(n===63 && i===1)region.manualAccents=[{text:'رویکرد',color:'#ffc000'}];
       if(n===63 && i===3)region.manualAccents=[{text:'مثلا تجمیع بیشینه',color:'#ffc000'}];
       if([65,66].includes(n) && i===0)region.manualAccents=[{text:'کاربرد دنیای واقعی',color:'#ffc000'}];
@@ -1436,7 +1440,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===70
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
-      && record.source_text_sha256==='a245e1f78ecb0e38df2ace79c5ea118b9f94e4def8a20471307e9e97ed1392d1' && layout.translation_sha256==='5e3f90e42a133310508945da4d9ce4eb6192079e7291a6a09304e23b0d49fbdb'){
+      && record.source_text_sha256==='a245e1f78ecb0e38df2ace79c5ea118b9f94e4def8a20471307e9e97ed1392d1' && layout.translation_sha256==='9105dfa45447c08c21cff5a22fb5b332bac2d416fe44ce0848091e3a5c02a7b3'){
     const terms={1:'وظیفه',2:'منبع',5:'مجموعه‌داده',9:'معیار ارزیابی'};
     for(const region of regions){const term=terms[region.block.source_lines[0]];if(term)region.manualAccents=[{text:term,color:'#ffc000'}];}
   }
@@ -1463,13 +1467,14 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
   }
   const s05FigureLabelHashes={
     39:['ed5a02b908f9bbf93cf61bf18b998ce514afbef19d8200595612f4a73cf17e03','4bcaefd5c11b474ebf97c1de3a3a853ee23910760019289cef20037123c570b9'],
-    46:['638daa30ae3bd8787283983fb08b08c2b518b1f8dbb303324007f240013020bb','40a7382db00d0c1ac416b33532f6809706e102f59628998c932d1396c9f33dfa'],
+    46:['638daa30ae3bd8787283983fb08b08c2b518b1f8dbb303324007f240013020bb','9bfb351a7351f5d14c4f655eff172c3ad73b2a949c5dd131cf88b8682279fd78'],
     47:['7dace07ff37e579f456cd70cd80ba56c45d536a9708d10c0b52e68d0608d2b6f','5d2dd8edf34b817c14e52db20095d550a510c480f2a52fc350041173bc08fd5a'],
     53:['8279d72c325cd717ecd34f956503501a3f5836092e68fe069347ce67f278f1cb','f32b1f334b4de8b042d96a2e494a521b0aa198e0dc4de80025b99357ab649757']
   }[record.number];
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && s05FigureLabelHashes
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256===s05FigureLabelHashes[0] && layout.translation_sha256===s05FigureLabelHashes[1]){
+    if(record.number===39){for(const region of regions){if(region.block.source_lines[0]===0){region.slot=[.04,.08,.96,.19];region.font=32;}}}
     const labels={
       39:[[[.455,.32,.565,.36],'همانی'],[[.455,.49,.565,.53],'تشخیص لبه'],[[.455,.67,.565,.71],'تیز کردن'],[[.455,.825,.565,.895],'محو جعبه ای\n(نرمال شده)']],
       46:[[[.905,.47,.99,.52],'کانال آبی'],[[.90,.625,.99,.68],'کانال سبز'],[[.52,.76,.65,.795],'کانال قرمز']],
@@ -2412,15 +2417,15 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===12
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
-      && layout.translation_sha256==='8208ed79d3771334978ea07f6ccebee1634fa26f3bbf539171aa6eec046b8c23'){
-    for(const region of regions){if(region.block.source_lines[0]===3){region.slot=[.23,.61,.64,.78];region.font=18;region.align='center';}if(region.block.source_lines[0]===5)region.manualAccents=[{text:'توانایی بازشناسی الگو مانند انسان',color:'#ffc000'},{text:'دستگاه عصبی دیداری پیشنهادی هوبل و ویزل',color:'#ffc000'}];}
+      && layout.translation_sha256==='effced84624db1f641d821cf414c473e0b8510efc9aacb5cf8fc840545e5ca39'){
+    for(const region of regions){if(region.block.source_lines[0]===3){region.slot=[.23,.66,.64,.78];region.font=16;region.align='center';}if(region.block.source_lines[0]===5)region.manualAccents=[{text:'توانایی بازشناسی الگو مانند انسان',color:'#ffc000'},{text:'دستگاه عصبی دیداری پیشنهادی هوبل و ویزل',color:'#ffc000'}];}
   }
   const s05EarlyReviewed={
     3:['666b30d38aa77ec692a8809766da2c7d0819f8609d3e596ccf462466c4c7df2c','6018e16ffe9ba3659a722df65adaa58ce782e699f1779b78538c91408bfd7992'],
     4:['666b30d38aa77ec692a8809766da2c7d0819f8609d3e596ccf462466c4c7df2c','6018e16ffe9ba3659a722df65adaa58ce782e699f1779b78538c91408bfd7992'],
     5:['f35a98f5c3c9fc8ed5a48e49d69cabbf596426a115cc4a373e593d9c908b38e8','a833a18278cc3c2692c853046f614a78aa5a5377d1f833a55743cf5cadc9427c'],
-    6:['781f14ef69e01b46b6c1e8120a11a47c628a6c1a40df30439ff331155f7677f0','f1b17d2c14701878bc8e6aa0da27127da1255f5c7f0debdfad39be85db2f7a76'],
-    7:['1db08da2466e4949c4ef9f51bb66a1090e5a592398e0d87356e836f21346b589','bce097ddaa42c5611a60e035b475c4bbb45fec6c668a93da64fd14a430ce4308'],
+    6:['781f14ef69e01b46b6c1e8120a11a47c628a6c1a40df30439ff331155f7677f0','d16631802524c2d1ff9b8c01d6c2ca567fb3d5e7d8294d956f19cfb589d5c114'],
+    7:['1db08da2466e4949c4ef9f51bb66a1090e5a592398e0d87356e836f21346b589','9fe4b66015a076f43af8d9ff02f7d1d25f9724e930b5f4dbaa006c6f6c58e9ff'],
     8:['e7abb0bb16c1b7b50dcd599dfccea0a3e10caf961f0bdce7995a5e45d1d74194','92263388ca3e66392e5364a45db2812ad079a6f5c25f560a4dbf368b1ee9400e'],
     9:['718f97086e49e6b621ed3be173fe60d9bba909b54c2d60e566bb8ea5f82b543b','29dea48b3edb115fca3a9f1145e520047843caaedb42257cb6c8bcdc7c4d1eab'],
     10:['e668330f831023bb82d46ddff5dc59e97a8d598bc0a5851f50d5a14183f3fe2a','767054d45ad013fb0fa9b5790aa68cf2deeb04dccf3a9fcac0532dcb4bde62c0'],
@@ -2456,11 +2461,11 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(i===1){region.slot=[.05,.26,.50,.325];region.font=18;}
       if(i===2){region.slot=[.09,.325,.49,.39];region.font=17;}
       if(i===3){region.slot=n===10?[.04,.45,.96,.52]:[.04,.385,.96,.45];region.font=17;}
-      if(n===5 && i===10){region.slot=[.025,.895,.47,1];region.font=18;region.align='center';region.keepTermsTogether=true;}
+      if(n===5 && i===10){region.slot=[.025,.895,.485,.998];region.font=18;region.lineHeight='1';region.align='center';region.keepTermsTogether=true;}
       if(n===5 && i===13){region.slot=[.49,.925,.98,1];region.font=18;region.align='center';}
       if(n>=6 && n<=8 && i===10){region.slot=[.02,.65,.175,.765];region.font=19;}
       if((n===6||n===7) && i===13){region.slot=[.53,.455,.99,.615];region.font=19;region.color='#ffffff';region.manualAccents=[{text:n===6?'یافته 1: سلول‌های ساده':'یافته 2: سلول‌های پیچیده',color:'#ffc000'}];}
-      if(n===9 && i===8){region.slot=[.04,.85,.96,.985];region.font=20;region.keepTermsTogether=true;}
+      if(n===9 && i===8){region.slot=[.04,.88,.96,.985];region.font=18;region.keepTermsTogether=true;}
       if(n===10 && i===12){region.slot=[.19,.56,.37,.63];region.font=14;region.align='center';}
       if(n===10 && i===13){region.slot=[.20,.70,.40,.77];region.font=16;}
       if(n===10 && i===15){region.slot=region.block.fa.startsWith('دو ورودی')?[.035,.865,.48,.98]:[.51,.865,.985,.985];region.font=19;region.keepTermsTogether=true;}
@@ -2710,6 +2715,7 @@ export function createSourceLayout(record, plan) {
     node.dataset.sourceLines = region.block.source_lines.join(',');
     if(region.scrollable){node.dataset.scrollable='true';node.tabIndex=0;node.style.overflowY='auto';node.setAttribute('aria-label','نقل‌قول؛ برای خواندن ادامه اسکرول کنید');}
     if (region.align) node.style.textAlign=region.align;
+    if (region.lineHeight) node.style.lineHeight=region.lineHeight;
     if (region.block.presentation?.bold) node.style.fontWeight = '700';
     if (region.block.presentation?.italic) node.style.fontStyle = 'italic';
     if (region.block.latex) math(node, region.block);

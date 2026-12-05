@@ -1300,9 +1300,9 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256==='9d79b648542fb6d1647656e2cd1c09d68d1f37d1a9d335b3cc90080bf7725eb4'
       && layout.translation_sha256==='4b1fba13da2dbe5752589751ec21f7fff5bc0bafa359c474a2069a5e4f4e3e68'){
     for(const region of regions){const i=region.block.source_lines[0];
-      if(i===2){region.slot=[.02,.875,.97,.91];region.font=16;}
-      if(i===3){region.slot=[.02,.91,.97,.945];region.font=16;}
-      if(i===4 && region.block.fa.startsWith('بین')){region.slot=[.02,.945,.60,.985];region.font=16;}
+      if(i===2){region.slot=[.02,.875,.97,.915];region.font=20;}
+      if(i===3){region.slot=[.02,.915,.97,.95];region.font=16;}
+      if(i===4 && region.block.fa.startsWith('بین')){region.slot=[.02,.95,.60,.99];region.font=16;}
     }
   }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===73
@@ -2471,7 +2471,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if(i===1){region.slot=[.05,.26,.50,.325];region.font=18;}
       if(i===2){region.slot=[.09,.325,.49,.39];region.font=17;}
       if(i===3){region.slot=n===10?[.04,.45,.96,.52]:[.04,.385,.96,.45];region.font=17;}
-      if(n===5 && i===10){region.slot=[.025,.895,.47,.995];region.font=15;region.align='center';region.keepTermsTogether=true;}
+      if(n===5 && i===10){region.slot=[.025,.895,.485,.998];region.font=18;region.lineHeight='1';region.align='center';region.keepTermsTogether=true;}
       if(n===5 && i===13){region.slot=[.49,.925,.98,1];region.font=18;region.align='center';}
       if(n>=6 && n<=8 && i===10){region.slot=[.02,.65,.175,.765];region.font=19;}
       if((n===6||n===7) && i===13){region.slot=[.53,.455,.99,.615];region.font=19;region.color='#ffffff';region.manualAccents=[{text:n===6?'یافته 1: سلول‌های ساده':'یافته 2: سلول‌های پیچیده',color:'#ffc000'}];}
@@ -2732,6 +2732,7 @@ export function createSourceLayout(record, plan) {
     node.dataset.sourceLines = region.block.source_lines.join(',');
     if(region.scrollable){node.dataset.scrollable='true';node.tabIndex=0;node.style.overflowY='auto';node.setAttribute('aria-label','نقل‌قول؛ برای خواندن ادامه اسکرول کنید');}
     if (region.align) node.style.textAlign=region.align;
+    if (region.lineHeight) node.style.lineHeight=region.lineHeight;
     if (region.block.presentation?.bold) node.style.fontWeight = '700';
     if (region.block.presentation?.italic) node.style.fontStyle = 'italic';
     if (region.block.latex) math(node, region.block);

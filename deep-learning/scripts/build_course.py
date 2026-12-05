@@ -818,6 +818,7 @@ def build(output, root=ROOT):
         "slide-offline-cache.js",
         "reader-fullscreen.js",
         "s01-first-page-689c5542412903e7.jpg",
+        "s05-page53-prototype.svg",
         "slide-content.js",
         "source-reader.css",
         "vazirmatn-slide.woff2",

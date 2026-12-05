@@ -2413,7 +2413,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===12
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && layout.translation_sha256==='effced84624db1f641d821cf414c473e0b8510efc9aacb5cf8fc840545e5ca39'){
-    for(const region of regions){if(region.block.source_lines[0]===3){region.slot=[.23,.61,.64,.78];region.font=18;region.align='center';}if(region.block.source_lines[0]===5)region.manualAccents=[{text:'توانایی بازشناسی الگو مانند انسان',color:'#ffc000'},{text:'دستگاه عصبی دیداری پیشنهادی هوبل و ویزل',color:'#ffc000'}];}
+    for(const region of regions){if(region.block.source_lines[0]===3){region.slot=[.23,.66,.64,.78];region.font=16;region.align='center';}if(region.block.source_lines[0]===5)region.manualAccents=[{text:'توانایی بازشناسی الگو مانند انسان',color:'#ffc000'},{text:'دستگاه عصبی دیداری پیشنهادی هوبل و ویزل',color:'#ffc000'}];}
   }
   const s05EarlyReviewed={
     3:['666b30d38aa77ec692a8809766da2c7d0819f8609d3e596ccf462466c4c7df2c','6018e16ffe9ba3659a722df65adaa58ce782e699f1779b78538c91408bfd7992'],

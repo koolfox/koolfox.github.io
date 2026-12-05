@@ -19,6 +19,19 @@ for (const width of [390, 1440]) test(`simple and complex cell slides stay reada
   }
 });
 
+test('CNN summary offers the complete readable text', async ({page}) => {
+  await page.setViewportSize({width: 1440, height: 900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=57');
+  await page.waitForFunction(() => window.sourceSlideReader?.ready && window.sourceSlideReader.page === 57);
+  const reading = page.locator('#persian-page .reader-desktop-transcript');
+  await expect(reading).toBeVisible();
+  await reading.locator('summary').click();
+  const content = reading.locator('.reader-mobile-transcript-content');
+  for (const phrase of ['شبکه‌های تمام‌متصل', 'داده آموزش فراوان', 'سوگیری‌های استقرایی', 'میدان‌های پذیرش محلی', 'تجمیع فضایی']) {
+    await expect(content).toContainText(phrase);
+  }
+});
+
 test('the filter explanation and equivariance summary have readable text on desktop', async ({page}) => {
   await page.setViewportSize({width: 1440, height: 900});
   for (const [number, term] of [[26, 'همبستگی متقابل'], [38, 'هم‌وردا']]) {

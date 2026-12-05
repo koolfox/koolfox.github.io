@@ -2685,6 +2685,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
   if(replacementFigure)imageTranslations=[];
   let focusImage=sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===46 && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7' && record.source_text_sha256==='638daa30ae3bd8787283983fb08b08c2b518b1f8dbb303324007f240013020bb' ? new URL('./s05-page46-pixel-matrix.png',import.meta.url).href : null;
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===67 && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7' && record.source_text_sha256==='661efe6eb99c60d2540cef55a2eb85e9b345d3bf9102b5c3fe03182087b77d8e') focusImage=new URL('./s05-page67-source-figure.png',import.meta.url).href;
+  if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===73 && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7' && record.source_text_sha256==='aa7a2aa1c07a2d798e7f25b031544bb406c0d6829274382feb52cdef53f69219') focusImage=new URL('./s05-page73-source-chart.png',import.meta.url).href;
   return {reason: null, regions, layout, imageTranslations, replacementFigure, focusImage, figureLabels: record.image_text || [], tables:record.tables || [], nativeMath:record.blocks.filter(block=>block.kind!=='not_visible'&&block.latex&&(!persian.test(block.fa||'')||block.source_fragments))};
 }
 
@@ -2785,9 +2786,9 @@ export function createSourceLayout(record, plan) {
     const summary = element('summary'); summary.textContent = plan.tables.length ? 'جدول و نوشته‌های شکل' : (plan.figureLabels.length ? (plan.nativeMath.length?'نوشته‌ها و فرمول‌های شکل':rects.length>1?'نوشته‌های شکل‌ها':'نوشته‌های شکل') : 'فرمول‌ها'); details.append(summary);
     const content = element('div','reader-figure-content');
     if(plan.focusImage){
-      summary.textContent=record.number===67?'نمای بزرگ معماری و نوشته های شکل':'ماتریس پیکسل و نوشته‌های شکل';
-      const figure=element('img','reader-focus-image');figure.src=plan.focusImage;figure.alt=record.number===67?'شکل معماری LeNet-5':'ماتریس شدت پیکسل های تصویر خاکستری';
-      Object.assign(figure.style,{display:'block',width:record.number===67?'min(100%, 1000px)':'min(100%, 600px)',height:'auto',margin:'1rem auto',imageRendering:'auto'});content.append(figure);
+      summary.textContent=record.number===73?'نمای بزرگ نمودار':record.number===67?'نمای بزرگ معماری و نوشته های شکل':'ماتریس پیکسل و نوشته‌های شکل';
+      const figure=element('img','reader-focus-image');figure.src=plan.focusImage;figure.alt=record.number===73?'نمودار مقایسه مدلهای LeNet':record.number===67?'شکل معماری LeNet-5':'ماتریس شدت پیکسل های تصویر خاکستری';
+      Object.assign(figure.style,{display:'block',width:[67,73].includes(record.number)?'min(100%, 1000px)':'min(100%, 600px)',height:'auto',margin:'1rem auto',imageRendering:'auto'});content.append(figure);
     }
     for(const block of plan.nativeMath)math(content,block);
     const imageTables=plan.tables.filter(table=>table.image_text_indices?.length);

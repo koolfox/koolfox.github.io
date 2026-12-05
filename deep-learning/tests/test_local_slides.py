@@ -161,7 +161,7 @@ class RegisteredSourceReaderTests(unittest.TestCase):
         self.write(self.root / "data/metadata/source-readers.json", {"schema_version": 1, "terms": {self.term: ["s01", "s02"]}})
         self.write(self.root / "content/slide-reader-identity.json", {"supervisor_fa": "دکتر نگار مجمع"})
         for name in ("course.css", "course.js", "workshops.js", "workshop-worker.mjs", "source-reader.js", "slide-offline-cache.js", "reader-fullscreen.js", "slide-content.js", "source-reader.css", "vazirmatn-slide.woff2", "vazirmatn-slide-LICENSE.txt",
-                     "s01-first-page-689c5542412903e7.jpg", "s05-page53-prototype.svg", "s05-page46-pixel-matrix.png", "s05-page67-source-figure.png", "university-logo.png", "university-logo.source.json", "vendor/pyodide.mjs", "vendor/pyodide-LICENSE.json",
+                     "s01-first-page-689c5542412903e7.jpg", "s05-page53-prototype.svg", "s05-page46-pixel-matrix.png", "s05-page67-source-figure.png", "s05-page73-source-chart.png", "university-logo.png", "university-logo.source.json", "vendor/pyodide.mjs", "vendor/pyodide-LICENSE.json",
                      "notebook.js", "notebook.css", "notebook_kernel.py", "notebook-worker.mjs", "practice.js", "practice.css", "knowledge.js",
                      "python-tools.js", "python-tools-worker.mjs", "notebook_support.py", "notebook-results.js", "webgpu-attention.js"):
             self.write(self.output / "assets" / name, "fixture")

@@ -90,3 +90,16 @@ test('slide 67 offers the original architecture figure in a readable expandable 
   await expect.poll(()=>image.evaluate(img=>img.complete && img.naturalWidth===2500 && img.naturalHeight===900)).toBe(true);
   expect(await image.evaluate(img=>img.getBoundingClientRect().width<=img.parentElement.getBoundingClientRect().width+1)).toBeTruthy();
 });
+
+test('slide 73 offers the original comparison chart in an expandable view', async ({page}) => {
+  await page.setViewportSize({width: 1440, height: 900});
+  await page.goto('/deep-learning/terms/spring-2026/s05/slides/#page=73');
+  await page.waitForFunction(()=>window.sourceSlideReader?.ready && window.sourceSlideReader.renderedPage===73);
+  await page.locator('[data-view-translation]').click();
+  const details=page.locator('#persian-page details.reader-figure-labels');
+  await details.locator('summary').click();
+  const image=details.getByRole('img',{name:'نمودار مقایسه مدلهای LeNet'});
+  await expect(image).toBeVisible();
+  await expect.poll(()=>image.evaluate(img=>img.complete && img.naturalWidth===1790 && img.naturalHeight===1150)).toBe(true);
+  expect(await image.evaluate(img=>img.getBoundingClientRect().width<=img.parentElement.getBoundingClientRect().width+1)).toBeTruthy();
+});

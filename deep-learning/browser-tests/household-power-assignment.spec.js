@@ -45,3 +45,15 @@ test('presentation uses the available desktop viewport', async ({ page }) => {
   expect(bounds.width).toBeGreaterThanOrEqual(1278);
   expect(bounds.y + bounds.height).toBeGreaterThanOrEqual(718);
 });
+
+test('assignment presents the recorded test results and figures', async ({ page }) => {
+  await page.goto('/deep-learning/assignments/household-power/');
+  const results = page.locator('#results');
+  await expect(results.getByRole('row', { name: /GRU/ })).toContainText('0.3568');
+  await expect(results.getByRole('row', { name: /LSTM/ })).toContainText('0.5009');
+  for (const figure of await results.locator('figure img').all()) {
+    await figure.scrollIntoViewIfNeeded();
+    await expect(figure).toHaveJSProperty('complete', true);
+    await expect.poll(() => figure.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  }
+});

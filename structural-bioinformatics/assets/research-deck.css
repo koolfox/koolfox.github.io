@@ -26,3 +26,15 @@ article footer {
     border-top: 1px solid #c5d7cf;
     padding-top: .65rem;
 }
+
+@media screen and (min-width: 800px) {
+    article:not(.research-cover) {font-size: clamp(1.05rem, 1.4vw, 1.28rem);}
+    article:not(.research-cover) small {font-size: .85rem;}
+}
+article pre {
+    background: #f0f5f3;
+    border-inline-start: 4px solid #30736c;
+    border-radius: .35rem;
+    padding: .75rem 1rem;
+    line-height: 1.55;
+}

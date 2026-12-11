@@ -38,3 +38,23 @@ article pre {
     padding: .75rem 1rem;
     line-height: 1.55;
 }
+
+.stage-route {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: .6rem;
+    padding: 0;
+    list-style-position: inside;
+}
+.stage-route > li {
+    flex: 1 1 10rem;
+    padding: .7rem 1rem;
+    background: #e4efed;
+    border-inline-start: .25rem solid #357269;
+    border-radius: .4rem;
+}
+.stage-route > li:last-child {
+    background: #164a43;
+    color: #fff;
+}

@@ -8,3 +8,33 @@
 .research-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;direction:rtl}.research-flow div{background:#edf5f2;border-top:4px solid #087a70;border-radius:.45rem;padding:1rem;display:flex;flex-direction:column;gap:.3rem}.research-flow strong{color:#07594e;font-size:1.2rem}.research-flow span{font-size:.95rem}@media(max-width:700px){.research-flow{grid-template-columns:1fr}.research-flow div{padding:.5rem}}
 
 #count{direction:ltr;unicode-bidi:isolate}
+
+/* Keep the reading area quiet; place the color accent in the margin. */
+article:not(.research-cover) {
+    background: linear-gradient(250deg, #e6f3ee 0, #f7faf5 13rem, #fffefa 34rem);
+    border-inline-start: .4rem solid #226858;
+}
+article caption {
+    padding: .4rem .65rem;
+    text-align: start;
+    color: #20584e;
+    font-weight: bold;
+}
+article table th { background: #dfede7; }
+article tbody tr:nth-child(even) { background: #f4f8f5; }
+article footer {
+    border-top: 1px solid #c5d7cf;
+    padding-top: .65rem;
+}
+
+@media screen and (min-width: 800px) {
+    article:not(.research-cover) {font-size: clamp(1.05rem, 1.4vw, 1.28rem);}
+    article:not(.research-cover) small {font-size: .85rem;}
+}
+article pre {
+    background: #f0f5f3;
+    border-inline-start: 4px solid #30736c;
+    border-radius: .35rem;
+    padding: .75rem 1rem;
+    line-height: 1.55;
+}

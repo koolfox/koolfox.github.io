@@ -15,5 +15,22 @@ test('course links to the household power exercise and its notebook', async ({ p
   const kaggle = await request.get('/deep-learning/assignments/household-power/household-power-kaggle.ipynb');
   expect(kaggle.ok()).toBeTruthy();
   expect((await kaggle.json()).nbformat).toBe(4);
-  await expect(page.getByRole('link', { name: 'نوتبوک شخصی Kaggle (خصوصی)' })).toHaveAttribute('href', 'https://www.kaggle.com/code/lakookoo/household-power-forecasting-lstm-and-gru');
+  await expect(page.getByRole('link', { name: 'نوتبوک شخصی Kaggle (خصوصی)' })).toHaveAttribute('href', 'https://www.kaggle.com/code/hesumshani/household-power-forecasting-lstm-and-gru');
+});
+
+test('household presentation contains fifteen navigable slides and source results', async ({ page, request }) => {
+  await page.goto('/deep-learning/assignments/household-power/slides/');
+  await expect(page.locator('.slide')).toHaveCount(15);
+  await expect(page.locator('#position')).toHaveText('1 / 15');
+  await page.getByRole('button', { name: 'بعدی' }).click();
+  await expect(page.getByRole('heading', { name: 'مساله پژوهش چیست؟' })).toBeVisible();
+  await page.goto('/deep-learning/assignments/household-power/slides/#slide=10');
+  await expect(page.getByRole('heading', { name: 'نتیجه روی مجموعه آزمون' })).toBeVisible();
+  await expect(page.locator('.slide:not([hidden])')).toContainText('0.3568');
+  const metrics = await (await request.get('/deep-learning/assignments/household-power/figures/metrics.json')).json();
+  expect(metrics.selected_on_validation_mae).toBe('GRU');
+  expect(metrics.metrics.GRU.mae_kw).toBeCloseTo(0.3567917943, 8);
+  for (const name of ['test_predictions.png', 'validation_loss.png', 'cover.jpg']) {
+    expect((await request.get('/deep-learning/assignments/household-power/figures/' + name)).ok()).toBeTruthy();
+  }
 });

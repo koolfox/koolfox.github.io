@@ -37,3 +37,11 @@ test('household presentation contains fifteen navigable slides and source result
     expect((await request.get('/deep-learning/assignments/household-power/figures/' + name)).ok()).toBeTruthy();
   }
 });
+
+test('presentation uses the available desktop viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/deep-learning/assignments/household-power/slides/');
+  const bounds = await page.locator('.slide:not([hidden])').boundingBox();
+  expect(bounds.width).toBeGreaterThanOrEqual(1278);
+  expect(bounds.y + bounds.height).toBeGreaterThanOrEqual(718);
+});

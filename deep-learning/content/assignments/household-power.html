@@ -2,7 +2,7 @@
 <h1>تکلیف: پیش بینی توان برق خانه</h1>
 <p class="lead">از شناخت داده تا مقایسه قابل دفاع LSTM و GRU</p>
 <p>در این تمرین میانگین توان ساعت بعد را با ۲۴ ساعت گذشته پیش بینی میکنیم. این یک انتخاب آزمایشی است، نه نتیجه ای که دیتاست تحمیل کند. استاد: دکتر نگار مجمع · ارایه دهنده: حسام شینی</p>
-<p><a href="https://www.kaggle.com/code/lakookoo/household-power-forecasting-lstm-and-gru">نوتبوک شخصی Kaggle (خصوصی)</a> · <a href="household-power-kaggle.ipynb" download>دریافت الگوی Kaggle</a> · <a href="household-power.ipynb" download>دریافت نسخه Colab</a> · <a href="https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption">منبع دیتاست UCI</a></p>
+<p><a href="https://www.kaggle.com/code/hesumshani/household-power-forecasting-lstm-and-gru">نوتبوک شخصی Kaggle (خصوصی)</a> · <a href="household-power-kaggle.ipynb" download>دریافت الگوی Kaggle</a> · <a href="household-power.ipynb" download>دریافت نسخه Colab</a> · <a href="https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption">منبع دیتاست UCI</a></p>
 <h2>۱. داده را بشناسیم</h2>
 <p>فایل شامل ۲٬۰۷۵٬۲۵۹ ردیف دقیقه ای از ۱۶ دسامبر ۲۰۰۶ تا ۲۶ نوامبر ۲۰۱۰ است. هدف ما ستون <bdi dir="ltr">Global_active_power</bdi>، میانگین توان اکتیو دقیقه به کیلووات است. ولتاژ، جریان و توان راکتیو در فایل هستند، اما مدل پایه عمدا فقط تاریخچه توان را میبیند.</p>
 <p>۲۵٬۹۷۹ مقدار هدف گمشده است؛ طولانی ترین دنباله گمشده ۷۲۲۶ دقیقه است. مهرهای زمانی فایل به ترتیب یک دقیقه فاصله دارند. از ۳۴٬۵۸۹ بازه ساعتی، ۳۴٬۰۸۵ ساعت کامل، ۸۳ ساعت ناقص و ۴۲۱ ساعت بدون مقدار هدف هستند. ابتدا و انتهای فایل هم ساعت کامل نیستند.</p>

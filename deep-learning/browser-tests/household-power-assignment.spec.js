@@ -30,6 +30,9 @@ test('household presentation contains fifteen navigable slides and source result
   const metrics = await (await request.get('/deep-learning/assignments/household-power/figures/metrics.json')).json();
   expect(metrics.selected_on_validation_mae).toBe('GRU');
   expect(metrics.metrics.GRU.mae_kw).toBeCloseTo(0.3567917943, 8);
+  const improvement = 100 * (metrics.metrics.Persistence.mae_kw - metrics.metrics.GRU.mae_kw) / metrics.metrics.Persistence.mae_kw;
+  expect(improvement).toBeCloseTo(8.2, 1);
+  await expect(page.locator('.slide:not([hidden])')).toContainText('۸٫۲ درصد');
   for (const name of ['test_predictions.png', 'validation_loss.png', 'cover.jpg']) {
     expect((await request.get('/deep-learning/assignments/household-power/figures/' + name)).ok()).toBeTruthy();
   }

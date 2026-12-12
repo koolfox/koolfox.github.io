@@ -7,6 +7,9 @@ test('course links to the household power exercise and its notebook', async ({ p
   await link.click();
   await expect(page.getByRole('heading', { name: 'تکلیف: پیش بینی توان برق خانه' })).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.getByRole('heading', { name: 'از مساله تا نتیجه' })).toBeVisible();
+  await expect(page.getByText('چطور تمرین را ارایه کنیم')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'برای ارایه', exact: true })).toHaveCount(0);
   const notebook = await request.get('/deep-learning/assignments/household-power/household-power.ipynb');
   expect(notebook.ok()).toBeTruthy();
   const content = await notebook.json();

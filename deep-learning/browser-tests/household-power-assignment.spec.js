@@ -15,7 +15,7 @@ test('course links to the household power exercise and its notebook', async ({ p
   const kaggle = await request.get('/deep-learning/assignments/household-power/household-power-kaggle.ipynb');
   expect(kaggle.ok()).toBeTruthy();
   expect((await kaggle.json()).nbformat).toBe(4);
-  await expect(page.getByRole('link', { name: 'نوتبوک شخصی Kaggle (خصوصی)' })).toHaveAttribute('href', 'https://www.kaggle.com/code/hesumshani/household-power-forecasting-lstm-and-gru');
+  await expect(page.getByRole('link', { name: 'نوتبوک شخصی Kaggle' })).toHaveAttribute('href', 'https://www.kaggle.com/code/hesumshani/household-power-forecasting-lstm-and-gru');
 });
 
 test('household presentation contains fifteen navigable slides and source results', async ({ page, request }) => {

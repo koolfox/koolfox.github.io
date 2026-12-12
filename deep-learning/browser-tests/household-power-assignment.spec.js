@@ -98,6 +98,8 @@ test('each code stage explains choices and alternatives', async ({ page }) => {
     await page.locator(`#part-${part} summary`).click();
     const rationale = page.locator(`#part-${part} .rationale`);
     await expect(rationale.locator('dt').first()).toBeVisible();
+    await expect(rationale.locator('dt').first()).toHaveCSS('display', 'inline');
+    await expect(rationale.locator('dd').first()).toHaveCSS('display', 'inline');
     await expect(rationale).toContainText('راه دیگر:');
   }
 });

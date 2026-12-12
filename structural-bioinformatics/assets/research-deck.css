@@ -60,6 +60,39 @@ article pre {
 }
 
 @media screen and (min-width: 800px) {
-    #s5 figure { margin-block: .3rem; }
-    #s5 img { max-height: min(265px, 28vh); }
+    #s5 .chain-view {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 1.2rem;
+    }
+
+}
+
+@media screen and (min-width: 701px) and (max-height: 800px) {
+    article:not(.research-cover) {
+        min-height: calc(100dvh - 56px);
+        padding-block: 1.4rem;
+    }
+}
+
+
+@media screen and (min-width: 800px) and (max-height: 740px) {
+    article:not(.research-cover) { gap: .55rem; padding-block: 1rem; }
+    #s3 :is(td, th, caption) { padding-block: .25rem; }
+}
+
+/* Show the central trace. The adjacent text provides the original color key. */
+#s5 .chain-zoom {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #f5f5f7;
+}
+#s5 .chain-zoom img {
+    max-height: min(350px, 40vh);
+    transform: translate(-3%, -7%) scale(2.25);
+}
+@media (max-width: 799px) {
+    #s5 .chain-zoom { margin-top: 1rem; }
 }

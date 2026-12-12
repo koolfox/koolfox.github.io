@@ -90,3 +90,14 @@ test('Persian text and Latin notation keep their reading directions', async ({ p
   await page.goto('/deep-learning/assignments/household-power/slides/#slide=4');
   await expect(page.locator('.slide:not([hidden])')).toContainText('مقدار ساعت ناقص گمشده میماند');
 });
+
+test('each code stage explains choices and alternatives', async ({ page }) => {
+  await page.goto('/deep-learning/assignments/household-power/#code-guide');
+  await expect(page.locator('#code-guide .rationale')).toHaveCount(8);
+  for (let part = 1; part <= 8; part++) {
+    await page.locator(`#part-${part} summary`).click();
+    const rationale = page.locator(`#part-${part} .rationale`);
+    await expect(rationale.locator('dt').first()).toBeVisible();
+    await expect(rationale).toContainText('راه دیگر:');
+  }
+});

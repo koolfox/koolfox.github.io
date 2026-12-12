@@ -57,3 +57,19 @@ test('assignment presents the recorded test results and figures', async ({ page 
     await expect.poll(() => figure.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
   }
 });
+
+test('code walkthrough is available in the assignment and alongside slides', async ({ page, request }) => {
+  await page.goto('/deep-learning/assignments/household-power/#code-guide');
+  await expect(page.locator('#code-guide details')).toHaveCount(8);
+  await page.locator('#part-5 summary').click();
+  await expect(page.locator('#part-5')).toContainText('window');
+  await expect(page.locator('#part-8')).toContainText('metrics.json');
+  const notebook = await (await request.get('/deep-learning/assignments/household-power/household-power-kaggle.ipynb')).json();
+  expect(notebook.cells.filter(cell => cell.cell_type === 'markdown' && cell.source.join('').includes('توضیح کد:'))).toHaveLength(7);
+  await page.goto('/deep-learning/assignments/household-power/slides/');
+  await page.getByRole('button', { name: 'توضیح کد' }).click();
+  await expect(page.locator('#code-panel')).toBeVisible();
+  await expect(page.frameLocator('#code-panel iframe').locator('#code-guide details')).toHaveCount(8);
+  await page.getByRole('button', { name: 'بستن' }).click();
+  await expect(page.locator('#code-panel')).toBeHidden();
+});

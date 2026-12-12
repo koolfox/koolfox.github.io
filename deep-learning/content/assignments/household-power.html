@@ -1,13 +1,13 @@
 <style>
 .assignment-page{max-width:1080px;margin:0 auto;padding:54px 0 20px;--line:#d8e2e6;--ink:#183143;--accent:#2458c6;--muted:#4f6673}.assignment-page h1{max-width:22ch;margin-bottom:12px}.assignment-page h2{font-size:1.45rem;color:var(--ink);margin:0 0 15px}.assignment-page h3{font-size:1.02rem;color:var(--ink);margin:0 0 8px}.assignment-page p{max-width:72ch;text-align:justify;text-align-last:right}.assignment-page .intro{font-size:1.12rem;line-height:2.05;color:#344b5a;max-width:65ch}.assignment-page .byline{font-size:.85rem;color:var(--muted)}.assignment-actions{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0 14px}.assignment-page .button{border-radius:0}.assignment-nav{display:flex;gap:12px 24px;flex-wrap:wrap;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.86rem}.assignment-nav a{text-decoration:none}.assignment-section{padding:44px 0 40px;border-bottom:1px solid var(--line);scroll-margin-top:20px}.assignment-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:30px;align-items:start}.assignment-table-wrap{overflow-x:auto;border-top:2px solid #7490a0}.assignment-page table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.8}.assignment-page th,.assignment-page td{padding:11px 12px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}.assignment-page thead th{background:#eff4f5;color:var(--ink)}.assignment-page td[dir=ltr],.assignment-page th[dir=ltr]{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}.assignment-page tbody th{font-weight:600}.assignment-note{padding:14px 18px;background:#f1f6f7;color:#294553}.assignment-note p:last-child{margin-bottom:0}.assignment-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;list-style:none;padding:0;margin:24px 0;border-top:2px solid #8ba7af;border-bottom:1px solid var(--line)}.assignment-steps li{margin:0;padding:17px 16px;border-inline-start:1px solid var(--line)}.assignment-steps li:last-child{border-inline-start:0}.assignment-steps strong{display:block;color:var(--ink);margin-bottom:5px}.assignment-steps span{font-size:.9rem;color:var(--muted)}.assignment-page .timeline{display:flex;direction:ltr;overflow:hidden;min-height:48px;margin:14px 0;color:#fff;font-size:.8rem;text-align:center}.assignment-page .timeline span{display:flex;align-items:center;justify-content:center}.assignment-page .timeline span:nth-child(1){width:70%;background:#316c78}.assignment-page .timeline span:nth-child(2){width:15%;background:#9a6a2b}.assignment-page .timeline span:nth-child(3){width:15%;background:#3f5780}.assignment-page .figures{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:25px 0}.assignment-page figure{margin:0;min-width:0}.assignment-page figure img{display:block;width:100%;height:auto;border:1px solid var(--line)}.assignment-page figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;line-height:1.9}.assignment-page pre{overflow-x:auto;text-align:left;direction:ltr;background:#edf3f4;padding:16px 18px;font-size:.86rem;line-height:1.8}.assignment-page .source{font-size:.84rem;color:var(--muted)}.assignment-page :focus-visible{outline:3px solid #1c57d2;outline-offset:3px}@media(max-width:720px){.assignment-page{padding-top:34px}.assignment-layout,.assignment-page .figures{grid-template-columns:1fr;gap:18px}.assignment-steps{grid-template-columns:1fr}.assignment-steps li{border-inline-start:0;border-bottom:1px solid var(--line)}.assignment-steps li:last-child{border-bottom:0}.assignment-page th,.assignment-page td{padding:9px 8px}.assignment-page .timeline{font-size:.68rem}}
-</style>
+.assignment-page .code-part{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.assignment-page details{border-top:1px solid var(--line);padding:12px 0}.assignment-page summary{cursor:pointer;font-weight:700;color:var(--ink)}.assignment-page .code-part pre{white-space:pre;max-height:36rem;overflow:auto}.assignment-page .code-part li{margin-bottom:.6em}.assignment-page .code-part code{direction:ltr;unicode-bidi:isolate}@media(max-width:800px){.assignment-page .code-part{grid-template-columns:1fr}}</style>
 <article class="assignment-page" dir="rtl">
 <header>
 <h1>تکلیف: پیش بینی توان برق خانه</h1>
 <p class="intro">با داده یک خانه، توان برق ساعت بعد را پیش بینی میکنیم و میبینیم دو شبکه LSTM و GRU در مقایسه با یک روش ساده چطور عمل میکنند</p>
 <p class="byline">ارایه دهنده حسام شینی · استاد دکتر نگار مجمع</p>
 <div class="assignment-actions"><a class="button primary" href="slides/">نمایش ارایه پژوهش</a><a class="button" href="https://www.kaggle.com/code/hesumshani/household-power-forecasting-lstm-and-gru">نوتبوک شخصی Kaggle (خصوصی)</a><a class="button" href="household-power-kaggle.ipynb" download>دریافت نوتبوک Kaggle</a><a class="button" href="household-power.ipynb" download>دریافت نوتبوک Colab</a></div>
-<nav class="assignment-nav" aria-label="بخشهای تمرین"><a href="#question">مساله</a><a href="#data">داده</a><a href="#method">روش</a><a href="#results">نتیجه</a><a href="#present">برای ارایه</a></nav>
+<nav class="assignment-nav" aria-label="بخشهای تمرین"><a href="#question">مساله</a><a href="#data">داده</a><a href="#method">روش</a><a href="#results">نتیجه</a><a href="#present">برای ارایه</a><a href="#code-guide">توضیح کد</a></nav>
 </header>
 <section id="question" class="assignment-section"><h2>دقیقا چه چیزی را پیش بینی میکنیم</h2><p>ورودی ما ۲۴ میانگین ساعتی گذشته است و خروجی یک عدد است: میانگین توان اکتیو خانه برای ساعت بعد، بر حسب کیلووات</p><p>بازه ۲۴ ساعته را انتخاب کردیم تا مدل یک شبانه روز را ببیند. در این آزمایش طولهای دیگر را مقایسه نکرده ایم، پس نمیتوانیم بگوییم ۲۴ ساعت بهترین انتخاب است</p><ol class="assignment-steps"><li><strong>گذشته</strong><span>۲۴ مقدار ساعتی توان</span></li><li><strong>مدل</strong><span>LSTM یا GRU</span></li><li><strong>پیش بینی</strong><span>میانگین توان ساعت بعد</span></li></ol><p class="assignment-note">برای سنجش ارزش مدلها یک خط پایه هم داریم: پیش بینی میکنیم ساعت بعد برابر آخرین ساعت دیده شده باشد</p></section>
 <section id="data" class="assignment-section"><h2>داده را بشناسیم</h2><div class="assignment-layout"><div><p>این مجموعه از یک خانه در فرانسه و با فاصله زمانی یک دقیقه از ۱۶ دسامبر ۲۰۰۶ تا ۲۶ نوامبر ۲۰۱۰ ثبت شده است. ستون هدف <bdi dir="ltr">Global_active_power</bdi> است. ستونهای ولتاژ و جریان هم وجود دارند، ولی در این آزمایش فقط تاریخچه توان را به مدل میدهیم</p><p>کیلووات واحد توان است. میانگین توان در یک ساعت همچنان با کیلووات بیان میشود و با انرژی بر حسب کیلووات ساعت فرق دارد</p></div><div class="assignment-table-wrap"><table><caption class="skip">مشخصات داده</caption><tbody><tr><th scope="row">بازه داده</th><td dir="ltr">2006–2010</td></tr><tr><th scope="row">ردیف دقیقه ای</th><td dir="ltr">2,075,259</td></tr><tr><th scope="row">مقدار گمشده هدف</th><td dir="ltr">25,979 ≈ 1.25%</td></tr><tr><th scope="row">طولانی ترین فاصله گمشده</th><td dir="ltr">7,226 min</td></tr><tr><th scope="row">ساعت کامل</th><td dir="ltr">34,085</td></tr><tr><th scope="row">ساعت ناقص یا خالی</th><td dir="ltr">504</td></tr></tbody></table></div></div><p class="source">منبع: <a href="https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption">مجموعه داده UCI</a> و شمارش فایل استفاده شده در نوتبوک</p><div class="assignment-note"><h3>با مقدارهای گمشده چه کردیم</h3><p>برای هر ساعت فقط وقتی میانگین میگیریم که هر ۶۰ مقدار دقیقه ای معتبر باشند. ساعت ناقص را گمشده نگه میداریم تا دو طرف یک فاصله خالی اشتباه به هم وصل نشوند. برای نمونه میانگین ۶۰ دقیقه ساعت ۱۸ روز ۱۶ دسامبر ۲۰۰۶ برابر ۳٫۶۳۲۲ کیلووات است</p></div></section>
@@ -18,5 +18,175 @@ if np.isfinite(window).all():
     targets.append(window[-1])
     naive.append(window[-2])</code></pre><ul><li>خط اول ۲۴ ساعت گذشته و ساعت هدف را کنار هم میگذارد</li><li>شرط بعدی مطمئن میشود هیچ کدام از ۲۵ مقدار گمشده یا نامعتبر نیستند</li><li>سه خط بعدی به ترتیب ورودی مدل، مقدار هدف و پیش بینی خط پایه را نگه میدارند</li></ul></details><h3>دو مدل با شرایط مشترک</h3><p>هر دو مدل یک لایه بازگشتی ۳۲ واحدی و یک خروجی دارند و با Adam و MSE آموزش میبینند. تعداد واحد برابر به معنی تعداد پارامتر برابر نیست: در این اجرا LSTM تعداد ۴۳۸۵ و GRU تعداد ۳۳۹۳ پارامتر دارد</p><p>توقف زودهنگام فعال بود، اما هر دو مدل در اجرای ثبت شده به سقف ۴۰ دوره رسیدند. انتخاب میان آنها با MAE اعتبارسنجی انجام شد، نه با نتیجه آزمون</p></section>
 <section id="results" class="assignment-section"><h2>نتیجه یک اجرای ثبت شده</h2><p>هر سه روش روی پنجره های آزمون یکسان سنجیده شدند. MAE میانگین قدر مطلق خطا است و RMSE به خطاهای بزرگ حساس تر است. برای هر دو معیار، عدد کمتر بهتر است</p><div class="assignment-table-wrap"><table><thead><tr><th scope="col">روش</th><th scope="col" dir="ltr">MAE · kW ↓</th><th scope="col" dir="ltr">RMSE · kW ↓</th></tr></thead><tbody><tr><th scope="row">خط پایه ماندگاری</th><td dir="ltr">0.3887</td><td dir="ltr">0.5877</td></tr><tr><th scope="row" dir="ltr">LSTM</th><td dir="ltr">0.3581</td><td dir="ltr">0.5009</td></tr><tr><th scope="row" dir="ltr">GRU</th><td dir="ltr">0.3568</td><td dir="ltr">0.5006</td></tr></tbody></table></div><p>در این اجرا هر دو شبکه از خط پایه بهتر بودند و MAE آزمون GRU حدود ۸٫۲ درصد کمتر از خط پایه بود. اختلاف دو شبکه کوچک است و یک اجرا برای اثبات برتری عمومی کافی نیست</p><div class="figures"><figure><a href="figures/test_predictions.png" aria-label="باز کردن نمودار پیش بینی در اندازه کامل"><img src="figures/test_predictions.png" alt="نمودار مقدار واقعی و پیش بینی خط پایه، LSTM و GRU برای بخشی از آزمون" loading="lazy"></a><figcaption>بخشی از آزمون. خط سیاه مقدار واقعی و خطهای رنگی پیش بینی هستند. واحد محور عمودی کیلووات است</figcaption></figure><figure><a href="figures/validation_loss.png" aria-label="باز کردن نمودار زیان در اندازه کامل"><img src="figures/validation_loss.png" alt="نمودار MSE اعتبارسنجی LSTM و GRU در طول آموزش" loading="lazy"></a><figcaption>زیان اعتبارسنجی در مقیاس استانداردشده. انتخاب مدل با MAE اعتبارسنجی انجام شده، پس ترتیب این منحنیها لزوما ترتیب انتخاب مدل نیست</figcaption></figure></div><p class="source">منبع جدول و نمودارها: <a href="https://www.kaggle.com/code/hesumshani/household-power-forecasting-lstm-and-gru/output?scriptVersionId=378049210">اجرای ثبت شده کگل</a>. نوتبوک شخصی است و دسترسی به آن به حساب صاحب نوتبوک بستگی دارد</p><div class="assignment-note"><h3>محدودیت نتیجه</h3><p>این مقایسه فقط یک خانه، یک تقسیم زمانی و یک بذر تصادفی را پوشش میدهد. برای بررسی پایداری باید چند اجرا و بازه زمانی دیگر را هم سنجید</p></div></section>
+<section id="code-guide" class="assignment-section"><h2>کد را خط به خط بخوانیم</h2><p>هر مرحله را باز کن تا کد و توضیح آن را کنار هم ببینی. مقادیر نتیجه مربوط به اجرای ثبت شده هستند و اجرای دوباره میتواند عدد دیگری بدهد.</p><details id="part-1"><summary>۱. کتابخانه ها و تنظیمات</summary><div class="code-part"><pre dir="ltr"><code>import random
+import time
+import hashlib
+from pathlib import Path
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import tensorflow as tf
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import mean_absolute_error, mean_squared_error
+
+SEED = 42
+random.seed(SEED)
+np.random.seed(SEED)
+tf.keras.utils.set_random_seed(SEED)
+matches = list(Path(&#x27;/kaggle/input&#x27;).rglob(&#x27;household_power_consumption.txt&#x27;))
+if len(matches) != 1:
+    raise FileNotFoundError(f&#x27;تعداد فایلهای پیدا شده در Kaggle: {len(matches)}&#x27;)
+DATA_PATH = matches[0]
+EXPECTED_SHA256 = &#x27;4259c9d7ece5dbee9ab8d53682baac68d791c864f0f64a52b4043cb3b90894b7&#x27;
+RUN_TRAINING = False  # پس از خواندن مراحل برای آموزش True کنید
+</code></pre><div><ul><li><code dir="ltr">import random</code>: ابزار عدد تصادفی پایتون را وارد میکند.</li><li><code dir="ltr">import time</code>: برای اندازه گیری زمان آموزش استفاده میشود.</li><li><code dir="ltr">import hashlib</code>: هش فایل را محاسبه میکند.</li><li><code dir="ltr">from pathlib import Path</code>: کار با مسیرها و جستجوی فایل را ساده میکند.</li><li><code dir="ltr">import numpy as np</code>: عملیات آرایه ای و عددی را فراهم میکند.</li><li><code dir="ltr">import pandas as pd</code>: خواندن داده جدولی و کار با سری زمانی را فراهم میکند.</li><li><code dir="ltr">import matplotlib.pyplot as plt</code>: رسم نمودار را فراهم میکند.</li><li><code dir="ltr">import tensorflow as tf</code>: مدل و لایه های شبکه عصبی را فراهم میکند.</li><li><code dir="ltr">from sklearn.preprocessing import StandardScaler</code>: استانداردسازی با میانگین و انحراف معیار آموزش را فراهم میکند.</li><li><code dir="ltr">from sklearn.metrics import mean_absolute_error, mean_squared_error</code>: دو معیار خطا را وارد میکند؛ جذر MSE همان RMSE است.</li><li><code dir="ltr">SEED = 42</code>: یک مقدار اولیه مشخص انتخاب میکند.</li><li><code dir="ltr">random.seed(SEED)</code>, <code dir="ltr">np.random.seed(SEED)</code>, <code dir="ltr">tf.keras.utils.set_random_seed(SEED)</code>: منابع تصادفی را مقداردهی میکنند؛ تضمین یکسانی کامل روی همه سخت افزارها نیست.</li><li><code dir="ltr">matches = list(Path(&#x27;/kaggle/input&#x27;).rglob(...))</code>: فایل داده را در ورودی متصل کگل جستجو میکند.</li><li><code dir="ltr">if len(matches) != 1</code>: بررسی میکند دقیقا یک فایل پیدا شده باشد.</li><li><code dir="ltr">raise FileNotFoundError(...)</code>: اگر تعداد فایلها درست نباشد اجرا را با توضیح متوقف میکند.</li><li><code dir="ltr">DATA_PATH = matches[0]</code>: مسیر تنها فایل پیدا شده را نگه میدارد.</li><li><code dir="ltr">EXPECTED_SHA256 = ...</code>: اثرانگشت مورد انتظار فایل ورودی است.</li><li><code dir="ltr">RUN_TRAINING = False</code>: در نسخه مخزن آموزش را غیرفعال میکند؛ برای آموزش باید True شود. نسخه اجرای ذخیره شده را جدا بررسی کنید.</li></ul></div></div></details><details id="part-2"><summary>۲. کنترل فایل و خواندن جدول</summary><div class="code-part"><pre dir="ltr"><code>with open(DATA_PATH, &#x27;rb&#x27;) as source:
+    digest = hashlib.file_digest(source, &#x27;sha256&#x27;).hexdigest()
+if digest != EXPECTED_SHA256:
+    raise ValueError(&#x27;هش داده با فایل مبنا یکسان نیست&#x27;)
+print(&#x27;هش داده تایید شد:&#x27;, digest)
+df = pd.read_csv(DATA_PATH, sep=&#x27;;&#x27;, na_values=[&#x27;?&#x27;], low_memory=False)
+
+df[&#x27;datetime&#x27;] = pd.to_datetime(df[&#x27;Date&#x27;] + &#x27; &#x27; + df[&#x27;Time&#x27;], format=&#x27;%d/%m/%Y %H:%M:%S&#x27;)
+df = df.set_index(&#x27;datetime&#x27;).sort_index()
+print(&#x27;تعداد ردیف:&#x27;, len(df))
+print(&#x27;مقادیر گمشده:&#x27;, df[&#x27;Global_active_power&#x27;].isna().sum())
+print(df[[&#x27;Global_active_power&#x27;]].head())
+</code></pre><div><ul><li><code dir="ltr">with open(DATA_PATH, &#x27;rb&#x27;) as source</code>: فایل را برای خواندن باینری باز و بعد از بلوک میبندد.</li><li><code dir="ltr">digest = hashlib.file_digest(...).hexdigest()</code>: هش SHA-256 فایل را به متن تبدیل میکند.</li><li><code dir="ltr">if digest != EXPECTED_SHA256</code> و <code dir="ltr">raise ValueError(...)</code>: اگر فایل با ورودی مورد انتظار متفاوت باشد ادامه نمیدهد.</li><li><code dir="ltr">print(... digest)</code>: هش تاییدشده را نشان میدهد.</li><li><code dir="ltr">pd.read_csv(... sep=&#x27;;&#x27;, na_values=[&#x27;?&#x27;], low_memory=False)</code>: فایل را با جداکننده درست میخواند و <code dir="ltr">?</code> را گمشده میکند.</li><li><code dir="ltr">pd.to_datetime(df[&#x27;Date&#x27;] + &#x27; &#x27; + df[&#x27;Time&#x27;], format=...)</code>: تاریخ و ساعت را با قالب روز، ماه، سال و ساعت به زمان قابل پردازش تبدیل میکند.</li><li><code dir="ltr">df.set_index(&#x27;datetime&#x27;).sort_index()</code>: زمان را شاخص میگذارد و ردیفها را مرتب میکند.</li><li><code dir="ltr">len(df)</code>: تعداد کل ردیفها را میدهد.</li><li><code dir="ltr">df[&#x27;Global_active_power&#x27;].isna().sum()</code>: تعداد مقادیر گمشده ستون هدف را میشمارد.</li><li><code dir="ltr">df[[&#x27;Global_active_power&#x27;]].head()</code>: چند ردیف نخست ستون هدف را نشان میدهد.</li></ul></div></div></details><details id="part-3"><summary>۳. تجمیع ساعتی</summary><div class="code-part"><pre dir="ltr"><code>power = df[&#x27;Global_active_power&#x27;]
+summary = power.resample(&#x27;1h&#x27;).agg([&#x27;mean&#x27;, &#x27;count&#x27;])
+hourly = summary[&#x27;mean&#x27;].where(summary[&#x27;count&#x27;] == 60)
+print(&#x27;ساعت کامل:&#x27;, hourly.notna().sum())
+print(&#x27;ساعت ناقص یا خالی:&#x27;, hourly.isna().sum())
+hourly.iloc[:24 * 14].plot(figsize=(13, 3), title=&#x27;Mean active power (kW)&#x27;)
+plt.ylabel(&#x27;kW&#x27;)
+plt.show()
+</code></pre><div><ul><li><code dir="ltr">power = df[&#x27;Global_active_power&#x27;]</code>: ستون توان فعال را انتخاب میکند.</li><li><code dir="ltr">power.resample(&#x27;1h&#x27;).agg([&#x27;mean&#x27;, &#x27;count&#x27;])</code>: برای هر ساعت میانگین و تعداد مقادیر معتبر را محاسبه میکند.</li><li><code dir="ltr">summary[&#x27;mean&#x27;].where(summary[&#x27;count&#x27;] == 60)</code>: فقط ساعت دارای ۶۰ مقدار معتبر را نگه میدارد و بقیه را گمشده میگذارد.</li><li>دو <code dir="ltr">print</code> بعدی تعداد ساعت معتبر و ناقص یا خالی را میشمارند.</li><li><code dir="ltr">hourly.iloc[:24 * 14].plot(...)</code>: ۱۴ روز اول را برای مشاهده رسم میکند، نه برای ارزیابی مدل.</li><li><code dir="ltr">plt.ylabel(&#x27;kW&#x27;)</code> و <code dir="ltr">plt.show()</code>: واحد محور و نمایش نمودار را تعیین میکنند.</li></ul></div></div></details><details id="part-4"><summary>۴. مرزها و مقیاس دهنده</summary><div class="code-part"><pre dir="ltr"><code>n = len(hourly)
+train_end = int(n * 0.70)
+val_end = int(n * 0.85)
+train_data = hourly.iloc[:train_end].dropna().to_numpy().reshape(-1, 1)
+scaler = StandardScaler().fit(train_data)
+scaled = (hourly.to_numpy() - scaler.mean_[0]) / scaler.scale_[0]
+print(&#x27;مرز اعتبارسنجی:&#x27;, hourly.index[train_end])
+print(&#x27;مرز آزمون:&#x27;, hourly.index[val_end])
+</code></pre><div><ul><li><code dir="ltr">n = len(hourly)</code>: طول محور زمانی ساعتی، شامل شکافها را میگیرد.</li><li><code dir="ltr">train_end = int(n * 0.70)</code> و <code dir="ltr">val_end = int(n * 0.85)</code>: مرز ۷۰ و ۸۵ درصدی محور را مشخص میکنند.</li><li><code dir="ltr">hourly.iloc[:train_end].dropna().to_numpy().reshape(-1, 1)</code>: مقادیر معتبر آموزش را به آرایه ستونی تبدیل میکند.</li><li><code dir="ltr">StandardScaler().fit(train_data)</code>: میانگین و انحراف معیار را فقط از آموزش یاد میگیرد.</li><li><code dir="ltr">scaled = (hourly.to_numpy() - scaler.mean_[0]) / scaler.scale_[0]</code>: همه مقادیر را با همان پارامترها استاندارد میکند؛ مقدار گمشده همچنان گمشده میماند.</li><li>دو <code dir="ltr">print</code> بعدی زمان مرز اعتبارسنجی و آزمون را نشان میدهند.</li></ul></div></div></details><details id="part-5"><summary>۵. پنجره سازی</summary><div class="code-part"><pre dir="ltr"><code>LOOKBACK = 24
+
+def make_windows(values, start, stop):
+    inputs, targets, naive = [], [], []
+    for i in range(max(LOOKBACK, start), stop):
+        window = values[i - LOOKBACK:i + 1]
+        if np.isfinite(window).all():
+            inputs.append(window[:-1])
+            targets.append(window[-1])
+            naive.append(window[-2])
+    if not inputs:
+        raise ValueError(&#x27;هیچ پنجره معتبر در این بخش وجود ندارد&#x27;)
+    return (np.asarray(inputs, dtype=np.float32)[..., None],
+            np.asarray(targets, dtype=np.float32),
+            np.asarray(naive, dtype=np.float32))
+
+X_train, y_train, _ = make_windows(scaled, 0, train_end)
+X_val, y_val, _ = make_windows(scaled, train_end, val_end)
+X_test, y_test, naive_test = make_windows(scaled, val_end, n)
+print(&#x27;شکل آموزش:&#x27;, X_train.shape, &#x27;اعتبارسنجی:&#x27;, X_val.shape, &#x27;آزمون:&#x27;, X_test.shape)
+</code></pre><div><ul><li><code dir="ltr">LOOKBACK = 24</code>: طول تاریخچه ورودی را ۲۴ ساعت تعیین میکند.</li><li><code dir="ltr">def make_windows(values, start, stop)</code>: تابع تولید نمونه برای بازه هدف را تعریف میکند.</li><li><code dir="ltr">inputs, targets, naive = [], [], []</code>: سه فهرست ورودی، هدف و خط پایه را آغاز میکند.</li><li><code dir="ltr">for i in range(max(LOOKBACK, start), stop)</code>: هر زمان هدف در بخش را پیمایش میکند و از ناکافی بودن تاریخچه اول جلوگیری میکند.</li><li><code dir="ltr">window = values[i - LOOKBACK:i + 1]</code>: ۲۴ ورودی و یک هدف را یکجا میگیرد.</li><li><code dir="ltr">if np.isfinite(window).all()</code>: فقط پنجره بدون مقدار گمشده یا نامتناهی را میپذیرد.</li><li><code dir="ltr">inputs.append(window[:-1])</code>: ۲۴ مقدار نخست را ورودی میکند.</li><li><code dir="ltr">targets.append(window[-1])</code>: آخرین مقدار را هدف میکند.</li><li><code dir="ltr">naive.append(window[-2])</code>: آخرین ورودی را پیش بینی خط پایه قرار میدهد.</li><li><code dir="ltr">if not inputs</code> و <code dir="ltr">raise ValueError(...)</code>: بخش بدون نمونه معتبر را آشکار میکند.</li><li><code dir="ltr">np.asarray(... dtype=np.float32)[..., None]</code>: ورودی را به آرایه سه بعدی نمونه، زمان و ویژگی تبدیل میکند.</li><li><code dir="ltr">np.asarray(targets, ...)</code> و <code dir="ltr">np.asarray(naive, ...)</code>: هدف و خط پایه را به آرایه عددی تبدیل میکنند.</li><li>سه فراخوانی <code dir="ltr">make_windows</code> نمونه های آموزش، اعتبارسنجی و آزمون را با مرز هدف میسازند. <code dir="ltr">_</code> یعنی خط پایه آن بخش در اینجا استفاده نشده است.</li><li><code dir="ltr">print(...shape...)</code>: ابعاد خروجیها را برای کنترل نمایش میدهد.</li></ul></div></div></details><details id="part-6"><summary>۶. تعریف و آموزش دو مدل</summary><div class="code-part"><pre dir="ltr"><code>if RUN_TRAINING:
+    def make_model(kind):
+        tf.keras.utils.set_random_seed(SEED)
+        layer = tf.keras.layers.LSTM if kind == &#x27;LSTM&#x27; else tf.keras.layers.GRU
+        model = tf.keras.Sequential([
+            tf.keras.layers.Input(shape=(LOOKBACK, 1)),
+            layer(32),
+            tf.keras.layers.Dense(1),
+        ])
+        model.compile(optimizer=&#x27;adam&#x27;, loss=&#x27;mse&#x27;)
+        return model
+
+    models = {}
+    histories = {}
+    training_seconds = {}
+    for kind in (&#x27;LSTM&#x27;, &#x27;GRU&#x27;):
+        model = make_model(kind)
+        print(kind, &#x27;تعداد پارامتر:&#x27;, model.count_params())
+        early = tf.keras.callbacks.EarlyStopping(monitor=&#x27;val_loss&#x27;, patience=5, restore_best_weights=True)
+        start_time = time.perf_counter()
+        histories[kind] = model.fit(X_train, y_train, validation_data=(X_val, y_val),
+                                    epochs=40, batch_size=64, callbacks=[early], verbose=1)
+        training_seconds[kind] = time.perf_counter() - start_time
+        print(kind, &#x27;زمان آموزش به ثانیه:&#x27;, round(training_seconds[kind], 1),
+              &#x27;بهترین دوره:&#x27;, np.argmin(histories[kind].history[&#x27;val_loss&#x27;]) + 1)
+        models[kind] = model
+else:
+    print(&#x27;برای آموزش RUN_TRAINING را True کنید.&#x27;)
+</code></pre><div><ul><li><code dir="ltr">if RUN_TRAINING</code>: ادامه تنها وقتی اجرا میشود که آموزش روشن باشد.</li><li><code dir="ltr">def make_model(kind)</code>: تابع ساخت مدل بر اساس نام آن را تعریف میکند.</li><li><code dir="ltr">tf.keras.utils.set_random_seed(SEED)</code>: بذر را برای ساخت مدل تنظیم میکند.</li><li>انتخاب <code dir="ltr">LSTM if kind == &#x27;LSTM&#x27; else GRU</code>: نوع لایه بازگشتی را تعیین میکند.</li><li><code dir="ltr">tf.keras.Sequential([...])</code>: لایه ها را پشت سر هم قرار میدهد.</li><li><code dir="ltr">Input(shape=(LOOKBACK, 1))</code>: هر نمونه ۲۴ گام و یک ویژگی دارد.</li><li><code dir="ltr">layer(32)</code>: لایه انتخابی را با ۳۲ واحد ایجاد میکند.</li><li><code dir="ltr">Dense(1)</code>: یک عدد برای پیش بینی تولید میکند.</li><li><code dir="ltr">model.compile(optimizer=&#x27;adam&#x27;, loss=&#x27;mse&#x27;)</code>: بهینه ساز و تابع زیان آموزش را مشخص میکند.</li><li><code dir="ltr">return model</code>: مدل ساخته شده را بازمیگرداند.</li><li>سه دیکشنری <code dir="ltr">models</code>, <code dir="ltr">histories</code>, <code dir="ltr">training_seconds</code>: مدلها، تاریخچه زیان و زمانها را نگه میدارند.</li><li><code dir="ltr">for kind in (&#x27;LSTM&#x27;, &#x27;GRU&#x27;)</code>: دو مدل را با همان روال میسازد و آموزش میدهد.</li><li><code dir="ltr">model.count_params()</code>: تعداد پارامترهای مدل را گزارش میکند.</li><li><code dir="ltr">EarlyStopping(monitor=&#x27;val_loss&#x27;, patience=5, restore_best_weights=True)</code>: زیان اعتبارسنجی را پایش و بهترین وزنها را بازمیگرداند.</li><li><code dir="ltr">time.perf_counter()</code>: زمان سنج را پیش از آموزش میخواند.</li><li><code dir="ltr">model.fit(... validation_data=..., epochs=40, batch_size=64, callbacks=[early], verbose=1)</code>: با سقف ۴۰ دوره و دسته ۶۴ تایی آموزش و اعتبارسنجی میکند.</li><li>اختلاف دو خواندن <code dir="ltr">perf_counter</code>: مدت آموزش به ثانیه است، نه معیار مستقل سرعت همه سخت افزارها.</li><li><code dir="ltr">np.argmin(...[&#x27;val_loss&#x27;]) + 1</code>: شماره دوره با کمترین زیان اعتبارسنجی را با شماره گذاری از یک گزارش میکند.</li><li><code dir="ltr">models[kind] = model</code>: مدل آموزش دیده را نگه میدارد.</li><li><code dir="ltr">else</code> و <code dir="ltr">print</code>: در صورت خاموش بودن آموزش پیام مناسب میدهند.</li></ul></div></div></details><details id="part-7"><summary>۷. انتخاب مدل و ارزیابی</summary><div class="code-part"><pre dir="ltr"><code>if RUN_TRAINING:
+    def to_kw(values):
+        values = np.asarray(values).reshape(-1, 1)
+        return scaler.inverse_transform(values).ravel()
+
+    val_truth = to_kw(y_val)
+    val_mae = {name: mean_absolute_error(val_truth, to_kw(model.predict(X_val, verbose=0)))
+               for name, model in models.items()}
+    selected = min(val_mae, key=val_mae.get)
+    print(&#x27;MAE اعتبارسنجی:&#x27;, val_mae)
+    print(&#x27;مدل انتخاب شده پیش از مشاهده آزمون:&#x27;, selected)
+
+    truth = to_kw(y_test)
+    predictions = {&#x27;Persistence&#x27;: to_kw(naive_test)}
+    for kind, model in models.items():
+        predictions[kind] = to_kw(model.predict(X_test, verbose=0))
+
+    for name, prediction in predictions.items():
+        mae = mean_absolute_error(truth, prediction)
+        rmse = np.sqrt(mean_squared_error(truth, prediction))
+        print(f&#x27;{name}: MAE={mae:.3f} kW, RMSE={rmse:.3f} kW&#x27;)
+
+    plt.figure(figsize=(14, 4))
+    plt.plot(truth[:168], label=&#x27;Actual&#x27;, color=&#x27;black&#x27;)
+    for name, prediction in predictions.items():
+        plt.plot(prediction[:168], label=name)
+    plt.ylabel(&#x27;kW&#x27;)
+    plt.xlabel(&#x27;Valid test windows&#x27;)
+    plt.legend()
+    plt.show()
+else:
+    print(&#x27;نتایج پس از آموزش نمایش داده میشوند.&#x27;)
+</code></pre><div><ul><li><code dir="ltr">def to_kw(values)</code>: تابع بازگرداندن مقادیر استانداردشده به واحد اصلی را تعریف میکند.</li><li><code dir="ltr">np.asarray(values).reshape(-1, 1)</code>: ورودی را به شکل مناسب مقیاس دهنده تبدیل میکند.</li><li><code dir="ltr">scaler.inverse_transform(values).ravel()</code>: تبدیل معکوس و تخت کردن خروجی را انجام میدهد.</li><li><code dir="ltr">val_truth = to_kw(y_val)</code>: هدف اعتبارسنجی را به کیلووات برمیگرداند.</li><li>دیکشنری <code dir="ltr">val_mae</code>: برای هر مدل پیش بینی اعتبارسنجی میگیرد و MAE را به کیلووات حساب میکند.</li><li><code dir="ltr">selected = min(val_mae, key=val_mae.get)</code>: مدل با کمترین MAE اعتبارسنجی را انتخاب میکند، پیش از استفاده از معیار آزمون.</li><li><code dir="ltr">truth = to_kw(y_test)</code>: هدف آزمون را به کیلووات برمیگرداند.</li><li><code dir="ltr">predictions = {&#x27;Persistence&#x27;: to_kw(naive_test)}</code>: خط پایه آخرین ساعت را ثبت میکند.</li><li>حلقه <code dir="ltr">for kind, model in models.items()</code>: پیش بینی هر شبکه را در آزمون ثبت میکند.</li><li><code dir="ltr">mean_absolute_error(...)</code>: MAE را حساب میکند.</li><li><code dir="ltr">np.sqrt(mean_squared_error(...))</code>: RMSE را حساب میکند.</li><li><code dir="ltr">print(f&#x27;...{mae:.3f}...&#x27;)</code>: معیارها را با سه رقم اعشار چاپ میکند.</li><li><code dir="ltr">plt.figure</code>, <code dir="ltr">plt.plot</code>, <code dir="ltr">plt.ylabel</code>, <code dir="ltr">plt.xlabel</code>, <code dir="ltr">plt.legend</code>, <code dir="ltr">plt.show</code>: ۱۶۸ پنجره معتبر نخست را به صورت نمودار مقایسه رسم و نمایش میدهند. این محور شماره پنجره معتبر است؛ چون پنجره های ناقص حذف شده اند، لزوما زمانهای پیاپی نیستند.</li></ul></div></div></details><details id="part-8"><summary>۸. ثبت نتایج و نمودارهای اجرای کگل</summary><div class="code-part"><pre dir="ltr"><code>import json
+from pathlib import Path
+report = {
+    &#x27;seed&#x27;: SEED, &#x27;lookback_hours&#x27;: LOOKBACK,
+    &#x27;dataset_sha256&#x27;: digest,
+    &#x27;train_end&#x27;: str(hourly.index[train_end]), &#x27;test_start&#x27;: str(hourly.index[val_end]),
+    &#x27;window_counts&#x27;: {&#x27;train&#x27;: len(X_train), &#x27;validation&#x27;: len(X_val), &#x27;test&#x27;: len(X_test)},
+    &#x27;selected_on_validation_mae&#x27;: selected, &#x27;validation_mae_kw&#x27;: val_mae,
+    &#x27;metrics&#x27;: {name: {&#x27;mae_kw&#x27;: float(mean_absolute_error(truth, pred)),
+                      &#x27;rmse_kw&#x27;: float(np.sqrt(mean_squared_error(truth, pred)))}
+                for name, pred in predictions.items()},
+    &#x27;model_details&#x27;: {name: {&#x27;parameters&#x27;: model.count_params(),
+                             &#x27;training_seconds&#x27;: training_seconds[name],
+                             &#x27;epochs_run&#x27;: len(histories[name].history[&#x27;loss&#x27;]),
+                             &#x27;best_epoch_by_val_mse&#x27;: int(np.argmin(histories[name].history[&#x27;val_loss&#x27;]) + 1),
+                             &#x27;training_mse_scaled&#x27;: [float(x) for x in histories[name].history[&#x27;loss&#x27;]],
+                             &#x27;validation_mse_scaled&#x27;: [float(x) for x in histories[name].history[&#x27;val_loss&#x27;]]}
+                      for name, model in models.items()},
+    &#x27;tensorflow&#x27;: tf.__version__, &#x27;pandas&#x27;: pd.__version__, &#x27;numpy&#x27;: np.__version__
+}
+Path(&#x27;/kaggle/working/metrics.json&#x27;).write_text(json.dumps(report, indent=2, ensure_ascii=False))
+plt.figure(figsize=(10, 4))
+for name in models:
+    plt.plot(histories[name].history[&#x27;val_loss&#x27;], label=name)
+plt.xlabel(&#x27;Epoch&#x27;); plt.ylabel(&#x27;Validation MSE (standardized)&#x27;); plt.legend(); plt.tight_layout()
+plt.savefig(&#x27;/kaggle/working/validation_loss.png&#x27;, dpi=150); plt.close()
+positions = [i for i in range(val_end, n) if np.isfinite(scaled[i - LOOKBACK:i + 1]).all()]
+start = 0
+for j in range(max(0, len(positions) - 168)):
+    if positions[j + 167] - positions[j] == 167:
+        start = j
+        break
+end = min(start + 168, len(positions))
+times = hourly.index[np.asarray(positions[start:end])]
+plt.figure(figsize=(12, 4)); plt.plot(times, truth[start:end], label=&#x27;Actual&#x27;, color=&#x27;black&#x27;, linewidth=1.3)
+for name in (&#x27;Persistence&#x27;, &#x27;LSTM&#x27;, &#x27;GRU&#x27;):
+    plt.plot(times, predictions[name][start:end], label=name, alpha=.8)
+plt.ylabel(&#x27;Mean active power (kW)&#x27;); plt.xlabel(&#x27;Time&#x27;); plt.legend(); plt.tight_layout()
+plt.savefig(&#x27;/kaggle/working/test_predictions.png&#x27;, dpi=150); plt.close()
+print(&#x27;Saved metrics and figures&#x27;)
+</code></pre><div><ul><li><code dir="ltr">import json</code> قالب ذخیره نتایج را فراهم میکند و <code dir="ltr">Path</code> مسیر خروجی را مشخص میکند.</li><li><code dir="ltr">report = { ... }</code> یک دیکشنری برای ثبت تنظیمات و خروجی همان اجرا میسازد.</li><li><code dir="ltr">seed</code> و <code dir="ltr">lookback_hours</code> بذر و طول پنجره را ثبت میکنند.</li><li><code dir="ltr">dataset_sha256</code> اثر انگشت فایل داده را ثبت میکند.</li><li><code dir="ltr">train_end</code> و <code dir="ltr">test_start</code> زمان شروع اعتبارسنجی و آزمون را به رشته تبدیل میکنند.</li><li><code dir="ltr">window_counts</code> تعداد پنجره معتبر هر بخش را ثبت میکند.</li><li><code dir="ltr">selected_on_validation_mae</code> و <code dir="ltr">validation_mae_kw</code> نام مدل منتخب و خطای اعتبارسنجی را نگه میدارند.</li><li>در <code dir="ltr">metrics</code>، حلقه دیکشنری روی پیش بینی هر روش MAE و RMSE آزمون را حساب میکند. <code dir="ltr">float</code> عدد را برای JSON قابل ذخیره میکند.</li><li>در <code dir="ltr">model_details</code>، <code dir="ltr">count_params</code> تعداد پارامتر، <code dir="ltr">training_seconds</code> زمان اجرا و <code dir="ltr">epochs_run</code> تعداد دوره ها را ثبت میکنند.</li><li><code dir="ltr">argmin(...val_loss) + 1</code> بهترین شماره دوره بر اساس کمترین MSE اعتبارسنجی است. <code dir="ltr">+ 1</code> شماره دوره را از یک شروع میکند.</li><li>دو فهرست <code dir="ltr">training_mse_scaled</code> و <code dir="ltr">validation_mse_scaled</code> زیان هر دوره را در مقیاس استانداردشده ثبت میکنند.</li><li><code dir="ltr">tf.__version__</code> و نسخه پانداس و نامپای برای ثبت محیط اجرا هستند.</li><li><code dir="ltr">Path(...).write_text(json.dumps(...))</code> دیکشنری را در فایل <code dir="ltr">metrics.json</code> ذخیره میکند. <code dir="ltr">indent</code> آن را خواناتر و <code dir="ltr">ensure_ascii=False</code> نوشتار فارسی را حفظ میکند.</li><li><code dir="ltr">plt.figure</code> شکل جدید میسازد؛ حلقه بعدی زیان اعتبارسنجی هر مدل را با <code dir="ltr">plt.plot</code> رسم میکند.</li><li><code dir="ltr">xlabel</code>، <code dir="ltr">ylabel</code> و <code dir="ltr">legend</code> محور و راهنما را مشخص میکنند و <code dir="ltr">tight_layout</code> فضای اطراف نمودار را تنظیم میکند.</li><li><code dir="ltr">savefig</code> تصویر زیان را ذخیره و <code dir="ltr">close</code> شکل را آزاد میکند.</li><li><code dir="ltr">positions</code> زمان هدف پنجره های معتبر آزمون را به ترتیب ثبت میکند. <code dir="ltr">start = 0</code> نقطه آغاز پیش فرض است.</li><li>حلقه <code dir="ltr">for j</code> دنبال ۱۶۸ پنجره معتبر با فاصله زمانی متوالی میگردد. اگر پیدا کند <code dir="ltr">start</code> را تنظیم و با <code dir="ltr">break</code> جستجو را متوقف میکند.</li><li>اگر بازه متوالی پیدا نشود، این کد روی نقطه آغاز پیش فرض میماند؛ بنابراین پیوسته بودن خروجی هر اجرای جدید را باید جداگانه بررسی کرد.</li><li><code dir="ltr">end</code> انتهای بازه، <code dir="ltr">times</code> زمانهای متناظر و <code dir="ltr">hourly.index</code> محور تاریخ را فراهم میکنند.</li><li><code dir="ltr">plt.plot(times, truth...)</code> مقدار واقعی و حلقه بعدی پیش بینی خط پایه و هر دو مدل را رسم میکند؛ <code dir="ltr">alpha</code> میزان شفافیت خط است.</li><li>برچسب محورها و راهنما، ذخیره <code dir="ltr">test_predictions.png</code>، بستن شکل و پیام پایانی نتیجه این مرحله را آماده میکنند.</li></ul></div></div></details></section>
 <section id="present" class="assignment-section"><h2>چطور تمرین را ارایه کنیم</h2><ol><li>مساله و تفاوت توان با انرژی را توضیح بدهیم</li><li>داده گمشده و تبدیل دقیقه به ساعت را نشان بدهیم</li><li>پنجره ۲۴ ساعتی و تقسیم زمانی را روی شکل دنبال کنیم</li><li>مدلها و خط پایه را با شرایط مشترک معرفی کنیم</li><li>جدول و نمودار اجرای ثبت شده را بخوانیم و محدودیت نتیجه را بگوییم</li></ol><p>برای دنبال کردن کد، نوتبوک شخصی را باز کنید یا الگوی کگل را بگیرید. برای استفاده از الگو، <a href="https://www.kaggle.com/datasets/alexandertanev/individual-household-electric-power-consumption">داده کگل</a> را به نوتبوک وصل کنید و برای شروع آموزش <bdi dir="ltr">RUN_TRAINING = True</bdi> را تنظیم کنید. آموزش مجدد ممکن است نتیجه متفاوتی بدهد</p><a class="button primary" href="slides/">رفتن به ارایه پژوهش</a><p class="source">داده: Hebrail و Berard، مجموعه Individual Household Electric Power Consumption، مجوز CC BY 4.0، <a href="https://doi.org/10.24432/C58K54">DOI: 10.24432/C58K54</a></p></section>
 </article>

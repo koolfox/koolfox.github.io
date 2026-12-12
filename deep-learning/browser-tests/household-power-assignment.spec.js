@@ -76,3 +76,17 @@ test('code walkthrough is available in the assignment and alongside slides', asy
   await page.getByRole('button', { name: 'بستن' }).click();
   await expect(page.locator('#code-panel')).toBeHidden();
 });
+
+test('Persian text and Latin notation keep their reading directions', async ({ page }) => {
+  await page.goto('/deep-learning/assignments/household-power/');
+  await expect(page.locator('.assignment-page p').first()).toHaveCSS('text-align', 'right');
+  await expect(page.locator('.assignment-page pre').first()).toHaveCSS('direction', 'ltr');
+  await expect(page.getByText('کد پنجره سازی چطور کار میکند؟')).toBeVisible();
+  await expect(page.locator('.assignment-page bdi[dir="ltr"]').first()).toHaveCSS('direction', 'ltr');
+  await page.goto('/deep-learning/assignments/household-power/slides/#slide=6');
+  const slide = page.locator('.slide:not([hidden])');
+  await expect(slide.getByRole('row', { name: /تابع زیان/ })).toContainText('MSE');
+  await expect(slide.getByRole('row', { name: /بهینه ساز/ })).toContainText('Adam');
+  await page.goto('/deep-learning/assignments/household-power/slides/#slide=4');
+  await expect(page.locator('.slide:not([hidden])')).toContainText('مقدار ساعت ناقص گمشده میماند');
+});

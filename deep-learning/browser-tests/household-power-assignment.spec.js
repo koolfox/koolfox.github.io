@@ -44,6 +44,8 @@ test('household presentation contains navigable slides and source results', asyn
   await expect(page.locator('.slide:not([hidden]) .notes')).toBeHidden();
   await page.getByRole('button', { name: 'یادداشت ارایه' }).click();
   await expect(page.locator('.slide:not([hidden]) .notes')).toBeVisible();
+  await expect(page.locator('.slide:not([hidden]) .notes h4')).toHaveCount(3);
+  await expect(page.getByRole('button', { name: 'نمای ارایه دهنده' })).toBeVisible();
   await page.goto('/deep-learning/assignments/household-power/slides/#slide=35');
   const full = page.locator('.slide:not([hidden]) .full-expl');
   await expect(full).toBeHidden();

@@ -16,32 +16,37 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+plt.rcParams.update({"font.size": 13, "axes.spines.top": False, "axes.spines.right": False})
+
 FIG = Path(sys.argv[1])
 variants = {}
-for name in ("extensions_inputs.json", "extensions_long.json"):
+for name in ("extensions_inputs.json", "extensions_long.json", "extensions_submeters.json"):
     variants.update(json.loads((FIG / name).read_text())["variants"])
 
 # 1. One-hour forecasts: improvement over persistence on the same test windows
-one_hour = [k for k, v in variants.items() if v["horizon"] == 1]
 labels = {
     "A_L24_H1_power": "24 h\npower",
     "B_L24_H1_calendar": "24 h\n+ hour/day",
-    "C_L24_H1_calendar_temp": "24 h\n+ hour/day\n+ temperature",
+    "C_L24_H1_calendar_temp": "24 h\n+ hour/day\n+ temp",
+    "H_L24_H1_power_submeters": "24 h\n+ sub-meters",
+    "I_L24_H1_power_submeters_calendar": "24 h\n+ sub-meters\n+ hour/day",
     "D_L168_H1_power": "168 h\npower",
-    "E_L168_H1_calendar_temp": "168 h\n+ hour/day\n+ temperature",
+    "E_L168_H1_calendar_temp": "168 h\n+ hour/day\n+ temp",
 }
-fig, ax = plt.subplots(figsize=(10, 4))
+ORDER = list(labels)
+one_hour = [k for k in ORDER if k in variants and variants[k]["horizon"] == 1]
+fig, ax = plt.subplots(figsize=(12, 4.2))
 for i, k in enumerate(one_hour):
     v = variants[k]
     pers = v["baselines_test"]["Persistence"]["mae_kw"]
     gains = [100 * (pers - r["test"]["mae_kw"]) / pers for r in v["runs"]]
-    color = "#416bb2" if v["lookback"] == 24 else "#d9822b"
+    color = "#d9822b" if v["lookback"] == 168 else ("#1b4ea8" if "submeters" in k else "#416bb2")
     ax.bar(i, np.mean(gains), color=color)
     ax.scatter([i] * len(gains), gains, color="black", s=12, zorder=3)
     ax.text(i, max(max(gains), np.mean(gains)) + 0.5, f"mean {np.mean(gains):.1f}%", ha="center")
 ax.set_xticks(range(len(one_hour)), [labels[k] for k in one_hour])
 ax.set_ylabel("MAE reduction vs persistence (%)")
-ax.set_ylim(0, 18)
+ax.set_ylim(0, 21)
 ax.set_title("Next-hour forecast: GRU improvement over 'repeat last hour' (dots = seeds)")
 fig.tight_layout()
 fig.savefig(FIG / "ext_inputs_window.png", dpi=150)
@@ -66,7 +71,7 @@ ax.set_xticks(hs)
 ax.set_xlabel("Hours ahead")
 ax.set_ylabel("Test MAE (kW)")
 ax.set_title("Forecasting the next 24 hours from the last 168 hours (3 seeds)")
-ax.legend(fontsize=8, ncol=2)
+ax.legend(fontsize=11, ncol=2)
 fig.tight_layout()
 fig.savefig(FIG / "ext_horizon.png", dpi=150)
 plt.close(fig)

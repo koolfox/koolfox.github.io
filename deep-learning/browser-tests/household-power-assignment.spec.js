@@ -44,6 +44,14 @@ test('household presentation contains navigable slides and source results', asyn
   await expect(page.locator('.slide:not([hidden]) .notes')).toBeHidden();
   await page.getByRole('button', { name: 'یادداشت ارایه' }).click();
   await expect(page.locator('.slide:not([hidden]) .notes')).toBeVisible();
+  await page.goto('/deep-learning/assignments/household-power/slides/#slide=18');
+  const full = page.locator('.slide:not([hidden]) .full-expl');
+  await expect(full).toBeHidden();
+  await page.locator('.slide:not([hidden])').getByRole('button', { name: 'توضیح کامل خط به خط این بخش' }).click();
+  await expect(full).toBeVisible();
+  await expect(full).toContainText('EarlyStopping');
+  await expect(full.locator('.rationale dt').first()).toBeVisible();
+  await expect(page.locator('.fig-source')).toHaveCount(8);
   for (const name of ['test_predictions.png', 'validation_loss.png', 'cover.jpg', 'eda_daily_profile.png', 'eda_monthly.png', 'eda_autocorrelation.png', 'seed_spread.png', 'test_predictions_robust.png', 'validation_loss_robust.png', 'compare_lstm_gru.png', 'compare_validation_test.png', 'compare_first_rerun.png']) {
     expect((await request.get('/deep-learning/assignments/household-power/figures/' + name)).ok()).toBeTruthy();
   }

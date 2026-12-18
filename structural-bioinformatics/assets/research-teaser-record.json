@@ -1,0 +1,55 @@
+{
+  "title": "Adalimumab case and decision-assistant checks: classroom record",
+  "author": "Sheini H",
+  "reviewed_utc": "2026-12-18T16:28:47Z",
+  "status": "Retrospective summary of previously disclosed observations. Experimental binding of the free peptide was not measured here.",
+  "public_snapshot": "koolfox/koolfox.github.io@61f52a5d8e6057d04a3e3e978460efc374640bc3",
+  "records": {
+    "interface": {
+      "source": "data/processed/full-epitope.json",
+      "scope": "Static geometry, including the symmetry neighbour. Counts refer to heavy-atom pairs, not independent measurements.",
+      "total": 365,
+      "loops": 349,
+      "framework": 16
+    },
+    "coverage": {
+      "source": "docs/workflow-evaluation-manuscript.fa.md",
+      "possible_intervals": 28,
+      "reviewed_in_parent": 6,
+      "independent_fragments_in_the_paired_example": 1,
+      "scope": "Overlapping intervals on the same parent. These are not independent experiments."
+    },
+    "paired": {
+      "date": "2026-11-16",
+      "source": "paired-control/third-run.json",
+      "access": "Restricted original. Published aggregate only, historical class summary, slide 7.",
+      "scope": "Single exploratory run on one target subunit. Same composition. No experimental negative control, no reproducible superiority inferred.",
+      "metric": "Best reported Vina score (kcal/mol)",
+      "reference": -2.425,
+      "composition_control": -1.822
+    },
+    "separate_replay": {
+      "source": "docs/workflow-evaluation-manuscript.fa.md",
+      "scope": "Separate records from the single paired comparison. Technical geometry check only.",
+      "original": {
+        "passed": 1,
+        "total": 2
+      },
+      "replay": {
+        "passed": 0,
+        "total": 3
+      }
+    },
+    "assistant": {
+      "sources": [
+        "qwen-synthetic-success-report.json",
+        "baseline_dev/summary.json"
+      ],
+      "access": "Restricted originals. Published aggregate only, historical class summary, slide 10.",
+      "model": "Qwen3.5-4B",
+      "synthetic_training_steps": 2,
+      "development_format_cases": 3,
+      "scope": "Software and output-format checks. No evidence of generalization to independent cases."
+    }
+  }
+}

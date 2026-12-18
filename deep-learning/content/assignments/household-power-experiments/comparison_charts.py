@@ -68,22 +68,29 @@ fig.tight_layout()
 fig.savefig(FIG / "compare_validation_test.png", dpi=150)
 plt.close(fig)
 
-# 3. First recorded run vs five-seed rerun
+# 3. First recorded run vs the same seed with early stopping vs the five-seed mean
 s = rob["summary"]
+seed42 = next(r for r in rob["runs"] if r["seed"] == 42)
 fig, ax = plt.subplots(figsize=(8, 3.8))
 x = np.arange(2)
-firsts = [first["metrics"][k]["mae_kw"] for k in ("LSTM", "GRU")]
-means = [s[k]["test_mae_kw"]["mean"] for k in ("LSTM", "GRU")]
-sds = [s[k]["test_mae_kw"]["sd"] for k in ("LSTM", "GRU")]
-ax.bar(x - 0.18, firsts, 0.36, label="First run (40 epochs, seed 42)", color=GRAY)
-ax.bar(x + 0.18, means, 0.36, yerr=sds, capsize=6, label="Rerun (early stopping, 5 seeds)",
-       color=BLUE)
+kinds = ("LSTM", "GRU")
+firsts = [first["metrics"][k]["mae_kw"] for k in kinds]
+same = [seed42["models"][k]["test"]["mae_kw"] for k in kinds]
+means = [s[k]["test_mae_kw"]["mean"] for k in kinds]
+sds = [s[k]["test_mae_kw"]["sd"] for k in kinds]
+w = 0.26
+ax.bar(x - w, firsts, w, label="First run: seed 42, 40 epochs", color=GRAY)
+ax.bar(x, same, w, label="Same seed 42, early stopping", color="#9db4dc")
+ax.bar(x + w, means, w, yerr=sds, capsize=5, label="Mean of 5 seeds", color=BLUE)
+for xs, vals, err in ((x - w, firsts, [0, 0]), (x, same, [0, 0]), (x + w, means, sds)):
+    for xi, v, e in zip(xs, vals, err):
+        ax.text(xi, v + e + 0.0015, f"{v:.4f}", ha="center", fontsize=8)
 ax.axhline(base["test"]["Persistence"]["mae_kw"], color="black", ls="--", lw=1,
            label="Persistence")
-ax.set_xticks(x, ["LSTM", "GRU"])
+ax.set_xticks(x, list(kinds))
 ax.set_ylim(0.3, 0.4)
 ax.set_ylabel("Test MAE (kW)")
-ax.legend(fontsize=9, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=3)
+ax.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2)
 fig.tight_layout()
 fig.savefig(FIG / "compare_first_rerun.png", dpi=150)
 plt.close(fig)

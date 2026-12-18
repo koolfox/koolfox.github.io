@@ -46,6 +46,8 @@ test('household presentation contains navigable slides and source results', asyn
   await expect(page.locator('.slide:not([hidden]) .notes')).toBeVisible();
   await expect(page.locator('.slide:not([hidden]) .notes h4')).toHaveCount(3);
   await expect(page.getByRole('button', { name: 'نمای ارایه دهنده' })).toBeVisible();
+  await page.getByRole('button', { name: 'یادداشت ارایه' }).click();
+  await expect(page.locator('.slide:not([hidden]) .notes')).toBeHidden();
   await page.goto('/deep-learning/assignments/household-power/slides/#slide=35');
   const full = page.locator('.slide:not([hidden]) .full-expl');
   await expect(full).toBeHidden();
@@ -110,7 +112,7 @@ test('Persian text and Latin notation keep their reading directions', async ({ p
   await expect(slide.getByRole('row', { name: /تابع زیان/ })).toContainText('MSE');
   await expect(slide.getByRole('row', { name: /بهینه ساز/ })).toContainText('Adam');
   await page.goto('/deep-learning/assignments/household-power/slides/#slide=6');
-  await expect(page.locator('.slide:not([hidden])')).toContainText('مقدار ساعت ناقص گمشده میماند');
+  await expect(page.locator('.slide:not([hidden])')).toContainText('از محور زمان حذفش نمیکنیم');
 });
 
 test('each code stage explains choices and alternatives', async ({ page }) => {

@@ -21,14 +21,14 @@ test('course links to the household power exercise and its notebook', async ({ p
   await expect(page.getByRole('link', { name: 'نوتبوک شخصی Kaggle' })).toHaveAttribute('href', 'https://www.kaggle.com/code/hesumshani/household-power-forecasting-lstm-and-gru');
 });
 
-test('household presentation contains fifteen navigable slides and source results', async ({ page, request }) => {
+test('household presentation contains navigable slides and source results', async ({ page, request }) => {
   await page.goto('/deep-learning/assignments/household-power/slides/');
-  await expect(page.locator('.slide')).toHaveCount(15);
-  await expect(page.locator('#position')).toHaveText('1 / 15');
+  await expect(page.locator('.slide')).toHaveCount(29);
+  await expect(page.locator('#position')).toHaveText('1 / 29');
   await page.getByRole('button', { name: 'بعدی' }).click();
   await expect(page.getByRole('heading', { name: 'مساله پژوهش چیست؟' })).toBeVisible();
-  await page.goto('/deep-learning/assignments/household-power/slides/#slide=10');
-  await expect(page.getByRole('heading', { name: 'نتیجه روی مجموعه آزمون' })).toBeVisible();
+  await page.goto('/deep-learning/assignments/household-power/slides/#slide=21');
+  await expect(page.getByRole('heading', { name: 'نتیجه اجرای اول (۴۰ دوره، یک بذر)' })).toBeVisible();
   await expect(page.locator('.slide:not([hidden])')).toContainText('0.3568');
   const metrics = await (await request.get('/deep-learning/assignments/household-power/figures/metrics.json')).json();
   expect(metrics.selected_on_validation_mae).toBe('GRU');
@@ -36,7 +36,15 @@ test('household presentation contains fifteen navigable slides and source result
   const improvement = 100 * (metrics.metrics.Persistence.mae_kw - metrics.metrics.GRU.mae_kw) / metrics.metrics.Persistence.mae_kw;
   expect(improvement).toBeCloseTo(8.2, 1);
   await expect(page.locator('.slide:not([hidden])')).toContainText('۸٫۲ درصد');
-  for (const name of ['test_predictions.png', 'validation_loss.png', 'cover.jpg']) {
+  const robust = await (await request.get('/deep-learning/assignments/household-power/figures/robustness.json')).json();
+  expect(robust.runs).toHaveLength(5);
+  expect(robust.window_counts).toEqual(metrics.window_counts);
+  await page.goto('/deep-learning/assignments/household-power/slides/#slide=22');
+  await expect(page.locator('.slide:not([hidden])')).toContainText(robust.summary.GRU.test_mae_kw.mean.toFixed(4));
+  await expect(page.locator('.slide:not([hidden]) .notes')).toBeHidden();
+  await page.getByRole('button', { name: 'یادداشت ارایه' }).click();
+  await expect(page.locator('.slide:not([hidden]) .notes')).toBeVisible();
+  for (const name of ['test_predictions.png', 'validation_loss.png', 'cover.jpg', 'eda_daily_profile.png', 'eda_monthly.png', 'eda_autocorrelation.png', 'seed_spread.png', 'test_predictions_robust.png', 'validation_loss_robust.png']) {
     expect((await request.get('/deep-learning/assignments/household-power/figures/' + name)).ok()).toBeTruthy();
   }
 });
@@ -83,11 +91,11 @@ test('Persian text and Latin notation keep their reading directions', async ({ p
   await expect(page.locator('.assignment-page pre').first()).toHaveCSS('direction', 'ltr');
   await expect(page.getByText('کد پنجره سازی چطور کار میکند؟')).toBeVisible();
   await expect(page.locator('.assignment-page bdi[dir="ltr"]').first()).toHaveCSS('direction', 'ltr');
-  await page.goto('/deep-learning/assignments/household-power/slides/#slide=6');
+  await page.goto('/deep-learning/assignments/household-power/slides/#slide=11');
   const slide = page.locator('.slide:not([hidden])');
   await expect(slide.getByRole('row', { name: /تابع زیان/ })).toContainText('MSE');
   await expect(slide.getByRole('row', { name: /بهینه ساز/ })).toContainText('Adam');
-  await page.goto('/deep-learning/assignments/household-power/slides/#slide=4');
+  await page.goto('/deep-learning/assignments/household-power/slides/#slide=7');
   await expect(page.locator('.slide:not([hidden])')).toContainText('مقدار ساعت ناقص گمشده میماند');
 });
 

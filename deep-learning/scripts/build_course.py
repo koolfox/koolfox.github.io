@@ -735,7 +735,7 @@ def build(output, root=ROOT):
     assignment_html = (assignment_dir / "household-power.html").read_text(encoding="utf-8")
     pages["assignments/household-power/index.html"] = page("تمرین پیش بینی برق", assignment_html)
     pages["assignments/household-power/slides/index.html"] = (assignment_dir / "household-power-slides.html").read_text(encoding="utf-8")
-    for figure in ("metrics.json", "test_predictions.png", "validation_loss.png", "cover.jpg", "eda.json", "eda_daily_profile.png", "eda_monthly.png", "eda_autocorrelation.png", "robustness.json", "test_predictions_robust.png", "validation_loss_robust.png", "seed_spread.png"):
+    for figure in ("metrics.json", "test_predictions.png", "validation_loss.png", "cover.jpg", "eda.json", "eda_daily_profile.png", "eda_monthly.png", "eda_autocorrelation.png", "robustness.json", "test_predictions_robust.png", "validation_loss_robust.png", "seed_spread.png", "compare_lstm_gru.png", "compare_validation_test.png", "compare_first_rerun.png"):
         source = assignment_dir / "household-power-figures" / figure
         destination = output / "assignments/household-power/figures" / figure
         destination.parent.mkdir(parents=True, exist_ok=True)

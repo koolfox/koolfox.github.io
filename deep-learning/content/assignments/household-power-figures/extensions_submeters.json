@@ -1,0 +1,189 @@
+{
+  "group": "submeters",
+  "seeds": [
+    42,
+    1,
+    2
+  ],
+  "batch_size": 64,
+  "max_epochs": 100,
+  "patience": 10,
+  "dataset_sha256": "4259c9d7ece5dbee9ab8d53682baac68d791c864f0f64a52b4043cb3b90894b7",
+  "clock_convention": "fixed_offset_no_dst",
+  "has_0200_on_2007_03_25": true,
+  "duplicate_minute_timestamps": 0,
+  "temperature_source": "https://archive-api.open-meteo.com/v1/archive?latitude=48.78&longitude=2.29&start_date=2006-12-15&end_date=2010-11-27&hourly=temperature_2m&timezone=GMT",
+  "temperature_missing_after_join": 0,
+  "temperature_train_mean_c": 11.368478440442754,
+  "corr_hourly_power_temperature": -0.1880760154013046,
+  "variants": {
+    "H_L24_H1_power_submeters": {
+      "lookback": 24,
+      "horizon": 1,
+      "calendar": false,
+      "temperature": false,
+      "n_features": 5,
+      "window_counts": {
+        "train": 22818,
+        "validation": 4826,
+        "test": 4805
+      },
+      "baselines_test": {
+        "Persistence": {
+          "mae_kw": 0.38867281279769367,
+          "rmse_kw": 0.5876753456066044
+        },
+        "SameHourYesterday": {
+          "mae_kw": 0.5077932013091636,
+          "rmse_kw": 0.758388335878525
+        }
+      },
+      "baselines_validation": {
+        "Persistence": {
+          "mae_kw": 0.4614486252303526,
+          "rmse_kw": 0.6864167715141943
+        },
+        "SameHourYesterday": {
+          "mae_kw": 0.6594598355479753,
+          "rmse_kw": 0.949333589961297
+        }
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "parameters": 3777,
+          "epochs_run": 29,
+          "best_epoch": 19,
+          "training_seconds": 122.60317323600003,
+          "validation": {
+            "mae_kw": 0.378603246716445,
+            "rmse_kw": 0.5386746219393438
+          },
+          "test": {
+            "mae_kw": 0.34245423544065384,
+            "rmse_kw": 0.48659540952720026
+          }
+        },
+        {
+          "seed": 1,
+          "parameters": 3777,
+          "epochs_run": 30,
+          "best_epoch": 20,
+          "training_seconds": 126.27658485899997,
+          "validation": {
+            "mae_kw": 0.37403514232835866,
+            "rmse_kw": 0.533606652064143
+          },
+          "test": {
+            "mae_kw": 0.33370858125166003,
+            "rmse_kw": 0.47931711650181424
+          }
+        },
+        {
+          "seed": 2,
+          "parameters": 3777,
+          "epochs_run": 34,
+          "best_epoch": 24,
+          "training_seconds": 144.5062856840001,
+          "validation": {
+            "mae_kw": 0.36795204925161307,
+            "rmse_kw": 0.527806544973932
+          },
+          "test": {
+            "mae_kw": 0.32503722067110774,
+            "rmse_kw": 0.4757612037202799
+          }
+        }
+      ],
+      "test_mae_mean_kw": 0.33373334578780717,
+      "test_mae_sd_kw": 0.008708533793488701,
+      "validation_mae_mean_kw": 0.3735301460988056
+    },
+    "I_L24_H1_power_submeters_calendar": {
+      "lookback": 24,
+      "horizon": 1,
+      "calendar": true,
+      "temperature": false,
+      "n_features": 9,
+      "window_counts": {
+        "train": 22818,
+        "validation": 4826,
+        "test": 4805
+      },
+      "baselines_test": {
+        "Persistence": {
+          "mae_kw": 0.38867281279769367,
+          "rmse_kw": 0.5876753456066044
+        },
+        "SameHourYesterday": {
+          "mae_kw": 0.5077932013091636,
+          "rmse_kw": 0.758388335878525
+        }
+      },
+      "baselines_validation": {
+        "Persistence": {
+          "mae_kw": 0.4614486252303526,
+          "rmse_kw": 0.6864167715141943
+        },
+        "SameHourYesterday": {
+          "mae_kw": 0.6594598355479753,
+          "rmse_kw": 0.949333589961297
+        }
+      },
+      "runs": [
+        {
+          "seed": 42,
+          "parameters": 4161,
+          "epochs_run": 30,
+          "best_epoch": 20,
+          "training_seconds": 127.06334647100005,
+          "validation": {
+            "mae_kw": 0.36840171853824094,
+            "rmse_kw": 0.5250638267185908
+          },
+          "test": {
+            "mae_kw": 0.3306896788743566,
+            "rmse_kw": 0.4696438228679466
+          }
+        },
+        {
+          "seed": 1,
+          "parameters": 4161,
+          "epochs_run": 30,
+          "best_epoch": 20,
+          "training_seconds": 127.083663226,
+          "validation": {
+            "mae_kw": 0.3580407045427325,
+            "rmse_kw": 0.5175674793594148
+          },
+          "test": {
+            "mae_kw": 0.3161236263773272,
+            "rmse_kw": 0.4575702521927392
+          }
+        },
+        {
+          "seed": 2,
+          "parameters": 4161,
+          "epochs_run": 27,
+          "best_epoch": 17,
+          "training_seconds": 115.19820252699992,
+          "validation": {
+            "mae_kw": 0.3622634594377999,
+            "rmse_kw": 0.5190133948421566
+          },
+          "test": {
+            "mae_kw": 0.32532672630601633,
+            "rmse_kw": 0.46881429647642514
+          }
+        }
+      ],
+      "test_mae_mean_kw": 0.3240466771859,
+      "test_mae_sd_kw": 0.007366910183312043,
+      "validation_mae_mean_kw": 0.3629019608395911
+    }
+  },
+  "versions": {
+    "tensorflow": "2.21.0",
+    "pandas": "2.3.3"
+  }
+}

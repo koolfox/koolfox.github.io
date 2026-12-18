@@ -13,6 +13,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+plt.rcParams.update({"font.size": 13, "axes.spines.top": False, "axes.spines.right": False})
+
 FIG = Path(sys.argv[1])
 rob = json.loads((FIG / "robustness.json").read_text())
 first = json.loads((FIG / "metrics.json").read_text())
@@ -20,17 +22,18 @@ BLUE, ORANGE, GRAY = "#416bb2", "#d9822b", "#8a94a6"
 
 # 1. LSTM vs GRU: test MAE per seed, parameters, training time
 seeds = [r["seed"] for r in rob["runs"]]
-fig, axes = plt.subplots(1, 3, figsize=(13, 3.8))
+fig, axes = plt.subplots(1, 3, figsize=(11, 4.2))
 x = np.arange(len(seeds))
 for off, kind, color in ((-0.18, "LSTM", BLUE), (0.18, "GRU", ORANGE)):
     axes[0].bar(x + off, [r["models"][kind]["test"]["mae_kw"] for r in rob["runs"]], 0.36,
                 label=kind, color=color)
 axes[0].axhline(rob["baselines"]["test"]["Persistence"]["mae_kw"], color=GRAY, ls="--",
                 label="Persistence")
-axes[0].set_xticks(x, [f"seed {s}" for s in seeds])
+axes[0].set_xticks(x, [str(s) for s in seeds])
+axes[0].set_xlabel("Seed")
 axes[0].set_ylim(0.3, 0.4)
 axes[0].set_ylabel("Test MAE (kW)")
-axes[0].legend(fontsize=8, loc="upper right")
+axes[0].legend(fontsize=11, loc="upper right")
 axes[0].set_title("Accuracy per seed")
 params = [rob["runs"][0]["models"][k]["parameters"] for k in ("LSTM", "GRU")]
 axes[1].bar(["LSTM", "GRU"], params, color=[BLUE, ORANGE])
@@ -84,14 +87,44 @@ ax.bar(x, same, w, label="Same seed 42, early stopping", color="#9db4dc")
 ax.bar(x + w, means, w, yerr=sds, capsize=5, label="Mean of 5 seeds", color=BLUE)
 for xs, vals, err in ((x - w, firsts, [0, 0]), (x, same, [0, 0]), (x + w, means, sds)):
     for xi, v, e in zip(xs, vals, err):
-        ax.text(xi, v + e + 0.0015, f"{v:.4f}", ha="center", fontsize=8)
+        ax.text(xi, v + e + 0.0015, f"{v:.4f}", ha="center", fontsize=11)
 ax.axhline(base["test"]["Persistence"]["mae_kw"], color="black", ls="--", lw=1,
            label="Persistence")
 ax.set_xticks(x, list(kinds))
 ax.set_ylim(0.3, 0.4)
 ax.set_ylabel("Test MAE (kW)")
-ax.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2)
+ax.legend(fontsize=11, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2)
 fig.tight_layout()
 fig.savefig(FIG / "compare_first_rerun.png", dpi=150)
 plt.close(fig)
-print("saved 3 charts")
+
+# 4. Five-seed test MAE per seed, and seed 42 validation loss (redrawn from robustness.json)
+fig, ax = plt.subplots(figsize=(8, 4))
+labels = ["Repeat last hour", "Same hour\nyesterday", "LSTM", "GRU"]
+for x, kind in ((2, "LSTM"), (3, "GRU")):
+    vals = s[kind]["test_mae_kw"]["values"]
+    ax.scatter([x] * len(vals), vals, color=BLUE, zorder=3)
+    ax.errorbar(x, np.mean(vals), yerr=np.std(vals, ddof=1), fmt="_", color="black", capsize=8,
+                markersize=30, zorder=4)
+ax.scatter([0], [base["test"]["Persistence"]["mae_kw"]], color=GRAY, marker="s", s=60)
+ax.scatter([1], [base["test"]["SeasonalNaive24h"]["mae_kw"]], color=GRAY, marker="s", s=60)
+ax.set_xticks(range(4), labels)
+ax.set_ylabel("Test MAE (kW)")
+ax.set_title("Each dot is one seed; bar = mean ± SD")
+fig.tight_layout()
+fig.savefig(FIG / "seed_spread.png", dpi=150)
+plt.close(fig)
+
+fig, ax = plt.subplots(figsize=(8, 4))
+for kind, color in (("LSTM", BLUE), ("GRU", ORANGE)):
+    vals = seed42["models"][kind]["validation_mse_scaled"]
+    ax.plot(range(1, len(vals) + 1), vals, color=color, label=f"{kind} (seed 42)")
+    best = seed42["models"][kind]["best_epoch"]
+    ax.scatter([best], [vals[best - 1]], color=color, s=40, zorder=3)
+ax.set_xlabel("Epoch")
+ax.set_ylabel("Validation MSE (standardized)")
+ax.legend()
+fig.tight_layout()
+fig.savefig(FIG / "validation_loss_robust.png", dpi=150)
+plt.close(fig)
+print("saved 5 charts")

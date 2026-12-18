@@ -111,20 +111,24 @@ ax.set_title("A 168 h window needs a full gap-free week")
 save(fig, "slide_experiment_samples.png")
 
 # 5. Every one-hour variant: MAE with spread, and the simple guess on the same windows
-order = ["A_L24_H1_power", "B_L24_H1_calendar", "C_L24_H1_calendar_temp", "D_L168_H1_power", "E_L168_H1_calendar_temp"]
-labels = ["24 h", "24 h\n+hour/day", "24 h\n+hour/day\n+temp", "168 h", "168 h\n+hour/day\n+temp"]
-fig, ax = plt.subplots(figsize=(9, 3.8))
+order = ["A_L24_H1_power", "B_L24_H1_calendar", "C_L24_H1_calendar_temp",
+         "H_L24_H1_power_submeters", "I_L24_H1_power_submeters_calendar",
+         "D_L168_H1_power", "E_L168_H1_calendar_temp"]
+labels = ["24 h", "24 h\n+hour/day", "24 h\n+hour/day\n+temp", "24 h\n+sub-meters",
+          "24 h\n+sub-meters\n+hour/day", "168 h", "168 h\n+hour/day\n+temp"]
+fig, ax = plt.subplots(figsize=(11, 4))
 for k, key in enumerate(order):
     v = ext[key]
     vals = [r["test"]["mae_kw"] for r in v["runs"]]
-    ax.bar(k, np.mean(vals), yerr=np.std(vals, ddof=1), capsize=5, color=BLUE if v["lookback"] == 24 else ORANGE)
+    color = ORANGE if v["lookback"] == 168 else ("#1b4ea8" if "submeters" in key else BLUE)
+    ax.bar(k, np.mean(vals), yerr=np.std(vals, ddof=1), capsize=5, color=color)
     ax.plot([k - 0.4, k + 0.4], [v["baselines_test"]["Persistence"]["mae_kw"]] * 2, color=INK, ls="--")
     ax.text(k, np.mean(vals) - 0.006, f"{np.mean(vals):.3f}", ha="center", va="top", color="white", fontsize=12)
 ax.plot([], [], color=INK, ls="--", label="Repeat last hour on the same windows")
-ax.set_xticks(range(5), labels)
+ax.set_xticks(range(len(order)), labels)
 ax.set_ylim(0.3, 0.4)
 ax.set_ylabel("Test MAE (kW), GRU, 3 seeds")
-ax.legend(fontsize=12, loc="upper right")
+ax.legend(fontsize=12, loc="upper center", bbox_to_anchor=(0.5, 1.16))
 save(fig, "slide_ext_mae.png")
 
 # 6. 24-hour forecast as a table-like heatmap
@@ -180,7 +184,7 @@ save(fig, "slide_improvement_ladder.png")
 
 # 8. Peak hours from the daily profile
 dp = eda["daily_profile_kw"]
-fig, ax = plt.subplots(figsize=(9, 3.6))
+fig, ax = plt.subplots(figsize=(9.5, 4))
 h = np.arange(24)
 wk = np.array(dp["weekday"])
 ax.bar(h, wk, color=[ORANGE if v >= 1.5 else SOFT for v in wk], label="Weekday hours (orange: 1.5 kW or more)")
@@ -188,8 +192,8 @@ ax.plot(h, dp["weekend"], color=BLUE, marker="o", ms=3, label="Weekend")
 ax.set_xticks(range(0, 24, 2))
 ax.set_xlabel("Hour of day")
 ax.set_ylabel("Mean power (kW)")
-ax.legend(fontsize=12)
-ax.set_title("Peak hours are where a good forecast is worth the most")
+ax.legend(fontsize=11, loc="upper center", bbox_to_anchor=(0.5, 1.18), ncol=2)
+ax.set_title("")
 save(fig, "slide_peak_hours.png")
 
 # 9. Season mix of each split (fixed hourly axis and the 70/15/15 rule)

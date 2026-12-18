@@ -59,8 +59,9 @@ test('household presentation contains navigable slides and source results', asyn
   await page.locator('.slide:not([hidden]) .secnav').getByRole('button', { name: /نتایج/ }).click();
   await expect(page.locator('.slide:not([hidden]) .secnav [aria-current=true]')).toContainText('نتایج');
   await expect(page.locator('.slide:not([hidden]) h2')).toHaveText('نتایج در یک نگاه');
-  await expect(page.locator('.fig-source')).toHaveCount(10);
-  for (const name of ['test_predictions.png', 'validation_loss.png', 'cover.jpg', 'eda_daily_profile.png', 'eda_monthly.png', 'eda_autocorrelation.png', 'seed_spread.png', 'test_predictions_robust.png', 'validation_loss_robust.png', 'compare_lstm_gru.png', 'compare_validation_test.png', 'compare_first_rerun.png', 'ext_inputs_window.png', 'ext_horizon.png']) {
+  await expect(page.locator('.fig-source')).toHaveCount(26);
+  await expect(page.locator('.slide img.figure')).toHaveCount(28);
+  for (const name of ['test_predictions.png', 'validation_loss.png', 'cover.jpg', 'eda_daily_profile.png', 'eda_monthly.png', 'eda_autocorrelation.png', 'seed_spread.png', 'test_predictions_robust.png', 'validation_loss_robust.png', 'compare_lstm_gru.png', 'compare_validation_test.png', 'compare_first_rerun.png', 'ext_inputs_window.png', 'ext_horizon.png', 'data_window_example.png', 'data_one_day.png', 'data_distribution.png', 'data_hour_example.png', 'data_missing.png', 'data_split.png', 'data_sliding_windows.png', 'slide_parameters.png', 'slide_first_run_curves.png', 'slide_mae_rmse.png', 'slide_experiment_samples.png', 'slide_ext_mae.png', 'slide_horizon_heatmap.png', 'slide_improvement_ladder.png', 'slide_peak_hours.png', 'slide_season_mix.png']) {
     expect((await request.get('/deep-learning/assignments/household-power/figures/' + name)).ok()).toBeTruthy();
   }
 });

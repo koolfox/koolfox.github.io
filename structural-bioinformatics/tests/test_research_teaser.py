@@ -62,36 +62,28 @@ class TeaserChecks(unittest.TestCase):
     def test_method_not_previous_results(self):
         for slide in SLIDES[1:]:
             self.assertEqual(slide.count('class="take"'), 1)
-            for label in ("ورودی", "خروجی"):
-                self.assertIn(f"<b>{label}</b>", slide)
-            self.assertIn("مدل", slide)
         self.assertIn("فرضیه پژوهش", SLIDES[0])
-        self.assertIn("پاسخ پنهان", SLIDES[7])
-        self.assertIn("داوری بدون نام", SLIDES[11])
-        for token in ("Qwen", "۹۵٫۶", "۱۳ از ۱۸", "Vina", "kcal/mol"):
-            self.assertNotIn(token, PAGE)
-        self.assertIn("پیشنهاد مستقل", SLIDES[8])
+        self.assertIn("پیشنهاد مستقل", SLIDES[4])
+        self.assertIn("SAbDab", SLIDES[5])
+        self.assertIn("پاسخ مرجع", SLIDES[6])
+        self.assertIn("در آزمون پنهان", SLIDES[7])
+        self.assertIn("داوری بدون نام", SLIDES[8])
         self.assertIn("شکل فرضی", SLIDES[9])
+        self.assertIn("نتیجه مخالف فرضیه", SLIDES[11])
         self.assertIn("پیشنهاد قابل آزمایش", SLIDES[12])
+        for token in ("Qwen", "۹۵٫۶", "۱۳ از ۱۸", "Vina", "kcal/mol", "۲۶٬۹۴۷", "۷۳٫۷"):
+            self.assertNotIn(token, PAGE)
 
-    def test_examples_in_the_proposal(self):
-        trans = str.maketrans("0123456789.,", "۰۱۲۳۴۵۶۷۸۹٫٬")
-        data = json.loads((DATA / "full-epitope.json").read_bytes())
-        counts = data["fab_contacts_by_region"]
-        areas = data["buried_surface"]["fab_by_region_angstrom2"]
-        loops = [k for k in counts if k.startswith("CDR-")]
-        subtotal = sum(counts[k] for k in sorted(loops, key=areas.get, reverse=True)[:3])
-        total = sum(counts.values())
-        area = data["buried_surface"]["full_epitope_total_delta_sasa_angstrom2"]
-        share = f"{subtotal} / {total} = {100 * subtotal / total:.1f}٪"
-        self.assertIn(share.translate(trans), SLIDES[5])
-        self.assertIn(str(area).translate(trans), SLIDES[5])
-        terms = re.search(r"(\d+) \+ (\d+) =", SLIDES[5]).groups()
-        actual = [v["heavy_atom_contact_count"] for v in data["per_protomer"].values()]
-        self.assertEqual(sorted(map(int, terms)), sorted(filter(None, actual)))
-        for count in (sum(range(1, 8)), 8 * 19, sum(20**n for n in range(2, 9))):
-            self.assertIn(f"<bdi>{count:,}</bdi>".translate(trans), SLIDES[8])
-        self.assertIn("تعداد نظری", SLIDES[8])
+    def test_references_and_inputs(self):
+        refs = re.findall(r'<li id="ref-\d+">.*?href="(https://[^"]+)"', SLIDES[-1])
+        self.assertEqual(len(set(refs)), 8)
+        self.assertIn("gkt1043", refs[3])
+        self.assertIn("gkad376", refs[7])
+        self.assertIn("3WD5", SLIDES[3])
+        self.assertIn("teaser-structure.svg", SLIDES[3])
+        for slide in SLIDES[1:]:
+            self.assertNotIn('class="automation"', slide)
+            self.assertNotIn("<b>ورودی</b>", slide)
 
     def test_export(self):
         standalone = runpy.run_path(str(ROOT / "scripts/export_research_teaser.py"))["standalone"]

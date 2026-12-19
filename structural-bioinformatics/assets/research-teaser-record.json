@@ -1,7 +1,7 @@
 {
   "title": "Adalimumab case and decision-assistant checks: classroom record",
   "author": "Sheini H",
-  "reviewed_utc": "2026-12-18T16:28:47Z",
+  "reviewed_utc": "2026-12-19T09:06:14.734039+00:00",
   "status": "Retrospective summary of previously disclosed observations. Experimental binding of the free peptide was not measured here.",
   "public_snapshot": "koolfox/koolfox.github.io@61f52a5d8e6057d04a3e3e978460efc374640bc3",
   "records": {
@@ -45,11 +45,36 @@
         "qwen-synthetic-success-report.json",
         "baseline_dev/summary.json"
       ],
-      "access": "Restricted originals. Published aggregate only, historical class summary, slide 10.",
+      "access": "Earlier format check only. Separate from the 18-claim pilot.",
       "model": "Qwen3.5-4B",
       "synthetic_training_steps": 2,
       "development_format_cases": 3,
       "scope": "Software and output-format checks. No evidence of generalization to independent cases."
+    },
+    "claim_review": {
+      "date": "2026-12-19",
+      "scope": "Single case, author labels, no independent validation. Aggregates only.",
+      "model": "Qwen3.5-4B",
+      "method": "LoRA",
+      "synthetic_examples": 12,
+      "questions_per_section": 9,
+      "sections": [
+        "file excerpts",
+        "report"
+      ],
+      "base": [
+        7,
+        6
+      ],
+      "adapted": [
+        7,
+        7
+      ],
+      "fixed_interval_pairs": 114,
+      "misattributed_loop_share": [
+        "base",
+        "adapted"
+      ]
     }
   }
 }

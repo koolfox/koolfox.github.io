@@ -194,3 +194,24 @@ article { background: radial-gradient(ellipse at 0 0,#e7f4ff,transparent 38%),#f
   .mock div,.comparison b,.comparison strong,.comparison span {padding:10px;font-size:15px}
   .idea figcaption,.mock figcaption {font-size:14px}
 }
+.dialogue {display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
+.dialogue section {background:#eff5ff;padding:1.6cqw;border-top:.3cqw solid var(--blue);font-size:1.5cqw}
+.dialogue section+section {background:#edf8f6;border-color:#077568}
+.dialogue section+section b {color:#075e58}
+.dialogue p,.dialogue code {margin-top:.7em}
+.dialogue code {display:block;text-align:left;font:1.19cqw/1.55 monospace}
+@media screen and (max-width:740px) and (orientation:portrait) {
+  .dialogue {grid-template-columns:1fr;gap:14px}
+  .dialogue section {padding:14px;font-size:16px}
+  .dialogue code {font-size:13px}
+}
+.annot code { display:block; padding:1.15cqw; background:#11274d; color:#fff; font:1.37cqw/1.6 monospace; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere }
+.annot mark {background:#91f1d8;color:#0b2446;font-weight:bold}
+.annot figcaption {font-size:1.27cqw;color:var(--sub)}
+#s7 .body,#s8 .body {gap:1.1cqw}
+#s8 .dialogue section {padding:1cqw 1.3cqw; font-size:1.37cqw}
+@media screen and (max-width:740px) and (orientation:portrait) {
+ .annot code {font-size:13px;padding:12px}
+ .annot figcaption,#s8 .dialogue section {font-size:15px;padding:10px}
+ #s7 .body,#s8 .body {gap:14px}
+}

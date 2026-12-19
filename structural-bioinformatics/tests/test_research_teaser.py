@@ -66,7 +66,20 @@ class TeaserChecks(unittest.TestCase):
         self.assertIn("پیشنهاد مستقل", SLIDES[4])
         self.assertIn("SAbDab", SLIDES[5])
         self.assertIn("پاسخ مرجع", SLIDES[6])
-        self.assertIn("در آزمون پنهان", SLIDES[7])
+        self.assertIn("در آزمون فقط", SLIDES[6])
+        self.assertIn("دیتاست ورودی و نتیجه خروجی", SLIDES[7])
+        self.assertIn("وزن های کمکی", SLIDES[7])
+        for role in ("مدل پیشنهاددهنده", "مدل ساختاری", "مدل زبانی"):
+            self.assertIn(role, SLIDES[4])
+        title = (ASSETS / "3wd5.pdb").read_text().splitlines()[1]
+        self.assertIn(title.rstrip(), SLIDES[6].replace("<mark>", "").replace("</mark>", ""))
+        sample = json.loads(SLIDES[7].split('id="example-record">')[1].split("</code>")[0])
+        self.assertEqual(sample["input"]["text"], title[10:].strip())
+        self.assertEqual(sample["input"]["line"], 2)
+        self.assertEqual(sample["target"]["label"], "Fab")
+        i, j = sample["target"]["span"]
+        self.assertEqual(sample["input"]["text"][i:j], "FAB FRAGMENT")
+        self.assertNotIn("span", sample["input"])
         self.assertIn("داوری بدون نام", SLIDES[8])
         self.assertIn("شکل فرضی", SLIDES[9])
         self.assertIn("نتیجه مخالف فرضیه", SLIDES[11])

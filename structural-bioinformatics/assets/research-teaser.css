@@ -161,7 +161,7 @@ button:hover:not(:disabled) { color:#11274d; background:white }
 }
 .english { font: 600 1.52cqw/1.45 Arial,sans-serif; color:var(--blue); max-width:66cqw; text-wrap:balance }
 .take > bdi:first-child { color:var(--blue); font-weight:800; margin-left:.3em }
-#s10 tbody tr:last-child { background:#e2efff; font-weight:bold }
+#s21 tbody tr:last-child { background:#e2efff; font-weight:bold }
 .refs { font-size:1.18cqw; line-height:1.35 }
 .refs li { padding-block:.42cqw }
 @media screen and (max-width:740px) and (orientation:portrait) {
@@ -172,12 +172,12 @@ button:hover:not(:disabled) { color:#11274d; background:white }
 }
 .trail strong {font-size:2.28cqw}
 .path td,.path th {padding-block:.65cqw}
-#s6 td bdi {white-space:pre; font-family:monospace}
+#s8 td bdi {white-space:pre; font-family:monospace}
 .refs {font-size:1.21cqw}
 @media screen and (max-width:740px) and (orientation:portrait) {
  .trail strong {font-size:22px}
  .refs {font-size:14px}
- #s6 td bdi {white-space:normal; font-size:12px}
+ #s8 td bdi {white-space:normal; font-size:12px}
 }
 .idea svg {width:100%;display:block;background:#f1f6ff;border-radius:1cqw}
 .idea figcaption,.mock figcaption {font-size:1.38cqw;color:var(--sub);margin-block:1cqw}
@@ -206,12 +206,12 @@ button:hover:not(:disabled) { color:#11274d; background:white }
 .annot code { display:block; padding:1.15cqw; background:#11274d; color:#fff; font:1.37cqw/1.6 monospace; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere }
 .annot mark {background:#91f1d8;color:#0b2446;font-weight:bold}
 .annot figcaption {font-size:1.27cqw;color:var(--sub)}
-#s7 .body,#s8 .body {gap:1.1cqw}
-#s8 .dialogue section {padding:1cqw 1.3cqw; font-size:1.37cqw}
+#s12 .body,#s13 .body {gap:1.1cqw}
+#s13 .dialogue section {padding:1cqw 1.3cqw; font-size:1.37cqw}
 @media screen and (max-width:740px) and (orientation:portrait) {
  .annot code {font-size:13px;padding:12px}
- .annot figcaption,#s8 .dialogue section {font-size:15px;padding:10px}
- #s7 .body,#s8 .body {gap:14px}
+ .annot figcaption,#s13 .dialogue section {font-size:15px;padding:10px}
+ #s12 .body,#s13 .body {gap:14px}
 }
 .growth figcaption {color:var(--sub);font-size:1.28cqw;margin-bottom:.6cqw}
 .growth>div {display:grid;grid-template-columns:20% 1fr 14%;align-items:center;gap:1.6cqw;padding:.6cqw 0;font-size:1.48cqw}
@@ -228,13 +228,13 @@ button:hover:not(:disabled) { color:#11274d; background:white }
 .lesson pre {margin:0;background:#11274d;color:#fff;padding:1cqw 1.35cqw;white-space:pre-wrap;font:1.4cqw/1.55 monospace}
 .lesson div {font-size:1.43cqw}
 .lesson p {margin-top:.4em}
-#s5 .body,#s6 .body {gap:1cqw}
-#s6 td,#s6 th {padding-block:.35cqw}
+#s7 .body,#s8 .body {gap:1cqw}
+#s8 td,#s8 th {padding-block:.35cqw}
 @media screen and (max-width:740px) and (orientation:portrait) {
  .lesson {grid-template-columns:1fr;gap:12px}
  .lesson pre {font-size:12px;overflow-wrap:anywhere;padding:10px}
  .lesson div {font-size:15px}
- #s5 .body,#s6 .body {gap:14px}
+ #s7 .body,#s8 .body {gap:14px}
 }
 .auditbar figcaption {font-size:1.4cqw;margin-bottom:.7cqw}
 .blocks {display:grid;grid-template-columns:28fr 152fr;text-align:center}
@@ -244,20 +244,57 @@ button:hover:not(:disabled) { color:#11274d; background:white }
 @media screen and (max-width:740px) and (orientation:portrait){
  .auditbar figcaption,.barlabels {font-size:14px}
  .blocks b {font-size:20px}
- #s9 bdi,#s10 bdi {overflow-wrap:anywhere;white-space:normal}
- #s9 table {table-layout:fixed}
- #s9 th:first-child {width:42%}
- #s9 th:nth-child(2) {width:17%}
+ #s18 bdi,#s21 bdi {overflow-wrap:anywhere;white-space:normal}
+ #s18 table {table-layout:fixed}
+ #s18 th:first-child {width:42%}
+ #s18 th:nth-child(2) {width:17%}
 }
 @media print, screen and (min-width:741px) {
- #s9 .body,#s11 .body,#s12 .body {gap:1cqw}
- #s9 .path,#s11 .path {font-size:1.42cqw;line-height:1.6}
- #s9 .path :is(th,td),#s11 .path :is(th,td) {padding-block:.42cqw}
- #s11 td:nth-child(2) {white-space:nowrap}
+ #s18 .body,#s30 .body,#s38 .body {gap:1cqw}
+ #s18 .path,#s30 .path {font-size:1.42cqw;line-height:1.6}
+ #s18 .path :is(th,td),#s30 .path :is(th,td) {padding-block:.42cqw}
+ #s30 td:nth-child(2) {white-space:nowrap}
 }
 @media screen and (max-width:740px) and (orientation:portrait){
- #s11 bdi {overflow-wrap:anywhere;white-space:normal}
- #s11 table {table-layout:fixed}
- #s11 th:first-child {width:34%}
- #s11 th:nth-child(2) {width:20%}
+ #s30 bdi {overflow-wrap:anywhere;white-space:normal}
+ #s30 table {table-layout:fixed}
+ #s30 th:first-child {width:34%}
+ #s30 th:nth-child(2) {width:20%}
+}
+
+.study .body {gap:1.3cqw}
+.study .review {font-size:1.48cqw;line-height:1.72}
+.study .review :is(th,td) {padding:.74cqw 1cqw}
+.study .review th {color:#164294;background:#edf3ff;width:25%}
+.study .review th bdi {font:600 1.24cqw/1.4 monospace}
+.study .lesson {grid-template-columns:1.85fr 1fr}
+.study .lesson pre {font-size:1.19cqw}
+@media screen and (max-width:740px) and (orientation:portrait){
+ .study .body{gap:16px}
+ .study .review,.study .review :is(tbody,th,td,tr){display:block;width:100%;font-size:16px}
+ .study .review :is(td,th){padding:10px}
+ .study .review th bdi{font-size:14px;white-space:normal;overflow-wrap:anywhere}
+ .study .lesson{grid-template-columns:1fr;min-width:0}
+ .study .lesson pre{font-size:12px;min-width:0}
+ .study bdi{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+}
+
+.three,.overlap {display:grid;grid-template-columns:repeat(3,1fr);gap:1.8cqw}
+.three section {border-top:.33cqw solid #1853c7;padding:1cqw 0;font-size:1.52cqw}
+.three section:nth-child(2){border-color:#008273}
+.three b,.pairs b {display:block;margin-bottom:.55cqw}
+.pairs{display:grid;grid-template-columns:repeat(2,1fr);gap:1cqw}
+.pairs section {background:#f2f6ff;font-size:1.4cqw;padding:.95cqw 1.25cqw}
+.pairs section:nth-child(2){background:#edf9f7}
+.pairs section:nth-child(3):last-child{grid-column:1/-1;background:transparent;border-top:1px solid #cad8ed}
+.pairs section:nth-child(3):last-child b{display:inline;margin-inline-end:1em}
+.overlap {gap:0;text-align:center}
+.overlap div{background:#e4efff;padding:1.5cqw;font-size:2.7cqw}
+.overlap b{display:block;font-size:1.5cqw}
+.overlap div:nth-child(2),.overlap div:nth-child(2) b{background:#00685c;color:white}
+@media screen and (max-width:740px) and (orientation:portrait){
+ .three,.pairs {grid-template-columns:1fr;gap:12px}
+ .three section,.pairs section{padding:10px;font-size:16px}
+ .overlap div{font-size:21px}
+ .overlap b{font-size:13px}
 }

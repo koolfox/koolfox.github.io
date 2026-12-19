@@ -16,7 +16,7 @@ RECORD = json.loads((ASSETS / "research-teaser-record.json").read_bytes())["reco
 
 class TeaserChecks(unittest.TestCase):
     def test_vancouver_and_text(self):
-        self.assertEqual(len(SLIDES), 13)
+        self.assertEqual(len(SLIDES), 40)
         self.assertNotIn("<footer>", SLIDES[0])
         for i, slide in enumerate(SLIDES, 1):
             self.assertIn(f'id="s{i}"', slide)
@@ -63,41 +63,41 @@ class TeaserChecks(unittest.TestCase):
         for slide in SLIDES[1:]:
             self.assertEqual(slide.count('class="take"'), 1)
         self.assertIn("فرضیه پژوهش", SLIDES[0])
-        self.assertIn("پیشنهاد مستقل", SLIDES[11])
-        self.assertIn("پاسخ مرجع", SLIDES[6])
-        self.assertIn("هنگام آزمون پنهان", SLIDES[7])
-        self.assertIn("۵۶ پرسش", SLIDES[6])
-        self.assertIn("interface_comparison.csv", SLIDES[8])
-        self.assertIn("۱۸۰ ردیف", SLIDES[9])
-        self.assertIn("۲٬۰۰۰ ردیف", SLIDES[10])
-        self.assertIn("۲۴ ردیف", SLIDES[10])
-        self.assertIn("آموزش، ذخیره مدل و تولید پاسخ", SLIDES[11])
-        self.assertIn("۳۰ پرسش درباره", SLIDES[6])
-        self.assertIn("دیتاست ورودی و نتیجه خروجی", SLIDES[7])
+        self.assertIn("پیشنهاد مستقل", SLIDES[37])
+        self.assertIn("پاسخ مرجع", SLIDES[11])
+        self.assertIn("هنگام آزمون پنهان", SLIDES[12])
+        self.assertIn("۵۶ پرسش", SLIDES[11])
+        self.assertIn("interface_comparison.csv", SLIDES[17])
+        self.assertIn("۱۸۰ ردیف", SLIDES[20])
+        self.assertIn("۲٬۰۰۰ ردیف", SLIDES[29])
+        self.assertIn("۲۴ ردیف", SLIDES[29])
+        self.assertIn("آموزش، ذخیره مدل و تولید پاسخ", PAGE)
+        self.assertIn("۳۰ پرسش درباره", SLIDES[11])
+        self.assertIn("دیتاست ورودی و نتیجه خروجی", SLIDES[12])
         self.assertNotIn("LoRA", PAGE)
         for role in ("مدل پیشنهاددهنده", "مدل ساختاری", "مدل زبانی"):
-            self.assertIn(role, SLIDES[11])
+            self.assertIn(role, SLIDES[37])
         lines = (ASSETS / "3wd5.pdb").read_text().splitlines()
         title = lines[1]
-        self.assertIn(lines[38].rstrip(), SLIDES[4])
-        self.assertIn(title.rstrip(), SLIDES[4])
-        self.assertIn(str(len(lines)), SLIDES[4])
+        self.assertIn(lines[38].rstrip(), SLIDES[6])
+        self.assertIn(title.rstrip(), SLIDES[6])
+        self.assertIn(str(len(lines)), SLIDES[6])
         for number in (4, 10, 14):
             name = lines[number - 1].split("MOLECULE: ")[1].split(";")[0]
             chain = lines[number].split("CHAIN: ")[1].split(";")[0]
-            self.assertIn(f"<bdi>{name}</bdi>", SLIDES[5])
-            self.assertIn(f"<bdi>{chain}</bdi>", SLIDES[5])
-        sample = json.loads(SLIDES[7].split('id="example-record">')[1].split("</code>")[0])
+            self.assertIn(f"<bdi>{name}</bdi>", SLIDES[7])
+            self.assertIn(f"<bdi>{chain}</bdi>", SLIDES[7])
+        sample = json.loads(SLIDES[12].split('id="example-record">')[1].split("</code>")[0])
         self.assertEqual(sample["input"]["text"], title[10:].strip())
         self.assertEqual(sample["input"]["line"], 2)
         self.assertEqual(sample["target"]["label"], "Fab")
         i, j = sample["target"]["span"]
         self.assertEqual(sample["input"]["text"][i:j], "FAB FRAGMENT")
         self.assertNotIn("span", sample["input"])
-        self.assertIn("داوری بدون نام", SLIDES[11])
-        self.assertIn("شکل فرضی", SLIDES[11])
-        self.assertIn("نتیجه مخالف فرضیه", SLIDES[11])
-        self.assertIn("پیشنهاد قابل آزمایش", SLIDES[12])
+        self.assertIn("داوری بدون نام", SLIDES[37])
+        self.assertIn("شکل فرضی", SLIDES[37])
+        self.assertIn("نتیجه مخالف فرضیه", SLIDES[37])
+        self.assertIn("پیشنهاد قابل آزمایش", SLIDES[39])
         for token in ("Qwen", "۹۵٫۶", "۱۳ از ۱۸", "Vina", "kcal/mol", "۲۶٬۹۴۷", "۷۳٫۷"):
             self.assertNotIn(token, PAGE)
 
@@ -106,8 +106,8 @@ class TeaserChecks(unittest.TestCase):
         self.assertEqual(len(set(refs)), 8)
         self.assertIn("wwpdb", refs[3])
         self.assertIn("gkad376", refs[7])
-        self.assertIn("3WD5", SLIDES[3])
-        self.assertIn("teaser-structure.svg", SLIDES[3])
+        self.assertIn("3WD5", SLIDES[4])
+        self.assertIn("teaser-structure.svg", SLIDES[4])
         for slide in SLIDES[1:]:
             self.assertNotIn('class="automation"', slide)
             self.assertNotIn("<b>ورودی</b>", slide)

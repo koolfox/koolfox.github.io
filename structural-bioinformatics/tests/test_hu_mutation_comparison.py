@@ -15,7 +15,7 @@ spec.loader.exec_module(comparator)
 RECORD = json.loads((PROJECT / "data/metadata/hu-2013-mutations.json").read_text())
 PUBLISHED = json.loads((PROJECT / "data/processed/hu-mutation-comparison.json").read_text())
 # Only the two original teaching exports are public. Publisher PDFs stay excluded.
-ALLOWED_PDFS = {"assets/preparation-guide.fa.pdf", "assets/BioML-Amin-13-white.pdf"}
+ALLOWED_PDFS = {"assets/preparation-guide.fa.pdf", "assets/BioML-Amin-study.pdf"}
 
 
 def test_published_comparison_is_reproducible():

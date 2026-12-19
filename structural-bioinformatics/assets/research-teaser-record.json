@@ -1,55 +1,864 @@
 {
-  "title": "Adalimumab case and decision-assistant checks: classroom record",
-  "author": "Sheini H",
-  "reviewed_utc": "2026-12-18T16:28:47Z",
-  "status": "Retrospective summary of previously disclosed observations. Experimental binding of the free peptide was not measured here.",
-  "public_snapshot": "koolfox/koolfox.github.io@61f52a5d8e6057d04a3e3e978460efc374640bc3",
+  "title": "از آنتی‌بادی تا پپتید پیشنهادی",
+  "subtitle": "بررسی محاسباتی رابط Fab–TNF، طراحی واریانت‌های M21 و ممیزی فضای قطعه‌های Fab",
+  "author": "حسام شینی",
+  "supervisor": "دکتر فرزانه محمدی فارسانی",
+  "course": "بیوانفورماتیک ساختاری",
+  "semester": "پاییز ۱۴۰۵",
+  "institution": "موسسه آموزش عالی نقش جهان",
+  "reviewed_utc": "2026-12-19T00:00:00Z",
+  "status": "محتوای علمی بازبینی‌شده از خروجی‌های اجراشدهٔ ۱۹ دسامبر ۲۰۲۶؛ اتصال، میل ترکیبی و مهار TNF هیچ نامزد به‌صورت تجربی اندازه‌گیری نشده است.",
+  "deck": {
+    "public_html": "assets/research-teaser.fa.html",
+    "slides": 29,
+    "standalone_export": "scripts/export_research_teaser.py",
+    "pdf": "assets/BioML-Amin-study.pdf"
+  },
+  "sources": {
+    "3WD5.pdb": {
+      "sha256": "fae6eee1b06b8cba0a466280dbc32563efaa54ec639afd921cb610d17debd216",
+      "bytes": 410994
+    },
+    "4TWT.pdb": {
+      "sha256": "4d8c79cb4903999840a7f6f808e30df0815b143c6be04f997ed1a024761a796f",
+      "bytes": 433350
+    },
+    "design_summary.json": {
+      "sha256": "95474183058f7dfc5716dfa4f1e171384010f4845653df4fced617ad3b59eff6"
+    },
+    "comparison_summary.json": {
+      "sha256": "04db48e28816567ff74ad304ee9f9524b57c9708e4af97914998e056d8a1cbe9"
+    },
+    "fragment_summary.json": {
+      "sha256": "845fde7fd39b3d5e06ce0e16d31e8a8175e2ef4345eca9a58d17379fc75146b6"
+    },
+    "interface_summary.json": {
+      "sha256": "3370b6effe163490fcfa06c22fdaca582801f3cb6be00656048f4bb65c6e273a"
+    },
+    "design_overview.png": {
+      "sha256": "bf5474f02545e0b526ab5e3a436060216e5fe0326ee2cb593315099c4fd47a0e"
+    },
+    "kaggle_qwen_peptide_design_template.ipynb": {
+      "sha256": "3b8c1bc8818c231cf25502825e31d9f97dfd4fbea1ba0b7d6e0e3ba0c1cbf34e"
+    }
+  },
   "records": {
+    "structures": {
+      "3WD5": {
+        "title": "Crystal structure of TNFalpha in complex with adalimumab Fab fragment",
+        "resolution_A": 3.1,
+        "rwork": 0.187,
+        "rfree": 0.275,
+        "chains": {
+          "A": "TNF-α (152 modeled residues)",
+          "L": "adalimumab light chain (213)",
+          "H": "adalimumab heavy chain (214)"
+        }
+      },
+      "4TWT": {
+        "title": "Human TNFα dimer in complex with the semi-synthetic bicyclic peptide M21",
+        "resolution_A": 2.85,
+        "rwork": 0.226,
+        "rfree": 0.286,
+        "chains": {
+          "A": "TNF-α",
+          "B": "TNF-α",
+          "E": "M21 copy 1",
+          "F": "M21 copy 2"
+        },
+        "crosslinker": "38A at E:38A103 / F:38A101 linking Cys2, Cys5, Cys11"
+      },
+      "tnf_sequence_check": {
+        "length": 157,
+        "identity": 0.9936,
+        "difference": "position 31: ASP in 3WD5, ARG in 4TWT"
+      },
+      "m21_sequence": "ACPPCLWQVLCG",
+      "m21_cyclic_note": "دو حلقه با کراس‌لینکر غیراستاندارد 38A؛ سه Cys در جایگاه‌های 2، 5 و 11 به هم وصل شده‌اند."
+    },
     "interface": {
       "source": "data/processed/full-epitope.json",
-      "scope": "Static geometry, including the symmetry neighbour. Counts refer to heavy-atom pairs, not independent measurements.",
-      "total": 365,
-      "loops": 349,
-      "framework": 16
+      "scope": "Static geometry of the deposited 3WD5 Fab–TNF interface (TNF chain A vs Fab H+L); counts are geometric, not independent measurements.",
+      "total_contacts": 365,
+      "loop_contacts": 349,
+      "framework_contacts": 16,
+      "full_trimer_total_delta_sasa_A2": 2307.6,
+      "single_protomer_total_delta_sasa_A2": 1571.8,
+      "note": "این اعداد مربوط به بازسازی تریمر TNF هستند؛ اعداد اسلاید ۵ مربوط به رابط کریستالی Fab با زیرواحد A در 3WD5 است."
     },
-    "coverage": {
-      "source": "docs/workflow-evaluation-manuscript.fa.md",
-      "possible_intervals": 28,
-      "reviewed_in_parent": 6,
-      "independent_fragments_in_the_paired_example": 1,
-      "scope": "Overlapping intervals on the same parent. These are not independent experiments."
-    },
-    "paired": {
-      "date": "2026-11-16",
-      "source": "paired-control/third-run.json",
-      "access": "Restricted original. Published aggregate only, historical class summary, slide 7.",
-      "scope": "Single exploratory run on one target subunit. Same composition. No experimental negative control, no reproducible superiority inferred.",
-      "metric": "Best reported Vina score (kcal/mol)",
-      "reference": -2.425,
-      "composition_control": -1.822
-    },
-    "separate_replay": {
-      "source": "docs/workflow-evaluation-manuscript.fa.md",
-      "scope": "Separate records from the single paired comparison. Technical geometry check only.",
-      "original": {
-        "passed": 1,
-        "total": 2
+    "fab_3wd5_interface": {
+      "source": "comparison_summary.json › interfaces.3WD5_Fab؛ interface_summary.json",
+      "target_chains": [
+        "A"
+      ],
+      "binder_chains": [
+        "H",
+        "L"
+      ],
+      "cutoff_A": 4.5,
+      "burial_threshold_A2": 1.0,
+      "sasa_points": 192,
+      "sasa_probe_A": 1.4,
+      "fab_contact_residues": 20,
+      "tnf_contact_residues": 17,
+      "contact_residue_pairs": 40,
+      "fab_interface_residues": 26,
+      "tnf_interface_residues": 18,
+      "delta_bsa_total_A2": 1563.7,
+      "delta_bsa_tnf_A2": 805.2,
+      "delta_bsa_fab_A2": 758.5,
+      "hbond_residue_pairs": 14,
+      "hbond_atom_pairs": 17,
+      "salt_bridges": 1,
+      "salt_bridge_pair": "GLU23–L:ARG93",
+      "closest_pair": {
+        "pair": "TNF LYS65 – L:ARG30",
+        "distance_A": 2.34
       },
-      "replay": {
-        "passed": 0,
-        "total": 3
+      "top_buried_target": [
+        {
+          "residue": "GLN67",
+          "area_A2": 127.8
+        },
+        {
+          "residue": "GLU146",
+          "area_A2": 80.1
+        },
+        {
+          "residue": "GLN21",
+          "area_A2": 76.1
+        },
+        {
+          "residue": "ALA145",
+          "area_A2": 75.6
+        },
+        {
+          "residue": "LYS65",
+          "area_A2": 67.6
+        }
+      ],
+      "top_buried_binder": [
+        {
+          "residue": "L:ARG93",
+          "area_A2": 111.7
+        },
+        {
+          "residue": "L:ARG30",
+          "area_A2": 102.2
+        },
+        {
+          "residue": "L:TYR32",
+          "area_A2": 63.4
+        },
+        {
+          "residue": "H:HIS57",
+          "area_A2": 53.7
+        },
+        {
+          "residue": "H:TYR101",
+          "area_A2": 50.1
+        }
+      ]
+    },
+    "fab_segments": [
+      {
+        "name": "L1_1-3",
+        "chain": "L",
+        "start": 1,
+        "end": 3,
+        "sequence": "DIQ",
+        "length": 3,
+        "hotspot_weight_A2": 48.3,
+        "fraction": 0.064,
+        "n_hotspot": 1
+      },
+      {
+        "name": "L2_25-34",
+        "chain": "L",
+        "start": 25,
+        "end": 34,
+        "sequence": "ASQGIRNYLA",
+        "length": 10,
+        "hotspot_weight_A2": 223.0,
+        "fraction": 0.294,
+        "n_hotspot": 4
+      },
+      {
+        "name": "L3_47-55",
+        "chain": "L",
+        "start": 47,
+        "end": 55,
+        "sequence": "LIYAASTLQ",
+        "length": 9,
+        "hotspot_weight_A2": 100.0,
+        "fraction": 0.132,
+        "n_hotspot": 4
+      },
+      {
+        "name": "L4_89-98",
+        "chain": "L",
+        "start": 89,
+        "end": 98,
+        "sequence": "QRYNRAPYTF",
+        "length": 10,
+        "hotspot_weight_A2": 171.4,
+        "fraction": 0.226,
+        "n_hotspot": 7
+      },
+      {
+        "name": "H1_50-64",
+        "chain": "H",
+        "start": 50,
+        "end": 64,
+        "sequence": "AITWNSGHIDYADSV",
+        "length": 15,
+        "hotspot_weight_A2": 89.0,
+        "fraction": 0.117,
+        "n_hotspot": 5
+      },
+      {
+        "name": "H2_99-107",
+        "chain": "H",
+        "start": 99,
+        "end": 107,
+        "sequence": "VSYLSTASS",
+        "length": 9,
+        "hotspot_weight_A2": 126.8,
+        "fraction": 0.167,
+        "n_hotspot": 5
+      }
+    ],
+    "comparison": {
+      "source": "comparison_summary.json؛ interface_comparison.csv؛ sensitivity.csv",
+      "interfaces": [
+        {
+          "name": "Fab (3WD5)",
+          "binder_contact_residues": 20,
+          "binder_buried_residues": 26,
+          "total_delta_bsa_A2": 1563.7,
+          "tnf_delta_bsa_A2": 805.2,
+          "binder_delta_bsa_A2": 758.5,
+          "hbond_residue_pairs": 14,
+          "salt_bridges": 1,
+          "binder_bsa_per_interface_residue_A2": 29.2
+        },
+        {
+          "name": "M21_E (4TWT)",
+          "binder_contact_residues": 9,
+          "binder_buried_residues": 10,
+          "total_delta_bsa_A2": 1203.7,
+          "tnf_delta_bsa_A2": 547.8,
+          "binder_delta_bsa_A2": 656.0,
+          "hbond_residue_pairs": 1,
+          "salt_bridges": 0,
+          "binder_bsa_per_interface_residue_A2": 72.9
+        },
+        {
+          "name": "M21_F (4TWT)",
+          "binder_contact_residues": 9,
+          "binder_buried_residues": 10,
+          "total_delta_bsa_A2": 1158.1,
+          "tnf_delta_bsa_A2": 543.8,
+          "binder_delta_bsa_A2": 614.3,
+          "hbond_residue_pairs": 1,
+          "salt_bridges": 0,
+          "binder_bsa_per_interface_residue_A2": 68.3
+        }
+      ],
+      "m21_e_vs_fab": {
+        "epitope_contact_jaccard": 0.03226,
+        "epitope_buried_jaccard": 0.02857,
+        "epitope_burial_pearson": -0.47514,
+        "epitope_contact_count_pearson": -0.5734,
+        "hbond_epitope_jaccard": 0.0,
+        "salt_bridge_epitope_jaccard": 0.0,
+        "shared_contact_positions": [
+          "147"
+        ],
+        "shared_buried_positions": [
+          "147"
+        ],
+        "shared_residue_name": "Ser147",
+        "binder_bsa_ratio": 0.86487,
+        "binder_interface_aa_ratio": 0.34615,
+        "binder_composition_cosine": 0.21011
+      },
+      "m21_f_vs_fab": {
+        "epitope_contact_jaccard": 0.03448,
+        "epitope_buried_jaccard": 0.02857,
+        "epitope_burial_pearson": -0.46622,
+        "epitope_contact_count_pearson": -0.59727
+      },
+      "controls": {
+        "fab_vs_fab": {
+          "all_metrics": 1.0,
+          "scope": "خودکنترل Fab در برابر همان Fab"
+        },
+        "m21_e_vs_m21_f": {
+          "epitope_contact_jaccard": 0.86667,
+          "epitope_buried_jaccard": 1.0,
+          "epitope_burial_pearson": 0.98757,
+          "epitope_contact_count_pearson": 0.81992,
+          "binder_bsa_ratio": 0.93644,
+          "binder_composition_cosine": 1.0
+        }
+      },
+      "threshold_sensitivity": [
+        {
+          "label": "cutoff 4.0 Å",
+          "m21_e": 0.0345,
+          "m21_f": 0.037
+        },
+        {
+          "label": "cutoff 4.5 Å",
+          "m21_e": 0.0323,
+          "m21_f": 0.0345
+        },
+        {
+          "label": "cutoff 5.0 Å",
+          "m21_e": 0.0312,
+          "m21_f": 0.0286
+        },
+        {
+          "label": "burial >1 Å²",
+          "m21_e": 0.0286,
+          "m21_f": 0.0286
+        },
+        {
+          "label": "burial >5 Å²",
+          "m21_e": 0.0323,
+          "m21_f": 0.0312
+        },
+        {
+          "label": "burial >10 Å²",
+          "m21_e": 0.037,
+          "m21_f": 0.037
+        },
+        {
+          "label": "no 38A",
+          "m21_e": 0.0333,
+          "m21_f": null
+        }
+      ]
+    },
+    "m21_design": {
+      "source": "design_summary.json؛ top_candidates.csv؛ single_mutants.csv؛ fab_derived_peptides.csv",
+      "wt_sequence": "ACPPCLWQVLCG",
+      "fixed_positions": {
+        "2": "Cys",
+        "3": "Pro",
+        "4": "Pro",
+        "5": "Cys",
+        "8": "Gln",
+        "11": "Cys",
+        "12": "Gly"
+      },
+      "variable_positions": [
+        1,
+        6,
+        7,
+        9,
+        10
+      ],
+      "options_per_position": 19,
+      "total_space": 2476099,
+      "passing_filters": 2437018,
+      "frac_passing": 0.9842,
+      "above_wt": 9723,
+      "frac_passing_above_wt": 0.004,
+      "developability_filters": {
+        "gravy_max": 1.7,
+        "net_charge_range": [
+          -2.5,
+          2.5
+        ],
+        "no_hydrophobic_run_ge_4_kd_ge_1.8": true
+      },
+      "wt_H_score": 4.2167,
+      "wt_gravy": 1.0917,
+      "wt_net_charge": 0.0,
+      "wt_mw_Da": 1289.6,
+      "wt_gravy_note": "M21 وحشی از سقف سخت‌گیرانهٔ GRAVY ≤ 1.0 در ممیزی فضای قطعه عبور نمی‌کند؛ سقف فیلتر طراحی M21 برابر 1.7 است.",
+      "h_score_weights": {
+        "hydro": 1.0,
+        "elec": 1.2,
+        "charge_pen": 0.7,
+        "hb": 0.8,
+        "arom": 0.6,
+        "steric": 1.0
+      },
+      "h_score_environment": {
+        "cutoff_A": 6.0,
+        "distance_decay": "exp(-max(0, d_min - 3.5) / 1.5)",
+        "receptor": "TNF chains A+B in 4TWT"
+      },
+      "shuffle": {
+        "n": 5000,
+        "mean": 0.0692,
+        "sd": 1.8989,
+        "fraction_ge_wt": 0.0098
+      },
+      "single_mutants": {
+        "tested": 90,
+        "pass_filters": 90,
+        "above_wt": 17
+      },
+      "top_single_mutants": [
+        {
+          "mutation": "A1N",
+          "h_score": 4.9232
+        },
+        {
+          "mutation": "A1S",
+          "h_score": 4.8526
+        },
+        {
+          "mutation": "A1Q",
+          "h_score": 4.7945
+        },
+        {
+          "mutation": "A1H",
+          "h_score": 4.7811
+        },
+        {
+          "mutation": "A1T",
+          "h_score": 4.7285
+        },
+        {
+          "mutation": "A1Y",
+          "h_score": 4.5159
+        }
+      ],
+      "finalists": 24,
+      "tiers": [
+        {
+          "id": "T1",
+          "label": "T1_single",
+          "n": 8
+        },
+        {
+          "id": "T2",
+          "label": "T2_2-3mut",
+          "n": 8
+        },
+        {
+          "id": "T3",
+          "label": "T3_4-5mut",
+          "n": 8
+        }
+      ],
+      "best_candidate": {
+        "id": "T3-01",
+        "sequence": "NCPPCIYQIICG",
+        "mutations": "A1N/L6I/W7Y/V9I/L10I",
+        "h_score": 5.411,
+        "delta_h": 1.1944,
+        "gravy": 0.758,
+        "net_charge": 0.0
+      },
+      "weight_sensitivity": {
+        "n_perturbations": 300,
+        "factor_range": [
+          0.5,
+          1.5
+        ],
+        "min_fraction_above_wt": 0.8667,
+        "max_fraction_above_wt": 1.0,
+        "overall_best_id": "T3-01",
+        "top1_stability": 0.8767,
+        "winner_counts": {
+          "T3-01": 263,
+          "T3-07": 21,
+          "T3-04": 12,
+          "T3-08": 4
+        }
+      },
+      "rejected_examples": [
+        {
+          "sequence": "VCPPCIFQIICG",
+          "h_score": 4.2,
+          "gravy": 1.74,
+          "net_charge": null,
+          "reason": "GRAVY > 1.7"
+        },
+        {
+          "sequence": "VCPPCVFQIICG",
+          "h_score": 4.141,
+          "gravy": 1.72,
+          "net_charge": null,
+          "reason": "GRAVY > 1.7"
+        },
+        {
+          "sequence": "DCPPCEEQIICG",
+          "h_score": 2.752,
+          "gravy": -0.09,
+          "net_charge": -3.0,
+          "reason": "net charge < −2.5"
+        },
+        {
+          "sequence": "DCPPCDEQIICG",
+          "h_score": 2.724,
+          "gravy": -0.09,
+          "net_charge": -3.0,
+          "reason": "net charge < −2.5"
+        }
+      ]
+    },
+    "fab_library": {
+      "source": "design_summary.json › fab_library؛ fab_derived_peptides.csv",
+      "generated": 120,
+      "passing_filters": 119,
+      "rejected": {
+        "name": "L3_47-55",
+        "sequence": "LIYAASTLQ",
+        "gravy": 1.044,
+        "reason": "GRAVY > 1.0"
+      },
+      "filters": {
+        "length_range": [
+          8,
+          26
+        ],
+        "no_cysteine": true,
+        "gravy_max": 1.0,
+        "net_charge_range": [
+          -3.0,
+          3.0
+        ],
+        "no_hydrophobic_run_ge_4": true
+      },
+      "linkers": [
+        "GS",
+        "GGS",
+        "GGG",
+        "SGS",
+        "GGSG"
+      ],
+      "best_loop": {
+        "name": "L2_25-34",
+        "sequence": "ASQGIRNYLA",
+        "length": 10,
+        "hotspot_weight_A2": 223.0,
+        "fraction": 0.294,
+        "gravy": -0.21,
+        "net_charge": 1.0
+      },
+      "best_chimera": {
+        "name": "L2_25-34+GS+L4_89-98",
+        "sequence": "ASQGIRNYLAGSQRYNRAPYTF",
+        "length": 22,
+        "hotspot_weight_A2": 394.4,
+        "fraction": 0.52,
+        "net_charge": 3.0,
+        "gravy": -0.891
       }
     },
-    "assistant": {
-      "sources": [
-        "qwen-synthetic-success-report.json",
-        "baseline_dev/summary.json"
+    "qwen_data": {
+      "source": "design_summary.json › qwen_data؛ design_sft.jsonl؛ design_preference.jsonl",
+      "sft_total": 43,
+      "sft_train": 34,
+      "sft_val": 9,
+      "sft_tasks": {
+        "m21_design_proposal": 24,
+        "fab_loop_proposal": 5,
+        "fab_chimera_proposal": 10,
+        "reject_failed_filter": 4
+      },
+      "dpo_total": 16,
+      "dpo_train": 11,
+      "dpo_val": 5,
+      "dpo_tasks": {
+        "prefer_higher_h_within_tier": 12,
+        "hard_filter_overrides_h_score": 4
+      },
+      "training_note": "Format seed only; Qwen LoRA SFT/DPO was NOT executed locally or remotely in this run. It must run on Kaggle/Colab.",
+      "template": {
+        "path": "kaggle_qwen_peptide_design_template.ipynb",
+        "cells": 16,
+        "code_cells": 7,
+        "executed": false,
+        "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "lora": {
+          "r": 16,
+          "lora_alpha": 32,
+          "lora_dropout": 0.05
+        },
+        "sft": {
+          "steps": 60,
+          "learning_rate": 0.0002,
+          "optimizer": "AdamW"
+        },
+        "dpo": {
+          "steps": 30,
+          "learning_rate": 0.0001,
+          "batch_size": 2,
+          "grad_accum": 2
+        },
+        "generation": {
+          "temperature": 0.85,
+          "top_p": 0.95
+        },
+        "verifier": "بازبین قطعی: ثابت‌های داربست از position_scores.csv، فیلترهای توسعه‌پذیری و بازمحاسبهٔ H_score؛ رد نامزد نامعتبر"
+      }
+    },
+    "fragment_audit": {
+      "source": "fragment_summary.json؛ free_space_exact_counts.csv؛ local_space_180_audited.csv؛ reference_sensitivity.csv",
+      "reference": {
+        "sequence": "QGIRNYLA",
+        "source": "3WD5 chain L loop L2_25-34 (ASQGIRNYLA), residues L:27–34",
+        "hotspot_residues": [
+          "Q27",
+          "R30",
+          "N31",
+          "Y32"
+        ],
+        "hotspot_weight_A2": 223.0
+      },
+      "reference_8mers": [
+        "ASQGIRNY",
+        "SQGIRNYL",
+        "QGIRNYLA"
       ],
-      "access": "Restricted originals. Published aggregate only, historical class summary, slide 10.",
-      "model": "Qwen3.5-4B",
-      "synthetic_training_steps": 2,
-      "development_format_cases": 3,
-      "scope": "Software and output-format checks. No evidence of generalization to independent cases."
+      "rules": {
+        "alphabet": "20 standard amino acids",
+        "length_range": [
+          2,
+          8
+        ],
+        "no_cysteine": true,
+        "gravy_max": 1.0,
+        "net_charge_range": [
+          -3.0,
+          3.0
+        ],
+        "no_hydrophobic_run_ge_4_kd_ge_1.8": true,
+        "strict_extra": [
+          "no M",
+          "no W",
+          "no poly-X run ≥3",
+          "no N-X-S/T (X≠P)",
+          "no DP"
+        ],
+        "flags_only": [
+          "N-terminal Q/E (pyroglutamate risk)"
+        ]
+      },
+      "local": {
+        "windows_total": 28,
+        "windows_pass": 24,
+        "windows_fail": 4,
+        "rejected_windows": [
+          {
+            "sequence": "GI",
+            "gravy": 2.05
+          },
+          {
+            "sequence": "YL",
+            "gravy": 1.25
+          },
+          {
+            "sequence": "LA",
+            "gravy": 2.8
+          },
+          {
+            "sequence": "YLA",
+            "gravy": 1.433
+          }
+        ],
+        "singles_total": 152,
+        "singles_pass": 144,
+        "singles_fail": 8,
+        "union_total": 180,
+        "union_pass_primary": 168,
+        "union_fail_primary": 12,
+        "union_pass_strict": 150,
+        "flags": {
+          "M": 8,
+          "W": 8,
+          "N_X_S_T": 2,
+          "n_x_s_t_examples": [
+            "QGIRNYSA",
+            "QGIRNYTA"
+          ],
+          "polyX": 0,
+          "DP": 0,
+          "N_term_QE": 141
+        },
+        "local_tiers": [
+          180,
+          172,
+          168,
+          168,
+          168
+        ],
+        "reference_sensitivity": [
+          {
+            "reference": "ASQGIRNY",
+            "windows_pass": 27,
+            "singles_pass": 144,
+            "union_pass": 171
+          },
+          {
+            "reference": "SQGIRNYL",
+            "windows_pass": 26,
+            "singles_pass": 144,
+            "union_pass": 170
+          },
+          {
+            "reference": "QGIRNYLA",
+            "windows_pass": 24,
+            "singles_pass": 144,
+            "union_pass": 168
+          }
+        ]
+      },
+      "free_space_tiers": [
+        {
+          "tier": "T0",
+          "rule": "همهٔ توالی‌های ۲۰حرفی",
+          "total": 26947368400,
+          "fraction_of_T0": 1.0,
+          "L8": 25600000000
+        },
+        {
+          "tier": "T1",
+          "rule": "بدون Cys (۱۹ حرف)",
+          "total": 17927094301,
+          "fraction_of_T0": 0.6653,
+          "L8": 16983563041
+        },
+        {
+          "tier": "T2",
+          "rule": "+ GRAVY ≤ 1.0",
+          "total": 16860435626,
+          "fraction_of_T0": 0.6257,
+          "L8": 15984990961
+        },
+        {
+          "tier": "T3",
+          "rule": "+ بار خالص در [-3, +3]",
+          "total": 16616184098,
+          "fraction_of_T0": 0.6166,
+          "L8": 15748655345
+        },
+        {
+          "tier": "T4",
+          "rule": "+ بدون رشتهٔ آبگریز ≥4 (قوانین اصلی کامل)",
+          "total": 16313546038,
+          "fraction_of_T0": 0.6054,
+          "L8": 15455266765
+        }
+      ],
+      "strict_policies": [
+        {
+          "policy": "بدون Met",
+          "total": 10812298791,
+          "fraction_of_T0": 0.4012
+        },
+        {
+          "policy": "بدون Met و Trp",
+          "total": 6790199913,
+          "fraction_of_T0": 0.252
+        },
+        {
+          "policy": "GRAVY ≤ 0.5",
+          "total": 15114011253,
+          "fraction_of_T0": 0.5609
+        },
+        {
+          "policy": "بار در [-2, +2]",
+          "total": 15151220810,
+          "fraction_of_T0": 0.5623
+        }
+      ],
+      "dp_validation": {
+        "lengths": [
+          2,
+          3,
+          4
+        ],
+        "sequences_checked": 168400,
+        "all_tiers_match_bruteforce": true,
+        "dp_seconds": 0.096,
+        "bruteforce_seconds": 0.1416
+      },
+      "resource_estimates": {
+        "raw_sequence_character_bytes": 214160664800,
+        "raw_gb": 214.2,
+        "eight_mer_char_gb": 204.8,
+        "eight_mer_with_newlines_gb": 230.4,
+        "docking_1s_per_sequence_single_core_years": 853.9,
+        "docking_at_1000_per_second_days": 311.9,
+        "eight_mer_1ms_per_sequence_days": 296.3,
+        "eight_mer_1s_per_sequence_years": 811.2,
+        "eight_mer_1e6_per_second_hours": 7.1,
+        "local_free_disk_gib_at_run": 4.6,
+        "disk_policy_min_gb": 10
+      }
+    },
+    "qa_counts": {
+      "base_qa": 42,
+      "new_design_qa": 14,
+      "total": 56,
+      "single_structure": 30,
+      "two_structure": 26
     }
-  }
+  },
+  "references": [
+    {
+      "id": "ref-1",
+      "citation": "Van Holsbeeck K, Martins JC, Ballet S. Downsizing antibodies: towards complementarity-determining region (CDR)-based peptide mimetics. Bioorg Chem. 2022;119:105563. doi:10.1016/j.bioorg.2021.105563.",
+      "url": "https://doi.org/10.1016/j.bioorg.2021.105563"
+    },
+    {
+      "id": "ref-2",
+      "citation": "Hu S, Liang SY, Guo YJ, Lou ZY. Crystal structure of TNFalpha in complex with Adalimumab Fab fragment [dataset] [Internet]. Protein Data Bank; 2013 [cited 2026 Dec 19]. Available from: RCSB PDB 3WD5.",
+      "url": "https://www.rcsb.org/structure/3WD5"
+    },
+    {
+      "id": "ref-3",
+      "citation": "RCSB PDB. Human TNFalpha dimer in complex with the semi-synthetic bicyclic peptide M21 [dataset] [Internet]. Protein Data Bank; 2014 [cited 2026 Dec 19]. Available from: RCSB PDB 4TWT.",
+      "url": "https://www.rcsb.org/structure/4TWT"
+    },
+    {
+      "id": "ref-4",
+      "citation": "Luzi S, Kondo Y, Bernard E, Stadler LKJ, Vaysburd M, Winter G, et al. Subunit disassembly and inhibition of TNFalpha by a semi-synthetic bicyclic peptide. Protein Eng Des Sel. 2015;28(2):45-52. doi:10.1093/protein/gzu055.",
+      "url": "https://doi.org/10.1093/protein/gzu055"
+    },
+    {
+      "id": "ref-5",
+      "citation": "wwPDB. PDB format 3.3: TITLE, COMPND and EXPDTA records.",
+      "url": "https://www.wwpdb.org/documentation/file-format-content/format33/sect2.html"
+    },
+    {
+      "id": "ref-6",
+      "citation": "Shrake A, Rupley JA. Environment and exposure to solvent of protein atoms. Lysozyme and insulin. J Mol Biol. 1973;79(2):351-71. doi:10.1016/0022-2836(73)90011-9.",
+      "url": "https://doi.org/10.1016/0022-2836(73)90011-9"
+    },
+    {
+      "id": "ref-7",
+      "citation": "Hu S, Liang S, Guo H, Zhang D, Li H, Wang X, et al. Comparison of the inhibition mechanisms of adalimumab and infliximab in treating tumor necrosis factor alpha-associated diseases from a molecular view. J Biol Chem. 2013;288(38):27059-67. doi:10.1074/jbc.M113.491530.",
+      "url": "https://doi.org/10.1074/jbc.M113.491530"
+    },
+    {
+      "id": "ref-8",
+      "citation": "Kyte J, Doolittle RF. A simple method for displaying the hydropathic character of a protein. J Mol Biol. 1982;157(1):105-32. doi:10.1016/0022-2836(82)90515-0.",
+      "url": "https://doi.org/10.1016/0022-2836(82)90515-0"
+    },
+    {
+      "id": "ref-9",
+      "citation": "Qwen Team. Qwen2.5 Technical Report. arXiv:2412.15115. 2024.",
+      "url": "https://arxiv.org/abs/2412.15115"
+    },
+    {
+      "id": "ref-10",
+      "citation": "Hu EJ, Shen Y, Wallis P, Allen-Zhu Z, et al. LoRA: Low-Rank Adaptation of Large Language Models. arXiv:2106.09685. 2021.",
+      "url": "https://arxiv.org/abs/2106.09685"
+    },
+    {
+      "id": "ref-11",
+      "citation": "Rafailov R, Sharma A, Mitchell E, Ermon S, Manning CD, Finn C. Direct Preference Optimization: Your Language Model is Secretly a Reward Model. arXiv:2305.18290. 2023.",
+      "url": "https://arxiv.org/abs/2305.18290"
+    }
+  ]
 }

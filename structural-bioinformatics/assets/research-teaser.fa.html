@@ -12,520 +12,310 @@
 <article class="cover active" id="s1">
   <header><b>موسسه آموزش عالی نقش جهان</b><img src="university-logo.png" alt="نشان موسسه آموزش عالی نقش جهان"></header>
   <div class="hero">
-    <svg viewBox="0 0 408 113" aria-hidden="true">
-      <g fill="none" stroke-width="13">
-        <path stroke="#194ebe" d="M172 4l32 39v66 M236 4l-32 39"/>
-        <path stroke="#8ab5ff" d="M154 16l25 31 M254 16l-25 31"/>
-        <path stroke="#194ebe" d="M4 59H115 M293 59H404" stroke-width="2"/>
-      </g>
-    </svg>
+    <svg viewBox="0 0 408 113" aria-hidden="true"><g fill="none" stroke-width="13"><path stroke="#194ebe" d="M172 4l32 39v66 M236 4l-32 39"/><path stroke="#8ab5ff" d="M154 16l25 31 M254 16l-25 31"/><path stroke="#194ebe" d="M4 59H115 M293 59H404" stroke-width="2"/></g></svg>
     <p class="eyebrow">درس بیوانفورماتیک ساختاری</p>
     <h1>از آنتی بادی تا پپتید پیشنهادی</h1>
-    <div class="english" dir="ltr" lang="en">From Antibodies to Candidate Peptides: A Computational Investigation of Structural and Functional Similarity</div>
-    <p>فرضیه پژوهش | پیشنهاد خودکار پپتید از روی ساختار آنتی بادی</p>
+    <div class="english" dir="ltr" lang="en">From Antibodies to Candidate Peptides</div>
+    <p>بررسی محاسباتی رابط آنتی بادی و TNF و طراحی نامزدهای پپتیدی</p>
   </div>
   <div class="credits"><div>ارایه دهنده <b>حسام شینی</b></div><div>استاد راهنما <b>دکتر فرزانه محمدی فارسانی</b></div><span>پاییز ۱۴۰۵</span></div>
 </article>
 
 <article id="s2">
-  <p class="eyebrow">فرضیه پژوهش</p>
-  <h1>آیا می توان از روی ساختار آنتی بادی، پپتید پیشنهاد داد؟</h1>
-  <div class="body split">
-    <div class="copy"><p>آنتی بادی یک پروتئین است که هدفی مشخص را می شناسد. می خواهم بدانم آیا مدل می تواند از روی ساختار آن، زنجیره کوتاهی از اسیدهای آمینه به نام پپتید پیشنهاد دهد؟</p><p>در نمونه آدالیموماب دو پرسش جدا دارم. آیا پپتید به پروتئین هدف یعنی <bdi>TNF</bdi> متصل می شود؟ آیا پاسخ سلول به این پروتئین را کاهش می دهد؟</p></div>
-    <figure class="idea"><svg viewBox="0 0 480 240" role="img" aria-label="طرح مفهومی آنتی بادی و پپتید پیشنهادی"><g stroke-linecap="round" stroke-linejoin="round" fill="none"><g transform="translate(480 0) scale(-1 1)"><path d="M65 50L135 129V200 M205 50L135 129" stroke="#164cbc" stroke-width="32"/><path d="M35 78L75 122 M235 78L195 122" stroke="#8fb3ed" stroke-width="18"/><path d="M290 137Q345 48 386 117T459 111" stroke="#008579" stroke-width="13" stroke-dasharray="1 19"/></g><path d="M267 120H208M224 105L208 120L224 135" stroke="#8297b0" stroke-width="4"/></g></svg><figcaption>طرح مفهومی آنتی بادی و پپتید پیشنهادی</figcaption></figure>
+  <p class="eyebrow">پرسش پژوهش</p>
+  <h1>آیا ساختار یک آنتی بادی به پیشنهاد پپتید کمک می کند؟</h1>
+  <div class="body">
+<div class="split"><div class="copy"><p>آنتی بادی پروتئینی است که هدف مشخصی را می شناسد. هدف من <bdi>TNF</bdi> است، پروتئینی که در التهاب نقش دارد. می خواهم بدانم آیا از ساختار آنتی بادی آدالیموماب می توان پپتیدهایی پیشنهاد داد که بخشی از این شناسایی را تقلید کنند. پژوهش های پیشین امکان ساخت چنین پپتیدهایی را بررسی کرده <span class="cited">اند<sup dir="ltr"><a href="#ref-1" aria-label="منبع 1">[1]</a></sup>.</span></p><p>پپتید زنجیره کوتاهی از اسیدهای آمینه است. هر پیشنهاد در این ارایه فقط یک نامزد محاسباتی است. اتصال به <bdi>TNF</bdi> یا مهار آن را اندازه نگرفته ام.</p></div><figure class="idea"><svg viewBox="0 0 480 240" role="img" aria-label="طرح مفهومی آنتی بادی و پپتید پیشنهادی"><g stroke-linecap="round" stroke-linejoin="round" fill="none"><g transform="translate(480 0) scale(-1 1)"><path d="M65 50L135 129V200 M205 50L135 129" stroke="#164cbc" stroke-width="32"/><path d="M35 78L75 122 M235 78L195 122" stroke="#8fb3ed" stroke-width="18"/><path d="M290 137Q345 48 386 117T459 111" stroke="#008579" stroke-width="13" stroke-dasharray="1 19"/></g><path d="M267 120H208M224 105L208 120L224 135" stroke="#8297b0" stroke-width="4"/></g></svg><figcaption>طرح مفهومی، نه مختصات مولکولی: آنتی بادی و پپتید پیشنهادی</figcaption></figure></div>
   </div>
-  <p class="take">برای بررسی این فرضیه، داده آموزشی و کتابخانه محاسباتی ساخته ام. برای ادعای حفظ عملکرد، باید اثر پپتید بر پاسخ سلول را هم اندازه بگیرم.</p>
+  <p class="take">پرسش من دو بخش دارد: ساختار آنتی بادی چه چیزی نشان می دهد، و پیشنهادهای محاسباتی تا کجا قابل دفاع اند.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s3" class="study">
-  <p class="eyebrow">نقشه پژوهش</p>
-  <h1>سه پرسش با سه نوع پاسخ</h1>
+<article id="s3">
+  <p class="eyebrow">روش خواندن ارایه</p>
+  <h1>هر عدد این ارایه از کدام نوع مدرک است؟</h1>
   <div class="body">
-    <p class="lead">قبل از باز کردن فایل، مشخص می کنم چه چیزی را می توانم با داده های فعلی نشان دهم.</p>
-    <div class="three"><section><b>خواندن</b><p>آیا برنامه می تواند نام مولکول و روش تعیین ساختار را پیدا کند؟ پاسخ را با سطر مشخصی از فایل کنترل می کنم.</p></section><section><b>پیشنهاد</b><p>آیا مدل در یک پرونده تازه، بدون اینکه پاسخ را از من بگیرد، پیشنهاد قابل بررسی می دهد؟ وجود جدول نامزدها برای پاسخ کافی نیست.</p></section><section><b>عملکرد</b><p>آیا پیشنهاد واقعا رفتار مورد نظر را دارد؟ برای پاسخ باید اثر اندازه گیری شده پپتید را با مرجع مقایسه کنم.</p></section></div>
+<div class="four"><section><b>مشاهده</b><p>مختصات اتم ها در فایل های ساختار. این فایل ها را آزمایشگر تعیین کرده و من فقط می خوانم.</p></section><section><b>محاسبه</b><p>تماس، سطح پنهان، شمارش و فیلتر. نتیجه قطعی یک برنامه روی همان فایل هاست.</p></section><section><b>پیش بینی</b><p>امتیاز هوریستیک و فهرست نامزدها. این بخش فرض است و مدرک اتصال نیست.</p></section><section><b>آزمون تجربی</b><p>اتصال و مهار TNF در آزمایشگاه. این بخش را برای هیچ نامزدی انجام نداده ام.</p></section></div>
   </div>
-  <p class="take">در این ارایه از ثبت یک مشاهده شروع می کنم و در هر مرحله نشان می دهم چه مدرکی برای ادعای بعدی کم است.</p>
+  <p class="take">در هیچ اسلایدی نامزد محاسباتی را پپتید عملکردی یا اتصال دهنده اثبات شده نمی نامم. گزارش هر عدد با نوع مدرکش همراه است.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s4">
-  <p class="eyebrow">پیشینه علمی  /  امکان و محدودیت</p>
-  <h1>چرا ممکن است پپتید جدا شده رفتار آنتی بادی را از دست بدهد؟</h1>
-  <div class="body split">
-    <div class="copy"><p>بخش مهمی از شناسایی هدف به چند حلقه روی سطح آنتی بادی مربوط است. این حلقه ها را <bdi>CDR</bdi> می نامند. پژوهشگران امکان تقلید این رفتار با پپتید را بررسی کرده <span class="cited">اند<sup dir="ltr"><a href="#ref-1" aria-label="منبع 1">[1]</a></sup>.</span></p><p>مرور پژوهش های پیشین نشان می دهد حفظ اتصال قوی پس از جدایی دشوار است. بدنه آنتی بادی به حفظ شکل حلقه ها کمک می کند و پپتید آزاد ممکن است شکل دیگری بگیرد.</p></div>
-    <figure class="sketch">
-      <svg viewBox="0 0 490 245" role="img" aria-label="طرح مفهومی قطعه در زنجیره و دو شکل فرضی پس از جدا شدن">
-        <g fill="none" stroke-width="10" stroke="#a9bedf">
-          <path d="M454 221L391 151 M291 156L245 222 M439 213L338 225L259 200M391 151L371 215 M291 156L310 215"/>
-          <g stroke="#205ae0">
-            <path d="M291 156C284 96 272 33 347 33 S400 90 391 151"/>
-            <path d="M22 62Q63 18 101 61T189 63"/>
-            <path d="M21 190C49 124 106 195 123 158S157 158 187 202"/>
-          </g>
-        </g>
-        <path d="M220 12V229" stroke="#cad9f0" stroke-width="2"/>
-      </svg>
-      <figcaption>طرح مفهومی قطعه در بازوی آنتی بادی در سمت راست و شکل های احتمالی آن پس از جدایی در سمت چپ</figcaption>
-    </figure>
+  <p class="eyebrow">داده ورودی  /  دو ساختار</p>
+  <h1>کدام دو ساختار را مقایسه می کنم؟</h1>
+  <div class="body">
+<p class="lead">هر ردیف جدول یک ویژگی ثبت شده در سرصفحه فایل <bdi>PDB</bdi> است. وضوح بر حسب آنگستروم است و عدد کمتر یعنی جزئیات بیشتر. ساختار <bdi>3WD5</bdi> بازوی آدالیموماب را کنار TNF نشان می <span class="cited">دهد<sup dir="ltr"><a href="#ref-2" aria-label="منبع 2">[2]</a></sup>.</span> ساختار <bdi>4TWT</bdi> دیمر TNF را کنار پپتید M21 نشان می <span class="cited">دهد<sup dir="ltr"><a href="#ref-3" aria-label="منبع 3">[3]</a></sup>.</span> پپتید M21 را پیشتر پژوهشگران دیگر <span class="cited">ساخته اند<sup dir="ltr"><a href="#ref-4" aria-label="منبع 4">[4]</a></sup>.</span></p><table class="path dense"><thead><tr><th>ویژگی</th><th><bdi>3WD5</bdi></th><th><bdi>4TWT</bdi></th></tr></thead><tbody><tr><th>محتوا</th><td>TNF و بازوی Fab آدالیموماب</td><td>دیمر TNF و دو نسخه پپتید M21</td></tr><tr><th>وضوح</th><td>۳٫۱۰ <bdi>Å</bdi></td><td>۲٫۸۵ <bdi>Å</bdi></td></tr><tr><th><bdi>R-work</bdi> و <bdi>R-free</bdi></th><td>۰٫۱۸۷ و ۰٫۲۷۵</td><td>۰٫۲۲۶ و ۰٫۲۸۶</td></tr><tr><th>زنجیره ها</th><td><bdi>A</bdi>: TNF؛ <bdi>L</bdi>: سبک؛ <bdi>H</bdi>: سنگین</td><td><bdi>A</bdi> تا <bdi>D</bdi>: TNF؛ <bdi>E</bdi> و <bdi>F</bdi>: M21</td></tr></tbody></table>
   </div>
-  <p class="take">پس فرضیه رقیب هم جدی است. ممکن است شناسایی هدف به آرایش چند بخش از کل آنتی بادی وابسته باشد.</p>
+  <p class="take">دو ساختار دو رابط متفاوت می دهند. M21 پیش از این پژوهش وجود داشته و محصول آدالیموماب نیست.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s5">
-  <p class="eyebrow">مطالعه موردی  /  آدالیموماب</p>
-  <h1>مدل از یک ساختار واقعی چه چیزی می تواند بفهمد؟</h1>
-  <div class="body split">
-    <div class="copy"><p>در ساختار <bdi>3WD5</bdi> بازوی اتصال آدالیموماب با دو زنجیره سبک و سنگین در کنار پروتئین هدف آن، <bdi>TNF</bdi>، دیده می <span class="cited">شود<sup dir="ltr"><a href="#ref-2" aria-label="منبع 2">[2]</a></sup>.</span></p><p>در تصویر فقط یک زیرواحد هدف دیده می شود. هو و همکاران نشان دادند که دو زیرواحد مجاور در شناسایی هدف نقش دارند. پس برداشت من از تصویر به نحوه نمایش مجموعه وابسته <span class="cited">است<sup dir="ltr"><a href="#ref-3" aria-label="منبع 3">[3]</a></sup>.</span></p></div>
-    <figure class="structure"><img src="teaser-structure.svg" alt="رد کربن آلفای یک زیرواحد هدف در کنار بخش های سنگین و سبک بازوی آدالیموماب">
-      <figcaption class="legend"><span>هدف <bdi>A</bdi></span><span>بخش سنگین <bdi>H</bdi></span><span>بخش سبک <bdi>L</bdi></span></figcaption>
-    </figure>
+  <p class="eyebrow">خواندن فایل  /  قالب PDB</p>
+  <h1>برنامه من در فایل ساختار چه چیزی می خواند؟</h1>
+  <div class="body">
+<p class="lead">فایل <bdi>PDB</bdi> متنی است. هر سطر با نام یک رکورد شروع می شود و نوع اطلاعات آن را مشخص <span class="cited">می کند<sup dir="ltr"><a href="#ref-5" aria-label="منبع 5">[5]</a></sup>.</span></p><table class="path dense"><thead><tr><th>رکورد</th><th>چه چیزی ثبت می کند</th><th>نمونه از این پروژه</th></tr></thead><tbody><tr><th><bdi>TITLE</bdi></th><td>نام ساختار</td><td><bdi>CRYSTAL STRUCTURE OF TNFALPHA IN COMPLEX WITH ADALIMUMAB FAB FRAGMENT</bdi></td></tr><tr><th><bdi>EXPDTA</bdi></th><td>روش تعیین ساختار</td><td><bdi>X-RAY DIFFRACTION</bdi></td></tr><tr><th><bdi>ATOM</bdi></th><td>یک اتم: زنجیره، شماره باقی مانده و مختصات x، y، z</td><td>باقی مانده های مدل شده <bdi>3WD5</bdi>: <bdi>A</bdi> ۱۵۲، <bdi>L</bdi> ۲۱۳، <bdi>H</bdi> ۲۱۴</td></tr><tr><th><bdi>LINK</bdi></th><td>پیوند ویژه بین دو بخش</td><td><bdi>4TWT</bdi>: سه <bdi>SG</bdi> سیستئین M21 به <bdi>38A</bdi> وصل اند</td></tr></tbody></table>
   </div>
-  <p class="take">بررسی را با <bdi>3WD5</bdi> شروع کرده ام. برای اینکه بتوانم تفاوت دو ساختار را هم در پرسش ها بگنجانم، پرونده <bdi>4TWT</bdi> را به مجموعه اضافه کرده ام.</p>
+  <p class="take">عددهای بعدی از مختصات همین فایل ها محاسبه شده اند. شمارش باقی مانده ها طول کامل پروتئین نیست و فقط بخش مدل شده را نشان می دهد.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s6" class="study">
-  <p class="eyebrow">هویت دو پرونده  /  پایگاه داده ساختار پروتئین</p>
-  <h1>چرا دو پرونده با نام یک هدف دارم؟</h1>
+<article id="s6">
+  <p class="eyebrow">هویت داده  /  TNF و M21</p>
+  <h1>دو ساختار در چه چیزی با هم تفاوت دارند؟</h1>
   <div class="body">
-    <p class="lead">در هر دو رکورد نام پروتئین هدف دیده می شود. مولکولی که کنار آن قرار دارد فرق می کند. برای جلوگیری از اشتباه، شناسه هر ساختار را همراه نتیجه نگه می دارم.</p>
-    <div class="three"><section><b><bdi>3WD5</bdi></b><p>در این پرونده بازوی اتصال آدالیموماب را کنار پروتئین هدف می بینم. بازو شامل بخشی از زنجیره سنگین و بخشی از زنجیره سبک است.</p></section><section><b><bdi>4TWT</bdi></b><p>در این پرونده هدف به صورت دوتایی کنار پپتید دوحلقه ای نیمه سنتزی <bdi>M21</bdi> ثبت شده است. <a href="https://www.rcsb.org/structure/4TWT" target="_blank" rel="noopener">رکورد ساختار دوم</a></p></section><section><b>نتیجه برای مقایسه</b><p>در پرسش های مشترک باید معلوم باشد کدام بخش پاسخ به آنتی بادی مربوط است و کدام بخش به پپتید مرجع.</p></section></div>
+<p class="lead">پیش از مقایسه رابط ها باید مطمئن باشم هدف در هر دو فایل همان پروتئین است و بدانم پپتید مرجع چیست.</p><div class="three"><section><b>توالی TNF</b><p>هم ترازی دو توالی طول ۱۵۷ دارد و هویت ۹۹٫۳۶ درصد است. تنها تفاوت در جایگاه ۳۱ است: <bdi>ASP</bdi> در <bdi>3WD5</bdi> و <bdi>ARG</bdi> در <bdi>4TWT</bdi>.</p></section><section><b>پپتید M21</b><p>توالی <bdi>ACPPCLWQVLCG</bdi> است و ۱۲ باقی مانده دارد. <bdi>38A</bdi> سه سیستئین جایگاه های ۲، ۵ و ۱۱ را به هم وصل می کند و دو حلقه می سازد.</p></section><section><b>اثر بر مقایسه</b><p>جایگاه ۳۱ در هیچ یک از فهرست های جایگاه تماس Fab و M21 نیست، ولی تفاوت را در مقایسه ها یادآوری می کنم.</p></section></div>
   </div>
-  <p class="take">پپتید مرجع پرونده دوم پیش از این مطالعه وجود داشته است. آن را به عنوان محصول ساخته شده از آدالیموماب معرفی نمی کنم.</p>
+  <p class="take">یک تفاوت در ۱۵۷ جایگاه تحلیل را بی اعتبار نمی کند، ولی نمی خواهم آن را پنهان کنم.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s7">
-  <p class="eyebrow">خواندن فایل  /  بازنویسی آموزشی کد پایتون</p>
-  <h1>برنامه چطور فایل <bdi>PDB</bdi> را باز می کند؟</h1>
+  <p class="eyebrow">روش  /  تعریف معیارها</p>
+  <h1>تماس و سطح پنهان را چگونه تعریف کرده ام؟</h1>
   <div class="body">
-    <p class="lead">فایل ساختار یک متن سطری است. نمونه آموزشی زیر در پایتون، فایل <bdi>3wd5.pdb</bdi> را از پوشه جاری می خواند. ابتدای هر سطر نوع اطلاعات آن را مشخص می <span class="cited">کند<sup dir="ltr"><a href="#ref-2" aria-label="منبع 2">[2]</a><a href="#ref-4" aria-label="منبع 4">[4]</a></sup>.</span></p>
-    <div class="lesson">
-      <pre dir="ltr"><code>from pathlib import Path
-file = Path("3wd5.pdb")
-text = file.read_text(encoding="ascii")
-lines = text.splitlines()
-print(len(lines))
-print(lines[1].rstrip())
-print(lines[38].rstrip())</code></pre>
-      <div><b>توضیح کد</b><p>دو خط اول مسیر فایل را مشخص می کنند. خط سوم متن را می خواند و خط چهارم آن را به فهرست سطرها تبدیل می کند.</p><p>شمارش در پایتون از صفر شروع می شود. برای دیدن سطرهای ۲ و ۳۹ از شماره های ۱ و ۳۸ استفاده می کنم.</p></div>
-    </div>
-    <figure class="annot"><code dir="ltr">5074
-TITLE     CRYSTAL STRUCTURE OF TNFALPHA IN COMPLEX WITH ADALIMUMAB FAB FRAGMENT
-EXPDTA    X-RAY DIFFRACTION</code></figure>
+<p class="lead">هر ردیف یک معیار هندسی است. ستون سوم آستانه ای است که خودم انتخاب کرده ام. سطح پنهان با روش <span class="cited">شریک و روپلی محاسبه می شود<sup dir="ltr"><a href="#ref-6" aria-label="منبع 6">[6]</a></sup>.</span></p><table class="path dense"><thead><tr><th>معیار</th><th>تعریف</th><th>آستانه</th></tr></thead><tbody><tr><th>تماس</th><td>نزدیک ترین فاصله بین اتم های سنگین دو باقی مانده</td><td>۴٫۵ <bdi>Å</bdi></td></tr><tr><th>سطح پنهان <bdi>ΔBSA</bdi></th><td>کاهش سطح در دسترس حلال هنگام تشکیل رابط</td><td>۱۹۲ نقطه، پروب ۱٫۴ <bdi>Å</bdi></td></tr><tr><th>باقی مانده مدفون</th><td>باقی مانده ای که سطح پنهان آن بیشتر از آستانه است</td><td>۱٫۰ <bdi>Å²</bdi></td></tr><tr><th>پیوند هیدروژنی هندسی</th><td>فاصله اتم های سنگین دهنده و گیرنده</td><td>حداکثر ۳٫۵ <bdi>Å</bdi></td></tr><tr><th>نمک پل</th><td>فاصله بین گروه های با بار مخالف</td><td>حداکثر ۴٫۰ <bdi>Å</bdi></td></tr></tbody></table>
   </div>
-  <p class="take">عنوان می گوید چه مولکول هایی در ساختار هستند. سطر آخر خروجی نشان می دهد ساختار با پراش پرتو ایکس تعیین شده است.</p>
+  <p class="take">این ها معیارهای هندسی اند و انرژی اتصال نمی دهند. حساسیت نتیجه به آستانه ها را در اسلاید ۱۲ گزارش می کنم.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s8">
-  <p class="eyebrow">خواندن فایل  /  ارتباط نام مولکول و زنجیره</p>
-  <h1>برنامه از کجا می فهمد هر زنجیره متعلق به چیست؟</h1>
+  <p class="eyebrow">نتیجه محاسبه  /  رابط 3WD5</p>
+  <h1>رابط آدالیموماب و TNF چقدر بزرگ است؟</h1>
   <div class="body">
-    <p class="lead">در بخش <bdi>COMPND</bdi> کد زیر نام مولکول و شناسه زنجیره را با شماره سطر چاپ می <span class="cited">کند<sup dir="ltr"><a href="#ref-4" aria-label="منبع 4">[4]</a></sup>.</span></p>
-    <figure class="annot"><code dir="ltr">for n, line in enumerate(lines, start=1):
-    field = line[10:].strip()
-    if line.startswith("COMPND") and field.startswith(("MOLECULE:", "CHAIN:")):
-        print(n, field)</code></figure>
-    <table class="path"><thead><tr><th>سطرهای مرتبط</th><th>نام مولکول در خروجی</th><th>زنجیره</th></tr></thead><tbody>
-      <tr><th>۴ و ۵</th><td><bdi>TUMOR NECROSIS FACTOR</bdi></td><td><bdi>A</bdi>، هدف</td></tr>
-      <tr><th>۱۰ و ۱۱</th><td><bdi>ADALIMUMAB LIGHT CHAIN</bdi></td><td><bdi>L</bdi>، سبک</td></tr>
-      <tr><th>۱۴ و ۱۵</th><td><bdi>ADALIMUMAB HEAVY CHAIN</bdi></td><td><bdi>H</bdi>، سنگین</td></tr>
-    </tbody></table>
+<div class="split"><div class="copy"><table class="path dense"><thead><tr><th>شاخص</th><th>مقدار</th><th>چه چیزی شمرده شده</th></tr></thead><tbody><tr><th>باقی مانده تماس</th><td>۲۰ و ۱۷</td><td>در Fab و در TNF</td></tr><tr><th>جفت باقی مانده تماس</th><td>۴۰</td><td>هر جفت یک Fab و یک TNF</td></tr><tr><th><bdi>ΔBSA</bdi> کل</th><td>۱۵۶۳٫۷ <bdi>Å²</bdi></td><td>۸۰۵٫۲ در TNF و ۷۵۸٫۵ در Fab</td></tr><tr><th>جفت H-bond</th><td>۱۴</td><td>۱۷ جفت اتم</td></tr><tr><th>نمک پل</th><td>۱</td><td><bdi>GLU23–L:ARG93</bdi></td></tr><tr><th>نزدیک ترین جفت</th><td>۲٫۳۴ <bdi>Å</bdi></td><td><bdi>LYS65–L:ARG30</bdi></td></tr></tbody></table></div><figure class="structure"><img src="teaser-structure.svg" alt="رد کربن آلفای TNF و بازوی آدالیموماب در ساختار 3WD5"><figcaption class="legend"><span>هدف <bdi>A</bdi></span><span>سنگین <bdi>H</bdi></span><span>سبک <bdi>L</bdi></span></figcaption></figure></div>
   </div>
-  <p class="take">حلقه از سطر اول شروع می کند. عبارت <bdi>line[10:]</bdi> ده ستون اول را کنار می گذارد تا نام فیلد خوانده شود. جدول خلاصه خروجی همین پرونده است.</p>
+  <p class="take">این عددها فقط یک زیرواحد TNF را می بینند. زیرواحد مجاور هم در اپی توپ نقش دارد، پس این رابط بخشی از تصویر <span class="cited">است<sup dir="ltr"><a href="#ref-7" aria-label="منبع 7">[7]</a></sup>.</span></p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s9" class="study">
-  <p class="eyebrow">راهنمای خواندن داده</p>
-  <h1>از کجا بفهمم یک ردیف چه معنایی دارد؟</h1>
+<article id="s9">
+  <p class="eyebrow">نتیجه محاسبه  /  بخش های Fab</p>
+  <h1>کدام بخش های Fab با TNF تماس دارند؟</h1>
   <div class="body">
-    <p class="lead">پسوند فایل شکل ذخیره داده را نشان می دهد. برای تفسیر آن، اول مشخص می کنم که واحد شمارش چیست.</p>
-    <table class="review"><tbody><tr><th><bdi>CSV</bdi></th><td>جدول متنی است. نام ستون ها در سطر اول می آید. در جدول پرسش ها هر ردیف یک پرسش است و در جدول مقایسه هر ردیف یک مقایسه.</td></tr><tr><th><bdi>JSON / JSONL</bdi></th><td>در فایل خلاصه به نام هر فیلد و مقدار آن نگاه می کنم. در نوع سطری، هر خط یک رکورد جداست که خودش می تواند چند پیام داشته باشد.</td></tr><tr><th><bdi>FASTA</bdi></th><td>هر رکورد با علامت <bdi>&gt;</bdi> و عنوان شروع می شود. متن توالی ممکن است چند سطر را اشغال کند. تعداد سطرها معیار تعداد توالی ها نیست.</td></tr></tbody></table>
+<p class="lead">این شکل با تریمر بازسازی شده TNF ساخته شده و جفت اتم های تماس را می شمارد. هر میله یک بخش Fab است. نمودار چپ تعداد جفت اتم و نمودار راست سطح پنهان به <bdi>Å²</bdi> است. <bdi>CDR</bdi> حلقه های متغیر آنتی بادی اند و <bdi>H</bdi> و <bdi>L</bdi> زنجیره سنگین و سبک را نشان می دهند.</p>
+<figure class="wide"><img src="teaser-fab-regions.png" alt="نمودار میله ای تماس و سطح پنهان بخش های Fab در 3WD5"></figure>
   </div>
-  <p class="take">برای نمونه، یک پرسش با سه پیام و یک نسخه ممیزی هنوز یک پرسش است. تعداد فایل ها را به جای اندازه دیتاست گزارش نمی کنم.</p>
+  <p class="take">از ۳۶۵ جفت اتم تماس، ۳۴۹ مورد (۹۵٫۶ درصد) در حلقه های CDR است. این ها جفت اتم اند و با ۴۰ جفت باقی مانده اسلاید قبل یکی نیستند.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s10" class="study">
-  <p class="eyebrow">پرونده اول  /  <bdi>3wd5_qa</bdi></p>
-  <h1>یک پرسش را در سه فایل دنبال می کنم</h1>
+<article id="s10">
+  <p class="eyebrow">نتیجه محاسبه  /  قطعه های Fab</p>
+  <h1>از رابط کدام قطعه های توالی را جدا کرده ام؟</h1>
   <div class="body">
-    <p class="lead">پرسش نخست درباره هویت ساختار و روش تعیین آن است. برای پیگیری پاسخ، در هر سه فایل همان شناسه را پیدا می کنم.</p>
-    <div class="pairs"><section><b><bdi>3wd5_qa.csv</bdi></b><p>۲۰ ردیف و ۸ ستون دارد. پرسش را کنار پاسخ و نشانی منبع می خوانم تا معلوم شود باید به کدام مدرک برگردم.</p></section><section><b><bdi>3wd5_qa_audit.jsonl</bdi></b><p>نسخه قابل بررسی همان ۲۰ ردیف است. با مقایسه فیلدها می فهمم در تبدیل قالب، متن یا شناسه عوض شده است یا نه.</p></section><section><b><bdi>3wd5_qa_chat.jsonl</bdi></b><p>۲۰ گفتگو دارد. پیام سیستم زمینه را مشخص می کند. پیام بعدی پرسش کاربر و پیام آخر پاسخ نمونه است.</p></section></div>
+<p class="lead">هر ردیف قطعه ای از زنجیره Fab است که باقی مانده های رابط را در بر دارد. وزن مجموع سطح پنهان باقی مانده های داغ آن قطعه است. نام ها، مثل <bdi>L2_25-34</bdi>، زنجیره و شماره باقی مانده ها را نشان می دهند و شماره گذاری استاندارد CDR نیستند.</p><table class="path dense"><thead><tr><th>قطعه</th><th>توالی</th><th>طول</th><th>وزن (<bdi>Å²</bdi>)</th><th>سهم از ΔBSA Fab</th></tr></thead><tbody><tr><th><bdi>L1_1-3</bdi></th><td><bdi>DIQ</bdi></td><td>۳</td><td>۴۸٫۳</td><td>۶٫۴%</td></tr><tr><th><bdi>L2_25-34</bdi></th><td><bdi>ASQGIRNYLA</bdi></td><td>۱۰</td><td>۲۲۳٫۰</td><td>۲۹٫۴%</td></tr><tr><th><bdi>L3_47-55</bdi></th><td><bdi>LIYAASTLQ</bdi></td><td>۹</td><td>۱۰۰٫۰</td><td>۱۳٫۲%</td></tr><tr><th><bdi>L4_89-98</bdi></th><td><bdi>QRYNRAPYTF</bdi></td><td>۱۰</td><td>۱۷۱٫۴</td><td>۲۲٫۶%</td></tr><tr><th><bdi>H1_50-64</bdi></th><td><bdi>AITWNSGHIDYADSV</bdi></td><td>۱۵</td><td>۸۹٫۰</td><td>۱۱٫۷%</td></tr><tr><th><bdi>H2_99-107</bdi></th><td><bdi>VSYLSTASS</bdi></td><td>۹</td><td>۱۲۶٫۸</td><td>۱۶٫۷%</td></tr></tbody></table>
   </div>
-  <p class="take">در نسخه اول، متن هر ۲۰ پرسش و پاسخ در گفتگو با ردیف متناظر در جدول یکسان بود. این تطبیق را برای نسخه های بعدی هم انجام داده ام.</p>
+  <p class="take">وزن بالا یعنی سهم تماس بیشتر. این معیار نشان نمی دهد قطعه جدا از آنتی بادی به TNF متصل می شود.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s11" class="study">
-  <p class="eyebrow">ساختار داده  /  هشت ستون جدول</p>
-  <h1>چطور یک پاسخ را به مدرک وصل می کنم؟</h1>
+<article id="s11">
+  <p class="eyebrow">مقایسه  /  Fab و M21</p>
+  <h1>رابط M21 با رابط Fab چه فرقی دارد؟</h1>
   <div class="body">
-    <p class="lead">اگر فقط متن پرسش و پاسخ را ذخیره کنم، بعدا پیدا کردن منبع یک خطا دشوار می شود. هشت ستون را در چهار گروه می خوانم.</p>
-    <table class="review"><tbody><tr><th><bdi>id · pdb_id</bdi></th><td>شناسه پرسش و شناسه پرونده. دو پرسش می توانند به یک ساختار مربوط باشند.</td></tr><tr><th><bdi>category · answer_type</bdi></th><td>موضوع و نوع پاسخ. مثلا موضوع می تواند مشخصات فایل باشد و پاسخ مستقیما از عنوان خوانده شود.</td></tr><tr><th><bdi>question · answer</bdi></th><td>آنچه کاربر می پرسد و پاسخی که به عنوان مرجع ثبت کرده ام. در آزمون، پاسخ را از ورودی کنار می گذارم.</td></tr><tr><th><bdi>evidence · split</bdi></th><td>نشانی مدرک و نقش ردیف در ارزیابی. تعیین نقش یک ردیف به تنهایی استقلال آن را تضمین نمی کند.</td></tr></tbody></table>
+<p class="lead">هر ستون یک رابط است. <bdi>M21_E</bdi> و <bdi>M21_F</bdi> دو نسخه پپتید در بلور 4TWT هستند و هدف آنها زنجیره های <bdi>A</bdi> و <bdi>B</bdi> است.</p><table class="path dense"><thead><tr><th>معیار</th><th>Fab</th><th><bdi>M21_E</bdi></th><th><bdi>M21_F</bdi></th></tr></thead><tbody><tr><th>باقی مانده تماس سمت متصل شونده</th><td>۲۰</td><td>۹</td><td>۹</td></tr><tr><th>باقی مانده مدفون</th><td>۲۶</td><td>۱۰</td><td>۱۰</td></tr><tr><th>ΔBSA کل (<bdi>Å²</bdi>)</th><td>۱۵۶۳٫۷</td><td>۱۲۰۳٫۷</td><td>۱۱۵۸٫۱</td></tr><tr><th>ΔBSA سمت TNF (<bdi>Å²</bdi>)</th><td>۸۰۵٫۲</td><td>۵۴۷٫۸</td><td>۵۴۳٫۸</td></tr><tr><th>ΔBSA سمت متصل شونده (<bdi>Å²</bdi>)</th><td>۷۵۸٫۵</td><td>۶۵۶٫۰</td><td>۶۱۴٫۳</td></tr><tr><th>جفت H-bond</th><td>۱۴</td><td>۱</td><td>۱</td></tr><tr><th>نمک پل</th><td>۱</td><td>۰</td><td>۰</td></tr><tr><th>ΔBSA به ازای هر باقی مانده رابط (<bdi>Å²</bdi>)</th><td>۲۹٫۲</td><td>۷۲٫۹</td><td>۶۸٫۳</td></tr></tbody></table>
   </div>
-  <p class="take">در آخرین جدول، ستون مدرک برای هر ۵۶ پرسش پر شده اما فقط ۴۴ مقدار متفاوت دارد. چند پرسش می توانند به یک منبع ارجاع دهند.</p>
+  <p class="take">سطح پنهان سمت M21 با ۱۰ باقی مانده برابر ۶۵۶٫۰ است و سمت Fab با ۲۶ باقی مانده ۷۵۸٫۵. اندازه رابط نزدیک است ولی تعداد باقی مانده ها و پیوندها فرق دارد.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s12">
-  <p class="eyebrow">ساخت داده آموزشی  /  چهار نسخه پی در پی</p>
-  <h1>چطور مجموعه پرسش ها را از ۲۰ به ۵۶ رساندم؟</h1>
+  <p class="eyebrow">مقایسه  /  اپی توپ</p>
+  <h1>آیا Fab و M21 روی یک ناحیه TNF می نشینند؟</h1>
   <div class="body">
-    <p class="lead">برای هر پرسش، شناسه، پرونده، پاسخ مرجع و منبع را ثبت کرده ام. برای مثال، پاسخ پرسش اول را با عنوان در سطر ۲ و روش تعیین ساختار در سطر ۳۹ می سنجم. به این ترتیب پاسخ قابل پیگیری می <span class="cited">شود<sup dir="ltr"><a href="#ref-5" aria-label="منبع 5">[5]</a></sup>.</span></p>
-    <figure class="growth">
-      <figcaption>هر نسخه پرسش های قبلی را هم دارد. در سه گام بعدی ۱۰، ۱۲ و ۱۴ پرسش تازه اضافه کرده ام.</figcaption>
-      <div><b>خواندن فایل</b><span><i style="width:35.714%"></i></span><strong>۲۰ پرسش</strong></div>
-      <div><b>بررسی تماس ها</b><span><i style="width:53.571%"></i></span><strong>۳۰ پرسش</strong></div>
-      <div><b>مقایسه ساختارها</b><span><i style="width:75%"></i></span><strong>۴۲ پرسش</strong></div>
-      <div><b>پرسش های طراحی</b><span><i style="width:100%"></i></span><strong>۵۶ پرسش</strong></div>
-    </figure>
+<p class="lead">شاخص جاکارد تعداد جایگاه های مشترک را بر تعداد جایگاه های یکتای دو فهرست تقسیم می کند. برای Fab و <bdi>M21_E</bdi> تنها <bdi>Ser147</bdi> مشترک است: ۱ از ۳۱ جایگاه یکتا، یعنی ۰٫۰۳۲.</p><figure class="growth"><figcaption>جاکارد جایگاه های TNF. هر نوار یک مقایسه است و مقیاس صفر تا یک است.</figcaption><div><b>Fab با خودش (کنترل کد)</b><span><i style="width:100%"></i></span><strong>۱٫۰۰۰</strong></div><div><b>M21_E با M21_F (دو نسخه)</b><span><i style="width:86.7%"></i></span><strong>۰٫۸۶۷</strong></div><div><b>Fab با M21_E (تماس)</b><span><i style="width:3.2%"></i></span><strong>۰٫۰۳۲</strong></div><div><b>Fab با M21_E (مدفون)</b><span><i style="width:2.9%"></i></span><strong>۰٫۰۲۹</strong></div></figure><p class="lead">با تغییر آستانه تماس بین ۴٫۰ و ۵٫۰ <bdi>Å</bdi> و آستانه سطح مدفون بین ۱ و ۱۰ <bdi>Å²</bdi> مقدار بین ۰٫۰۲۹ و ۰٫۰۳۷ می ماند.</p>
   </div>
-  <p class="take">۳۰ پرسش درباره یک ساختار و ۲۶ پرسش درباره دو ساختار نوشته ام. هر ۵۶ ردیف برچسب آموزش دارند. برای سنجش مدل به پرونده تازه نیاز دارم.</p>
+  <p class="take">اپی توپ ها تقریبا جدا هستند. پس «M21 جای Fab را می گیرد» از این داده ها نتیجه نمی شود و دو فرضیه را جدا می کنم.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s13">
-  <p class="eyebrow">از پرسش به نمونه آموزشی  /  قالب پیشنهادی</p>
-  <h1>دیتاست ورودی و نتیجه خروجی</h1>
+  <p class="eyebrow">طرح پژوهش</p>
+  <h1>از این مقایسه چه دو فرضیه و چه چهار مسیر ساخته ام؟</h1>
   <div class="body">
-    <p class="lead">در اولین پیام کاربر فقط پرسش آمده است. در قالب پیشنهادی، متن عنوان را هم به مدل می دهم تا محل پاسخ را بسنجم. پرونده های مشابه نباید بین آموزش و آزمون تقسیم <span class="cited">شوند<sup dir="ltr"><a href="#ref-6" aria-label="منبع 6">[6]</a></sup>.</span></p>
-    <figure class="annot"><code dir="ltr" id="example-record">{"input": {"id": "3WD5", "line": 2, "text": "CRYSTAL STRUCTURE OF TNFALPHA IN COMPLEX WITH ADALIMUMAB FAB FRAGMENT", "question": "Which antibody component is named?"}, "target": {"label": "Fab", "span": [57, 69]}}</code></figure>
-    <div class="dialogue">
-      <section><b>ورودی مدل زبانی <bdi>input</bdi></b><p>برنامه متن و پرسش را به توکن و سپس به شناسه های عددی تبدیل می کند. شناسه و سطر برای پیگیری منبع می مانند.</p></section>
-      <section><b>خروجی مورد انتظار <bdi>target</bdi></b><p>برچسب <bdi>Fab</bdi> و جای عبارت در متن عنوان. در متن عنوان، از نویسه ۵۷ تا پیش از ۶۹ با شمارش از صفر، بدون نام رکورد.</p></section>
-    </div>
+<p class="lead">فرضیه الف: واریانت های M21 را می توان بهبود داد و کنترل آن M21 وحشی است. فرضیه ب: قطعه های Fab می توانند اپی توپ Fab را تقلید کنند و کنترل آن خود آدالیموماب است.</p><div class="four"><section><b>واریانت های M21</b><p>شمارش کامل پنج جایگاه متغیر و امتیاز هوریستیک.</p></section><section><b>کتابخانه Fab</b><p>قطعه ها و ترکیب دو قطعه با لینکر کوتاه.</p></section><section><b>مدل زبانی و بازبین</b><p>قالب داده برای Qwen و بازبین قطعی. هنوز آموزش نداده ام.</p></section><section><b>ممیزی فضای قطعه</b><p>شمارش دقیق فضای توالی های ۲ تا ۸ حرفی.</p></section></div>
   </div>
-  <p class="take">برنامه با <bdi>json.loads</bdi> یک سطر را به داده قابل خواندن تبدیل می کند. مدل از اختلاف پاسخ خود و پاسخ مرجع یاد می گیرد. مرجع هنگام آزمون پنهان می <span class="cited">ماند<sup dir="ltr"><a href="#ref-7" aria-label="منبع 7">[7]</a></sup>.</span></p>
+  <p class="take">هر مسیر خروجی محاسباتی می دهد. هیچ مسیری تاکنون آزمایش تجربی نشده است.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s14" class="study">
-  <p class="eyebrow">کنترل داده  /  نمونه کد آموزشی</p>
-  <h1>چطور بفهمم فایل ممیزی درست ساخته شده است؟</h1>
+<article id="s14">
+  <p class="eyebrow">مسیر الف  /  فضای طراحی M21</p>
+  <h1>چند واریانت M21 می سازم؟</h1>
   <div class="body">
-    <p class="lead">برای مثال، جدول پایه و نسخه سطری آن را می خوانم. هر سطر جدول به مجموعه ای از نام ستون ها و مقادیر تبدیل می شود.</p>
-    <div class="lesson"><pre dir="ltr"><code>import csv, json
-with open("3wd5_qa.csv", encoding="utf-8") as f:
-    rows = list(csv.DictReader(f))
-with open("3wd5_qa_audit.jsonl", encoding="utf-8") as f:
-    audit = [json.loads(line) for line in f]
-print(len(rows), rows == audit)</code></pre><div><b>خروجی روی نسخه پایه</b><p><bdi>20 True</bdi></p><p>مقایسه، ترتیب ردیف ها و محتوای هر فیلد را هم بررسی می کند. جابجایی دو ردیف می تواند نتیجه را تغییر دهد.</p></div></div>
+<p class="lead">پنج جایگاه آبی را آزاد کرده ام و هفت جایگاه خاکستری را ثابت نگه داشته ام. سیستئین های ۲، ۵ و ۱۱ به <bdi>38A</bdi> وصل اند. هر جایگاه آزاد ۱۹ گزینه دارد، یعنی ۲۰ اسید آمینه منهای سیستئین.</p>
+<div class="strip" dir="ltr"><span class="var"><i>۱</i>A</span><span class="fix"><i>۲</i>C</span><span class="fix"><i>۳</i>P</span><span class="fix"><i>۴</i>P</span><span class="fix"><i>۵</i>C</span><span class="var"><i>۶</i>L</span><span class="var"><i>۷</i>W</span><span class="fix"><i>۸</i>Q</span><span class="var"><i>۹</i>V</span><span class="var"><i>۱۰</i>L</span><span class="fix"><i>۱۱</i>C</span><span class="fix"><i>۱۲</i>G</span></div><div class="three"><section><b>فضای کامل</b><p><bdi>19^5</bdi> = ۲٬۴۷۶٬۰۹۹ توالی، همه در حافظه شمرده شده اند.</p></section><section><b>عبور از فیلتر</b><p>۲٬۴۳۷٬۰۱۸ توالی (۹۸٫۴۲ درصد). فیلتر: <bdi>GRAVY ≤ 1.7</bdi>، بار در <bdi>[-2.5, +2.5]</bdi> و نبود رشته آبگریز ۴تایی.</p></section><section><b>بالاتر از وحشی</b><p>۹٬۷۲۳ توالی، یعنی ۰٫۴۰ درصد از توالی های عبوری، امتیاز بیشتر از M21 وحشی دارند.</p></section></div>
   </div>
-  <p class="take">اگر مقایسه ناموفق باشد، اول شناسه ها را تطبیق می دهم. با این کار می توانم جابجایی ردیف را از تغییر متن پاسخ تشخیص بدهم.</p>
+  <p class="take"><bdi>GRAVY</bdi> میانگین آبگریزی کایت و دولیتل است <span class="cited">و بیشتر بودن آن یعنی آبگریزتر<sup dir="ltr"><a href="#ref-8" aria-label="منبع 8">[8]</a></sup>.</span></p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s15" class="study">
-  <p class="eyebrow">پرونده دوم  /  <bdi>3wd5_interface</bdi></p>
-  <h1>گزارش تماس چه چیزی را ثبت می کند؟</h1>
+<article id="s15">
+  <p class="eyebrow">مسیر الف  /  امتیاز H</p>
+  <h1>امتیاز H دقیقا چه چیزی را جمع می زند؟</h1>
   <div class="body">
-    <p class="lead">وقتی دو مولکول در یک ساختار کنار هم دیده می شوند، می توان نزدیکی را گزارش کرد. برای فهم عددها باید بین جایگاه، جفت جایگاه و جفت اتم فرق بگذارم.</p>
-    <div class="pairs"><section><b><bdi>interface_residues.csv</bdi></b><p>۴۴ ردیف با ۱۰ ستون دارد. زنجیره و شماره باقی مانده مشخص می کنند ردیف درباره کجای مولکول است. باقی مانده همان واحد اسید آمینه در زنجیره است.</p></section><section><b><bdi>interface_summary.json</bdi></b><p>گزارش کلی محاسبه است. شمار جفت ها و اندازه سطح پنهان شده در فیلدهای جدا ثبت شده اند. فاصله واحد طول و سطح واحد مساحت دارد.</p></section></div>
+<p class="lead">برای هر باقی مانده، اتم های TNF در فاصله ۶٫۰ <bdi>Å</bdi> از آن در <bdi>4TWT</bdi> را محیط می گیرم. وزن هر اتم محیط <bdi>exp(-max(0, d−3.5)/1.5)</bdi> است. امتیاز H جمع شش جزء روی ۱۲ جایگاه است. M21 وحشی ۴٫۲۱۶۷ می گیرد.</p><table class="path dense"><thead><tr><th>جزء</th><th>معنا</th><th>وزن</th></tr></thead><tbody><tr><th><bdi>hydro</bdi></th><td>هم راستایی آبگریزی باقی مانده و محیط</td><td>۱٫۰</td></tr><tr><th><bdi>elec</bdi></th><td>تکمیل بار الکتریکی با محیط</td><td>۱٫۲</td></tr><tr><th><bdi>charge_pen</bdi></th><td>جریمه بار بدون جفت</td><td>۰٫۷</td></tr><tr><th><bdi>hb</bdi></th><td>ظرفیت دهنده و گیرنده پیوند هیدروژنی</td><td>۰٫۸</td></tr><tr><th><bdi>arom</bdi></th><td>آروماتیک بودن در محیط آروماتیک</td><td>۰٫۶</td></tr><tr><th><bdi>steric</bdi></th><td>حجم نسبت به باقی مانده وحشی و ازدحام محیط</td><td>۱٫۰</td></tr></tbody></table>
   </div>
-  <p class="take">اگر یک جایگاه به چند جایگاه دیگر نزدیک باشد، شمار جفت ها با شمار جایگاه ها فرق می کند. از این دو عدد به تنهایی قدرت اتصال را نتیجه نمی گیرم.</p>
+  <p class="take">امتیاز H هوریستیک است و واحد آن دلخواه است. انرژی آزاد نیست و Kd را پیش بینی نمی کند.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s16" class="study">
-  <p class="eyebrow">پرونده دوم  /  گسترش پرسش ها</p>
-  <h1>۱۰ پرسش تازه چه چیزی را اضافه کردند؟</h1>
+<article id="s16">
+  <p class="eyebrow">مسیر الف  /  کنترل ها</p>
+  <h1>آیا M21 وحشی با این امتیاز از جایگشت ها بهتر است؟</h1>
   <div class="body">
-    <p class="lead">اکنون برای پاسخ دادن، علاوه بر عنوان و مشخصات ساختار به گزارش محاسبه هم نیاز دارم. مثلا باید توضیح بدهم چرا شمار جایگاه ها با شمار جفت ها فرق دارد.</p>
-    <table class="review"><tbody><tr><th><bdi>3wd5_qa_deep.csv</bdi></th><td>۳۰ پرسش دارد. ۲۰ پرسش از نسخه نخست باقی مانده و ۱۰ پرسش تازه به مجموعه اضافه شده است.</td></tr><tr><th><bdi>3wd5_qa_deep_audit.jsonl</bdi></th><td>هر ۳۰ ردیف را با جدول مقایسه کرده ام. اگر ردیفی در این دو نسخه متفاوت باشد، اول باید منبع اختلاف روشن شود.</td></tr><tr><th><bdi>3wd5_qa_deep_chat.jsonl</bdi></th><td>همان ۳۰ پرسش در قالب گفتگو هستند. بررسی کرده ام که پیام کاربر با پرسش و پیام دستیار با پاسخ جدول برابر باشد.</td></tr></tbody></table>
+<p class="lead">هر ردیف یک کنترل با مقدار گزارش شده در خلاصه طراحی است.</p><table class="path dense"><thead><tr><th>کنترل</th><th>روش</th><th>نتیجه</th></tr></thead><tbody><tr><th>جایگشت تصادفی</th><td>۵۰۰۰ جایگشت ۹ جایگاه غیر سیستئین</td><td>میانگین ۰٫۰۶۹۲ و انحراف معیار ۱٫۸۹۸۹. فقط ۰٫۹۸ درصد جایگشت ها از وحشی بهتر یا برابر اند.</td></tr><tr><th>تک جهشی ها</th><td>۵ جایگاه در ۱۸ جهش غیر وحشی و غیر سیستئین، یعنی ۹۰ توالی</td><td>هر ۹۰ فیلتر را رد نکرد و ۱۷ تا بالاتر از وحشی اند.</td></tr><tr><th>برترین ها</th><td>مرتب سازی تک جهشی ها</td><td><bdi>A1N</bdi> ۴٫۹۲۳۲، <bdi>A1S</bdi> ۴٫۸۵۲۶، <bdi>A1Q</bdi> ۴٫۷۹۴۵، <bdi>A1H</bdi> ۴٫۷۸۱۱، <bdi>A1T</bdi> ۴٫۷۲۸۵، <bdi>A1Y</bdi> ۴٫۵۱۵۹</td></tr></tbody></table>
   </div>
-  <p class="take">برای یک پاسخ عددی، ذکر واحد شمارش را لازم می دانم. عدد ۴۴ بدون اینکه بگویم چه چیزی شمرده شده، پاسخ روشنی نیست.</p>
+  <p class="take">نتیجه جایگشت لازم است ولی کافی نیست. وحشی بودن بهتر از جایگشت ها نشان می دهد امتیاز چیزی از رابط می گیرد، نه اینکه نامزدها بهتر متصل می شوند.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s17" class="study">
-  <p class="eyebrow">پرونده سوم  /  <bdi>3wd5_similarity</bdi></p>
-  <h1>چرا جدول مشترک ۱۰۰ ردیف دارد؟</h1>
+<article id="s17">
+  <p class="eyebrow">مسیر الف  /  نامزدهای نهایی</p>
+  <h1>۲۴ نامزد نهایی چه شکلی دارند؟</h1>
   <div class="body">
-    <p class="lead">در این مرحله پرونده دوم را هم در گزارش وارد کرده ام. شناسه رابط نشان می دهد هر ردیف از کدام مجموعه آمده است.</p>
-    <table class="review"><tbody><tr><th><bdi>interface_residues_all.csv</bdi></th><td>۱۰۰ ردیف و ۱۱ ستون دارد. ۴۴ ردیف به بازوی آنتی بادی و دو گروه ۲۸ ردیفی به دو مورد ثبت شده برای پپتید مرجع مربوط هستند.</td></tr><tr><th><bdi>comparison_summary.json</bdi></th><td>شناسه ورودی ها، گزارش بررسی توالی هدف، تعریف مقایسه ها و خلاصه نتایج را کنار هم نگه می دارد. از آن برای پیدا کردن زمینه هر عدد استفاده می کنم.</td></tr></tbody></table>
+<p class="lead">سه رده هشت تایی دارم: تک جهشی، دو تا سه جهشی و چهار تا پنج جهشی. در نمودار چپ محور افقی تعداد جهش نسبت به M21 و محور عمودی امتیاز H است. خط چین امتیاز وحشی است. نمودار راست سهم هر جهش در نامزد <bdi>T3-01</bdi> است.</p>
+<figure class="wide"><img src="teaser-design-overview.png" alt="نمودار امتیاز H نامزدها و سهم هر جهش در بهترین نامزد"></figure>
   </div>
-  <p class="take">جمع ۴۴ و ۲۸ و ۲۸ تعداد ردیف ها را توضیح می دهد. این ۱۰۰ ردیف از دو پرونده آمده اند و ۱۰۰ نمونه مستقل برای آزمون مدل نیستند.</p>
+  <p class="take">بهترین نامزد این تابع <bdi>NCPPCIYQIICG</bdi> با جهش های <bdi>A1N/L6I/W7Y/V9I/L10I</bdi>، امتیاز ۵٫۴۱۱۰ و <bdi>ΔH</bdi> برابر +۱٫۱۹۴۴ است. بهترین بودن آن فقط نسبت به این امتیاز است.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s18">
-  <p class="eyebrow">ممیزی خروجی ها  /  گزارش دو ساختار</p>
-  <h1>در هر جدول چه چیزی را شمرده ام؟</h1>
+  <p class="eyebrow">مسیر الف  /  پایداری رتبه</p>
+  <h1>اگر وزن ها را تغییر دهم رتبه ثابت می ماند؟</h1>
   <div class="body">
-    <p class="lead">اگر بپرسم چند اسید آمینه در گزارش تماس ثبت شده، باید سطرهای جدول اول را بشمارم. در دو جدول دیگر هر سطر یک مقایسه یا یک بررسی محاسباتی است.</p>
-    <table class="path"><thead><tr><th>فایل</th><th>ردیف</th><th>معنای هر ردیف</th></tr></thead><tbody>
-    <tr><th><bdi>interface_residues.csv</bdi></th><td>۴۴</td><td>یک جایگاه در یک زنجیره. ۲۶ مورد در بازوی آنتی بادی و ۱۸ مورد در هدف ثبت شده است.</td></tr>
-    <tr><th><bdi>interface_comparison.csv</bdi></th><td>۴</td><td>یک مقایسه بین دو مجموعه. برای سنجش همپوشانی، تعداد جایگاه های مشترک را بر تعداد کل جایگاه های یکتا تقسیم می کنم.</td></tr>
-    <tr><th><bdi>sensitivity.csv</bdi></th><td>۱۳</td><td>یک محاسبه با فرض مشخص. ۶ ردیف برای فاصله، ۶ ردیف برای سطح پنهان و یک ردیف برای بررسی اتصال عرضی است.</td></tr></tbody></table>
+<p class="lead">۳۰۰ بار هر وزن را بین نصف و یک و نیم برابر تغییر دادم. نوارها نشان می دهند هر نامزد چند بار اول شد. نسبت اوقاتی که یک نامزد بالاتر از وحشی ماند بین ۰٫۸۶۶۷ و ۱٫۰ بود.</p><div class="split"><figure class="growth"><figcaption>تعداد دفعات اول شدن از ۳۰۰ تغییر وزن</figcaption><div><b><bdi>T3-01</bdi></b><span><i style="width:87.7%"></i></span><strong>۲۶۳</strong></div><div><b><bdi>T3-07</bdi></b><span><i style="width:7%"></i></span><strong>۲۱</strong></div><div><b><bdi>T3-04</bdi></b><span><i style="width:4%"></i></span><strong>۱۲</strong></div><div><b><bdi>T3-08</bdi></b><span><i style="width:1.3%"></i></span><strong>۴</strong></div></figure><table class="path dense"><thead><tr><th>توالی رد شده</th><th>امتیاز H</th><th>دلیل رد</th></tr></thead><tbody><tr><th><bdi>VCPPCIFQIICG</bdi></th><td>۴٫۲۰۰</td><td><bdi>GRAVY</bdi> برابر ۱٫۷۴</td></tr><tr><th><bdi>VCPPCVFQIICG</bdi></th><td>۴٫۱۴۱</td><td><bdi>GRAVY</bdi> برابر ۱٫۷۲</td></tr><tr><th><bdi>DCPPCEEQIICG</bdi></th><td>۲٫۷۵۲</td><td>بار خالص منفی ۳</td></tr><tr><th><bdi>DCPPCDEQIICG</bdi></th><td>۲٫۷۲۴</td><td>بار خالص منفی ۳</td></tr></tbody></table></div>
   </div>
-  <p class="take">برای ممیزی، متن هر ۵۶ ردیف جدول پرسش ها را با پرونده ممیزی تطبیق داده ام. با این کار خطای انتقال را بررسی می کنم، اما برای سنجش درستی پاسخ باید به منبع برگردم.</p>
+  <p class="take">عضویت در فهرست پایدارتر از ترتیب آن است. فیلتر سخت بر امتیاز بالا مقدم است.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s19" class="study">
-  <p class="eyebrow">مثال آموزشی  /  تفسیر جدول مقایسه</p>
-  <h1>اگر دو مجموعه عضو مشترک داشته باشند چه می فهمم؟</h1>
+<article id="s19">
+  <p class="eyebrow">مسیر ب  /  کتابخانه Fab</p>
+  <h1>از قطعه های Fab چه پپتیدهایی ساخته ام؟</h1>
   <div class="body">
-    <p class="lead">برای توضیح ستون همپوشانی در جدول مقایسه، دو فهرست فرضی می سازم. این عددها فقط برای توضیح محاسبه هستند.</p>
-    <figure class="overlap"><div><b>فقط در فهرست اول</b>۱</div><div><b>در هر دو فهرست</b>۲ و ۳</div><div><b>فقط در فهرست دوم</b>۴</div></figure><p>فهرست اول شامل ۱، ۲ و ۳ است و فهرست دوم شامل ۲، ۳ و ۴. برای محاسبه شاخص جاکارد، تعداد اعضای مشترک یعنی ۲ را بر تعداد اعضای یکتا یعنی ۴ تقسیم می کنم. حاصل ۰٫۵ است.</p>
+<p class="lead">۱۲۰ پپتید ساخته ام: قطعه های تکی و ترکیب دو قطعه با لینکر. فیلترها: بدون سیستئین، <bdi>GRAVY ≤ 1.0</bdi>، بار در <bdi>[-3, +3]</bdi> و طول ۸ تا ۲۶. ۱۱۹ پپتید عبور کردند. <bdi>L3_47-55</bdi> با <bdi>GRAVY</bdi> برابر ۱٫۰۴۴ رد شد.</p><table class="path dense"><thead><tr><th>پپتید</th><th>توالی</th><th>طول</th><th>وزن (<bdi>Å²</bdi>)</th><th>بار</th></tr></thead><tbody><tr><th><bdi>L2_25-34</bdi></th><td><bdi>ASQGIRNYLA</bdi></td><td>۱۰</td><td>۲۲۳٫۰</td><td>+۱٫۰</td></tr><tr><th><bdi>L4_89-98</bdi></th><td><bdi>QRYNRAPYTF</bdi></td><td>۱۰</td><td>۱۷۱٫۴</td><td>+۲٫۰</td></tr><tr><th>ترکیب <bdi>L2+GS+L4</bdi></th><td><bdi>ASQGIRNYLAGSQRYNRAPYTF</bdi></td><td>۲۲</td><td>۳۹۴٫۴</td><td>+۳٫۰</td></tr><tr><th>ترکیب <bdi>L2+GS+H2</bdi></th><td><bdi>ASQGIRNYLAGSVSYLSTASS</bdi></td><td>۲۱</td><td>۳۴۹٫۸</td><td>+۱٫۰</td></tr></tbody></table>
   </div>
-  <p class="take">این شاخص فقط درباره عضویت در دو مجموعه حرف می زند. از شباهت اعضای فهرست ها نمی توانم برابری عملکرد دو مولکول را نتیجه بگیرم.</p>
+  <p class="take">این ها فقط فرضیه اند. پپتید خطی داربست آنتی بادی را ندارد و ساختار و اتصال آن را نه مدل کرده ام و نه آزموده ام.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s20" class="study">
-  <p class="eyebrow">پرونده سوم  /  داده مقایسه ای</p>
-  <h1>چطور جلوی نسبت دادن عدد به پرونده اشتباه را می گیرم؟</h1>
+<article id="s20">
+  <p class="eyebrow">مسیر ج  /  مدل زبانی</p>
+  <h1>مدل زبانی در این طرح چه نقشی دارد؟</h1>
   <div class="body">
-    <p class="lead">در پاسخ مقایسه ای باید بتوانم هر عدد را به پرونده خودش برگردانم. پرسش هایی که از دو گزارش استفاده می کنند این توانایی را می سنجند.</p>
-    <table class="review"><tbody><tr><th><bdi>3wd5_qa_similarity.csv</bdi></th><td>۴۲ پرسش دارد. ۱۲ پرسش نسبت به نسخه ۳۰ ردیفی اضافه شده است. در ستون شناسه ساختار می توانم پرسش های مشترک را پیدا کنم.</td></tr><tr><th><bdi>3wd5_qa_similarity_audit.jsonl</bdi></th><td>برای هر ۴۲ پرسش، فیلدهای پرونده و مدرک همراه پاسخ ثبت شده اند. این فایل مرجع بررسی انتقال داده است.</td></tr><tr><th><bdi>3wd5_qa_similarity_chat.jsonl</bdi></th><td>۴۲ گفتگو دارد. پیام پرسش و پاسخ را با جدول تطبیق داده ام. داشتن پاسخ درست در فایل آموزشی با پاسخ مستقل مدل فرق دارد.</td></tr></tbody></table>
+<p class="lead">مدل زبانی برنامه ای است که متن تولید می کند. قالب آموزش مدل <bdi>Qwen2.5-1.5B-Instruct</bdi> <span class="cited">را نوشته ام<sup dir="ltr"><a href="#ref-9" aria-label="منبع 9">[9]</a></sup>.</span> روش <bdi>LoRA</bdi> لایه های کوچک اضافه آموزش <span class="cited">می دهد<sup dir="ltr"><a href="#ref-10" aria-label="منبع 10">[10]</a></sup>.</span> روش <bdi>DPO</bdi> از جفت پاسخ برتر و ضعیف <span class="cited">یاد می گیرد<sup dir="ltr"><a href="#ref-11" aria-label="منبع 11">[11]</a></sup>.</span></p><div class="pairs"><section><b>داده SFT</b><p>۴۳ نمونه: ۳۴ آموزش و ۹ اعتبارسنجی. ۲۴ پیشنهاد M21، ۵ حلقه Fab، ۱۰ ترکیب Fab و ۴ رد فیلتر.</p></section><section><b>داده DPO</b><p>۱۶ جفت: ۱۱ آموزش و ۵ اعتبارسنجی. ۱۲ جفت امتیاز بالاتر و ۴ جفت برتری فیلتر سخت بر امتیاز.</p></section><section><b>قالب آموزش</b><p>۱۶ سلول و ۷ سلول کد. <bdi>r=16</bdi>، <bdi>alpha=32</bdi>، ۶۰ گام SFT و ۳۰ گام DPO. هیچ خروجی ذخیره نشده است.</p></section><section><b>بازبین قطعی</b><p>برنامه ای که ثابت بودن داربست و فیلترها را وارسی و امتیاز H را دوباره حساب می کند و پیشنهاد نامعتبر را رد می کند.</p></section></div>
   </div>
-  <p class="take">برای آزمون آینده، اگر پاسخ عدد درستی بیاورد ولی آن را به ساختار دیگری نسبت بدهد، آن پاسخ را اشتباه حساب می کنم.</p>
+  <p class="take">این حجم داده فقط قالب را نشان می دهد و آموزش معناداری نیست. آموزش را اجرا نکرده ام و باید روی Kaggle یا Colab انجام شود.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s21">
-  <p class="eyebrow">ممیزی دامنه  /  شمارش حالت ها</p>
-  <h1>چرا جدول بررسی من ۱۸۰ ردیف دارد؟</h1>
+  <p class="eyebrow">مسیر د  /  ممیزی فضای قطعه</p>
+  <h1>قاعده های ممیزی توالی کوتاه چیست؟</h1>
   <div class="body">
-    <p class="lead">در یک رشته هشت حرفی، ۷ بازه دو حرفی و ۶ بازه سه حرفی وجود دارد. با هر حرف اضافه، یک نقطه شروع کم می شود تا فقط یک بازه هشت حرفی بماند.</p>
-    <figure class="auditbar"><figcaption>دو گروه در جدول <bdi>local_space_180_audited.csv</bdi></figcaption>
-    <div class="blocks"><b>۲۸</b><b>۱۵۲</b></div>
-    <div class="barlabels"><span>بازه های پیوسته، مجموع ۱ تا ۷</span><span>یک تغییر، ۸ جایگاه و ۱۹ حرف دیگر برای هر جایگاه</span></div></figure>
-    <p class="lead">در جدول، برای هر ردیف شناسه، رشته، گروه و نتیجه دو بررسی را ثبت کرده ام. ستونی هم برای دلیل رد وجود دارد. برای کنترل تکرار، شناسه و متن رشته را جدا شمرده ام. هر دو ۱۸۰ مقدار یکتا دارند.</p>
+<p class="lead">قطعه مرجع <bdi>QGIRNYLA</bdi> از حلقه <bdi>L2_25-34</bdi> است و باقی مانده های <bdi>L:27–34</bdi> با وزن ۲۲۳٫۰ <bdi>Å²</bdi> را در بر دارد. هر ردیف یک قاعده است.</p><table class="path dense"><thead><tr><th>قاعده</th><th>تعریف</th></tr></thead><tbody><tr><th>الفبا و طول</th><td>۲۰ اسید آمینه استاندارد، طول ۲ تا ۸</td></tr><tr><th>سیستئین</th><td>ممنوع</td></tr><tr><th><bdi>GRAVY</bdi></th><td>میانگین آبگریزی کایت و دولیتل حداکثر ۱٫۰</td></tr><tr><th>بار خالص</th><td>زنجیره جانبی: <bdi>D,E</bdi> منفی ۱، <bdi>K,R</bdi> مثبت ۱، <bdi>H</bdi> مثبت ۰٫۱؛ بین منفی ۳ و مثبت ۳</td></tr><tr><th>رشته آبگریز</th><td>۴ باقی مانده آبگریز (<bdi>A,F,I,L,M,V</bdi>) پشت هم ممنوع</td></tr><tr><th>سخت گیرانه</th><td>علاوه بر اینها: بدون <bdi>M</bdi> و <bdi>W</bdi>، بدون <bdi>N-X-S/T</bdi> و <bdi>DP</bdi> و بدون تکرار سه تایی</td></tr></tbody></table>
   </div>
-  <p class="take">اگر در هر جایگاه هر یک از ۲۰ حرف مجاز باشد، فقط برای طول ۸، تعداد حالت ها ۲۰ به توان ۸ یعنی ۲۵٫۶ میلیارد است. بررسی من به دو گروه بالا محدود است.</p>
+  <p class="take">این ها قاعده های فیلتر توالی اند. گذر از آنها مدرک تاخوردگی یا اتصال نیست.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s22" class="study">
-  <p class="eyebrow">پرونده چهارم  /  <bdi>3wd5_fragment_space</bdi></p>
-  <h1>چطور بررسی کردم که ردیفی در ادغام گم نشده است؟</h1>
+<article id="s22">
+  <p class="eyebrow">مسیر د  /  نتیجه محلی</p>
+  <h1>از ۱۸۰ توالی نزدیک به مرجع چند تا عبور می کنند؟</h1>
   <div class="body">
-    <p class="lead">برابر بودن تعداد ردیف های ورودی و خروجی کافی نیست. اگر یک ردیف حذف و یک ردیف دیگر تکرار شده باشد، جمع هنوز درست به نظر می رسد.</p>
-    <table class="review"><tbody><tr><th><bdi>windows_28_audited.csv</bdi></th><td>۲۸ بازه پیوسته در این جدول ثبت شده اند. ستون های ابتدا و انتها محل هر بازه را مشخص می کنند.</td></tr><tr><th><bdi>single_variants_152_audited.csv</bdi></th><td>۱۵۲ ردیف تغییر تکی دارد. ستون جایگاه و مشخصات تغییر، دلیل متفاوت بودن هر ردیف را نشان می دهند.</td></tr><tr><th><bdi>local_space_180_audited.csv</bdi></th><td>در جدول مشترک ۲۴ ستون دارم. متن رشته ها را در دو جدول بالا کنار هم گذاشته ام و با مجموعه رشته های این جدول مقایسه کرده ام.</td></tr></tbody></table>
+<p class="lead">۲۸ پنجره پیوسته (۷+۶+۵+۴+۳+۲+۱) و ۱۵۲ تک جهشی (۸ جایگاه در ۱۹ حرف) را یکی یکی بررسی کرده ام. اجتماع آنها ۱۸۰ توالی یکتاست.</p><table class="path dense"><thead><tr><th>گروه</th><th>کل</th><th>عبور</th><th>دلیل رد</th></tr></thead><tbody><tr><th>پنجره ها</th><td>۲۸</td><td>۲۴</td><td><bdi>GRAVY</bdi> بیشتر از ۱: <bdi>GI</bdi> ۲٫۰۵، <bdi>YL</bdi> ۱٫۲۵، <bdi>LA</bdi> ۲٫۸۰، <bdi>YLA</bdi> ۱٫۴۳۳</td></tr><tr><th>تک جهشی ها</th><td>۱۵۲</td><td>۱۴۴</td><td>هر ۸ مورد جهش به سیستئین</td></tr><tr><th>اجتماع، قواعد اصلی</th><td>۱۸۰</td><td>۱۶۸</td><td>۹۳٫۳ درصد</td></tr><tr><th>اجتماع، سخت گیرانه</th><td>۱۸۰</td><td>۱۵۰</td><td>۸۳٫۳ درصد؛ ۸ متیونین، ۸ تریپتوفان و ۲ موتیف N-X-S/T</td></tr></tbody></table>
   </div>
-  <p class="take">هر ۱۸۰ رشته ورودی در خروجی وجود داشت و رشته اضافه ای پیدا نشد. این کنترل درباره حفظ داده در ادغام است.</p>
+  <p class="take">مرجع را عوض کنم عدد کمی تغییر می کند: <bdi>ASQGIRNY</bdi> ۱۷۱ و <bdi>SQGIRNYL</bdi> ۱۷۰ از ۱۸۰ عبور می کنند.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s23" class="study">
-  <p class="eyebrow">پرونده چهارم  /  تطبیق جدول و فایل متنی</p>
-  <h1>دو فایل توالی چه تفاوتی دارند؟</h1>
+<article id="s23">
+  <p class="eyebrow">مسیر د  /  شمارش دقیق</p>
+  <h1>فضای کل توالی های ۲ تا ۸ حرفی چقدر بزرگ است؟</h1>
   <div class="body">
-    <p class="lead">نتیجه دو بررسی در دو ستون جدول ثبت شده است. برای هر ستون، مجموعه ردیف های دارای برچسب مثبت را با متن توالی های فایل متناظر مقایسه کرده ام.</p>
-    <table class="review"><tbody><tr><th><bdi>local_primary_pass.fasta</bdi></th><td>۱۶۸ رکورد یکتا دارد. مجموعه آنها دقیقا با ردیف هایی برابر بود که برچسب بررسی اول را داشتند.</td></tr><tr><th><bdi>local_strict_pass.fasta</bdi></th><td>۱۵۰ رکورد یکتا دارد. تمام آنها در فایل اول هم حضور داشتند و با ستون بررسی دوم تطبیق داشتند.</td></tr></tbody></table>
+<p class="lead">نمودار چپ با مقیاس لگاریتمی تعداد توالی ها را به تفکیک طول نشان می دهد. نمودار راست همان ۲۸ پنجره و ۱۵۲ تک جهشی اسلاید قبل است.</p>
+<figure class="wide"><img src="teaser-fragment-space.png" alt="شمارش دقیق فضای توالی ها و ممیزی محلی"></figure>
   </div>
-  <p class="take">۱۸ مورد فقط در فایل اول هستند. نتیجه مثبت اینجا یعنی عبور از بررسی تعریف شده در نرم افزار. آزمایش اتصال در این دو فایل ثبت نشده است.</p>
+  <p class="take">فقط ۸ حرفی ها <bdi>20^8</bdi> = ۲۵٬۶۰۰٬۰۰۰٬۰۰۰ اند و کل طول های ۲ تا ۸ برابر ۲۶٬۹۴۷٬۳۶۸٬۴۰۰ است. این دو عدد یکی نیستند.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s24" class="study">
-  <p class="eyebrow">پرونده چهارم  /  پایداری محاسبه</p>
-  <h1>چرا یک عدد برای توصیف دامنه کافی نیست؟</h1>
+<article id="s24">
+  <p class="eyebrow">مسیر د  /  برنامه ریزی پویا</p>
+  <h1>چگونه این اعداد را بدون ساختن همه توالی ها شمرده ام؟</h1>
   <div class="body">
-    <p class="lead">وقتی یک فرض عوض می شود، می خواهم بدانم عدد گزارش شده به چه چیزی وابسته بوده است. سه جدول به سه پرسش متفاوت پاسخ می دهند.</p>
-    <table class="review"><tbody><tr><th><bdi>free_space_exact_counts.csv</bdi></th><td>۵ ردیف دارد. ستون های طول و ستون مجموع برای خواندن تعداد حالت ها هستند. هر ردیف یک شمارش کلی است.</td></tr><tr><th><bdi>rule_policy_scenarios.csv</bdi></th><td>۷ سناریو را گزارش می کند. برای فهم تفاوت دو عدد باید شرح سناریو و مبنای نسبت را هم بخوانم.</td></tr><tr><th><bdi>reference_sensitivity.csv</bdi></th><td>۳ ردیف دارد. هر ردیف مربوط به یک مرجع است و شمار نتایج همان مرجع را جدا نگه می دارد.</td></tr></tbody></table>
+<p class="lead">با برنامه ریزی پویا حالت ها را شمرده ام. حالت شامل طول رشته آبگریز اخیر، بار و مجموع آبگریزی است. هر ردیف یک رده فیلتر است.</p><table class="path dense"><thead><tr><th>رده</th><th>قاعده افزوده</th><th>کل</th><th>سهم از T0</th><th>فقط ۸ حرفی ها</th></tr></thead><tbody><tr><th><bdi>T0</bdi></th><td>همه توالی ها</td><td>۲۶٬۹۴۷٬۳۶۸٬۴۰۰</td><td>۱۰۰%</td><td>۲۵٬۶۰۰٬۰۰۰٬۰۰۰</td></tr><tr><th><bdi>T1</bdi></th><td>بدون Cys</td><td>۱۷٬۹۲۷٬۰۹۴٬۳۰۱</td><td>۶۶٫۵۳%</td><td>۱۶٬۹۸۳٬۵۶۳٬۰۴۱</td></tr><tr><th><bdi>T2</bdi></th><td>GRAVY ≤ ۱٫۰</td><td>۱۶٬۸۶۰٬۴۳۵٬۶۲۶</td><td>۶۲٫۵۷%</td><td>۱۵٬۹۸۴٬۹۹۰٬۹۶۱</td></tr><tr><th><bdi>T3</bdi></th><td>بار در [−۳, +۳]</td><td>۱۶٬۶۱۶٬۱۸۴٬۰۹۸</td><td>۶۱٫۶۶%</td><td>۱۵٬۷۴۸٬۶۵۵٬۳۴۵</td></tr><tr><th><bdi>T4</bdi></th><td>بدون رشته آبگریز</td><td>۱۶٬۳۱۳٬۵۴۶٬۰۳۸</td><td>۶۰٫۵۴%</td><td>۱۵٬۴۵۵٬۲۶۶٬۷۶۵</td></tr></tbody></table>
   </div>
-  <p class="take">این سه خروجی به ترتیب درباره تعداد حالت ها، فرض های محاسبه و وابستگی به مرجع هستند. جمع کردن ردیف های آنها معنای علمی مشخصی ندارد.</p>
+  <p class="take">برای اعتبارسنجی همه ۱۶۸٬۴۰۰ توالی طول ۲ تا ۴ را مستقیم شمردم و با برنامه ریزی پویا کاملا برابر بود: ۰٫۰۹۶ ثانیه در برابر ۰٫۱۴۲ ثانیه.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s25" class="study">
-  <p class="eyebrow">پرونده چهارم  /  خواندن خلاصه و تصویر</p>
-  <h1>از کدام فایل باید عدد را نقل کنم؟</h1>
+<article id="s25">
+  <p class="eyebrow">مسیر د  /  هزینه اجرا</p>
+  <h1>چرا همه توالی ها را با مدل یا داکینگ اجرا نمی کنم؟</h1>
   <div class="body">
-    <p class="lead">برای توضیح یک نتیجه در کلاس به تصویر نیاز دارم. برای کنترل همان نتیجه به جدول و شرح محاسبه برمی گردم.</p>
-    <table class="review"><tbody><tr><th><bdi>fragment_summary.json</bdi></th><td>بخش های جدا برای شمارش نظری، ممیزی محلی، برآورد منابع و محدودیت ها دارد. برای تفسیر عدد اول نام بخش را ثبت می کنم.</td></tr><tr><th><bdi>fragment_space_overview.png</bdi></th><td>تصویر خلاصه این بخش است. تصویر به تنهایی شناسه تک تک ردیف ها را در اختیارم نمی گذارد. برای تطبیق موارد، فایل جدول را می خوانم.</td></tr></tbody></table>
+<p class="lead">شمارش پذیر بودن فضا به معنای شدنی بودن اجرای همه آن نیست.</p><table class="path dense"><thead><tr><th>هزینه</th><th>مقدار</th><th>فرض</th></tr></thead><tbody><tr><th>ذخیره فقط حروف همه توالی ها</th><td>۲۱۴٫۲ گیگابایت</td><td>بدون خط جدید</td></tr><tr><th>داکینگ همه توالی ها</th><td>۸۵۳٫۹ سال</td><td>یک ثانیه برای هر توالی و یک هسته</td></tr><tr><th>همان با سرعت هزار توالی در ثانیه</th><td>۳۱۱٫۹ روز</td><td>بدون زمان ذخیره</td></tr><tr><th>فقط ۸ حرفی ها با ۱ میلی ثانیه</th><td>۲۹۶٫۳ روز</td><td>۲۰^۸ توالی</td></tr><tr><th>سیاست بدون Met و Trp</th><td>۶٬۷۹۰٬۱۹۹٬۹۱۳</td><td>از ۲۶٬۹۴۷٬۳۶۸٬۴۰۰</td></tr><tr><th>فضای آزاد دیسک مک هنگام اجرا</th><td>۴٫۶ گیگابایت</td><td>کمتر از حداقل ۱۰ گیگابایت</td></tr></tbody></table>
   </div>
-  <p class="take">مثلا برای دفاع از عدد ۱۸۰، جدولی را نشان می دهم که شناسه و متن رشته ها در آن قابل شمارش است. شکل اسلاید را از همین شمارش ساخته ام.</p>
+  <p class="take">راه درست شمارش دقیق، فیلتر سخت، قیف چندمرحله ای و در پایان کوتاه فهرست کوچک برای آزمایش است.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s26" class="study">
-  <p class="eyebrow">پرونده پنجم  /  <bdi>3wd5_design</bdi></p>
-  <h1>آیا همه خروجی ها از آدالیموماب آمده اند؟</h1>
+<article id="s26">
+  <p class="eyebrow">محدودیت ها</p>
+  <h1>ادعای من تا کجا معتبر است؟</h1>
   <div class="body">
-    <p class="lead">در این پوشه دو دسته خروجی با دو مرجع متفاوت وجود دارد. اگر هر دو را یک دسته فرض کنم، نتیجه را به مولکول اشتباه نسبت می دهم.</p>
-    <div class="three"><section><b>بازوی آنتی بادی</b><p>در جدول مشتق از بازوی آنتی بادی ۱۲۰ توالی متفاوت ثبت شده است. برای پرسش اصلی پژوهش، این دسته را جداگانه گزارش می کنم.</p></section><section><b>مقایسه با پپتید مرجع</b><p>در جدول ۲۴ نامزد، تغییر امتیاز نسبت به پپتید مرجع پرونده دوم گزارش شده است. این جدول به تنهایی مدرک استخراج از آدالیموماب نیست.</p></section><section><b>کنترل مستقیم</b><p>متن هر ۲۴ توالی را با ۱۲۰ توالی دسته اول مقایسه کرده ام. تعداد تطابق کامل صفر بود.</p></section></div>
+<table class="path dense"><thead><tr><th>محدودیت</th><th>پیامد</th><th>پاسخ</th></tr></thead><tbody><tr><th>امتیاز H هوریستیک است</th><td>رتبه بندی دقیق نامزدها پایدار نیست</td><td>برچسب هوریستیک، تحلیل حساسیت، کالیبراسیون با داده تجربی</td></tr><tr><th>ساختارها ایستا و با وضوح محدودند</th><td>پوز و انرژی واقعی ممکن است متفاوت باشد</td><td>گزارش حساسیت آستانه، چند ساختار در دور بعد</td></tr><tr><th>M21 دو حلقه ای است</th><td>واریانت بدون کراس لینک ممکن است ساختار را از دست بدهد</td><td>ثابت نگه داشتن سیستئین ها</td></tr><tr><th>قطعه Fab داربست را ندارد</th><td>اتصال پپتید خطی تضمین نیست</td><td>طراحی حلقوی و آزمون رقابت با آدالیموماب</td></tr><tr><th>Qwen آموزش ندیده</th><td>خطر توالی نامعتبر یا تکراری</td><td>بازبین قطعی و آموزش فقط روی Kaggle یا Colab</td></tr><tr><th>فرضیه Fab و M21 جدا هستند</th><td>یک کنترل برای هر دو درست نیست</td><td>کنترل های جداگانه</td></tr><tr><th>داده تجربی نیست</th><td>نامزد فقط نامزد محاسباتی است</td><td>سنتز و آزمون اتصال و مهار</td></tr></tbody></table>
   </div>
-  <p class="take">صفر یعنی توالی کاملا یکسان در این دو جدول پیدا نکردم. این نتیجه درباره شباهت نسبی، شکل سه بعدی یا عملکرد آنها چیزی نمی گوید.</p>
+  <p class="take">عنوان پپتید عملکردی تا وقتی آزمایش تجربی نداشته باشم قابل دفاع نیست.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s27" class="study">
-  <p class="eyebrow">خروجی های بازوی آنتی بادی</p>
-  <h1>برای پرسش اصلی پژوهش کدام فایل ها را می خوانم؟</h1>
+<article id="s27">
+  <p class="eyebrow">آزمایش پیشنهادی  /  چرخه ساخت و آزمون</p>
+  <h1>نامزدها را به چه ترتیبی آزمایش می کنم؟</h1>
   <div class="body">
-    <p class="lead">در این بخش از گزارش، قطعه ثبت شده در ساختار و توالی پیشنهادی دو واحد متفاوت هستند. شمار هر کدام را جدا نوشته ام.</p>
-    <table class="review"><tbody><tr><th><bdi>fab_segments.csv</bdi></th><td>۶ ردیف و ۱۰ ستون دارد. هر ردیف یک قطعه ثبت شده با نشانی آن در ساختار است. این جدول محل ثبت قطعه ها را مستند می کند.</td></tr><tr><th><bdi>fab_derived_peptides.csv</bdi></th><td>۱۲۰ ردیف با ۱۴ ستون دارد. متن هر توالی، نام و اطلاعات منبع در یک ردیف قرار گرفته اند. ۱۲۰ متن یکتا شمرده ام.</td></tr><tr><th><bdi>fab_derived_top.fasta</bdi></th><td>۱۵ رکورد یکتا دارد. هر ۱۵ مورد در جدول ۱۲۰ ردیفی هم پیدا شدند. بنابراین آنها را دوباره به ۱۲۰ اضافه نمی کنم.</td></tr></tbody></table>
+<p class="lead">پیش از هر دور معیار موفقیت و آستانه توقف را می نویسم. هر ردیف یک دور است.</p><table class="path dense"><thead><tr><th>دور</th><th>کار</th><th>هدف</th></tr></thead><tbody><tr><th>۰</th><td>M21 وحشی، آدالیموماب و کنترل های منفی (جایگشت و <bdi>GRAVY</bdi> بالا)</td><td>تعیین بازه قابل اندازه گیری</td></tr><tr><th>۱</th><td>۸ تا ۱۶ تک جهشی از <bdi>T1</bdi> به همراه کنترل</td><td>آزمون جمع پذیری امتیاز H</td></tr><tr><th>۲</th><td>ترکیب جهش های موفق از <bdi>T2</bdi> و <bdi>T3</bdi></td><td>بررسی هم افزایی</td></tr><tr><th>۳</th><td>حلقه ها و ترکیب های برتر Fab و رقابت با آدالیموماب</td><td>آزمون فرضیه ب</td></tr><tr><th>۴</th><td>به روزرسانی وزن ها و داده مدل با نتایج واقعی</td><td>بازطراحی و تکرار</td></tr></tbody></table>
   </div>
-  <p class="take">این فایل ها نشان می دهند که پیشنهادهایی ذخیره شده اند. از آنها به تنهایی نمی توانم تشخیص بدهم یک مدل آموزش دیده به طور مستقل کدام پیشنهاد را تولید کرده است.</p>
+  <p class="take">اتصال با روش هایی مانند SPR یا BLI و مهار با آزمون سلولی سنجیده می شود. هیچ یک را انجام نداده ام.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s28" class="study">
-  <p class="eyebrow">خروجی های محاسباتی  /  تفاوت واحدها</p>
-  <h1>چرا ۲۴۰ ردیف امتیاز به معنی ۲۴۰ پپتید نیست؟</h1>
+<article id="s28">
+  <p class="eyebrow">جمع بندی</p>
+  <h1>چه چیزی نشان داده ام و چه چیزی هنوز باز است؟</h1>
   <div class="body">
-    <p class="lead">برای خواندن نتیجه، اول به ستون شناسه نگاه می کنم. در یکی از جدول ها موضوع سطر یک جایگاه است و در دیگری یک توالی کامل.</p>
-    <table class="review"><tbody><tr><th><bdi>position_scores.csv</bdi></th><td>۲۴۰ ردیف و ۱۲ ستون دارد. هر سطر برای یک جایگاه و یک مورد در آن جایگاه ثبت شده است. عدد امتیاز، خروجی محاسبه است.</td></tr><tr><th><bdi>single_mutants.csv</bdi></th><td>۹۰ توالی یکتا در ۱۱ ستون ثبت شده است. این جدول در پوشه طراحی قرار دارد و با جدول ۱۵۲ ردیفی ممیزی محلی فرق دارد.</td></tr></tbody></table>
+<div class="three"><section><b>مشاهده و محاسبه</b><p>رابط Fab و TNF در 3WD5 با ۱۵۶۳٫۷ <bdi>Å²</bdi> سطح پنهان، قطعه های Fab، و اپی توپ تقریبا جدای M21 (جاکارد ۰٫۰۳۲).</p></section><section><b>پیش بینی</b><p>۲٬۴۷۶٬۰۹۹ واریانت M21 شمرده شد، ۲۴ نامزد و ۱۲۰ پپتید Fab با فیلتر انتخاب شدند و فضای ۲۶٫۹ میلیاردی به طور دقیق شمرده شد.</p></section><section><b>باز مانده</b><p>اتصال، میل ترکیبی و مهار TNF؛ آموزش Qwen؛ و آزمون فرضیه تقلید اپی توپ Fab.</p></section></div>
   </div>
-  <p class="take">امتیاز عددی سامانه را نمی توانم به جای اندازه گیری آزمایشگاهی قدرت اتصال گزارش کنم. برای آن ادعا به داده مستقل نیاز دارم.</p>
+  <p class="take">پیام من این است که هر پیشنهاد را با نوع مدرک آن بیان کنم و ادعا را به اندازه مدرک نگه دارم.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s29" class="study">
-  <p class="eyebrow">گزارش طراحی  /  کل محاسبه و خروجی ذخیره شده</p>
-  <h1>چرا تعداد محاسبات با اندازه کتابخانه فرق دارد؟</h1>
-  <div class="body">
-    <p class="lead">در گزارش، دو مقدار جدا برای شمار کل موارد و تعداد ردیف های ذخیره شده وجود دارد. فقط برای فایل های موجود می توانم ردیف ها را دوباره بشمارم.</p>
-    <table class="review"><tbody><tr><th><bdi>design_summary.json</bdi></th><td>در بخش شمارش، عدد ۲٬۴۷۶٬۰۹۹ به عنوان تعداد کل گزارش شده است. این عدد را از گزارش نقل می کنم. همه آن محاسبات را دوباره اجرا نکرده ام.</td></tr><tr><th><bdi>top_design_library.csv</bdi></th><td>در این فایل ۲٬۰۰۰ ردیف داده وجود دارد. تعداد ذخیره شده در خلاصه با شمارش مستقیم ردیف ها برابر بود.</td></tr><tr><th><bdi>design_overview.png</bdi></th><td>این تصویر خلاصه اجرای ثبت شده است. برای تشخیص اینکه کدام عدد از گزارش و کدام از جدول آمده، به دو فایل بالا ارجاع می دهم.</td></tr></tbody></table>
-  </div>
-  <p class="take">تعداد گزارش شده، تعداد ذخیره شده و تعداد موارد آزمایش شده سه مفهوم جدا هستند. از این فایل ها تعداد آزمایش های زیستی را تعیین نمی کنم.</p>
-  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
-</article>
-
-<article id="s30">
-  <p class="eyebrow">تطبیق خروجی ها  /  شمارش بر اساس متن توالی</p>
-  <h1>چرا ۲۴ نامزد در فایل توالی ۲۵ رکورد دارند؟</h1>
-  <div class="body">
-    <p class="lead">کتابخانه فهرست توالی های ثبت شده در یک خروجی محاسباتی است. برای اینکه تغییر نام رکورد باعث شمارش دوباره نشود، متن توالی ها را در فایل ها مقایسه کرده ام.</p>
-    <table class="path"><thead><tr><th>خروجی</th><th>اندازه</th><th>نتیجه تطبیق</th></tr></thead><tbody>
-    <tr><th><bdi>top_design_library.csv</bdi></th><td>۲٬۰۰۰ ردیف</td><td>۲٬۰۰۰ توالی یکتا با رتبه در کتابخانه</td></tr>
-    <tr><th><bdi>top_candidates.csv</bdi></th><td>۲۴ ردیف</td><td>۲۴ توالی یکتا در سه گروه هشت تایی. ۲۱ توالی در کتابخانه هم وجود دارند.</td></tr>
-    <tr><th><bdi>top_candidates.fasta</bdi></th><td>۲۵ رکورد</td><td>همان ۲۴ نامزد و یک نمونه مرجع برای مقایسه. مرجع را در تعداد نامزدها نیاورده ام.</td></tr></tbody></table>
-  </div>
-  <p class="take">سه توالی دیگر را در <bdi>single_mutants.csv</bdi> پیدا کرده ام. از تطبیق فایل ها نمی توانم نتیجه بگیرم که هر ۲۴ مورد مستقیما از کتابخانه انتخاب شده اند.</p>
-  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
-</article>
-
-<article id="s31" class="study">
-  <p class="eyebrow">بازبینی کتابخانه  /  سه شمارش مستقل</p>
-  <h1>عدد ۲۴ را چطور دوباره کنترل می کنم؟</h1>
-  <div class="body">
-    <p class="lead">در این نمودار هر نوار تعداد توالی های یکتا را نشان می دهد. مقیاس همه نوارها نسبت به فایل ۲۵ رکوردی است.</p>
-    <figure class="growth"><div><b>فایل توالی با مرجع</b><span><i style="width:100%"></i></span><strong>۲۵ مورد</strong></div><div><b>جدول نامزدها</b><span><i style="width:96%"></i></span><strong>۲۴ مورد</strong></div><div><b>مشترک با کتابخانه</b><span><i style="width:84%"></i></span><strong>۲۱ مورد</strong></div><div><b>خارج از کتابخانه</b><span><i style="width:12%"></i></span><strong>۳ مورد</strong></div></figure>
-  </div>
-  <p class="take">دو نوار آخر تقسیم بندی همان ۲۴ نامزد هستند. اگر کسی بخواهد مسیر انتخاب هر ردیف را بازسازی کند، باید شناسه اجرا و سابقه تولید آن را هم ببیند.</p>
-  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
-</article>
-
-<article id="s32" class="study">
-  <p class="eyebrow">نسخه نهایی پرسش ها  /  <bdi>3wd5_design</bdi></p>
-  <h1>بعد از اضافه شدن گزارش ها، دیتاست چه تغییری کرد؟</h1>
-  <div class="body">
-    <p class="lead">۱۴ پرسش تازه به نسخه ۴۲ ردیفی اضافه شده است. برای کنترل نسخه نهایی، پرسش ها را در سه نمایش متفاوت بررسی کرده ام.</p>
-    <table class="review"><tbody><tr><th><bdi>3wd5_qa_design.csv</bdi></th><td>۵۶ ردیف دارد. ۳۰ ردیف فقط به پرونده اول و ۲۶ ردیف به هر دو پرونده ارجاع می دهند.</td></tr><tr><th><bdi>3wd5_qa_design_audit.jsonl</bdi></th><td>۵۶ رکورد دارد. هر هشت فیلد در تمام ردیف ها با نسخه جدول تطبیق داشت.</td></tr><tr><th><bdi>3wd5_qa_design_chat.jsonl</bdi></th><td>۵۶ گفتگو دارد. هر متن پرسش و پاسخ با نسخه جدول برابر بود. پرونده ممیزی را برای پیدا کردن منبع هر پاسخ نگه داشته ام.</td></tr></tbody></table>
-  </div>
-  <p class="take">این سه نسخه از یک مجموعه ساخته شده اند. اگر یکی را برای آموزش و دیگری را برای آزمون استفاده کنم، همان پرسش ها را دوباره به مدل می دهم.</p>
-  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
-</article>
-
-<article id="s33" class="study">
-  <p class="eyebrow">ممیزی برچسب ها</p>
-  <h1>آیا همه پرسش ها یک مهارت را می سنجند؟</h1>
-  <div class="body">
-    <p class="lead">در ستون نوع پاسخ شش برچسب متفاوت پیدا کردم. دو نام انگلیسی بسیار نزدیک به هم هستند. تا وقتی معنی دقیق آنها روشن نباشد، تعدادشان را جدا گزارش می کنم.</p>
-    <div class="pairs"><section><b><bdi>computed · computational</bdi></b><p>۲۲ و ۸ ردیف. برای یکسان کردن این دو عنوان باید تعریف برچسب و مثال های هر گروه بازبینی شود.</p></section><section><b><bdi>negative</bdi></b><p>۱۲ ردیف این برچسب را دارند. از نام برچسب نمی توان نتیجه گرفت که ۱۲ آزمایش زیستی شکست خورده است.</p></section><section><b><bdi>extractive</bdi></b><p>۹ ردیف با این عنوان ثبت شده است. برای پاسخ استخراجی می توان عبارت پاسخ را با متن منبع مقایسه کرد.</p></section><section><b><bdi>conceptual · interpretive</bdi></b><p>۴ و ۱ ردیف. در پاسخ مفهومی یا تفسیری باید دلیل پاسخ را هم ارزیابی کنم.</p></section></div>
-  </div>
-  <p class="take">جمع شش گروه ۵۶ است. با تنها یک نمونه تفسیری نمی توانم نتیجه قابل اتکایی درباره توانایی تفسیر مدل بگیرم.</p>
-  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
-</article>
-
-<article id="s34" class="study">
-  <p class="eyebrow">داده مدل  /  پاسخ نمونه و مقایسه پاسخ ها</p>
-  <h1>چرا دو فایل جدا برای آموزش دارم؟</h1>
-  <div class="body">
-    <p class="lead">در یک قالب به مدل نشان می دهم پاسخ نمونه چه شکلی است. در قالب دیگر برای یک درخواست، دو پاسخ با یک ترجیح ثبت شده اند.</p>
-    <table class="review"><tbody><tr><th><bdi>design_sft.jsonl</bdi></th><td>۴۳ گفتگو با پیام زمینه، پرسش کاربر و پاسخ دستیار دارد. ۳۴ ردیف با برچسب آموزش و ۹ ردیف با برچسب اعتبارسنجی ثبت شده است.</td></tr><tr><th><bdi>design_preference.jsonl</bdi></th><td>۱۶ رکورد دارد. در هر رکورد، یک درخواست همراه با پاسخ ترجیح داده شده و پاسخ دیگر ثبت شده است. سهم آموزش ۱۱ و اعتبارسنجی ۵ است.</td></tr></tbody></table>
-  </div>
-  <p class="take">ترجیح ثبت شده درباره دو پاسخ است. این برچسب را به عنوان مدرک برتری زیستی یک مولکول بر دیگری استفاده نمی کنم.</p>
-  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
-</article>
-
-<article id="s35" class="study">
-  <p class="eyebrow">کنترل استقلال داده</p>
-  <h1>آیا مدل در اعتبارسنجی پرسش تازه ای می بیند؟</h1>
-  <div class="body">
-    <p class="lead">برای پاسخ، پیام آخر دستیار را از مقایسه کنار گذاشته ام. سپس متن و نقش پیام های ورودی را در دو بخش آموزش و اعتبارسنجی مقایسه کرده ام.</p>
-    <div class="pairs"><section><b>گفتگوهای آموزش</b><p>۳۴ ردیف آموزشی فقط ۹ ورودی متفاوت دارند. تکرار یک ورودی می تواند با پاسخ های متفاوت همراه باشد.</p></section><section><b>گفتگوهای اعتبارسنجی</b><p>۹ ردیف اعتبارسنجی ۵ ورودی متفاوت دارند. هر ۵ ورودی را در بخش آموزش هم پیدا کرده ام.</p></section><section><b>فایل ترجیح</b><p>بین ۱۱ درخواست آموزش و ۵ درخواست اعتبارسنجی متن کاملا یکسان پیدا نکردم. ممکن است دو درخواست متفاوت به همان ساختار مربوط باشند.</p></section></div>
-  </div>
-  <p class="take">با این تقسیم نمی توانم توانایی پاسخ به درخواست کاملا تازه را برای مجموعه گفتگویی تایید کنم. این نتیجه را با مقایسه ورودی های ذخیره شده به دست آورده ام.</p>
-  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
-</article>
-
-<article id="s36" class="study">
-  <p class="eyebrow">نوتبوک پژوهش  /  گزارش اجرا</p>
-  <h1>فرق کد نوشته شده و نتیجه ثبت شده چیست؟</h1>
-  <div class="body">
-    <p class="lead">در پوشه طراحی یک فایل با پسوند <bdi>.ipynb</bdi> دارم. این نوتبوک از بخش هایی به نام سلول تشکیل شده است. هر سلول می تواند توضیح، کد یا نتیجه اجرا را نمایش بدهد.</p>
-    <div class="pairs"><section><b>محتوای فایل</b><p>۱۶ سلول دارد. ۷ سلول کد و ۹ سلول دیگر برای توضیح هستند. در کد، بخش های آموزش، ذخیره مدل و تولید پاسخ را پیاده کرده ام.</p></section><section><b>مدرک موجود</b><p>هیچ یک از ۷ سلول کد در این نسخه خروجی ذخیره شده ندارد. ممکن است خروجی در محل دیگری نگهداری شده باشد.</p></section><section><b>مدرک لازم</b><p>برای گزارش نتیجه به شناسه نسخه داده، شناسه اجرای نوتبوک و پاسخ های آزمون همان اجرا نیاز دارم.</p></section></div>
-  </div>
-  <p class="take">از وجود دستور آموزش نمی توانم بفهمم آن اجرا با موفقیت تمام شده است. نبود خروجی در این نسخه هم ثابت نمی کند که هیچ اجرایی انجام نشده است.</p>
-  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
-</article>
-
-<article id="s37" class="study">
-  <p class="eyebrow">طرح ارزیابی  /  پرونده تازه</p>
-  <h1>چطور سهم مدل را از سهم برنامه جدا خواهم کرد؟</h1>
-  <div class="body">
-    <p class="lead">برای ارزیابی خواندن پرونده، پاسخ مرجع را پیش از دیدن پاسخ مدل ثبت می کنم. پرونده های مشابه را کنار هم نگه می دارم تا وارد دو بخش متفاوت نشوند.</p>
-    <div class="three"><section><b>برنامه ثابت</b><p>همان پرسش های قابل استخراج را به برنامه می دهم. اگر نام ثبت شده در فایل با کد ساده پیدا می شود، این توانایی را به مدل نسبت نمی دهم.</p></section><section><b>مدل اولیه و مدل تنظیم شده</b><p>هر دو نسخه همان ورودی را می بینند. برای هر پرسش جدا ثبت می کنم که متن پاسخ، شناسه پرونده و نشانی منبع درست بوده اند یا نه.</p></section><section><b>کنترل پاسخ نامطمین</b><p>برای پرسشی که مدرک کافی ندارد بررسی می کنم آیا مدل کمبود داده را گزارش می کند یا عدد می سازد.</p></section></div>
-  </div>
-  <p class="take">نتیجه را با شمار پاسخ درست از کل پرسش ها، نوع خطا و زمان اصلاح انسانی گزارش خواهم کرد. این معیارها هنوز نتیجه اجرای تازه نیستند.</p>
-  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
-</article>
-
-<article id="s38">
-  <p class="eyebrow">آزمون فرضیه  /  <bdi>design_sft.jsonl</bdi> و <bdi>design_preference.jsonl</bdi></p>
-  <h1>چه شواهدی برای دفاع از روش لازم است؟</h1>
-  <div class="body">
-    <p class="lead">برای داوری هر ادعا، نوع مدرک را از قبل مشخص می کنم. اگر مدل یک پاسخ مستند بنویسد، هنوز باید کیفیت پیشنهاد و رفتار واقعی مولکول را جداگانه بررسی کنم.</p>
-    <table class="path"><thead><tr><th>بخش سامانه</th><th>نتیجه مورد انتظار</th><th>روش داوری</th></tr></thead><tbody>
-      <tr><th>مدل زبانی</th><td>پاسخ با ارجاع به داده اصلی</td><td>تطبیق ادعا با متن فایل و گزارش</td></tr>
-      <tr><th>مدل پیشنهاددهنده</th><td>پیشنهاد مستقل پپتید با دلیل</td><td>داوری بدون نام در کنار پیشنهاد متخصص</td></tr>
-      <tr><th>مدل ساختاری</th><td>شکل فرضی پپتید <span class="cited">آزاد<sup dir="ltr"><a href="#ref-8" aria-label="منبع 8">[8]</a></sup>.</span></td><td>مقایسه با ساختار تجربی، در صورت وجود</td></tr>
-    </tbody></table>
-  </div>
-  <p class="take">در آزمون بعدی پرونده تازه ای را بدون تعیین قطعه به مدل می دهم. نتیجه مخالف فرضیه هم مهم است. حتی اگر اتصال رخ دهد، ممکن است پاسخ سلول تغییر نکند.</p>
-  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
-</article>
-
-<article id="s39" class="study">
-  <p class="eyebrow">جمع بندی  /  دامنه ادعا</p>
-  <h1>کدام بخش فرضیه هنوز باز است؟</h1>
-  <div class="body">
-    <p class="lead">در این مطالعه دو پرونده ساختاری، چهار نسخه از یک دیتاست و چند نوع خروجی محاسباتی را بررسی کرده ام.</p>
-    <div class="three"><section><b>آنچه می توانم نشان بدهم</b><p>منبع پاسخ ها، تغییر تعداد پرسش ها و رابطه بین جدول ها و فایل های توالی قابل پیگیری است.</p></section><section><b>آنچه باید اصلاح کنم</b><p>ورودی های تکراری بین آموزش و اعتبارسنجی را شناسایی کرده ام. برای آزمون تعمیم به پرونده های مستقل نیاز دارم.</p></section><section><b>آنچه به مدرک دیگری نیاز دارد</b><p>آیا مدل روی پرونده تازه پیشنهاد قابل دفاعی می دهد؟ آیا مولکول آزاد به هدف متصل می شود و پاسخ زیستی را تغییر می دهد؟</p></section></div>
-  </div>
-  <p class="take">هدف نهایی من این است که بتوانم برای هر پیشنهاد توضیح بدهم چه داده ای پشت آن قرار دارد، چه بخشی محاسبه شده و کدام ادعا هنوز آزمایش نشده است.</p>
-  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
-</article>
-
-<article id="s40" class="bibliography">
-  <p class="eyebrow">منابع و داده های پژوهش</p>
-  <h1>از یک فایل تا یک پیشنهاد قابل آزمایش</h1>
+<article id="s29" class="bibliography">
+  <p class="eyebrow">منابع</p>
+  <h1>منابع این ارایه</h1>
   <div class="body refs" dir="ltr" lang="en">
     <ol>
       <li id="ref-1">Van Holsbeeck K, Martins JC, Ballet S. Downsizing antibodies: towards complementarity-determining region (CDR)-based peptide mimetics. Bioorg Chem. 2022;119:105563. <a href="https://doi.org/10.1016/j.bioorg.2021.105563">doi:10.1016/j.bioorg.2021.105563</a>.</li>
-      <li id="ref-2">Hu S, Liang SY, Guo YJ, Lou ZY. Crystal structure of TNFalpha in complex with Adalimumab Fab fragment [dataset] [Internet]. Protein Data Bank; 2013 [cited 2026 Dec 18]. Available from: <a href="https://www.rcsb.org/structure/3WD5">RCSB PDB 3WD5</a>.</li>
-      <li id="ref-3">Hu S, Liang S, Guo H, Zhang D, Li H, Wang X, et al. Comparison of the inhibition mechanisms of adalimumab and infliximab in treating tumor necrosis factor α-associated diseases from a molecular view. J Biol Chem. 2013;288(38):27059-67. <a href="https://doi.org/10.1074/jbc.M113.491530">doi:10.1074/jbc.M113.491530</a>.</li>
-      <li id="ref-4">wwPDB. <a href="https://www.wwpdb.org/documentation/file-format-content/format33/sect2.html">PDB format 3.3. TITLE, COMPND and EXPDTA.</a></li>
+      <li id="ref-2">Hu S, Liang SY, Guo YJ, Lou ZY. Crystal structure of TNFalpha in complex with Adalimumab Fab fragment [dataset] [Internet]. Protein Data Bank; 2013 [cited 2026 Dec 19]. Available from: <a href="https://www.rcsb.org/structure/3WD5">RCSB PDB 3WD5</a>.</li>
+      <li id="ref-3">RCSB PDB. Human TNFalpha dimer in complex with the semi-synthetic bicyclic peptide M21 [dataset] [Internet]. Protein Data Bank; 2014 [cited 2026 Dec 19]. Available from: <a href="https://www.rcsb.org/structure/4TWT">RCSB PDB 4TWT</a>.</li>
+      <li id="ref-4">Luzi S, Kondo Y, Bernard E, Stadler LKJ, Vaysburd M, Winter G, et al. Subunit disassembly and inhibition of TNFalpha by a semi-synthetic bicyclic peptide. Protein Eng Des Sel. 2015;28(2):45-52. <a href="https://doi.org/10.1093/protein/gzu055">doi:10.1093/protein/gzu055</a>.</li>
+      <li id="ref-5">wwPDB. <a href="https://www.wwpdb.org/documentation/file-format-content/format33/sect2.html">PDB format 3.3: TITLE, COMPND and EXPDTA records.</a></li>
+      <li id="ref-6">Shrake A, Rupley JA. Environment and exposure to solvent of protein atoms. Lysozyme and insulin. J Mol Biol. 1973;79(2):351-71. <a href="https://doi.org/10.1016/0022-2836(73)90011-9">doi:10.1016/0022-2836(73)90011-9</a>.</li>
     </ol>
-    <ol start="5">
-      <li id="ref-5">Gebru T, et al. <a href="https://arxiv.org/abs/1803.09010">Datasheets for Datasets</a>.</li>
-      <li id="ref-6">Kapoor S, Narayanan A. <a href="https://arxiv.org/abs/2207.07048">Leakage and the Reproducibility Crisis in ML-based Science</a>.</li>
-      <li id="ref-7">Python Software Foundation. <a href="https://docs.python.org/3/library/json.html">JSON encoder and decoder.</a></li>
-      <li id="ref-8">Nucleic Acids Research. 2023;51:W432–W437. <a href="https://doi.org/10.1093/nar/gkad376">PEP-FOLD4: a pH-dependent force field for peptide structure prediction in aqueous solution</a>.</li>
+    <ol start="7">
+      <li id="ref-7">Hu S, Liang S, Guo H, Zhang D, Li H, Wang X, et al. Comparison of the inhibition mechanisms of adalimumab and infliximab in treating tumor necrosis factor alpha-associated diseases from a molecular view. J Biol Chem. 2013;288(38):27059-67. <a href="https://doi.org/10.1074/jbc.M113.491530">doi:10.1074/jbc.M113.491530</a>.</li>
+      <li id="ref-8">Kyte J, Doolittle RF. A simple method for displaying the hydropathic character of a protein. J Mol Biol. 1982;157(1):105-32. <a href="https://doi.org/10.1016/0022-2836(82)90515-0">doi:10.1016/0022-2836(82)90515-0</a>.</li>
+      <li id="ref-9">Qwen Team. <a href="https://arxiv.org/abs/2412.15115">Qwen2.5 Technical Report</a>. arXiv:2412.15115. 2024.</li>
+      <li id="ref-10">Hu EJ, Shen Y, Wallis P, Allen-Zhu Z, et al. <a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models</a>. arXiv:2106.09685. 2021.</li>
+      <li id="ref-11">Rafailov R, Sharma A, Mitchell E, Ermon S, Manning CD, Finn C. <a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a>. arXiv:2305.18290. 2023.</li>
     </ol>
   </div>
-  <p class="take">شمارش ها را از پنج مجموعه فایل خودم استخراج کرده ام. پرسش باز پژوهش من این است که آیا پیشنهاد مدل روی یک پرونده تازه هم از نظر ساختار و عملکرد قابل دفاع خواهد بود؟</p>
+  <p class="take">همه عددها از خروجی های اجرا شده من در ۱۹ دسامبر ۲۰۲۶ آمده اند و فایل های منبع با SHA-256 در رکورد پژوهش ثبت شده اند. نامزدها نیازمند اعتبارسنجی تجربی اند.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 </main>

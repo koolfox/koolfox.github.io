@@ -187,3 +187,12 @@ article { background: radial-gradient(ellipse at 0 0,#e7f4ff,transparent 38%),#f
   .automation div+div { border:0; padding-top:8px; border-top:1px solid var(--rule) }
   #s10 .body { gap:14px }
 }
+.trail strong {font-size:2.28cqw}
+.path td,.path th {padding-block:.65cqw}
+#s4 td bdi {white-space:pre; font-family:monospace}
+.refs {font-size:1.21cqw}
+@media screen and (max-width:740px) and (orientation:portrait) {
+ .trail strong {font-size:22px}
+ .refs {font-size:14px}
+ #s4 td bdi {white-space:normal; font-size:12px}
+}

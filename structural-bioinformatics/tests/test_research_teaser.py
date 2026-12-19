@@ -14,11 +14,6 @@ SLIDES = re.findall(r"<article\b.*?</article>", PAGE, flags=re.S)
 RECORD = json.loads((ASSETS / "research-teaser-record.json").read_bytes())["records"]
 
 
-def value(key):
-    body = PAGE.split(f'data-value="{key}">', 1)[1]
-    return re.sub(r"^<bdi>", "", body).split("<", 1)[0].replace("−", "-")
-
-
 class TeaserChecks(unittest.TestCase):
     def test_vancouver_and_text(self):
         self.assertEqual(len(SLIDES), 13)
@@ -35,7 +30,7 @@ class TeaserChecks(unittest.TestCase):
         self.assertEqual(refs, list("12345678"))
         self.assertEqual(PAGE.count("</sup>"), PAGE.count("</sup>.</span>"))
         self.assertEqual(len(ids), len(re.findall(r'href="#ref-(\d+)"[^>]*>\[\1\]', PAGE)))
-        self.assertIn("[source code]", SLIDES[-1])
+        self.assertIn("LoRA", SLIDES[-1])
         self.assertIn("[dataset]", SLIDES[-1])
         self.assertEqual(PAGE.count("[Internet]"), PAGE.count("[cited 2026 Dec "))
         self.assertEqual(PAGE.count("[Internet]"), PAGE.count("Available from:"))
@@ -54,72 +49,37 @@ class TeaserChecks(unittest.TestCase):
         self.assertEqual(RECORD["interface"]["loops"], loops)
         self.assertEqual(RECORD["interface"]["framework"], total - loops)
         self.assertEqual(
-            float(value("loop-share").rstrip("٪").replace("٫", ".")), round(100 * loops / total, 1)
+            sum(p["heavy_atom_contact_count"] for p in interface["per_protomer"].values()), total
         )
-        self.assertIn(f'<rect width="{loops}"', SLIDES[3])
-        self.assertIn(f'x="{loops}" width="{total - loops}"', SLIDES[3])
-        counts = [p["heavy_atom_contact_count"] for p in interface["per_protomer"].values()]
-        terms = re.search(r"(\d+) \+ (\d+)", SLIDES[3]).groups()
-        self.assertEqual(sorted(map(int, terms)), sorted(filter(None, counts)))
-        self.assertEqual(sum(counts), total)
 
-    def test_coverage_and_separate_runs(self):
-        scope = RECORD["coverage"]
-        for name, metric in [
-            ("possible", "possible_intervals"),
-            ("observed", "reviewed_in_parent"),
-            ("paired", "independent_fragments_in_the_paired_example"),
-        ]:
-            self.assertEqual(int(value(name)), scope[metric])
-        for name, metric in [("reference", "reference"), ("control", "composition_control")]:
-            self.assertEqual(float(value(name)), RECORD["paired"][metric])
-        self.assertIn("تنها یک بار", SLIDES[6])
+    def test_archived_runs(self):
         initial = json.loads((DATA / "manual-adalimumab-docking/report.json").read_bytes())
-        results = RECORD["separate_replay"]
         self.assertEqual(
-            results["original"],
+            RECORD["separate_replay"]["original"],
             {"passed": initial["geometry_clean_pose_count"], "total": len(initial["pose_qc"])},
         )
-        for name, key in [("initial", "original"), ("repeat", "replay")]:
-            row = SLIDES[7].split(f'data-value="{name}">')[1].split("</span>")[0]
-            self.assertEqual(row.count('class="pass"'), results[key]["passed"])
-            self.assertEqual(row.count("</i>"), results[key]["total"])
 
-    def test_claim_review(self):
+    def test_method_not_previous_results(self):
         for slide in SLIDES[1:]:
             self.assertEqual(slide.count('class="automation"'), 1)
-            for label in ("طرح خودکارسازی", "کار مدل", "کنترل نتیجه"):
+            for label in ("داده آموزشی", "مدل چه یاد می گیرد؟", "آزمون یادگیری"):
                 self.assertIn(label, slide)
-        r = RECORD["claim_review"]
-        self.assertNotIn(r["model"], PAGE)
-        self.assertIn("۱۲ مثال ساختگی", SLIDES[9])
-        self.assertEqual(r["synthetic_examples"], 12)
-        self.assertEqual(r["misattributed_loop_share"], ["base", "adapted"])
-        fa = str.maketrans("0123456789.", "۰۱۲۳۴۵۶۷۸۹٫")
-        n = r["questions_per_section"]
-        pairs = r["fixed_interval_pairs"]
-        total = RECORD["interface"]["total"]
-        share = f"{pairs} / {total} = {100 * pairs / total:.1f}٪".translate(fa)
-        self.assertIn(share, SLIDES[9])
-        for i in range(3):
-            row = SLIDES[9].split("<tbody>")[1].split("</tr>")[i]
-            for key, cell in zip(("base", "adapted"), row.split("<td>")[1:], strict=True):
-                k = r[key][i] if i < 2 else sum(r[key])
-                self.assertIn(f"{k} از {n if i < 2 else 2 * n}".translate(fa), cell)
+        for token in ("Qwen", "۹۵٫۶", "۱۳ از ۱۸", "Vina", "kcal/mol"):
+            self.assertNotIn(token, PAGE)
+        self.assertIn("پیشنهاد مستقل", SLIDES[8])
+        self.assertIn("شکل فرضی", SLIDES[9])
+        self.assertIn("شواهد زیستی مستقل", SLIDES[12])
 
-    def test_pilot(self):
-        pilot = json.loads((DATA / "lysozyme-reading-pilot.json").read_bytes())
-        descriptions = {
-            ("read", 1): "یک بازه گزارش شد",
-            ("read", 3): "سه بازه هم ارز گزارش شد",
-            ("unnamed molecule", 0): "نام مولکول ها",
-            ("missing partner", 0): "مولکول هدف در پرونده یافت نشد",
-        }
-        rows = re.findall(r"<tr><th><bdi>(\w+)</bdi></th><td>(.+?)</td>", SLIDES[8])
-        self.assertEqual(set(dict(rows)), set(pilot))
-        for key, text in rows:
-            case = pilot[key]
-            self.assertIn(descriptions[case["status"], len(case.get("longest_runs", []))], text)
+    def test_file_excerpt_line_numbers(self):
+        lines = (ASSETS / "3wd5.pdb").read_text().splitlines()
+        expected = [
+            (i, s.strip())
+            for i, s in enumerate(lines, 1)
+            if s.startswith("COMPND") and "CHAIN:" in s
+        ]
+        actual = re.findall(r"<tr><th>(\d+)</th><td><bdi>(COMPND[^<]+)</bdi>", SLIDES[3])
+        self.assertEqual(len(expected), 3)
+        self.assertEqual([(int(i), s) for i, s in actual], expected)
 
     def test_export(self):
         standalone = runpy.run_path(str(ROOT / "scripts/export_research_teaser.py"))["standalone"]

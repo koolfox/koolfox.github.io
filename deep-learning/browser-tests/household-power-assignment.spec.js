@@ -65,6 +65,10 @@ test('household presentation contains navigable slides and source results', asyn
   await expect(page.locator('.slide .cite')).toHaveCount(41);
   await expect(page.locator('.slide .refs1 li')).toHaveCount(14);
   await expect(page.locator('.slide.divider h2')).toHaveCount(1);
+  for (const n of [10, 27, 43]) {
+    await page.goto('/deep-learning/assignments/household-power/slides/#slide=' + n);
+    await expect(page.locator('.slide.divider')).toBeHidden();
+  }
   await expect(page.locator('.slide img.figure')).toHaveCount(33);
   for (const name of ['test_predictions.png', 'validation_loss.png', 'cover.jpg', 'eda_daily_profile.png', 'eda_monthly.png', 'eda_autocorrelation.png', 'seed_spread.png', 'test_predictions_robust.png', 'validation_loss_robust.png', 'compare_lstm_gru.png', 'compare_validation_test.png', 'compare_first_rerun.png', 'ext_inputs_window.png', 'ext_horizon.png', 'data_window_example.png', 'data_one_day.png', 'data_distribution.png', 'data_hour_example.png', 'data_missing.png', 'data_split.png', 'data_sliding_windows.png', 'slide_parameters.png', 'slide_first_run_curves.png', 'slide_mae_rmse.png', 'slide_experiment_samples.png', 'slide_ext_mae.png', 'slide_horizon_heatmap.png', 'slide_improvement_ladder.png', 'slide_peak_hours.png', 'slide_season_mix.png', 'sub_energy_share.png', 'sub_by_hour.png', 'sub_by_month.png', 'sub_correlation.png', 'data_split.png']) {
     expect((await request.get('/deep-learning/assignments/household-power/figures/' + name)).ok()).toBeTruthy();

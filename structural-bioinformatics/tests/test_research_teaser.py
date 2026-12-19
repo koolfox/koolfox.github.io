@@ -62,6 +62,8 @@ class TeaserChecks(unittest.TestCase):
     def test_method_not_previous_results(self):
         for slide in SLIDES[1:]:
             self.assertEqual(slide.count('class="take"'), 1)
+            for label in ("ورودی", "خروجی"):
+                self.assertIn(f"<b>{label}</b>", slide)
             self.assertIn("مدل", slide)
         self.assertIn("فرضیه پژوهش", SLIDES[0])
         self.assertIn("پاسخ پنهان", SLIDES[7])

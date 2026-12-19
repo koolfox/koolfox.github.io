@@ -194,3 +194,13 @@ article { background: radial-gradient(ellipse at 0 0,#e7f4ff,transparent 38%),#f
   .mock div,.comparison b,.comparison strong,.comparison span {padding:10px;font-size:15px}
   .idea figcaption,.mock figcaption {font-size:14px}
 }
+.take { display:grid; grid-template-columns:1fr 1.15fr; gap:1.6cqw; font-size:1.38cqw }
+.take>div { display:flex; align-items:baseline; gap:.8cqw }
+.take>div+div { border-inline-start:1px solid var(--mid); padding-inline-start:1.6cqw }
+.take>div+div b { color:#006558 }
+.take b { white-space:nowrap }
+@media screen and (max-width:740px) and (orientation:portrait) {
+  .take {grid-template-columns:1fr;font-size:15px;gap:10px}
+  .take>div {gap:10px}
+  .take>div+div {border:0;padding:0}
+}

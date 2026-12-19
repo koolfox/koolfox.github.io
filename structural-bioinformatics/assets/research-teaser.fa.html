@@ -87,17 +87,17 @@
 </article>
 
 <article id="s6">
-  <p class="eyebrow">ورودی مدل  /  زبان مشترک فایل و تصویر</p>
-  <h1>چطور مدل درباره همان چیزی حرف می زند که ما می بینیم؟</h1>
+  <p class="eyebrow">داده ساختاری  /  نمونه خواندن گزارش</p>
+  <h1>تماس با هدف در کدام بخش آنتی بادی دیده می شود؟</h1>
   <div class="body">
-    <p class="lead">هر زنجیره در فایل <bdi>PDB</bdi> یک شناسه دارد. برای نمونه، رنگ های تصویر قبلی را می توان به سه سطر واقعی از بخش <bdi>COMPND</bdi> در فایل ربط <span class="cited">داد<sup dir="ltr"><a href="#ref-2" aria-label="منبع 2">[2]</a><a href="#ref-4" aria-label="منبع 4">[4]</a></sup>.</span></p>
-    <table class="path"><thead><tr><th>سطر فایل</th><th>عبارت داخل فایل</th><th>معنی در تصویر</th></tr></thead><tbody>
-      <tr><th>۵</th><td><bdi>COMPND   3 CHAIN: A;</bdi></td><td>پروتئین هدف</td></tr>
-      <tr><th>۱۱</th><td><bdi>COMPND   9 CHAIN: L;</bdi></td><td>زنجیره سبک آنتی بادی</td></tr>
-      <tr><th>۱۵</th><td><bdi>COMPND  13 CHAIN: H;</bdi></td><td>زنجیره سنگین آنتی بادی</td></tr>
+    <p class="lead">حلقه های شناسایی یا <bdi>CDR</bdi> بخش هایی از بازوی آنتی بادی هستند. گزارش هندسی ساختار بازسازی شده دو ویژگی متفاوت را ثبت می <span class="cited">کند<sup dir="ltr"><a href="#ref-4" aria-label="منبع 4">[4]</a></sup>.</span></p>
+    <table class="path"><thead><tr><th>ویژگی</th><th>مقدار در این ساختار</th><th>تفسیر</th></tr></thead><tbody>
+      <tr><th>تماس هندسی</th><td><bdi>۲۵۲ + ۱۱۳ = ۳۶۵</bdi> جفت</td><td>جفت اتم های غیرهیدروژن تا فاصله ۴٫۵ آنگستروم در تماس با دو زیرواحد هدف</td></tr>
+      <tr><th>سطح پنهان شده</th><td><bdi>۲۳۰۷٫۶ Å²</bdi></td><td>مجموع کاهش سطح در دسترس حلال در دو سوی تماس</td></tr>
+      <tr><th>تمرکز تماس ها</th><td><bdi>۲۶۹ / ۳۶۵ = ۷۳٫۷٪</bdi></td><td>سهم سه حلقه با بیشترین سطح پنهان شده از کل جفت ها</td></tr>
     </tbody></table>
   </div>
-  <p class="take">در آموزش خواندن فایل، پاسخ مدل باید هم نام جزء را داشته باشد و هم نشانی آن را در متن اصلی.</p>
+  <p class="take">برنامه محاسبه را کنترل می کند. مدل یاد می گیرد معیار هر عدد را توضیح دهد و سهم تماس را با قدرت اتصال اشتباه نگیرد.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
@@ -128,16 +128,17 @@
 </article>
 
 <article id="s9">
-  <p class="eyebrow">خروجی اول  /  پیشنهاد مستقل</p>
-  <h1>کاربر چه چیزی تحویل می گیرد؟</h1>
-  <div class="body split">
-    <div class="copy"><p>در طرح نهایی، کاربر باید بتواند پیشنهاد مدل را در کنار ساختار اولیه ببیند و بپرسد چرا این قطعه ارزش بررسی دارد.</p><p>مدل دلیل پیشنهاد و مهمترین ابهام آن را می نویسد. اگر شواهد برای ترجیح یک گزینه کافی نباشد، باید بتواند همین را گزارش کند.</p></div>
-    <figure class="mock"><figcaption>نمونه مفهومی صفحه نتیجه</figcaption>
-<div><b>پیشنهاد مدل</b>هویت قطعه و ارتباط آن با ساختار اولیه</div>
-<div><b>دلیل پیشنهاد</b>توضیح قابل پیگیری با ارجاع به منبع</div>
-<div><b>پرسش باز</b>آیا رفتار قطعه پس از جدایی حفظ می شود؟</div></figure>
+  <p class="eyebrow">پیشنهاد مستقل  /  دامنه جستجو</p>
+  <h1>چطور تعداد حالت های ممکن را از اجراهای واقعی جدا می کنیم؟</h1>
+  <div class="body">
+    <p class="lead">فرض کنیم پیشنهاد مدل هشت اسید آمینه دارد. بسته به تعریف «حالت»، سه شمارش متفاوت به دست می آید. اعداد زیر فقط تعداد حالت های ریاضی را نشان می دهند.</p>
+    <table class="path"><thead><tr><th>چه چیزی شمرده می شود؟</th><th>محاسبه</th><th>تعداد نظری</th></tr></thead><tbody>
+      <tr><th>بازه های پیوسته</th><td>جایگاه های شروع برای طول های ۲ تا ۸ در همان رشته</td><td><bdi>۲۸</bdi></td></tr>
+      <tr><th>تغییر یک جایگاه</th><td>۸ جایگاه با ۱۹ حرف متفاوت از حرف اولیه</td><td><bdi>۱۵۲</bdi></td></tr>
+      <tr><th>تمام رشته های ممکن</th><td>الفبای ۲۰ حرفی، طول ۲ تا ۸، با امکان تکرار حروف</td><td><bdi>۲۶٬۹۴۷٬۳۶۸٬۴۰۰</bdi></td></tr>
+    </tbody></table>
   </div>
-  <p class="take">توانایی پیدا کردن قطعه، فرضیه ای است که باید روی پرونده های تازه و بدون پاسخ از پیش تعیین شده آزموده شود.</p>
+  <p class="take">برنامه برای هر مورد شناسه یکتا ثبت می کند. مدل تعداد موارد دارای خروجی تایید شده را جدا از اجراهای ناقص یا تکراری گزارش می دهد.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
@@ -186,7 +187,7 @@
       <li id="ref-1">Van Holsbeeck K, Martins JC, Ballet S. Downsizing antibodies: towards complementarity-determining region (CDR)-based peptide mimetics. Bioorg Chem. 2022;119:105563. <a href="https://doi.org/10.1016/j.bioorg.2021.105563">doi:10.1016/j.bioorg.2021.105563</a>.</li>
       <li id="ref-2">Hu S, Liang SY, Guo YJ, Lou ZY. Crystal structure of TNFalpha in complex with Adalimumab Fab fragment [dataset] [Internet]. Protein Data Bank; 2013 [cited 2026 Dec 18]. Available from: <a href="https://www.rcsb.org/structure/3WD5">RCSB PDB 3WD5</a>.</li>
       <li id="ref-3">Hu S, Liang S, Guo H, Zhang D, Li H, Wang X, et al. Comparison of the inhibition mechanisms of adalimumab and infliximab in treating tumor necrosis factor α-associated diseases from a molecular view. J Biol Chem. 2013;288(38):27059-67. <a href="https://doi.org/10.1074/jbc.M113.491530">doi:10.1074/jbc.M113.491530</a>.</li>
-      <li id="ref-4">wwPDB <a href="https://www.wwpdb.org/documentation/file-format-content/format33/sect2.html">PDB format 3.3, title section. COMPND</a>.</li>
+      <li id="ref-4">Sheini H. Reconstructed Fab and TNF interface [dataset]. <a href="https://github.com/koolfox/koolfox.github.io/blob/61f52a5d8e6057d04a3e3e978460efc374640bc3/structural-bioinformatics/data/processed/full-epitope.json">Regional contact counts and buried surface</a>.</li>
     </ol>
     <ol start="5">
       <li id="ref-5">Gebru T, et al. <a href="https://arxiv.org/abs/1803.09010">Datasheets for Datasets</a>.</li>

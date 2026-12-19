@@ -72,16 +72,24 @@ class TeaserChecks(unittest.TestCase):
         self.assertIn("شکل فرضی", SLIDES[9])
         self.assertIn("پیشنهاد قابل آزمایش", SLIDES[12])
 
-    def test_file_excerpt_line_numbers(self):
-        lines = (ASSETS / "3wd5.pdb").read_text().splitlines()
-        expected = [
-            (i, s.strip())
-            for i, s in enumerate(lines, 1)
-            if s.startswith("COMPND") and "CHAIN:" in s
-        ]
-        actual = re.findall(r"<tr><th>(\d+)</th><td><bdi>(COMPND[^<]+)</bdi>", SLIDES[5])
-        self.assertEqual(len(expected), 3)
-        self.assertEqual([(int(i), s) for i, s in actual], expected)
+    def test_examples_in_the_proposal(self):
+        trans = str.maketrans("0123456789.,", "۰۱۲۳۴۵۶۷۸۹٫٬")
+        data = json.loads((DATA / "full-epitope.json").read_bytes())
+        counts = data["fab_contacts_by_region"]
+        areas = data["buried_surface"]["fab_by_region_angstrom2"]
+        loops = [k for k in counts if k.startswith("CDR-")]
+        subtotal = sum(counts[k] for k in sorted(loops, key=areas.get, reverse=True)[:3])
+        total = sum(counts.values())
+        area = data["buried_surface"]["full_epitope_total_delta_sasa_angstrom2"]
+        share = f"{subtotal} / {total} = {100 * subtotal / total:.1f}٪"
+        self.assertIn(share.translate(trans), SLIDES[5])
+        self.assertIn(str(area).translate(trans), SLIDES[5])
+        terms = re.search(r"(\d+) \+ (\d+) =", SLIDES[5]).groups()
+        actual = [v["heavy_atom_contact_count"] for v in data["per_protomer"].values()]
+        self.assertEqual(sorted(map(int, terms)), sorted(filter(None, actual)))
+        for count in (sum(range(1, 8)), 8 * 19, sum(20**n for n in range(2, 9))):
+            self.assertIn(f"<bdi>{count:,}</bdi>".translate(trans), SLIDES[8])
+        self.assertIn("تعداد نظری", SLIDES[8])
 
     def test_export(self):
         standalone = runpy.run_path(str(ROOT / "scripts/export_research_teaser.py"))["standalone"]

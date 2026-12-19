@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>از ساختار آنتی بادی تا نامزد پپتیدی | حسام شینی</title>
+  <title>از آنتی بادی تا پپتید پیشنهادی | حسام شینی</title>
   <link rel="stylesheet" href="research-teaser.css">
   <script src="research-teaser.js" defer></script>
 </head>
@@ -12,240 +12,311 @@
 <article class="cover active" id="s1">
   <header><b>موسسه آموزش عالی نقش جهان</b><img src="university-logo.png" alt="نشان موسسه آموزش عالی نقش جهان"></header>
   <div class="hero">
-    <svg viewBox="0 0 408 113" aria-hidden="true">
-      <g fill="none" stroke-width="13">
-        <path stroke="#194ebe" d="M172 4l32 39v66 M236 4l-32 39"/>
-        <path stroke="#8ab5ff" d="M154 16l25 31 M254 16l-25 31"/>
-        <path stroke="#194ebe" d="M4 59H115 M293 59H404" stroke-width="2"/>
-      </g>
-    </svg>
+    <svg viewBox="0 0 408 113" aria-hidden="true"><g fill="none" stroke-width="13"><path stroke="#194ebe" d="M172 4l32 39v66 M236 4l-32 39"/><path stroke="#8ab5ff" d="M154 16l25 31 M254 16l-25 31"/><path stroke="#194ebe" d="M4 59H115 M293 59H404" stroke-width="2"/></g></svg>
     <p class="eyebrow">درس بیوانفورماتیک ساختاری</p>
-    <h1>از ساختار آنتی بادی تا نامزد پپتیدی</h1>
-    <p>کدام بخش از آدالیموماب ارزش بررسی به صورت یک پپتید آزاد را دارد؟</p>
+    <h1>از آنتی بادی تا پپتید پیشنهادی</h1>
+    <div class="english" dir="ltr" lang="en">From Antibodies to Candidate Peptides</div>
+    <p>بررسی محاسباتی رابط آنتی بادی و TNF و طراحی نامزدهای پپتیدی</p>
   </div>
   <div class="credits"><div>ارایه دهنده <b>حسام شینی</b></div><div>استاد راهنما <b>دکتر فرزانه محمدی فارسانی</b></div><span>پاییز ۱۴۰۵</span></div>
 </article>
 
 <article id="s2">
-  <p class="eyebrow">منطق پژوهش</p>
-  <h1>بیشتر تماس ها در حلقه های آنتی بادی دیده شد</h1>
-  <div class="body split">
-    <div class="copy">
-      <p>در نوک بازوی آنتی بادی، حلقه هایی به نام <bdi>CDR</bdi> هدف را شناسایی می کنند و بخش های اطراف به حفظ شکل آنها کمک می <span class="cited">کنند<sup dir="ltr"><a href="#ref-1" aria-label="منبع 1">[1]</a></sup>.</span></p>
-      <p>در مدل بازسازی شده آدالیموماب و پروتئین هدف آن، <bdi>TNF</bdi>، از <bdi>۳۶۵</bdi> جفت اتم در تماس، <bdi>۳۴۹</bdi> جفت به این حلقه ها مربوط <span class="cited">بودند<sup dir="ltr"><a href="#ref-2" aria-label="منبع 2">[2]</a><a href="#ref-3" aria-label="منبع 3">[3]</a></sup>.</span></p>
-    </div>
-    <figure class="share">
-      <div class="giant" data-value="loop-share"><bdi>۹۵٫۶٪</bdi></div>
-      <figcaption>سهم حلقه ها از جفت اتم های در تماس</figcaption>
-      <svg viewBox="0 0 365 28" role="img" aria-label="۳۴۹ جفت در حلقه ها و ۱۶ جفت در بخش های دیگر"><rect width="349" height="28"/><rect x="349" width="16" height="28" fill="#aec6ef"/></svg>
-      <div class="legend"><span>حلقه ها <bdi>۳۴۹</bdi></span><span>سایر بخش ها <bdi>۱۶</bdi></span></div>
-    </figure>
+  <p class="eyebrow">پرسش پژوهش</p>
+  <h1>آیا ساختار یک آنتی بادی به پیشنهاد پپتید کمک می کند؟</h1>
+  <div class="body">
+<div class="split"><div class="copy"><p>آنتی بادی پروتئینی است که هدف مشخصی را می شناسد. هدف من <bdi>TNF</bdi> است، پروتئینی که در التهاب نقش دارد. می خواهم بدانم آیا از ساختار آنتی بادی آدالیموماب می توان پپتیدهایی پیشنهاد داد که بخشی از این شناسایی را تقلید کنند. پژوهش های پیشین امکان ساخت چنین پپتیدهایی را بررسی کرده <span class="cited">اند<sup dir="ltr"><a href="#ref-1" aria-label="منبع 1">[1]</a></sup>.</span></p><p>پپتید زنجیره کوتاهی از اسیدهای آمینه است. هر پیشنهاد در این ارایه فقط یک نامزد محاسباتی است. اتصال به <bdi>TNF</bdi> یا مهار آن را اندازه نگرفته ام.</p></div><figure class="idea"><svg viewBox="0 0 480 240" role="img" aria-label="طرح مفهومی آنتی بادی و پپتید پیشنهادی"><g stroke-linecap="round" stroke-linejoin="round" fill="none"><g transform="translate(480 0) scale(-1 1)"><path d="M65 50L135 129V200 M205 50L135 129" stroke="#164cbc" stroke-width="32"/><path d="M35 78L75 122 M235 78L195 122" stroke="#8fb3ed" stroke-width="18"/><path d="M290 137Q345 48 386 117T459 111" stroke="#008579" stroke-width="13" stroke-dasharray="1 19"/></g><path d="M267 120H208M224 105L208 120L224 135" stroke="#8297b0" stroke-width="4"/></g></svg><figcaption>طرح مفهومی، نه مختصات مولکولی: آنتی بادی و پپتید پیشنهادی</figcaption></figure></div>
   </div>
-  <p class="take">پپتید زنجیره کوتاهی از اسیدهای آمینه است. تمرکز تماس ها در حلقه ها دلیل بررسی یک پپتید از این ناحیه <span class="cited">است<sup dir="ltr"><a href="#ref-1" aria-label="منبع 1">[1]</a><a href="#ref-2" aria-label="منبع 2">[2]</a></sup>.</span></p>
-  <footer><span>حسام شینی</span><span>از ساختار آنتی بادی تا نامزد پپتیدی</span><bdi class="deck-number"></bdi></footer>
+  <p class="take">پرسش من دو بخش دارد: ساختار آنتی بادی چه چیزی نشان می دهد، و پیشنهادهای محاسباتی تا کجا قابل دفاع اند.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s3">
-  <p class="eyebrow">از مشاهده تا تصمیم</p>
-  <h1>هر مرحله به کدام پرسش پاسخ می دهد؟</h1>
+  <p class="eyebrow">روش خواندن ارایه</p>
+  <h1>هر عدد این ارایه از کدام نوع مدرک است؟</h1>
   <div class="body">
-    <p class="lead">برای هر تصمیم، داده ورودی و نتیجه ثبت می شود تا علت ادامه یا توقف بررسی قابل پیگیری <span class="cited">باشد<sup dir="ltr"><a href="#ref-4" aria-label="منبع 4">[4]</a></sup>.</span></p>
-    <table class="path"><thead><tr><th>مرحله</th><th>پرسش</th><th>آنچه ثبت می شود</th></tr></thead><tbody>
-      <tr><th>ساختار</th><td>آیا آنتی بادی و هدف در یک ساختار دیده می شوند؟</td><td>نام مولکول ها و منبع ساختار</td></tr>
-      <tr><th>تماس</th><td>کدام بخش ها در تماس با هدف هستند؟</td><td>سهم نواحی مختلف</td></tr>
-      <tr><th>انتخاب قطعه</th><td>چرا بررسی این قطعه مطرح است؟</td><td>محل قطعه و دلیل انتخاب</td></tr>
-      <tr><th>مقایسه</th><td>آیا نتیجه با تغییر ترتیب اسیدهای آمینه فرق دارد؟</td><td>نتیجه قطعه و کنترل</td></tr>
-      <tr><th>بازبینی</th><td>آیا نتیجه در بررسی سه بعدی و بازاجرا پابرجاست؟</td><td>دلیل پذیرش یا توقف</td></tr>
-    </tbody></table>
+<div class="four"><section><b>مشاهده</b><p>مختصات اتم ها در فایل های ساختار. این فایل ها را آزمایشگر تعیین کرده و من فقط می خوانم.</p></section><section><b>محاسبه</b><p>تماس، سطح پنهان، شمارش و فیلتر. نتیجه قطعی یک برنامه روی همان فایل هاست.</p></section><section><b>پیش بینی</b><p>امتیاز هوریستیک و فهرست نامزدها. این بخش فرض است و مدرک اتصال نیست.</p></section><section><b>آزمون تجربی</b><p>اتصال و مهار TNF در آزمایشگاه. این بخش را برای هیچ نامزدی انجام نداده ام.</p></section></div>
   </div>
-  <footer><span>حسام شینی</span><span>از ساختار آنتی بادی تا نامزد پپتیدی</span><bdi class="deck-number"></bdi></footer>
+  <p class="take">در هیچ اسلایدی نامزد محاسباتی را پپتید عملکردی یا اتصال دهنده اثبات شده نمی نامم. گزارش هر عدد با نوع مدرکش همراه است.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s4">
-  <p class="eyebrow">منبع مشاهده</p>
-  <h1>چرا ساختار <bdi>3WD5</bdi> انتخاب شد؟</h1>
-  <div class="body split">
-    <div class="copy">
-      <p>بلورنگاری پرتو ایکس جای بازوی اتصال آدالیموماب یا <bdi>Fab</bdi> را در کنار یک زیرواحد از <bdi>TNF</bdi> نشان می <span class="cited">دهد<sup dir="ltr"><a href="#ref-5" aria-label="منبع 5">[5]</a></sup>.</span></p>
-      <p>هو و همکاران نشان دادند که بازو با دو زیرواحد مجاور تماس <span class="cited">دارد<sup dir="ltr"><a href="#ref-6" aria-label="منبع 6">[6]</a></sup>.</span> برای شمارش تماس ها، زیرواحد مجاور با تقارن بلور بازسازی <span class="cited">شد<sup dir="ltr"><a href="#ref-2" aria-label="منبع 2">[2]</a></sup>.</span></p>
-    </div>
-    <figure class="structure"><img src="teaser-structure.svg" alt="رد کربن آلفای یک زیرواحد هدف در کنار بخش های سنگین و سبک بازوی آدالیموماب">
-      <figcaption class="legend"><span>هدف <bdi>A</bdi></span><span>بخش سنگین <bdi>H</bdi></span><span>بخش سبک <bdi>L</bdi></span></figcaption>
-    </figure>
+  <p class="eyebrow">داده ورودی  /  دو ساختار</p>
+  <h1>کدام دو ساختار را مقایسه می کنم؟</h1>
+  <div class="body">
+<p class="lead">هر ردیف جدول یک ویژگی ثبت شده در سرصفحه فایل <bdi>PDB</bdi> است. وضوح بر حسب آنگستروم است و عدد کمتر یعنی جزئیات بیشتر. ساختار <bdi>3WD5</bdi> بازوی آدالیموماب را کنار TNF نشان می <span class="cited">دهد<sup dir="ltr"><a href="#ref-2" aria-label="منبع 2">[2]</a></sup>.</span> ساختار <bdi>4TWT</bdi> دیمر TNF را کنار پپتید M21 نشان می <span class="cited">دهد<sup dir="ltr"><a href="#ref-3" aria-label="منبع 3">[3]</a></sup>.</span> پپتید M21 را پیشتر پژوهشگران دیگر <span class="cited">ساخته اند<sup dir="ltr"><a href="#ref-4" aria-label="منبع 4">[4]</a></sup>.</span></p><table class="path dense"><thead><tr><th>ویژگی</th><th><bdi>3WD5</bdi></th><th><bdi>4TWT</bdi></th></tr></thead><tbody><tr><th>محتوا</th><td>TNF و بازوی Fab آدالیموماب</td><td>دیمر TNF و دو نسخه پپتید M21</td></tr><tr><th>وضوح</th><td>۳٫۱۰ <bdi>Å</bdi></td><td>۲٫۸۵ <bdi>Å</bdi></td></tr><tr><th><bdi>R-work</bdi> و <bdi>R-free</bdi></th><td>۰٫۱۸۷ و ۰٫۲۷۵</td><td>۰٫۲۲۶ و ۰٫۲۸۶</td></tr><tr><th>زنجیره ها</th><td><bdi>A</bdi>: TNF؛ <bdi>L</bdi>: سبک؛ <bdi>H</bdi>: سنگین</td><td><bdi>A</bdi> تا <bdi>D</bdi>: TNF؛ <bdi>E</bdi> و <bdi>F</bdi>: M21</td></tr></tbody></table>
   </div>
-  <p class="take">تصویر از مختصات فایل اصلی رسم شده <span class="cited">است<sup dir="ltr"><a href="#ref-5" aria-label="منبع 5">[5]</a></sup>.</span> شمارش تماس ها در مدل بازسازی شده انجام <span class="cited">شد<sup dir="ltr"><a href="#ref-2" aria-label="منبع 2">[2]</a></sup>.</span></p>
-  <footer><span>حسام شینی</span><span>از ساختار آنتی بادی تا نامزد پپتیدی</span><bdi class="deck-number"></bdi></footer>
+  <p class="take">دو ساختار دو رابط متفاوت می دهند. M21 پیش از این پژوهش وجود داشته و محصول آدالیموماب نیست.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s5">
-  <p class="eyebrow">دامنه بررسی</p>
-  <h1>از قطعه های ممکن، چند مورد بررسی شد؟</h1>
+  <p class="eyebrow">خواندن فایل  /  قالب PDB</p>
+  <h1>برنامه من در فایل ساختار چه چیزی می خواند؟</h1>
   <div class="body">
-    <p class="lead">در ناحیه تماس، هر بازه پیوسته بخشی از زنجیره اصلی است. از <bdi>۲۸</bdi> بازه ممکن، تماس های <bdi>۶</bdi> بازه با یک زیرواحد هدف بررسی <span class="cited">شد<sup dir="ltr"><a href="#ref-4" aria-label="منبع 4">[4]</a></sup>.</span> برای مقایسه با کنترل، تنها یک قطعه آزاد مدل <span class="cited">شد<sup dir="ltr"><a href="#ref-7" aria-label="منبع 7">[7]</a></sup>.</span></p>
-    <div class="stats">
-      <div><strong data-value="possible">۲۸</strong><b>بازه ممکن</b><p>شمار بازه ها در محدوده این مثال</p></div>
-      <div><strong data-value="observed">۶</strong><b>بازه بررسی شده</b><p>مشاهده در ساختار آنتی بادی</p></div>
-      <div><strong data-value="paired">۱</strong><b>قطعه مرجع</b><p>مقایسه محاسباتی با کنترل هم ترکیب</p></div>
-    </div>
+<p class="lead">فایل <bdi>PDB</bdi> متنی است. هر سطر با نام یک رکورد شروع می شود و نوع اطلاعات آن را مشخص <span class="cited">می کند<sup dir="ltr"><a href="#ref-5" aria-label="منبع 5">[5]</a></sup>.</span></p><table class="path dense"><thead><tr><th>رکورد</th><th>چه چیزی ثبت می کند</th><th>نمونه از این پروژه</th></tr></thead><tbody><tr><th><bdi>TITLE</bdi></th><td>نام ساختار</td><td><bdi>CRYSTAL STRUCTURE OF TNFALPHA IN COMPLEX WITH ADALIMUMAB FAB FRAGMENT</bdi></td></tr><tr><th><bdi>EXPDTA</bdi></th><td>روش تعیین ساختار</td><td><bdi>X-RAY DIFFRACTION</bdi></td></tr><tr><th><bdi>ATOM</bdi></th><td>یک اتم: زنجیره، شماره باقی مانده و مختصات x، y، z</td><td>باقی مانده های مدل شده <bdi>3WD5</bdi>: <bdi>A</bdi> ۱۵۲، <bdi>L</bdi> ۲۱۳، <bdi>H</bdi> ۲۱۴</td></tr><tr><th><bdi>LINK</bdi></th><td>پیوند ویژه بین دو بخش</td><td><bdi>4TWT</bdi>: سه <bdi>SG</bdi> سیستئین M21 به <bdi>38A</bdi> وصل اند</td></tr></tbody></table>
   </div>
-  <p class="take">بازه ها با هم همپوشانی دارند. از این بررسی نمی توان نتیجه گرفت که قطعه مرجع بهترین گزینه <span class="cited">است<sup dir="ltr"><a href="#ref-4" aria-label="منبع 4">[4]</a></sup>.</span></p>
-  <footer><span>حسام شینی</span><span>از ساختار آنتی بادی تا نامزد پپتیدی</span><bdi class="deck-number"></bdi></footer>
+  <p class="take">عددهای بعدی از مختصات همین فایل ها محاسبه شده اند. شمارش باقی مانده ها طول کامل پروتئین نیست و فقط بخش مدل شده را نشان می دهد.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s6">
-  <p class="eyebrow">فرضیه قطعه آزاد</p>
-  <h1>با جدا شدن قطعه چه چیزی تغییر می کند؟</h1>
-  <div class="body split">
-    <div class="copy">
-      <p>در ساختار اصلی، دو انتهای قطعه به بقیه زنجیره متصل هستند. جدا شدن می تواند شکل قطعه و نحوه قرار گرفتن اسیدهای آمینه آن را تغییر <span class="cited">دهد<sup dir="ltr"><a href="#ref-1" aria-label="منبع 1">[1]</a></sup>.</span></p>
-      <p>ساخت قطعه کوتاه ممکن است ساده تر و کم هزینه تر <span class="cited">باشد<sup dir="ltr"><a href="#ref-1" aria-label="منبع 1">[1]</a></sup>.</span> هزینه ساخت این نمونه هنوز سنجیده نشده است.</p>
-    </div>
-    <figure class="sketch">
-      <svg viewBox="0 0 490 245" role="img" aria-label="طرح مفهومی قطعه در زنجیره و دو شکل فرضی پس از جدا شدن">
-        <g fill="none" stroke-width="10" stroke="#a9bedf">
-          <path d="M454 221L391 151 M291 156L245 222 M439 213L338 225L259 200M391 151L371 215 M291 156L310 215"/>
-          <g stroke="#205ae0">
-            <path d="M291 156C284 96 272 33 347 33 S400 90 391 151"/>
-            <path d="M22 62Q63 18 101 61T189 63"/>
-            <path d="M21 190C49 124 106 195 123 158S157 158 187 202"/>
-          </g>
-        </g>
-        <path d="M220 12V229" stroke="#cad9f0" stroke-width="2"/>
-      </svg>
-      <figcaption>طرح مفهومی قطعه در بازوی آنتی بادی در سمت راست و شکل های احتمالی آن پس از جدایی در سمت چپ</figcaption>
-    </figure>
+  <p class="eyebrow">هویت داده  /  TNF و M21</p>
+  <h1>دو ساختار در چه چیزی با هم تفاوت دارند؟</h1>
+  <div class="body">
+<p class="lead">پیش از مقایسه رابط ها باید مطمئن باشم هدف در هر دو فایل همان پروتئین است و بدانم پپتید مرجع چیست.</p><div class="three"><section><b>توالی TNF</b><p>هم ترازی دو توالی طول ۱۵۷ دارد و هویت ۹۹٫۳۶ درصد است. تنها تفاوت در جایگاه ۳۱ است: <bdi>ASP</bdi> در <bdi>3WD5</bdi> و <bdi>ARG</bdi> در <bdi>4TWT</bdi>.</p></section><section><b>پپتید M21</b><p>توالی <bdi>ACPPCLWQVLCG</bdi> است و ۱۲ باقی مانده دارد. <bdi>38A</bdi> سه سیستئین جایگاه های ۲، ۵ و ۱۱ را به هم وصل می کند و دو حلقه می سازد.</p></section><section><b>اثر بر مقایسه</b><p>جایگاه ۳۱ در هیچ یک از فهرست های جایگاه تماس Fab و M21 نیست، ولی تفاوت را در مقایسه ها یادآوری می کنم.</p></section></div>
   </div>
-  <p class="take">برای بررسی نقش ترتیب اسیدهای آمینه، قطعه مرجع با قطعه ای با همان ترکیب و ترتیب متفاوت مقایسه <span class="cited">شد<sup dir="ltr"><a href="#ref-7" aria-label="منبع 7">[7]</a></sup>.</span></p>
-  <footer><span>حسام شینی</span><span>از ساختار آنتی بادی تا نامزد پپتیدی</span><bdi class="deck-number"></bdi></footer>
+  <p class="take">یک تفاوت در ۱۵۷ جایگاه تحلیل را بی اعتبار نمی کند، ولی نمی خواهم آن را پنهان کنم.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s7">
-  <p class="eyebrow">مقایسه با کنترل</p>
-  <h1>در یک اجرا، امتیاز قطعه مرجع کمتر بود</h1>
-  <div class="body split">
-    <div class="copy">
-      <p>داکینگ جای دو مولکول را نسبت به هم مدل می کند. نرم افزار <bdi>Vina</bdi> به هر آرایش امتیاز می <span class="cited">دهد<sup dir="ltr"><a href="#ref-4" aria-label="منبع 4">[4]</a><a href="#ref-7" aria-label="منبع 7">[7]</a></sup>.</span></p>
-      <p>این مقایسه تنها یک بار و با یک شروع تصادفی انجام شد. جدول کمترین امتیاز هر قطعه را در کنار یک زیرواحد هدف نشان می <span class="cited">دهد<sup dir="ltr"><a href="#ref-7" aria-label="منبع 7">[7]</a></sup>.</span></p>
-    </div>
-    <figure class="paired">
-      <table><caption>کمترین امتیاز در همان اجرا</caption>
-        <thead><tr><th>نمونه</th><th><bdi>kcal/mol</bdi></th></tr></thead>
-        <tbody><tr><th>قطعه مرجع</th><td data-value="reference"><bdi>−2.425</bdi></td></tr>
-          <tr><th>کنترل هم ترکیب</th><td data-value="control"><bdi>−1.822</bdi></td></tr></tbody>
-      </table>
-    </figure>
+  <p class="eyebrow">روش  /  تعریف معیارها</p>
+  <h1>تماس و سطح پنهان را چگونه تعریف کرده ام؟</h1>
+  <div class="body">
+<p class="lead">هر ردیف یک معیار هندسی است. ستون سوم آستانه ای است که خودم انتخاب کرده ام. سطح پنهان با روش <span class="cited">شریک و روپلی محاسبه می شود<sup dir="ltr"><a href="#ref-6" aria-label="منبع 6">[6]</a></sup>.</span></p><table class="path dense"><thead><tr><th>معیار</th><th>تعریف</th><th>آستانه</th></tr></thead><tbody><tr><th>تماس</th><td>نزدیک ترین فاصله بین اتم های سنگین دو باقی مانده</td><td>۴٫۵ <bdi>Å</bdi></td></tr><tr><th>سطح پنهان <bdi>ΔBSA</bdi></th><td>کاهش سطح در دسترس حلال هنگام تشکیل رابط</td><td>۱۹۲ نقطه، پروب ۱٫۴ <bdi>Å</bdi></td></tr><tr><th>باقی مانده مدفون</th><td>باقی مانده ای که سطح پنهان آن بیشتر از آستانه است</td><td>۱٫۰ <bdi>Å²</bdi></td></tr><tr><th>پیوند هیدروژنی هندسی</th><td>فاصله اتم های سنگین دهنده و گیرنده</td><td>حداکثر ۳٫۵ <bdi>Å</bdi></td></tr><tr><th>نمک پل</th><td>فاصله بین گروه های با بار مخالف</td><td>حداکثر ۴٫۰ <bdi>Å</bdi></td></tr></tbody></table>
   </div>
-  <p class="take">این اختلاف به همان اجرا محدود است. اتصال قطعه آزاد یا برتری آن نسبت به کنترل با این امتیازها ثابت نمی <span class="cited">شود<sup dir="ltr"><a href="#ref-7" aria-label="منبع 7">[7]</a></sup>.</span></p>
-  <footer><span>حسام شینی</span><span>از ساختار آنتی بادی تا نامزد پپتیدی</span><bdi class="deck-number"></bdi></footer>
+  <p class="take">این ها معیارهای هندسی اند و انرژی اتصال نمی دهند. حساسیت نتیجه به آستانه ها را در اسلاید ۱۲ گزارش می کنم.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s8">
-  <p class="eyebrow">آزمون جداگانه تکرارپذیری</p>
-  <h1>در بازاجرا هیچ آرایشی از بررسی هندسی عبور نکرد</h1>
-  <div class="body split">
-    <div class="copy">
-      <p>در آزمونی جداگانه با ورودی یکسان، یک آرایش قطعه مرجع در اجرای نخست پذیرفته شد. در بازاجرا همه آرایش ها به دلیل همپوشانی اتم ها در خود قطعه رد <span class="cited">شدند<sup dir="ltr"><a href="#ref-4" aria-label="منبع 4">[4]</a></sup>.</span></p>
-      <p>محتوای فایل های اجرایی متفاوت بود. هنوز روشن نیست که این تفاوت چه اثری بر نتیجه <span class="cited">داشت<sup dir="ltr"><a href="#ref-4" aria-label="منبع 4">[4]</a></sup>.</span></p>
-    </div>
-    <figure class="qc">
-      <figcaption>نتیجه بررسی هندسی هر آرایش</figcaption>
-      <div><b>اجرای نخست</b><span data-value="initial"><i class="pass">پذیرش</i><i>رد</i></span></div>
-      <div><b>بازاجرا</b><span data-value="repeat"><i>رد</i><i>رد</i><i>رد</i></span></div>
-    </figure>
+  <p class="eyebrow">نتیجه محاسبه  /  رابط 3WD5</p>
+  <h1>رابط آدالیموماب و TNF چقدر بزرگ است؟</h1>
+  <div class="body">
+<div class="split"><div class="copy"><table class="path dense"><thead><tr><th>شاخص</th><th>مقدار</th><th>چه چیزی شمرده شده</th></tr></thead><tbody><tr><th>باقی مانده تماس</th><td>۲۰ و ۱۷</td><td>در Fab و در TNF</td></tr><tr><th>جفت باقی مانده تماس</th><td>۴۰</td><td>هر جفت یک Fab و یک TNF</td></tr><tr><th><bdi>ΔBSA</bdi> کل</th><td>۱۵۶۳٫۷ <bdi>Å²</bdi></td><td>۸۰۵٫۲ در TNF و ۷۵۸٫۵ در Fab</td></tr><tr><th>جفت H-bond</th><td>۱۴</td><td>۱۷ جفت اتم</td></tr><tr><th>نمک پل</th><td>۱</td><td><bdi>GLU23–L:ARG93</bdi></td></tr><tr><th>نزدیک ترین جفت</th><td>۲٫۳۴ <bdi>Å</bdi></td><td><bdi>LYS65–L:ARG30</bdi></td></tr></tbody></table></div><figure class="structure"><img src="teaser-structure.svg" alt="رد کربن آلفای TNF و بازوی آدالیموماب در ساختار 3WD5"><figcaption class="legend"><span>هدف <bdi>A</bdi></span><span>سنگین <bdi>H</bdi></span><span>سبک <bdi>L</bdi></span></figcaption></figure></div>
   </div>
-  <p class="take">رد یک آرایش به دلیل هندسه نامناسب، امکان اتصال قطعه در آزمایشگاه را رد نمی <span class="cited">کند<sup dir="ltr"><a href="#ref-4" aria-label="منبع 4">[4]</a></sup>.</span></p>
-  <footer><span>حسام شینی</span><span>از ساختار آنتی بادی تا نامزد پپتیدی</span><bdi class="deck-number"></bdi></footer>
+  <p class="take">این عددها فقط یک زیرواحد TNF را می بینند. زیرواحد مجاور هم در اپی توپ نقش دارد، پس این رابط بخشی از تصویر <span class="cited">است<sup dir="ltr"><a href="#ref-7" aria-label="منبع 7">[7]</a></sup>.</span></p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s9">
-  <p class="eyebrow">بررسی پرونده های دیگر</p>
-  <h1>وقتی داده کافی نیست، برنامه کجا متوقف می شود؟</h1>
+  <p class="eyebrow">نتیجه محاسبه  /  بخش های Fab</p>
+  <h1>کدام بخش های Fab با TNF تماس دارند؟</h1>
   <div class="body">
-    <p class="lead">در آزمون مقدماتی خواندن ساختار، برنامه در یک پرونده یک بازه گزارش کرد. در پرونده های دیگر پاسخ یکتا یا اطلاعات کافی وجود <span class="cited">نداشت<sup dir="ltr"><a href="#ref-8" aria-label="منبع 8">[8]</a></sup>.</span></p>
-    <table class="pilot"><thead><tr><th>شناسه ساختار</th><th>نتیجه ثبت شده</th><th>تفسیر</th></tr></thead>
-      <tbody>
-        <tr><th><bdi>3HFM</bdi></th><td>یک بازه گزارش شد</td><td>این گزارش تنها یک گزینه برای بازبینی دارد.</td></tr>
-        <tr><th><bdi>1JHL</bdi></th><td>سه بازه هم ارز گزارش شد</td><td>دلیل کافی برای ترجیح یکی از آنها وجود ندارد.</td></tr>
-        <tr><th><bdi>2HFL</bdi></th><td>نام مولکول ها در بخش مربوط خالی بود</td><td>برنامه هویت مولکول ها را تشخیص نداد.</td></tr>
-        <tr><th><bdi>1REI</bdi></th><td>مولکول هدف در پرونده یافت نشد</td><td>بررسی تماس دو مولکول ممکن نبود.</td></tr>
-      </tbody>
-    </table>
+<p class="lead">این شکل با تریمر بازسازی شده TNF ساخته شده و جفت اتم های تماس را می شمارد. هر میله یک بخش Fab است. نمودار چپ تعداد جفت اتم و نمودار راست سطح پنهان به <bdi>Å²</bdi> است. <bdi>CDR</bdi> حلقه های متغیر آنتی بادی اند و <bdi>H</bdi> و <bdi>L</bdi> زنجیره سنگین و سبک را نشان می دهند.</p>
+<figure class="wide"><img src="teaser-fab-regions.png" alt="نمودار میله ای تماس و سطح پنهان بخش های Fab در 3WD5"></figure>
   </div>
-  <p class="take">این نتایج رفتار برنامه هنگام خواندن پرونده را نشان می دهند. توانایی پیش بینی اتصال پپتید در این بررسی سنجیده <span class="cited">نشد<sup dir="ltr"><a href="#ref-8" aria-label="منبع 8">[8]</a></sup>.</span></p>
-  <footer><span>حسام شینی</span><span>از ساختار آنتی بادی تا نامزد پپتیدی</span><bdi class="deck-number"></bdi></footer>
+  <p class="take">از ۳۶۵ جفت اتم تماس، ۳۴۹ مورد (۹۵٫۶ درصد) در حلقه های CDR است. این ها جفت اتم اند و با ۴۰ جفت باقی مانده اسلاید قبل یکی نیستند.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s10">
-  <p class="eyebrow">نقش مدل زبانی</p>
-  <h1>آیا دستیار می تواند خطای تصمیم را کم کند؟</h1>
-  <div class="body split">
-    <div class="copy">
-      <p>در طرح پژوهش، پژوهشگر گزارش هر مرحله را می خواند و ابزار بعدی را انتخاب می کند. قرار است <bdi>Qwen3.5-4B</bdi> این انتخاب را پیشنهاد دهد. مدل توالی طراحی نمی کند و محاسبات را اجرا نمی <span class="cited">کند<sup dir="ltr"><a href="#ref-4" aria-label="منبع 4">[4]</a><a href="#ref-7" aria-label="منبع 7">[7]</a></sup>.</span></p>
-      <p>برای نمونه، وقتی چند پاسخ هم ارز وجود دارد، دستیار باید دلیل ابهام را گزارش کند و تصمیم را به پژوهشگر <span class="cited">بسپارد<sup dir="ltr"><a href="#ref-4" aria-label="منبع 4">[4]</a><a href="#ref-8" aria-label="منبع 8">[8]</a></sup>.</span></p>
-    </div>
-    <div class="status">
-      <div><b>آزمون فنی انجام شده</b><p>دو گام آموزش روی داده ساختگی ثبت شد و قالب پاسخ در سه پرونده آزمایشی بررسی <span class="cited">شد<sup dir="ltr"><a href="#ref-7" aria-label="منبع 7">[7]</a></sup>.</span></p></div>
-      <div><b>آزمون پژوهشی پیشنهادی</b><p>خطای تصمیم و زمان اصلاح انسانی با یک برنامه ثابت در پرونده های مستقل مقایسه <span class="cited">شود<sup dir="ltr"><a href="#ref-4" aria-label="منبع 4">[4]</a></sup>.</span></p></div>
-    </div>
+  <p class="eyebrow">نتیجه محاسبه  /  قطعه های Fab</p>
+  <h1>از رابط کدام قطعه های توالی را جدا کرده ام؟</h1>
+  <div class="body">
+<p class="lead">هر ردیف قطعه ای از زنجیره Fab است که باقی مانده های رابط را در بر دارد. وزن مجموع سطح پنهان باقی مانده های داغ آن قطعه است. نام ها، مثل <bdi>L2_25-34</bdi>، زنجیره و شماره باقی مانده ها را نشان می دهند و شماره گذاری استاندارد CDR نیستند.</p><table class="path dense"><thead><tr><th>قطعه</th><th>توالی</th><th>طول</th><th>وزن (<bdi>Å²</bdi>)</th><th>سهم از ΔBSA Fab</th></tr></thead><tbody><tr><th><bdi>L1_1-3</bdi></th><td><bdi>DIQ</bdi></td><td>۳</td><td>۴۸٫۳</td><td>۶٫۴%</td></tr><tr><th><bdi>L2_25-34</bdi></th><td><bdi>ASQGIRNYLA</bdi></td><td>۱۰</td><td>۲۲۳٫۰</td><td>۲۹٫۴%</td></tr><tr><th><bdi>L3_47-55</bdi></th><td><bdi>LIYAASTLQ</bdi></td><td>۹</td><td>۱۰۰٫۰</td><td>۱۳٫۲%</td></tr><tr><th><bdi>L4_89-98</bdi></th><td><bdi>QRYNRAPYTF</bdi></td><td>۱۰</td><td>۱۷۱٫۴</td><td>۲۲٫۶%</td></tr><tr><th><bdi>H1_50-64</bdi></th><td><bdi>AITWNSGHIDYADSV</bdi></td><td>۱۵</td><td>۸۹٫۰</td><td>۱۱٫۷%</td></tr><tr><th><bdi>H2_99-107</bdi></th><td><bdi>VSYLSTASS</bdi></td><td>۹</td><td>۱۲۶٫۸</td><td>۱۶٫۷%</td></tr></tbody></table>
   </div>
-  <p class="take">آزمون فنی به تنهایی نشان نمی دهد که دستیار در پرونده های تازه خطای کمتری <span class="cited">دارد<sup dir="ltr"><a href="#ref-4" aria-label="منبع 4">[4]</a><a href="#ref-7" aria-label="منبع 7">[7]</a></sup>.</span></p>
-  <footer><span>حسام شینی</span><span>از ساختار آنتی بادی تا نامزد پپتیدی</span><bdi class="deck-number"></bdi></footer>
+  <p class="take">وزن بالا یعنی سهم تماس بیشتر. این معیار نشان نمی دهد قطعه جدا از آنتی بادی به TNF متصل می شود.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s11">
-  <p class="eyebrow">ردیابی نتیجه</p>
-  <h1>عدد <bdi>۳۶۵</bdi> از کجا آمده است؟</h1>
+  <p class="eyebrow">مقایسه  /  Fab و M21</p>
+  <h1>رابط M21 با رابط Fab چه فرقی دارد؟</h1>
   <div class="body">
-    <p class="lead">در مدل بازسازی شده از <bdi>3WD5</bdi>، جمع جفت اتم های در تماس با دو زیرواحد هدف، شمار کل تماس ها را به دست می <span class="cited">دهد<sup dir="ltr"><a href="#ref-2" aria-label="منبع 2">[2]</a><a href="#ref-3" aria-label="منبع 3">[3]</a><a href="#ref-5" aria-label="منبع 5">[5]</a></sup>.</span></p>
-    <div class="trail">
-      <section><b>داده اولیه</b><strong><bdi>3WD5</bdi></strong><p>ساختار ثبت شده بازوی آنتی بادی در کنار هدف</p></section>
-      <section><b>خروجی هندسی</b><strong><bdi>۲۵۲ + ۱۱۳</bdi></strong><p>جفت اتم های در تماس با زیرواحد اول و زیرواحد مجاور</p></section>
-      <section><b>جمع ثبت شده</b><strong><bdi>۳۶۵</bdi></strong><p>جفت اتم در مدل بازسازی شده</p></section>
-    </div>
+<p class="lead">هر ستون یک رابط است. <bdi>M21_E</bdi> و <bdi>M21_F</bdi> دو نسخه پپتید در بلور 4TWT هستند و هدف آنها زنجیره های <bdi>A</bdi> و <bdi>B</bdi> است.</p><table class="path dense"><thead><tr><th>معیار</th><th>Fab</th><th><bdi>M21_E</bdi></th><th><bdi>M21_F</bdi></th></tr></thead><tbody><tr><th>باقی مانده تماس سمت متصل شونده</th><td>۲۰</td><td>۹</td><td>۹</td></tr><tr><th>باقی مانده مدفون</th><td>۲۶</td><td>۱۰</td><td>۱۰</td></tr><tr><th>ΔBSA کل (<bdi>Å²</bdi>)</th><td>۱۵۶۳٫۷</td><td>۱۲۰۳٫۷</td><td>۱۱۵۸٫۱</td></tr><tr><th>ΔBSA سمت TNF (<bdi>Å²</bdi>)</th><td>۸۰۵٫۲</td><td>۵۴۷٫۸</td><td>۵۴۳٫۸</td></tr><tr><th>ΔBSA سمت متصل شونده (<bdi>Å²</bdi>)</th><td>۷۵۸٫۵</td><td>۶۵۶٫۰</td><td>۶۱۴٫۳</td></tr><tr><th>جفت H-bond</th><td>۱۴</td><td>۱</td><td>۱</td></tr><tr><th>نمک پل</th><td>۱</td><td>۰</td><td>۰</td></tr><tr><th>ΔBSA به ازای هر باقی مانده رابط (<bdi>Å²</bdi>)</th><td>۲۹٫۲</td><td>۷۲٫۹</td><td>۶۸٫۳</td></tr></tbody></table>
   </div>
-  <p class="take">یک اسید آمینه می تواند در چند جفت اتم سهم داشته باشد. این شمارش تعداد اسیدهای آمینه یا قدرت اتصال را نشان نمی <span class="cited">دهد<sup dir="ltr"><a href="#ref-2" aria-label="منبع 2">[2]</a></sup>.</span></p>
-  <footer><span>حسام شینی</span><span>از ساختار آنتی بادی تا نامزد پپتیدی</span><bdi class="deck-number"></bdi></footer>
+  <p class="take">سطح پنهان سمت M21 با ۱۰ باقی مانده برابر ۶۵۶٫۰ است و سمت Fab با ۲۶ باقی مانده ۷۵۸٫۵. اندازه رابط نزدیک است ولی تعداد باقی مانده ها و پیوندها فرق دارد.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s12">
-  <p class="eyebrow">نتیجه و کار آینده</p>
-  <h1>کدام نتیجه قابل دفاع است؟</h1>
-  <div class="body split">
-    <div class="copy">
-      <p><strong>مشاهده</strong> بخش بزرگی از تماس های بازوی آنتی بادی در حلقه ها متمرکز <span class="cited">است<sup dir="ltr"><a href="#ref-2" aria-label="منبع 2">[2]</a></sup>.</span> این مشاهده بررسی یک قطعه کوتاه را توجیه می <span class="cited">کند<sup dir="ltr"><a href="#ref-1" aria-label="منبع 1">[1]</a></sup>.</span></p>
-      <p><strong>ابهام</strong> نتیجه بررسی هندسی در بازاجرا تکرار <span class="cited">نشد<sup dir="ltr"><a href="#ref-4" aria-label="منبع 4">[4]</a></sup>.</span> برتری قطعه مرجع بر کنترل در آزمایشگاه سنجیده نشده <span class="cited">است<sup dir="ltr"><a href="#ref-7" aria-label="منبع 7">[7]</a></sup>.</span></p>
-    </div>
-    <div class="plan">
-      <b>اولویت های پیشنهادی</b>
-      <ul>
-        <li>علت اختلاف میان دو اجرای ثبت شده بررسی شود.</li>
-        <li>پایداری نتیجه در مقایسه با کنترل سنجیده شود.</li>
-        <li>تصمیم های دستیار در پرونده های تازه ارزیابی شود.</li>
-      </ul>
-    </div>
+  <p class="eyebrow">مقایسه  /  اپی توپ</p>
+  <h1>آیا Fab و M21 روی یک ناحیه TNF می نشینند؟</h1>
+  <div class="body">
+<p class="lead">شاخص جاکارد تعداد جایگاه های مشترک را بر تعداد جایگاه های یکتای دو فهرست تقسیم می کند. برای Fab و <bdi>M21_E</bdi> تنها <bdi>Ser147</bdi> مشترک است: ۱ از ۳۱ جایگاه یکتا، یعنی ۰٫۰۳۲.</p><figure class="growth"><figcaption>جاکارد جایگاه های TNF. هر نوار یک مقایسه است و مقیاس صفر تا یک است.</figcaption><div><b>Fab با خودش (کنترل کد)</b><span><i style="width:100%"></i></span><strong>۱٫۰۰۰</strong></div><div><b>M21_E با M21_F (دو نسخه)</b><span><i style="width:86.7%"></i></span><strong>۰٫۸۶۷</strong></div><div><b>Fab با M21_E (تماس)</b><span><i style="width:3.2%"></i></span><strong>۰٫۰۳۲</strong></div><div><b>Fab با M21_E (مدفون)</b><span><i style="width:2.9%"></i></span><strong>۰٫۰۲۹</strong></div></figure><p class="lead">با تغییر آستانه تماس بین ۴٫۰ و ۵٫۰ <bdi>Å</bdi> و آستانه سطح مدفون بین ۱ و ۱۰ <bdi>Å²</bdi> مقدار بین ۰٫۰۲۹ و ۰٫۰۳۷ می ماند.</p>
   </div>
-  <p class="take">هدف، اولویت بندی نامزدها برای آزمایش است. اتصال پپتید آزاد هنوز به سنجش آزمایشگاهی نیاز <span class="cited">دارد<sup dir="ltr"><a href="#ref-1" aria-label="منبع 1">[1]</a><a href="#ref-4" aria-label="منبع 4">[4]</a></sup>.</span></p>
-  <footer><span>حسام شینی</span><span>از ساختار آنتی بادی تا نامزد پپتیدی</span><bdi class="deck-number"></bdi></footer>
+  <p class="take">اپی توپ ها تقریبا جدا هستند. پس «M21 جای Fab را می گیرد» از این داده ها نتیجه نمی شود و دو فرضیه را جدا می کنم.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s13" class="bibliography">
-  <p class="eyebrow">مقاله ها و گزارش های پروژه</p>
-  <h1>منابع</h1>
+<article id="s13">
+  <p class="eyebrow">طرح پژوهش</p>
+  <h1>از این مقایسه چه دو فرضیه و چه چهار مسیر ساخته ام؟</h1>
+  <div class="body">
+<p class="lead">فرضیه الف: واریانت های M21 را می توان بهبود داد و کنترل آن M21 وحشی است. فرضیه ب: قطعه های Fab می توانند اپی توپ Fab را تقلید کنند و کنترل آن خود آدالیموماب است.</p><div class="four"><section><b>واریانت های M21</b><p>شمارش کامل پنج جایگاه متغیر و امتیاز هوریستیک.</p></section><section><b>کتابخانه Fab</b><p>قطعه ها و ترکیب دو قطعه با لینکر کوتاه.</p></section><section><b>مدل زبانی و بازبین</b><p>قالب داده برای Qwen و بازبین قطعی. هنوز آموزش نداده ام.</p></section><section><b>ممیزی فضای قطعه</b><p>شمارش دقیق فضای توالی های ۲ تا ۸ حرفی.</p></section></div>
+  </div>
+  <p class="take">هر مسیر خروجی محاسباتی می دهد. هیچ مسیری تاکنون آزمایش تجربی نشده است.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s14">
+  <p class="eyebrow">مسیر الف  /  فضای طراحی M21</p>
+  <h1>چند واریانت M21 می سازم؟</h1>
+  <div class="body">
+<p class="lead">پنج جایگاه آبی را آزاد کرده ام و هفت جایگاه خاکستری را ثابت نگه داشته ام. سیستئین های ۲، ۵ و ۱۱ به <bdi>38A</bdi> وصل اند. هر جایگاه آزاد ۱۹ گزینه دارد، یعنی ۲۰ اسید آمینه منهای سیستئین.</p>
+<div class="strip" dir="ltr"><span class="var"><i>۱</i>A</span><span class="fix"><i>۲</i>C</span><span class="fix"><i>۳</i>P</span><span class="fix"><i>۴</i>P</span><span class="fix"><i>۵</i>C</span><span class="var"><i>۶</i>L</span><span class="var"><i>۷</i>W</span><span class="fix"><i>۸</i>Q</span><span class="var"><i>۹</i>V</span><span class="var"><i>۱۰</i>L</span><span class="fix"><i>۱۱</i>C</span><span class="fix"><i>۱۲</i>G</span></div><div class="three"><section><b>فضای کامل</b><p><bdi>19^5</bdi> = ۲٬۴۷۶٬۰۹۹ توالی، همه در حافظه شمرده شده اند.</p></section><section><b>عبور از فیلتر</b><p>۲٬۴۳۷٬۰۱۸ توالی (۹۸٫۴۲ درصد). فیلتر: <bdi>GRAVY ≤ 1.7</bdi>، بار در <bdi>[-2.5, +2.5]</bdi> و نبود رشته آبگریز ۴تایی.</p></section><section><b>بالاتر از وحشی</b><p>۹٬۷۲۳ توالی، یعنی ۰٫۴۰ درصد از توالی های عبوری، امتیاز بیشتر از M21 وحشی دارند.</p></section></div>
+  </div>
+  <p class="take"><bdi>GRAVY</bdi> میانگین آبگریزی کایت و دولیتل است <span class="cited">و بیشتر بودن آن یعنی آبگریزتر<sup dir="ltr"><a href="#ref-8" aria-label="منبع 8">[8]</a></sup>.</span></p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s15">
+  <p class="eyebrow">مسیر الف  /  امتیاز H</p>
+  <h1>امتیاز H دقیقا چه چیزی را جمع می زند؟</h1>
+  <div class="body">
+<p class="lead">برای هر باقی مانده، اتم های TNF در فاصله ۶٫۰ <bdi>Å</bdi> از آن در <bdi>4TWT</bdi> را محیط می گیرم. وزن هر اتم محیط <bdi>exp(-max(0, d−3.5)/1.5)</bdi> است. امتیاز H جمع شش جزء روی ۱۲ جایگاه است. M21 وحشی ۴٫۲۱۶۷ می گیرد.</p><table class="path dense"><thead><tr><th>جزء</th><th>معنا</th><th>وزن</th></tr></thead><tbody><tr><th><bdi>hydro</bdi></th><td>هم راستایی آبگریزی باقی مانده و محیط</td><td>۱٫۰</td></tr><tr><th><bdi>elec</bdi></th><td>تکمیل بار الکتریکی با محیط</td><td>۱٫۲</td></tr><tr><th><bdi>charge_pen</bdi></th><td>جریمه بار بدون جفت</td><td>۰٫۷</td></tr><tr><th><bdi>hb</bdi></th><td>ظرفیت دهنده و گیرنده پیوند هیدروژنی</td><td>۰٫۸</td></tr><tr><th><bdi>arom</bdi></th><td>آروماتیک بودن در محیط آروماتیک</td><td>۰٫۶</td></tr><tr><th><bdi>steric</bdi></th><td>حجم نسبت به باقی مانده وحشی و ازدحام محیط</td><td>۱٫۰</td></tr></tbody></table>
+  </div>
+  <p class="take">امتیاز H هوریستیک است و واحد آن دلخواه است. انرژی آزاد نیست و Kd را پیش بینی نمی کند.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s16">
+  <p class="eyebrow">مسیر الف  /  کنترل ها</p>
+  <h1>آیا M21 وحشی با این امتیاز از جایگشت ها بهتر است؟</h1>
+  <div class="body">
+<p class="lead">هر ردیف یک کنترل با مقدار گزارش شده در خلاصه طراحی است.</p><table class="path dense"><thead><tr><th>کنترل</th><th>روش</th><th>نتیجه</th></tr></thead><tbody><tr><th>جایگشت تصادفی</th><td>۵۰۰۰ جایگشت ۹ جایگاه غیر سیستئین</td><td>میانگین ۰٫۰۶۹۲ و انحراف معیار ۱٫۸۹۸۹. فقط ۰٫۹۸ درصد جایگشت ها از وحشی بهتر یا برابر اند.</td></tr><tr><th>تک جهشی ها</th><td>۵ جایگاه در ۱۸ جهش غیر وحشی و غیر سیستئین، یعنی ۹۰ توالی</td><td>هر ۹۰ فیلتر را رد نکرد و ۱۷ تا بالاتر از وحشی اند.</td></tr><tr><th>برترین ها</th><td>مرتب سازی تک جهشی ها</td><td><bdi>A1N</bdi> ۴٫۹۲۳۲، <bdi>A1S</bdi> ۴٫۸۵۲۶، <bdi>A1Q</bdi> ۴٫۷۹۴۵، <bdi>A1H</bdi> ۴٫۷۸۱۱، <bdi>A1T</bdi> ۴٫۷۲۸۵، <bdi>A1Y</bdi> ۴٫۵۱۵۹</td></tr></tbody></table>
+  </div>
+  <p class="take">نتیجه جایگشت لازم است ولی کافی نیست. وحشی بودن بهتر از جایگشت ها نشان می دهد امتیاز چیزی از رابط می گیرد، نه اینکه نامزدها بهتر متصل می شوند.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s17">
+  <p class="eyebrow">مسیر الف  /  نامزدهای نهایی</p>
+  <h1>۲۴ نامزد نهایی چه شکلی دارند؟</h1>
+  <div class="body">
+<p class="lead">سه رده هشت تایی دارم: تک جهشی، دو تا سه جهشی و چهار تا پنج جهشی. در نمودار چپ محور افقی تعداد جهش نسبت به M21 و محور عمودی امتیاز H است. خط چین امتیاز وحشی است. نمودار راست سهم هر جهش در نامزد <bdi>T3-01</bdi> است.</p>
+<figure class="wide"><img src="teaser-design-overview.png" alt="نمودار امتیاز H نامزدها و سهم هر جهش در بهترین نامزد"></figure>
+  </div>
+  <p class="take">بهترین نامزد این تابع <bdi>NCPPCIYQIICG</bdi> با جهش های <bdi>A1N/L6I/W7Y/V9I/L10I</bdi>، امتیاز ۵٫۴۱۱۰ و <bdi>ΔH</bdi> برابر +۱٫۱۹۴۴ است. بهترین بودن آن فقط نسبت به این امتیاز است.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s18">
+  <p class="eyebrow">مسیر الف  /  پایداری رتبه</p>
+  <h1>اگر وزن ها را تغییر دهم رتبه ثابت می ماند؟</h1>
+  <div class="body">
+<p class="lead">۳۰۰ بار هر وزن را بین نصف و یک و نیم برابر تغییر دادم. نوارها نشان می دهند هر نامزد چند بار اول شد. نسبت اوقاتی که یک نامزد بالاتر از وحشی ماند بین ۰٫۸۶۶۷ و ۱٫۰ بود.</p><div class="split"><figure class="growth"><figcaption>تعداد دفعات اول شدن از ۳۰۰ تغییر وزن</figcaption><div><b><bdi>T3-01</bdi></b><span><i style="width:87.7%"></i></span><strong>۲۶۳</strong></div><div><b><bdi>T3-07</bdi></b><span><i style="width:7%"></i></span><strong>۲۱</strong></div><div><b><bdi>T3-04</bdi></b><span><i style="width:4%"></i></span><strong>۱۲</strong></div><div><b><bdi>T3-08</bdi></b><span><i style="width:1.3%"></i></span><strong>۴</strong></div></figure><table class="path dense"><thead><tr><th>توالی رد شده</th><th>امتیاز H</th><th>دلیل رد</th></tr></thead><tbody><tr><th><bdi>VCPPCIFQIICG</bdi></th><td>۴٫۲۰۰</td><td><bdi>GRAVY</bdi> برابر ۱٫۷۴</td></tr><tr><th><bdi>VCPPCVFQIICG</bdi></th><td>۴٫۱۴۱</td><td><bdi>GRAVY</bdi> برابر ۱٫۷۲</td></tr><tr><th><bdi>DCPPCEEQIICG</bdi></th><td>۲٫۷۵۲</td><td>بار خالص منفی ۳</td></tr><tr><th><bdi>DCPPCDEQIICG</bdi></th><td>۲٫۷۲۴</td><td>بار خالص منفی ۳</td></tr></tbody></table></div>
+  </div>
+  <p class="take">عضویت در فهرست پایدارتر از ترتیب آن است. فیلتر سخت بر امتیاز بالا مقدم است.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s19">
+  <p class="eyebrow">مسیر ب  /  کتابخانه Fab</p>
+  <h1>از قطعه های Fab چه پپتیدهایی ساخته ام؟</h1>
+  <div class="body">
+<p class="lead">۱۲۰ پپتید ساخته ام: قطعه های تکی و ترکیب دو قطعه با لینکر. فیلترها: بدون سیستئین، <bdi>GRAVY ≤ 1.0</bdi>، بار در <bdi>[-3, +3]</bdi> و طول ۸ تا ۲۶. ۱۱۹ پپتید عبور کردند. <bdi>L3_47-55</bdi> با <bdi>GRAVY</bdi> برابر ۱٫۰۴۴ رد شد.</p><table class="path dense"><thead><tr><th>پپتید</th><th>توالی</th><th>طول</th><th>وزن (<bdi>Å²</bdi>)</th><th>بار</th></tr></thead><tbody><tr><th><bdi>L2_25-34</bdi></th><td><bdi>ASQGIRNYLA</bdi></td><td>۱۰</td><td>۲۲۳٫۰</td><td>+۱٫۰</td></tr><tr><th><bdi>L4_89-98</bdi></th><td><bdi>QRYNRAPYTF</bdi></td><td>۱۰</td><td>۱۷۱٫۴</td><td>+۲٫۰</td></tr><tr><th>ترکیب <bdi>L2+GS+L4</bdi></th><td><bdi>ASQGIRNYLAGSQRYNRAPYTF</bdi></td><td>۲۲</td><td>۳۹۴٫۴</td><td>+۳٫۰</td></tr><tr><th>ترکیب <bdi>L2+GS+H2</bdi></th><td><bdi>ASQGIRNYLAGSVSYLSTASS</bdi></td><td>۲۱</td><td>۳۴۹٫۸</td><td>+۱٫۰</td></tr></tbody></table>
+  </div>
+  <p class="take">این ها فقط فرضیه اند. پپتید خطی داربست آنتی بادی را ندارد و ساختار و اتصال آن را نه مدل کرده ام و نه آزموده ام.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s20">
+  <p class="eyebrow">مسیر ج  /  مدل زبانی</p>
+  <h1>مدل زبانی در این طرح چه نقشی دارد؟</h1>
+  <div class="body">
+<p class="lead">مدل زبانی برنامه ای است که متن تولید می کند. قالب آموزش مدل <bdi>Qwen2.5-1.5B-Instruct</bdi> <span class="cited">را نوشته ام<sup dir="ltr"><a href="#ref-9" aria-label="منبع 9">[9]</a></sup>.</span> روش <bdi>LoRA</bdi> لایه های کوچک اضافه آموزش <span class="cited">می دهد<sup dir="ltr"><a href="#ref-10" aria-label="منبع 10">[10]</a></sup>.</span> روش <bdi>DPO</bdi> از جفت پاسخ برتر و ضعیف <span class="cited">یاد می گیرد<sup dir="ltr"><a href="#ref-11" aria-label="منبع 11">[11]</a></sup>.</span></p><div class="pairs"><section><b>داده SFT</b><p>۴۳ نمونه: ۳۴ آموزش و ۹ اعتبارسنجی. ۲۴ پیشنهاد M21، ۵ حلقه Fab، ۱۰ ترکیب Fab و ۴ رد فیلتر.</p></section><section><b>داده DPO</b><p>۱۶ جفت: ۱۱ آموزش و ۵ اعتبارسنجی. ۱۲ جفت امتیاز بالاتر و ۴ جفت برتری فیلتر سخت بر امتیاز.</p></section><section><b>قالب آموزش</b><p>۱۶ سلول و ۷ سلول کد. <bdi>r=16</bdi>، <bdi>alpha=32</bdi>، ۶۰ گام SFT و ۳۰ گام DPO. هیچ خروجی ذخیره نشده است.</p></section><section><b>بازبین قطعی</b><p>برنامه ای که ثابت بودن داربست و فیلترها را وارسی و امتیاز H را دوباره حساب می کند و پیشنهاد نامعتبر را رد می کند.</p></section></div>
+  </div>
+  <p class="take">این حجم داده فقط قالب را نشان می دهد و آموزش معناداری نیست. آموزش را اجرا نکرده ام و باید روی Kaggle یا Colab انجام شود.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s21">
+  <p class="eyebrow">مسیر د  /  ممیزی فضای قطعه</p>
+  <h1>قاعده های ممیزی توالی کوتاه چیست؟</h1>
+  <div class="body">
+<p class="lead">قطعه مرجع <bdi>QGIRNYLA</bdi> از حلقه <bdi>L2_25-34</bdi> است و باقی مانده های <bdi>L:27–34</bdi> با وزن ۲۲۳٫۰ <bdi>Å²</bdi> را در بر دارد. هر ردیف یک قاعده است.</p><table class="path dense"><thead><tr><th>قاعده</th><th>تعریف</th></tr></thead><tbody><tr><th>الفبا و طول</th><td>۲۰ اسید آمینه استاندارد، طول ۲ تا ۸</td></tr><tr><th>سیستئین</th><td>ممنوع</td></tr><tr><th><bdi>GRAVY</bdi></th><td>میانگین آبگریزی کایت و دولیتل حداکثر ۱٫۰</td></tr><tr><th>بار خالص</th><td>زنجیره جانبی: <bdi>D,E</bdi> منفی ۱، <bdi>K,R</bdi> مثبت ۱، <bdi>H</bdi> مثبت ۰٫۱؛ بین منفی ۳ و مثبت ۳</td></tr><tr><th>رشته آبگریز</th><td>۴ باقی مانده آبگریز (<bdi>A,F,I,L,M,V</bdi>) پشت هم ممنوع</td></tr><tr><th>سخت گیرانه</th><td>علاوه بر اینها: بدون <bdi>M</bdi> و <bdi>W</bdi>، بدون <bdi>N-X-S/T</bdi> و <bdi>DP</bdi> و بدون تکرار سه تایی</td></tr></tbody></table>
+  </div>
+  <p class="take">این ها قاعده های فیلتر توالی اند. گذر از آنها مدرک تاخوردگی یا اتصال نیست.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s22">
+  <p class="eyebrow">مسیر د  /  نتیجه محلی</p>
+  <h1>از ۱۸۰ توالی نزدیک به مرجع چند تا عبور می کنند؟</h1>
+  <div class="body">
+<p class="lead">۲۸ پنجره پیوسته (۷+۶+۵+۴+۳+۲+۱) و ۱۵۲ تک جهشی (۸ جایگاه در ۱۹ حرف) را یکی یکی بررسی کرده ام. اجتماع آنها ۱۸۰ توالی یکتاست.</p><table class="path dense"><thead><tr><th>گروه</th><th>کل</th><th>عبور</th><th>دلیل رد</th></tr></thead><tbody><tr><th>پنجره ها</th><td>۲۸</td><td>۲۴</td><td><bdi>GRAVY</bdi> بیشتر از ۱: <bdi>GI</bdi> ۲٫۰۵، <bdi>YL</bdi> ۱٫۲۵، <bdi>LA</bdi> ۲٫۸۰، <bdi>YLA</bdi> ۱٫۴۳۳</td></tr><tr><th>تک جهشی ها</th><td>۱۵۲</td><td>۱۴۴</td><td>هر ۸ مورد جهش به سیستئین</td></tr><tr><th>اجتماع، قواعد اصلی</th><td>۱۸۰</td><td>۱۶۸</td><td>۹۳٫۳ درصد</td></tr><tr><th>اجتماع، سخت گیرانه</th><td>۱۸۰</td><td>۱۵۰</td><td>۸۳٫۳ درصد؛ ۸ متیونین، ۸ تریپتوفان و ۲ موتیف N-X-S/T</td></tr></tbody></table>
+  </div>
+  <p class="take">مرجع را عوض کنم عدد کمی تغییر می کند: <bdi>ASQGIRNY</bdi> ۱۷۱ و <bdi>SQGIRNYL</bdi> ۱۷۰ از ۱۸۰ عبور می کنند.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s23">
+  <p class="eyebrow">مسیر د  /  شمارش دقیق</p>
+  <h1>فضای کل توالی های ۲ تا ۸ حرفی چقدر بزرگ است؟</h1>
+  <div class="body">
+<p class="lead">نمودار چپ با مقیاس لگاریتمی تعداد توالی ها را به تفکیک طول نشان می دهد. نمودار راست همان ۲۸ پنجره و ۱۵۲ تک جهشی اسلاید قبل است.</p>
+<figure class="wide"><img src="teaser-fragment-space.png" alt="شمارش دقیق فضای توالی ها و ممیزی محلی"></figure>
+  </div>
+  <p class="take">فقط ۸ حرفی ها <bdi>20^8</bdi> = ۲۵٬۶۰۰٬۰۰۰٬۰۰۰ اند و کل طول های ۲ تا ۸ برابر ۲۶٬۹۴۷٬۳۶۸٬۴۰۰ است. این دو عدد یکی نیستند.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s24">
+  <p class="eyebrow">مسیر د  /  برنامه ریزی پویا</p>
+  <h1>چگونه این اعداد را بدون ساختن همه توالی ها شمرده ام؟</h1>
+  <div class="body">
+<p class="lead">با برنامه ریزی پویا حالت ها را شمرده ام. حالت شامل طول رشته آبگریز اخیر، بار و مجموع آبگریزی است. هر ردیف یک رده فیلتر است.</p><table class="path dense"><thead><tr><th>رده</th><th>قاعده افزوده</th><th>کل</th><th>سهم از T0</th><th>فقط ۸ حرفی ها</th></tr></thead><tbody><tr><th><bdi>T0</bdi></th><td>همه توالی ها</td><td>۲۶٬۹۴۷٬۳۶۸٬۴۰۰</td><td>۱۰۰%</td><td>۲۵٬۶۰۰٬۰۰۰٬۰۰۰</td></tr><tr><th><bdi>T1</bdi></th><td>بدون Cys</td><td>۱۷٬۹۲۷٬۰۹۴٬۳۰۱</td><td>۶۶٫۵۳%</td><td>۱۶٬۹۸۳٬۵۶۳٬۰۴۱</td></tr><tr><th><bdi>T2</bdi></th><td>GRAVY ≤ ۱٫۰</td><td>۱۶٬۸۶۰٬۴۳۵٬۶۲۶</td><td>۶۲٫۵۷%</td><td>۱۵٬۹۸۴٬۹۹۰٬۹۶۱</td></tr><tr><th><bdi>T3</bdi></th><td>بار در [−۳, +۳]</td><td>۱۶٬۶۱۶٬۱۸۴٬۰۹۸</td><td>۶۱٫۶۶%</td><td>۱۵٬۷۴۸٬۶۵۵٬۳۴۵</td></tr><tr><th><bdi>T4</bdi></th><td>بدون رشته آبگریز</td><td>۱۶٬۳۱۳٬۵۴۶٬۰۳۸</td><td>۶۰٫۵۴%</td><td>۱۵٬۴۵۵٬۲۶۶٬۷۶۵</td></tr></tbody></table>
+  </div>
+  <p class="take">برای اعتبارسنجی همه ۱۶۸٬۴۰۰ توالی طول ۲ تا ۴ را مستقیم شمردم و با برنامه ریزی پویا کاملا برابر بود: ۰٫۰۹۶ ثانیه در برابر ۰٫۱۴۲ ثانیه.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s25">
+  <p class="eyebrow">مسیر د  /  هزینه اجرا</p>
+  <h1>چرا همه توالی ها را با مدل یا داکینگ اجرا نمی کنم؟</h1>
+  <div class="body">
+<p class="lead">شمارش پذیر بودن فضا به معنای شدنی بودن اجرای همه آن نیست.</p><table class="path dense"><thead><tr><th>هزینه</th><th>مقدار</th><th>فرض</th></tr></thead><tbody><tr><th>ذخیره فقط حروف همه توالی ها</th><td>۲۱۴٫۲ گیگابایت</td><td>بدون خط جدید</td></tr><tr><th>داکینگ همه توالی ها</th><td>۸۵۳٫۹ سال</td><td>یک ثانیه برای هر توالی و یک هسته</td></tr><tr><th>همان با سرعت هزار توالی در ثانیه</th><td>۳۱۱٫۹ روز</td><td>بدون زمان ذخیره</td></tr><tr><th>فقط ۸ حرفی ها با ۱ میلی ثانیه</th><td>۲۹۶٫۳ روز</td><td>۲۰^۸ توالی</td></tr><tr><th>سیاست بدون Met و Trp</th><td>۶٬۷۹۰٬۱۹۹٬۹۱۳</td><td>از ۲۶٬۹۴۷٬۳۶۸٬۴۰۰</td></tr><tr><th>فضای آزاد دیسک مک هنگام اجرا</th><td>۴٫۶ گیگابایت</td><td>کمتر از حداقل ۱۰ گیگابایت</td></tr></tbody></table>
+  </div>
+  <p class="take">راه درست شمارش دقیق، فیلتر سخت، قیف چندمرحله ای و در پایان کوتاه فهرست کوچک برای آزمایش است.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s26">
+  <p class="eyebrow">محدودیت ها</p>
+  <h1>ادعای من تا کجا معتبر است؟</h1>
+  <div class="body">
+<table class="path dense"><thead><tr><th>محدودیت</th><th>پیامد</th><th>پاسخ</th></tr></thead><tbody><tr><th>امتیاز H هوریستیک است</th><td>رتبه بندی دقیق نامزدها پایدار نیست</td><td>برچسب هوریستیک، تحلیل حساسیت، کالیبراسیون با داده تجربی</td></tr><tr><th>ساختارها ایستا و با وضوح محدودند</th><td>پوز و انرژی واقعی ممکن است متفاوت باشد</td><td>گزارش حساسیت آستانه، چند ساختار در دور بعد</td></tr><tr><th>M21 دو حلقه ای است</th><td>واریانت بدون کراس لینک ممکن است ساختار را از دست بدهد</td><td>ثابت نگه داشتن سیستئین ها</td></tr><tr><th>قطعه Fab داربست را ندارد</th><td>اتصال پپتید خطی تضمین نیست</td><td>طراحی حلقوی و آزمون رقابت با آدالیموماب</td></tr><tr><th>Qwen آموزش ندیده</th><td>خطر توالی نامعتبر یا تکراری</td><td>بازبین قطعی و آموزش فقط روی Kaggle یا Colab</td></tr><tr><th>فرضیه Fab و M21 جدا هستند</th><td>یک کنترل برای هر دو درست نیست</td><td>کنترل های جداگانه</td></tr><tr><th>داده تجربی نیست</th><td>نامزد فقط نامزد محاسباتی است</td><td>سنتز و آزمون اتصال و مهار</td></tr></tbody></table>
+  </div>
+  <p class="take">عنوان پپتید عملکردی تا وقتی آزمایش تجربی نداشته باشم قابل دفاع نیست.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s27">
+  <p class="eyebrow">آزمایش پیشنهادی  /  چرخه ساخت و آزمون</p>
+  <h1>نامزدها را به چه ترتیبی آزمایش می کنم؟</h1>
+  <div class="body">
+<p class="lead">پیش از هر دور معیار موفقیت و آستانه توقف را می نویسم. هر ردیف یک دور است.</p><table class="path dense"><thead><tr><th>دور</th><th>کار</th><th>هدف</th></tr></thead><tbody><tr><th>۰</th><td>M21 وحشی، آدالیموماب و کنترل های منفی (جایگشت و <bdi>GRAVY</bdi> بالا)</td><td>تعیین بازه قابل اندازه گیری</td></tr><tr><th>۱</th><td>۸ تا ۱۶ تک جهشی از <bdi>T1</bdi> به همراه کنترل</td><td>آزمون جمع پذیری امتیاز H</td></tr><tr><th>۲</th><td>ترکیب جهش های موفق از <bdi>T2</bdi> و <bdi>T3</bdi></td><td>بررسی هم افزایی</td></tr><tr><th>۳</th><td>حلقه ها و ترکیب های برتر Fab و رقابت با آدالیموماب</td><td>آزمون فرضیه ب</td></tr><tr><th>۴</th><td>به روزرسانی وزن ها و داده مدل با نتایج واقعی</td><td>بازطراحی و تکرار</td></tr></tbody></table>
+  </div>
+  <p class="take">اتصال با روش هایی مانند SPR یا BLI و مهار با آزمون سلولی سنجیده می شود. هیچ یک را انجام نداده ام.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s28">
+  <p class="eyebrow">جمع بندی</p>
+  <h1>چه چیزی نشان داده ام و چه چیزی هنوز باز است؟</h1>
+  <div class="body">
+<div class="three"><section><b>مشاهده و محاسبه</b><p>رابط Fab و TNF در 3WD5 با ۱۵۶۳٫۷ <bdi>Å²</bdi> سطح پنهان، قطعه های Fab، و اپی توپ تقریبا جدای M21 (جاکارد ۰٫۰۳۲).</p></section><section><b>پیش بینی</b><p>۲٬۴۷۶٬۰۹۹ واریانت M21 شمرده شد، ۲۴ نامزد و ۱۲۰ پپتید Fab با فیلتر انتخاب شدند و فضای ۲۶٫۹ میلیاردی به طور دقیق شمرده شد.</p></section><section><b>باز مانده</b><p>اتصال، میل ترکیبی و مهار TNF؛ آموزش Qwen؛ و آزمون فرضیه تقلید اپی توپ Fab.</p></section></div>
+  </div>
+  <p class="take">پیام من این است که هر پیشنهاد را با نوع مدرک آن بیان کنم و ادعا را به اندازه مدرک نگه دارم.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s29" class="bibliography">
+  <p class="eyebrow">منابع</p>
+  <h1>منابع این ارایه</h1>
   <div class="body refs" dir="ltr" lang="en">
     <ol>
       <li id="ref-1">Van Holsbeeck K, Martins JC, Ballet S. Downsizing antibodies: towards complementarity-determining region (CDR)-based peptide mimetics. Bioorg Chem. 2022;119:105563. <a href="https://doi.org/10.1016/j.bioorg.2021.105563">doi:10.1016/j.bioorg.2021.105563</a>.</li>
-      <li id="ref-2">Sheini H. Adalimumab Fab and TNF interface measurements [dataset] [Internet]. 2026 [cited 2026 Dec 18]. Available from: <a href="https://github.com/koolfox/koolfox.github.io/blob/61f52a5d8e6057d04a3e3e978460efc374640bc3/structural-bioinformatics/data/processed/full-epitope.json">full-epitope.json</a>.</li>
-      <li id="ref-3">Sheini H. Regional summaries of Fab contacts and buried area [source code] [Internet]. 2026 [cited 2026 Dec 18]. Available from: <a href="https://github.com/koolfox/koolfox.github.io/blob/61f52a5d8e6057d04a3e3e978460efc374640bc3/structural-bioinformatics/scripts/teaser_figures.py">teaser_figures.py</a>.</li>
-      <li id="ref-4">Sheini H. Workflow evaluation manuscript and independent replay report [Internet]. 2026 [cited 2026 Dec 18]. Available from: <a href="https://github.com/koolfox/koolfox.github.io/blob/61f52a5d8e6057d04a3e3e978460efc374640bc3/structural-bioinformatics/docs/workflow-evaluation-manuscript.fa.md">research manuscript, working draft</a>.</li>
+      <li id="ref-2">Hu S, Liang SY, Guo YJ, Lou ZY. Crystal structure of TNFalpha in complex with Adalimumab Fab fragment [dataset] [Internet]. Protein Data Bank; 2013 [cited 2026 Dec 19]. Available from: <a href="https://www.rcsb.org/structure/3WD5">RCSB PDB 3WD5</a>.</li>
+      <li id="ref-3">RCSB PDB. Human TNFalpha dimer in complex with the semi-synthetic bicyclic peptide M21 [dataset] [Internet]. Protein Data Bank; 2014 [cited 2026 Dec 19]. Available from: <a href="https://www.rcsb.org/structure/4TWT">RCSB PDB 4TWT</a>.</li>
+      <li id="ref-4">Luzi S, Kondo Y, Bernard E, Stadler LKJ, Vaysburd M, Winter G, et al. Subunit disassembly and inhibition of TNFalpha by a semi-synthetic bicyclic peptide. Protein Eng Des Sel. 2015;28(2):45-52. <a href="https://doi.org/10.1093/protein/gzu055">doi:10.1093/protein/gzu055</a>.</li>
+      <li id="ref-5">wwPDB. <a href="https://www.wwpdb.org/documentation/file-format-content/format33/sect2.html">PDB format 3.3: TITLE, COMPND and EXPDTA records.</a></li>
+      <li id="ref-6">Shrake A, Rupley JA. Environment and exposure to solvent of protein atoms. Lysozyme and insulin. J Mol Biol. 1973;79(2):351-71. <a href="https://doi.org/10.1016/0022-2836(73)90011-9">doi:10.1016/0022-2836(73)90011-9</a>.</li>
     </ol>
-    <ol start="5">
-      <li id="ref-5">Hu S, Liang SY, Guo YJ, Lou ZY. Crystal structure of TNFalpha in complex with Adalimumab Fab fragment [dataset] [Internet]. Protein Data Bank; 2013 [cited 2026 Dec 18]. Available from: <a href="https://www.rcsb.org/structure/3WD5">RCSB PDB 3WD5</a>.</li>
-      <li id="ref-6">Hu S, Liang S, Guo H, Zhang D, Li H, Wang X, et al. Comparison of the inhibition mechanisms of adalimumab and infliximab in treating tumor necrosis factor α-associated diseases from a molecular view. J Biol Chem. 2013;288(38):27059-67. <a href="https://doi.org/10.1074/jbc.M113.491530">doi:10.1074/jbc.M113.491530</a>.</li>
-      <li id="ref-7">Sheini H. Paired run and model checks. Aggregate classroom record [dataset] [Internet]. 2026 [cited 2026 Dec 18]. Available from: <a href="https://github.com/koolfox/koolfox.github.io/blob/f00cc03e7aa9f23abbb9854b915319bd7e856aad/structural-bioinformatics/assets/research-teaser-record.json">research-teaser-record.json</a>. Original runs restricted.</li>
-      <li id="ref-8">Sheini H. Structural case reading pilot [dataset] [Internet]. 2026 [cited 2026 Dec 18]. Available from: <a href="https://github.com/koolfox/koolfox.github.io/blob/61f52a5d8e6057d04a3e3e978460efc374640bc3/structural-bioinformatics/data/processed/lysozyme-reading-pilot.json">lysozyme-reading-pilot.json</a>.</li>
+    <ol start="7">
+      <li id="ref-7">Hu S, Liang S, Guo H, Zhang D, Li H, Wang X, et al. Comparison of the inhibition mechanisms of adalimumab and infliximab in treating tumor necrosis factor alpha-associated diseases from a molecular view. J Biol Chem. 2013;288(38):27059-67. <a href="https://doi.org/10.1074/jbc.M113.491530">doi:10.1074/jbc.M113.491530</a>.</li>
+      <li id="ref-8">Kyte J, Doolittle RF. A simple method for displaying the hydropathic character of a protein. J Mol Biol. 1982;157(1):105-32. <a href="https://doi.org/10.1016/0022-2836(82)90515-0">doi:10.1016/0022-2836(82)90515-0</a>.</li>
+      <li id="ref-9">Qwen Team. <a href="https://arxiv.org/abs/2412.15115">Qwen2.5 Technical Report</a>. arXiv:2412.15115. 2024.</li>
+      <li id="ref-10">Hu EJ, Shen Y, Wallis P, Allen-Zhu Z, et al. <a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models</a>. arXiv:2106.09685. 2021.</li>
+      <li id="ref-11">Rafailov R, Sharma A, Mitchell E, Ermon S, Manning CD, Finn C. <a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a>. arXiv:2305.18290. 2023.</li>
     </ol>
   </div>
-  <footer><span>حسام شینی</span><span>از ساختار آنتی بادی تا نامزد پپتیدی</span><bdi class="deck-number"></bdi></footer>
+  <p class="take">همه عددها از خروجی های اجرا شده من در ۱۹ دسامبر ۲۰۲۶ آمده اند و فایل های منبع با SHA-256 در رکورد پژوهش ثبت شده اند. نامزدها نیازمند اعتبارسنجی تجربی اند.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 </main>
 <nav aria-label="کنترل ارایه">

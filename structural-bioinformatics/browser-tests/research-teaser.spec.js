@@ -3,8 +3,9 @@ import { test, expect } from '@playwright/test';
 const deck = '/structural-bioinformatics/assets/research-teaser.fa.html';
 
 test('the classroom deck fits, keeps citations with their text and prints every slide', async ({ page }) => {
+  test.setTimeout(90000);
   await page.goto(deck);
-  await expect(page.locator('main article')).toHaveCount(13);
+  await expect(page.locator('main article')).toHaveCount(29);
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all(Array.from(document.images, image => image.decode()));
@@ -15,12 +16,12 @@ test('the classroom deck fits, keeps citations with their text and prints every 
   for (const [width, height] of [[1366, 768], [1920, 1080], [390, 844]]) {
     await page.setViewportSize({ width, height });
     await page.keyboard.press('Home');
-    for (let i = 1; i <= 13; ++i) {
+    for (let i = 1; i <= 29; ++i) {
       if (i > 1) await page.keyboard.press('ArrowLeft');
       const slide = page.locator('article.active');
       await expect(slide).toHaveAttribute('id', 's' + i);
       if (i === 1) await expect(slide.locator('footer')).toHaveCount(0);
-      else await expect(slide.locator('.deck-number')).toHaveText(i.toLocaleString('fa-IR') + ' / ۱۳');
+      else await expect(slide.locator('.deck-number')).toHaveText(i.toLocaleString('fa-IR') + ' / ۲۹');
       const issues = await slide.evaluate(s => {
         const issues = [];
         const main = s.closest('main');
@@ -40,6 +41,13 @@ test('the classroom deck fits, keeps citations with their text and prints every 
           if (getComputedStyle(cite.parentElement).whiteSpace !== 'nowrap')
             issues.push('citation can wrap alone');
         }
+        if (innerWidth > 740) {
+          const foot = s.querySelector('footer');
+          if (foot && rect(foot).bottom > rect(s).bottom + 1) issues.push('footer clipped');
+          for (const image of s.querySelectorAll('img')) {
+            if (!image.complete || image.naturalWidth < 50) issues.push('image not loaded');
+          }
+        }
         return issues;
       });
       expect(issues, 'slide ' + i + ' at width ' + width).toEqual([]);
@@ -47,13 +55,13 @@ test('the classroom deck fits, keeps citations with their text and prints every 
   }
   await page.setViewportSize({ width: 1280, height: 768 });
   await page.emulateMedia({ media: 'print' });
-  await expect(page.locator('article:visible')).toHaveCount(13);
+  await expect(page.locator('article:visible')).toHaveCount(29);
   await expect(page.locator('nav')).toBeHidden();
 });
 
 test('each source opens the correct reference and returns to the original slide', async ({ page }) => {
   await page.goto(deck);
-  for (let i = 1; i <= 8; i++) {
+  for (let i = 1; i <= 11; i++) {
     const cite = page.locator('sup a[href="#ref-' + i + '"]').first();
     const slide = await cite.evaluate(a => a.closest('article').id.slice(1));
     await page.goto(deck + '#slide=' + slide);

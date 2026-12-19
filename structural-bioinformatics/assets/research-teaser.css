@@ -226,3 +226,15 @@ article { background: radial-gradient(ellipse at 0 0,#e7f4ff,transparent 38%),#f
  .growth figcaption {font-size:14px}
  .growth i {height:14px}
 }
+.lesson {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2cqw}
+.lesson pre {margin:0;background:#11274d;color:#fff;padding:1cqw 1.35cqw;white-space:pre-wrap;font:1.4cqw/1.55 monospace}
+.lesson div {font-size:1.43cqw}
+.lesson p {margin-top:.4em}
+#s5 .body,#s6 .body {gap:1cqw}
+#s6 td,#s6 th {padding-block:.35cqw}
+@media screen and (max-width:740px) and (orientation:portrait) {
+ .lesson {grid-template-columns:1fr;gap:12px}
+ .lesson pre {font-size:12px;overflow-wrap:anywhere;padding:10px}
+ .lesson div {font-size:15px}
+ #s5 .body,#s6 .body {gap:14px}
+}

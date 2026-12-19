@@ -30,7 +30,7 @@ class TeaserChecks(unittest.TestCase):
         self.assertEqual(refs, list("12345678"))
         self.assertEqual(PAGE.count("</sup>"), PAGE.count("</sup>.</span>"))
         self.assertEqual(len(ids), len(re.findall(r'href="#ref-(\d+)"[^>]*>\[\1\]', PAGE)))
-        self.assertIn("LoRA", SLIDES[-1])
+        self.assertIn("JSON encoder", SLIDES[-1])
         self.assertIn("[dataset]", SLIDES[-1])
         self.assertEqual(PAGE.count("[Internet]"), PAGE.count("[cited 2026 Dec "))
         self.assertEqual(PAGE.count("[Internet]"), PAGE.count("Available from:"))
@@ -63,20 +63,25 @@ class TeaserChecks(unittest.TestCase):
         for slide in SLIDES[1:]:
             self.assertEqual(slide.count('class="take"'), 1)
         self.assertIn("فرضیه پژوهش", SLIDES[0])
-        self.assertIn("پیشنهاد مستقل", SLIDES[4])
-        self.assertIn("SAbDab", SLIDES[5])
+        self.assertIn("پیشنهاد مستقل", SLIDES[8])
         self.assertIn("پاسخ مرجع", SLIDES[6])
-        self.assertIn("هنگام آزمون پنهان", SLIDES[6])
-        self.assertIn("۵۶ پرسش", SLIDES[5])
-        self.assertIn("۳۰ پرسش درباره", SLIDES[5])
+        self.assertIn("هنگام آزمون پنهان", SLIDES[7])
+        self.assertIn("۵۶ پرسش", SLIDES[6])
+        self.assertIn("۳۰ پرسش درباره", SLIDES[6])
         self.assertIn("دیتاست ورودی و نتیجه خروجی", SLIDES[7])
-        self.assertIn("وزن های کمکی", SLIDES[7])
+        self.assertNotIn("LoRA", PAGE)
         for role in ("مدل پیشنهاددهنده", "مدل ساختاری", "مدل زبانی"):
-            self.assertIn(role, SLIDES[4])
+            self.assertIn(role, SLIDES[8])
         lines = (ASSETS / "3wd5.pdb").read_text().splitlines()
         title = lines[1]
-        self.assertIn(lines[38].rstrip(), SLIDES[6].replace("<mark>", "").replace("</mark>", ""))
-        self.assertIn(title.rstrip(), SLIDES[6].replace("<mark>", "").replace("</mark>", ""))
+        self.assertIn(lines[38].rstrip(), SLIDES[4])
+        self.assertIn(title.rstrip(), SLIDES[4])
+        self.assertIn(str(len(lines)), SLIDES[4])
+        for number in (4, 10, 14):
+            name = lines[number - 1].split("MOLECULE: ")[1].split(";")[0]
+            chain = lines[number].split("CHAIN: ")[1].split(";")[0]
+            self.assertIn(f"<bdi>{name}</bdi>", SLIDES[5])
+            self.assertIn(f"<bdi>{chain}</bdi>", SLIDES[5])
         sample = json.loads(SLIDES[7].split('id="example-record">')[1].split("</code>")[0])
         self.assertEqual(sample["input"]["text"], title[10:].strip())
         self.assertEqual(sample["input"]["line"], 2)
@@ -94,7 +99,7 @@ class TeaserChecks(unittest.TestCase):
     def test_references_and_inputs(self):
         refs = re.findall(r'<li id="ref-\d+">.*?href="(https://[^"]+)"', SLIDES[-1])
         self.assertEqual(len(set(refs)), 8)
-        self.assertIn("gkt1043", refs[3])
+        self.assertIn("wwpdb", refs[3])
         self.assertIn("gkad376", refs[7])
         self.assertIn("3WD5", SLIDES[3])
         self.assertIn("teaser-structure.svg", SLIDES[3])

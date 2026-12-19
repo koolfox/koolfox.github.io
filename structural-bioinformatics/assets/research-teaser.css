@@ -16,7 +16,7 @@
 * { box-sizing: border-box }
 body {
   margin: 0;
-  background: #e1e8f5;
+  background: white;
   color: var(--ink);
   font-family: Vazirmatn, Tahoma, sans-serif;
   display: grid;
@@ -159,8 +159,6 @@ button:hover:not(:disabled) { color:#11274d; background:white }
   nav { display:none }
   .refs li:target,.refs li:focus { background:none; outline:none }
 }
-article { background: radial-gradient(ellipse at 0 0,#e7f4ff,transparent 38%),#fff }
-.cover { background: radial-gradient(ellipse at 50% 37%,#fff 22%,#f0f6ff 82%) }
 .english { font: 600 1.52cqw/1.45 Arial,sans-serif; color:var(--blue); max-width:66cqw; text-wrap:balance }
 .take > bdi:first-child { color:var(--blue); font-weight:800; margin-left:.3em }
 #s10 tbody tr:last-child { background:#e2efff; font-weight:bold }

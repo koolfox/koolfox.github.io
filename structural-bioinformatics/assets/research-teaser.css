@@ -236,3 +236,16 @@ button:hover:not(:disabled) { color:#11274d; background:white }
  .lesson div {font-size:15px}
  #s5 .body,#s6 .body {gap:14px}
 }
+.auditbar figcaption {font-size:1.4cqw;margin-bottom:.7cqw}
+.blocks {display:grid;grid-template-columns:28fr 152fr;text-align:center}
+.blocks b {padding:1cqw;background:#154ec8;color:white;font-size:2.5cqw}
+.blocks b+b {background:#076c65}
+.barlabels {display:flex;justify-content:space-between;font-size:1.35cqw;margin-top:.5cqw}
+@media screen and (max-width:740px) and (orientation:portrait){
+ .auditbar figcaption,.barlabels {font-size:14px}
+ .blocks b {font-size:20px}
+ #s9 bdi,#s10 bdi {overflow-wrap:anywhere;white-space:normal}
+ #s9 table {table-layout:fixed}
+ #s9 th:first-child {width:42%}
+ #s9 th:nth-child(2) {width:17%}
+}

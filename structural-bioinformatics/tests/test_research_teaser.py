@@ -61,14 +61,16 @@ class TeaserChecks(unittest.TestCase):
 
     def test_method_not_previous_results(self):
         for slide in SLIDES[1:]:
-            self.assertEqual(slide.count('class="automation"'), 1)
-            for label in ("داده آموزشی", "مدل چه یاد می گیرد؟", "آزمون یادگیری"):
-                self.assertIn(label, slide)
+            self.assertEqual(slide.count('class="take"'), 1)
+            self.assertIn("مدل", slide)
+        self.assertIn("فرضیه پژوهش", SLIDES[0])
+        self.assertIn("پاسخ پنهان", SLIDES[7])
+        self.assertIn("داوری بدون نام", SLIDES[11])
         for token in ("Qwen", "۹۵٫۶", "۱۳ از ۱۸", "Vina", "kcal/mol"):
             self.assertNotIn(token, PAGE)
         self.assertIn("پیشنهاد مستقل", SLIDES[8])
         self.assertIn("شکل فرضی", SLIDES[9])
-        self.assertIn("شواهد زیستی مستقل", SLIDES[12])
+        self.assertIn("پیشنهاد قابل آزمایش", SLIDES[12])
 
     def test_file_excerpt_line_numbers(self):
         lines = (ASSETS / "3wd5.pdb").read_text().splitlines()
@@ -77,7 +79,7 @@ class TeaserChecks(unittest.TestCase):
             for i, s in enumerate(lines, 1)
             if s.startswith("COMPND") and "CHAIN:" in s
         ]
-        actual = re.findall(r"<tr><th>(\d+)</th><td><bdi>(COMPND[^<]+)</bdi>", SLIDES[3])
+        actual = re.findall(r"<tr><th>(\d+)</th><td><bdi>(COMPND[^<]+)</bdi>", SLIDES[5])
         self.assertEqual(len(expected), 3)
         self.assertEqual([(int(i), s) for i, s in actual], expected)
 

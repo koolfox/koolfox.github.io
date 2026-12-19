@@ -22,158 +22,27 @@
     <p class="eyebrow">درس بیوانفورماتیک ساختاری</p>
     <h1>از آنتی بادی تا پپتیدهای عملکردی</h1>
     <div class="english" dir="ltr" lang="en">From Antibodies to Functional Peptides: A Computational Investigation of Structural and Functional Similarity</div>
-    <p>طرح پژوهش برای آموزش و ارزیابی مدل روی ساختارهای آنتی بادی</p>
+    <p>فرضیه پژوهش | پیشنهاد خودکار پپتید از روی ساختار آنتی بادی</p>
   </div>
   <div class="credits"><div>ارایه دهنده <b>حسام شینی</b></div><div>استاد راهنما <b>دکتر فرزانه محمدی فارسانی</b></div><span>پاییز ۱۴۰۵</span></div>
 </article>
 
 <article id="s2">
-  <p class="eyebrow">هدف پژوهش  /  از فایل تا فرضیه</p>
-  <h1>اگر فقط فایل ساختار را به سامانه بدهیم چه می شود؟</h1>
-  <div class="body">
-    <p class="lead">آنتی بادی با بخشی از سطح خود هدف را می شناسد. پرسش ما این است که آیا یک زنجیره کوتاه از اسیدهای آمینه، یعنی پپتید، می تواند بخشی از همان رفتار را حفظ <span class="cited">کند<sup dir="ltr"><a href="#ref-1" aria-label="منبع 1">[1]</a></sup>.</span></p>
-    <div class="trail"><section><b>ورودی</b><strong>ساختار</strong><p>کاربر فایل را می دهد و محل قطعه را مشخص نمی کند.</p></section><section><b>هدف مدل</b><strong>پیشنهاد</strong><p>مدل باید بتواند قطعه ای برای بررسی پیشنهاد دهد و دلیلش را توضیح دهد.</p></section><section><b>هدف پژوهش</b><strong>مقایسه</strong><p>آیا شباهت شکل با حفظ اتصال و عملکرد همراه است؟</p></section></div>
+  <p class="eyebrow">فرضیه اصلی</p>
+  <h1>آیا مدل می تواند از روی آنتی بادی پپتید پیشنهاد دهد؟</h1>
+  <div class="body split">
+    <div class="copy"><p>فرض کنیم پژوهشگر فقط فایل سه بعدی آنتی بادی در کنار هدفش را بارگذاری می کند. هیچ زنجیره یا قطعه ای را از قبل انتخاب نمی کند.</p><p>فرضیه ما این است که مدل می تواند خودش یک پپتید پیشنهاد کند و نشان دهد چرا آن را برای بررسی مناسب می داند.</p></div>
+    <figure class="idea"><svg viewBox="0 0 480 240" role="img" aria-label="تصویر مفهومی آنتی بادی و پپتید پیشنهادی"><g stroke-linecap="round" stroke-linejoin="round" fill="none"><g transform="translate(480 0) scale(-1 1)"><path d="M65 50L135 129V200 M205 50L135 129" stroke="#164cbc" stroke-width="32"/><path d="M35 78L75 122 M235 78L195 122" stroke="#8fb3ed" stroke-width="18"/><path d="M290 137Q345 48 386 117T459 111" stroke="#008579" stroke-width="13" stroke-dasharray="1 19"/></g><path d="M282 120H224M240 105L224 120L240 135" stroke="#8297b0" stroke-width="4"/></g></svg><figcaption>تصویر مفهومی آنتی بادی و پپتید پیشنهادی</figcaption></figure>
   </div>
-  <section class="automation" aria-label="روش پیشنهادی">
-    <div><b>داده آموزشی</b>پرونده های دارای منبع و نظر متخصص</div>
-    <div><b>مدل چه یاد می گیرد؟</b>پاسخ خود را با دلیل قابل بررسی همراه کند.</div>
-    <div><b>آزمون یادگیری</b>پاسخ مدل روی یک پرونده تازه داوری می شود.</div>
-  </section>
+  <p class="take">پرسش زیستی این است که آیا زنجیره کوتاه پیشنهادی می تواند بخشی از رفتار آنتی بادی را حفظ کند؟</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s3">
-  <p class="eyebrow">گردآوری داده  /  نمونه آموزشی</p>
-  <h1>پرونده هر آنتی بادی را از کجا شروع می کنیم؟</h1>
+  <p class="eyebrow">انگیزه پژوهش</p>
+  <h1>چرا اصلا به یک مولکول کوچکتر فکر کنیم؟</h1>
   <div class="body split">
-    <div class="copy"><p>بانک داده پروتئین ساختارهای سه بعدی را نگهداری می کند. رکورد <bdi>3WD5</bdi> بازوی اتصال آنتی بادی آدالیموماب را در کنار پروتئین هدف یعنی <bdi>TNF</bdi> نشان می <span class="cited">دهد<sup dir="ltr"><a href="#ref-2" aria-label="منبع 2">[2]</a></sup>.</span></p><p>در تصویر فقط یک زیرواحد هدف دیده می شود. مقاله اصلی از نقش دو زیرواحد مجاور در تماس گزارش می دهد. پس تصویر و توضیح مقاله باید جدا ثبت <span class="cited">شوند<sup dir="ltr"><a href="#ref-3" aria-label="منبع 3">[3]</a></sup>.</span></p></div>
-    <figure class="structure"><img src="teaser-structure.svg" alt="رد کربن آلفای یک زیرواحد هدف در کنار بخش های سنگین و سبک بازوی آدالیموماب">
-      <figcaption class="legend"><span>هدف <bdi>A</bdi></span><span>بخش سنگین <bdi>H</bdi></span><span>بخش سبک <bdi>L</bdi></span></figcaption>
-    </figure>
-  </div>
-  <section class="automation" aria-label="روش پیشنهادی">
-    <div><b>داده آموزشی</b>فایل، شناسه، نسخه و مقاله همان ساختار</div>
-    <div><b>مدل چه یاد می گیرد؟</b>مشخص کند هر مشاهده از کدام منبع آمده است.</div>
-    <div><b>آزمون یادگیری</b>آیا مدل جزییات مقاله را به تصویر نسبت می دهد؟</div>
-  </section>
-  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
-</article>
-
-<article id="s4">
-  <p class="eyebrow">آماده سازی داده  /  خواندن فایل</p>
-  <h1>مدل نام زنجیره را از کجا می خواند؟</h1>
-  <div class="body">
-    <p class="lead">در فایل متنی <bdi>PDB</bdi>، بخش <bdi>COMPND</bdi> نام مولکول و شناسه زنجیره را ثبت می کند. برنامه سطرهای فایل را شماره می زند تا پاسخ قابل پیگیری <span class="cited">باشد<sup dir="ltr"><a href="#ref-2" aria-label="منبع 2">[2]</a><a href="#ref-4" aria-label="منبع 4">[4]</a></sup>.</span></p>
-    <table class="path"><thead><tr><th>سطر فایل</th><th>متن واقعی در فایل</th><th>معنی پاسخ</th></tr></thead><tbody>
-      <tr><th>۵</th><td><bdi>COMPND   3 CHAIN: A;</bdi></td><td>زنجیره هدف</td></tr>
-      <tr><th>۱۱</th><td><bdi>COMPND   9 CHAIN: L;</bdi></td><td>زنجیره سبک آنتی بادی</td></tr>
-      <tr><th>۱۵</th><td><bdi>COMPND  13 CHAIN: H;</bdi></td><td>زنجیره سنگین آنتی بادی</td></tr>
-    </tbody></table>
-  </div>
-  <section class="automation" aria-label="روش پیشنهادی">
-    <div><b>داده آموزشی</b>سطرهای نام مولکول و شناسه زنجیره</div>
-    <div><b>مدل چه یاد می گیرد؟</b>نام، شناسه و شماره سطر را کنار هم گزارش کند.</div>
-    <div><b>آزمون یادگیری</b>برنامه متن همان سطر را با پاسخ تطبیق می دهد.</div>
-  </section>
-  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
-</article>
-
-<article id="s5">
-  <p class="eyebrow">ساخت داده آموزشی  /  نمونه پرسش و پاسخ</p>
-  <h1>چطور از یک پرونده، مثال آموزشی می سازیم؟</h1>
-  <div class="body">
-    <p class="lead">هر مثال یک پرسش، متن مجاز برای مدل و یک پاسخ مرجع دارد. مرجع یعنی پاسخی که بازبین با مراجعه به منبع تایید کرده است. هنگام آزمون، پاسخ مرجع پنهان می <span class="cited">ماند<sup dir="ltr"><a href="#ref-5" aria-label="منبع 5">[5]</a></sup>.</span></p>
-    <table class="path"><thead><tr><th>بخش نمونه</th><th>محتوا</th><th>چه کسی می بیند؟</th></tr></thead><tbody>
-      <tr><th>پرسش</th><td>آیا فایل ساختار کل آنتی بادی را نشان می دهد؟</td><td>مدل و بازبین</td></tr>
-      <tr><th>متن ورودی</th><td>عنوان رکورد به بازوی اتصال یا <bdi>Fab</bdi> اشاره دارد.</td><td>مدل و بازبین</td></tr>
-      <tr><th>پاسخ مرجع</th><td>فقط بازوی اتصال ثبت شده است.</td><td>بازبین در زمان آزمون</td></tr>
-    </tbody></table>
-  </div>
-  <section class="automation" aria-label="روش پیشنهادی">
-    <div><b>داده آموزشی</b>سوال، متن ورودی و پاسخ تایید شده</div>
-    <div><b>مدل چه یاد می گیرد؟</b>برای پاسخ کوتاه، عبارت پشتیبان را هم بیاورد.</div>
-    <div><b>آزمون یادگیری</b>درستی پاسخ و درستی ارجاع جدا سنجیده می شوند.</div>
-  </section>
-  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
-</article>
-
-<article id="s6">
-  <p class="eyebrow">ساخت مرجع  /  داوری مستقل</p>
-  <h1>اگر دو متخصص توافق نکنند، پاسخ درست چیست؟</h1>
-  <div class="body">
-    <p class="lead">دو بازبین یک پرونده را جدا می خوانند و دلیل نظرشان را ثبت می کنند. در مثال زیر هر دو درباره یک تصویر نظر داده اند. اختلاف باید پیش از ورود مثال به آموزش روشن شود.</p>
-    <table class="path"><thead><tr><th>نمونه فرضی</th><th>تفسیر تصویر</th><th>بررسی منبع</th></tr></thead><tbody>
-      <tr><th>بازبین اول</th><td>در تصویر یک زیرواحد دیده می شود.</td><td>با تصویر سازگار است.</td></tr>
-      <tr><th>بازبین دوم</th><td>هدف فقط یک زیرواحد دارد.</td><td>از تصویر به تنهایی معلوم نیست.</td></tr>
-      <tr><th>تصمیم داور</th><td>باید بین تصویر و مجموعه زیستی فرق گذاشت.</td><td>مقاله و تصویر جدا ثبت شوند.</td></tr>
-    </tbody></table>
-  </div>
-  <section class="automation" aria-label="روش پیشنهادی">
-    <div><b>داده آموزشی</b>داوری ها، دلیل اختلاف و نظر نهایی</div>
-    <div><b>مدل چه یاد می گیرد؟</b>بین «در تصویر نیست» و «وجود ندارد» فرق بگذارد.</div>
-    <div><b>آزمون یادگیری</b>مثال حل نشده پاسخ قطعی نمی گیرد.</div>
-  </section>
-  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
-</article>
-
-<article id="s7">
-  <p class="eyebrow">تقسیم داده  /  آزمون مستقل</p>
-  <h1>چطور احتمال حفظ کردن پاسخ را کم می کنیم؟</h1>
-  <div class="body">
-    <p class="lead">اگر یک پرونده در آموزش و نسخه دیگری از همان پرونده در آزمون باشد، مدل ممکن است پاسخ قبلی را تکرار کند. ساختارهای وابسته را پیش از تقسیم داده در یک گروه قرار می <span class="cited">دهیم<sup dir="ltr"><a href="#ref-6" aria-label="منبع 6">[6]</a></sup>.</span></p>
-    <div class="trail"><section><b>یادگیری</b><strong>آموزش</strong><p>مدل مثال ها را با پاسخ مرجع می بیند.</p></section><section><b>انتخاب نسخه</b><strong>اعتبارسنجی</strong><p>با پرونده های جدا تصمیم می گیریم کدام نسخه بهتر است.</p></section><section><b>داوری نهایی</b><strong>آزمون</strong><p>نسخه منتخب برای اولین بار پرونده های کنار گذاشته شده را می خواند.</p></section></div>
-  </div>
-  <section class="automation" aria-label="روش پیشنهادی">
-    <div><b>داده آموزشی</b>ساختارهای هم خانواده با شناسه گروه مشترک</div>
-    <div><b>مدل چه یاد می گیرد؟</b>قاعده خواندن پرونده را به نمونه تازه منتقل کند.</div>
-    <div><b>آزمون یادگیری</b>نمونه آشنای <bdi>3WD5</bdi> فقط برای نمایش روش است.</div>
-  </section>
-  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
-</article>
-
-<article id="s8">
-  <p class="eyebrow">آموزش  /  مقایسه با مدل پایه</p>
-  <h1>هنگام آموزش چه چیزی در مدل تغییر می کند؟</h1>
-  <div class="body">
-    <p class="lead">ابتدا پاسخ مدل اولیه را ثبت می کنیم. در روش <bdi>LoRA</bdi> وزن های اصلی ثابت می مانند و فقط بخش کوچکی از وزن های کمکی با مثال های آموزشی تغییر می <span class="cited">کنند<sup dir="ltr"><a href="#ref-7" aria-label="منبع 7">[7]</a></sup>.</span></p>
-    <table class="path"><thead><tr><th>مرحله</th><th>کاری که انجام می دهیم</th><th>چرا؟</th></tr></thead><tbody>
-      <tr><th>پیش از آموزش</th><td>پاسخ مدل اولیه را بدون راهنمای پاسخ ذخیره می کنیم.</td><td>سطح شروع معلوم شود.</td></tr>
-      <tr><th>هنگام آموزش</th><td>خطای پاسخ نسبت به مرجع را برای تنظیم وزن های کمکی به کار می بریم.</td><td>مدل از مثال ها یاد بگیرد.</td></tr>
-      <tr><th>پس از آموزش</th><td>دو نسخه را با پرسش های مشترک ارزیابی می کنیم.</td><td>اثر آموزش قابل مقایسه باشد.</td></tr>
-    </tbody></table>
-  </div>
-  <section class="automation" aria-label="روش پیشنهادی">
-    <div><b>داده آموزشی</b>مثال های درست، نادرست و فاقد پاسخ</div>
-    <div><b>مدل چه یاد می گیرد؟</b>ادعا را تایید یا رد کند یا کمبود مدرک را تشخیص دهد.</div>
-    <div><b>آزمون یادگیری</b>آیا پاسخ بهتر شده یا فقط قالب آن تغییر کرده است؟</div>
-  </section>
-  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
-</article>
-
-<article id="s9">
-  <p class="eyebrow">هدف پژوهشی  /  انتخاب مستقل</p>
-  <h1>آیا مدل می تواند خودش قطعه را پیدا کند؟</h1>
-  <div class="body">
-    <p class="lead">هدف این است که مدل بدون دریافت نام زنجیره یا محل قطعه، خودش پیشنهادی همراه با دلیل بدهد. برای سنجش این توانایی، بازخوانی و پیشنهاد مستقل را جدا می سنجیم.</p>
-    <table class="path"><thead><tr><th>نوع پرسش</th><th>چه چیزی از قبل معلوم است؟</th><th>چه چیزی سنجیده می شود؟</th></tr></thead><tbody>
-      <tr><th>بازخوانی</th><td>قطعه را پژوهشگر مشخص کرده است.</td><td>آیا مدل گزارش قبلی را درست خوانده است؟</td></tr>
-      <tr><th>پیشنهاد مستقل</th><td>پاسخ کارشناس از مدل پنهان است.</td><td>آیا داور دلیل پیشنهاد را قابل بررسی می داند؟</td></tr>
-      <tr><th>ابهام</th><td>مدرک برای پاسخ یکتا کافی نیست.</td><td>آیا مدل محدودیت را توضیح می دهد؟</td></tr>
-    </tbody></table>
-  </div>
-  <section class="automation" aria-label="روش پیشنهادی">
-    <div><b>داده آموزشی</b>گزارش های داوری با ذکر موارد مبهم</div>
-    <div><b>مدل چه یاد می گیرد؟</b>تفاوت پیشنهاد و نتیجه قطعی را در گزارش حفظ کند.</div>
-    <div><b>آزمون یادگیری</b>توافق با داور، اتصال قطعه آزاد را ثابت نمی کند.</div>
-  </section>
-  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
-</article>
-
-<article id="s10">
-  <p class="eyebrow">هدف پژوهشی  /  شکل سه بعدی</p>
-  <h1>آیا شکل قطعه پس از جدایی حفظ می شود؟</h1>
-  <div class="body split">
-    <div class="copy"><p>در سمت راست، قطعه بخشی از آنتی بادی است. در سمت چپ، دو شکل فرضی برای همان قطعه آزاد دیده می شود. با جدایی ممکن است شکل آن تغییر <span class="cited">کند<sup dir="ltr"><a href="#ref-1" aria-label="منبع 1">[1]</a></sup>.</span></p><p>در طرح ما پیش بینی شکل به مدل ساختاری سپرده می شود. مدل زبانی گزارش آن را می خواند و توضیح می دهد کدام شکل مشاهده و کدام شکل پیش بینی شده <span class="cited">است<sup dir="ltr"><a href="#ref-8" aria-label="منبع 8">[8]</a></sup>.</span></p></div>
+    <div class="copy"><p>یک آنتی بادی با بخشی از سطح خود هدف را می شناسد. همین مشاهده، ایده ساخت مولکول کوچکتری با رفتار مشابه را مطرح کرده <span class="cited">است<sup dir="ltr"><a href="#ref-1" aria-label="منبع 1">[1]</a></sup>.</span></p><p>اما بقیه آنتی بادی به حفظ شکل آن سطح کمک می کند. وقتی یک قطعه جدا می شود، ممکن است همان اسیدهای آمینه دیگر کنار هم قرار نگیرند.</p></div>
     <figure class="sketch">
       <svg viewBox="0 0 490 245" role="img" aria-label="طرح مفهومی قطعه در زنجیره و دو شکل فرضی پس از جدا شدن">
         <g fill="none" stroke-width="10" stroke="#a9bedf">
@@ -189,56 +58,129 @@
       <figcaption>طرح مفهومی قطعه در بازوی آنتی بادی در سمت راست و شکل های احتمالی آن پس از جدایی در سمت چپ</figcaption>
     </figure>
   </div>
-  <section class="automation" aria-label="روش پیشنهادی">
-    <div><b>داده آموزشی</b>تصویر و گزارش با برچسب منبع شکل</div>
-    <div><b>مدل چه یاد می گیرد؟</b>ساختار مشاهده شده را از شکل پیشنهادی جدا کند.</div>
-    <div><b>آزمون یادگیری</b>آیا یک پیش بینی را به اشتباه مشاهده قطعی معرفی کرده است؟</div>
-  </section>
+  <p class="take">چالش مدل این است که یک شباهت ظاهری را با حفظ عملکرد اشتباه نگیرد.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s4">
+  <p class="eyebrow">نمونه ای برای توضیح ایده</p>
+  <h1>پژوهشگر چه فایلی به سامانه می دهد؟</h1>
+  <div class="body split">
+    <div class="copy"><p>در بانک داده پروتئین، رکورد <bdi>3WD5</bdi> بازوی اتصال آنتی بادی آدالیموماب را در کنار پروتئین هدف آن یعنی <bdi>TNF</bdi> نشان می <span class="cited">دهد<sup dir="ltr"><a href="#ref-2" aria-label="منبع 2">[2]</a></sup>.</span></p><p>تصویر فقط یک زیرواحد هدف را نشان می دهد. مقاله اصلی از تماس با دو زیرواحد مجاور گزارش می دهد. این تفاوت برای تفسیر تصویر مهم <span class="cited">است<sup dir="ltr"><a href="#ref-3" aria-label="منبع 3">[3]</a></sup>.</span></p></div>
+    <figure class="structure"><img src="teaser-structure.svg" alt="رد کربن آلفای یک زیرواحد هدف در کنار بخش های سنگین و سبک بازوی آدالیموماب">
+      <figcaption class="legend"><span>هدف <bdi>A</bdi></span><span>بخش سنگین <bdi>H</bdi></span><span>بخش سبک <bdi>L</bdi></span></figcaption>
+    </figure>
+  </div>
+  <p class="take">در طرح پیشنهادی، مدل باید توضیح دهد چه چیزی در خود فایل دیده می شود و چه چیزی را از مقاله می داند.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s5">
+  <p class="eyebrow">تجربه کاربر  /  طرح پیشنهادی</p>
+  <h1>کدام بخش کار پژوهشگر خودکار می شود؟</h1>
+  <div class="body">
+    <p class="lead">امروز ممکن است پژوهشگر هنگام دیدن ساختار در یک نمایشگر سه بعدی، قطعه ای را برای مطالعه در نظر بگیرد. در سامانه پیشنهادی، شروع کار به انتخاب قبلی پژوهشگر وابسته نیست.</p>
+    <div class="trail"><section><b>پژوهشگر</b><strong>فایل را می دهد</strong><p>فقط ساختار و پرسش پژوهش را مشخص می کند.</p></section><section><b>سامانه</b><strong>پیشنهاد می دهد</strong><p>قطعه پیشنهادی، نمای سه بعدی و دلیل پیشنهاد را کنار هم می گذارد.</p></section><section><b>پژوهشگر</b><strong>داوری می کند</strong><p>می تواند پیشنهاد را بپذیرد، نقد کند یا برای شواهد بیشتر بازگرداند.</p></section></div>
+  </div>
+  <p class="take">آزمون اصلی این است که مدل بدون دریافت پاسخ پژوهشگر، پیشنهاد قابل داوری داشته باشد.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s6">
+  <p class="eyebrow">ورودی مدل  /  زبان مشترک فایل و تصویر</p>
+  <h1>چطور مدل درباره همان چیزی حرف می زند که ما می بینیم؟</h1>
+  <div class="body">
+    <p class="lead">هر زنجیره در فایل <bdi>PDB</bdi> یک شناسه دارد. برای نمونه، رنگ های تصویر قبلی را می توان به سه سطر واقعی از بخش <bdi>COMPND</bdi> در فایل ربط <span class="cited">داد<sup dir="ltr"><a href="#ref-2" aria-label="منبع 2">[2]</a><a href="#ref-4" aria-label="منبع 4">[4]</a></sup>.</span></p>
+    <table class="path"><thead><tr><th>سطر فایل</th><th>عبارت داخل فایل</th><th>معنی در تصویر</th></tr></thead><tbody>
+      <tr><th>۵</th><td><bdi>COMPND   3 CHAIN: A;</bdi></td><td>پروتئین هدف</td></tr>
+      <tr><th>۱۱</th><td><bdi>COMPND   9 CHAIN: L;</bdi></td><td>زنجیره سبک آنتی بادی</td></tr>
+      <tr><th>۱۵</th><td><bdi>COMPND  13 CHAIN: H;</bdi></td><td>زنجیره سنگین آنتی بادی</td></tr>
+    </tbody></table>
+  </div>
+  <p class="take">در آموزش خواندن فایل، پاسخ مدل باید هم نام جزء را داشته باشد و هم نشانی آن را در متن اصلی.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s7">
+  <p class="eyebrow">داده آموزشی</p>
+  <h1>مدل از چه نمونه هایی یاد می گیرد؟</h1>
+  <div class="body">
+    <p class="lead">در طرح ما هر پرونده آموزشی سه بخش دارد. جداسازی این بخش ها کمک می کند بفهمیم مدل چه چیزی را دیده و کدام نتیجه را خودش گزارش داده <span class="cited">است<sup dir="ltr"><a href="#ref-5" aria-label="منبع 5">[5]</a></sup>.</span></p>
+    <div class="trail"><section><b>آنچه ثبت شده</b><strong>ساختار</strong><p>فایل و منبع آن، همراه توضیح اینکه تصویر چه چیزی را نشان می دهد.</p></section><section><b>آنچه متخصص گفته</b><strong>تفسیر</strong><p>دلیل نظر متخصص و مواردی که درباره آنها توافق وجود ندارد.</p></section><section><b>آنچه سنجیده شده</b><strong>شواهد</strong><p>نتیجه منتشر شده با نام مولکول و نوع سنجش، اگر در دسترس باشد.</p></section></div>
+  </div>
+  <p class="take">اگر برای پپتید آزاد گزارشی وجود نداشته باشد، برچسب پرونده «نامعلوم» است. نبود گزارش به معنی شکست نیست.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s8">
+  <p class="eyebrow">طرح آموزش</p>
+  <h1>چطور بفهمیم مدل یاد گرفته یا پاسخ را به خاطر سپرده است؟</h1>
+  <div class="body">
+    <p class="lead">پرونده های وابسته را در یک گروه قرار می دهیم تا نسخه های مشابه یک ساختار همزمان وارد آموزش و آزمون نشوند. نمونه آشنای این ارایه فقط برای توضیح ایده <span class="cited">است<sup dir="ltr"><a href="#ref-6" aria-label="منبع 6">[6]</a></sup>.</span></p>
+    <table class="path"><thead><tr><th>مرحله</th><th>آنچه مدل می بیند</th><th>پرسش پژوهشگر</th></tr></thead><tbody>
+      <tr><th>مدل اولیه</th><td>پرونده بدون پاسخ متخصص</td><td>مدل پیش از آموزش چه می فهمد؟</td></tr>
+      <tr><th>آموزش</th><td>مثال های تفسیر شده و دلایل متخصص</td><td>آیا توضیح مدل با شواهد سازگارتر می شود؟</td></tr>
+      <tr><th>آزمون مستقل</th><td>پرونده تازه با پاسخ پنهان</td><td>آیا مدل بدون راهنمایی هم پاسخ قابل دفاعی دارد؟</td></tr>
+    </tbody></table>
+  </div>
+  <p class="take">برای آموزش بخش زبانی سامانه، روش <bdi>LoRA</bdi> را در نظر گرفته ایم که با ثابت ماندن وزن های اصلی، وزن های کمکی را تنظیم می <span class="cited">کند<sup dir="ltr"><a href="#ref-7" aria-label="منبع 7">[7]</a></sup>.</span></p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s9">
+  <p class="eyebrow">خروجی اول  /  پیشنهاد مستقل</p>
+  <h1>کاربر چه چیزی تحویل می گیرد؟</h1>
+  <div class="body split">
+    <div class="copy"><p>در طرح نهایی، کاربر باید بتواند پیشنهاد مدل را در کنار ساختار اولیه ببیند و بپرسد چرا این قطعه ارزش بررسی دارد.</p><p>مدل دلیل پیشنهاد و مهمترین ابهام آن را می نویسد. اگر شواهد برای ترجیح یک گزینه کافی نباشد، باید بتواند همین را گزارش کند.</p></div>
+    <figure class="mock"><figcaption>نمونه مفهومی صفحه نتیجه</figcaption>
+<div><b>پیشنهاد مدل</b>هویت قطعه و ارتباط آن با ساختار اولیه</div>
+<div><b>دلیل پیشنهاد</b>توضیح قابل پیگیری با ارجاع به منبع</div>
+<div><b>پرسش باز</b>آیا رفتار قطعه پس از جدایی حفظ می شود؟</div></figure>
+  </div>
+  <p class="take">توانایی پیدا کردن قطعه، فرضیه ای است که باید روی پرونده های تازه و بدون پاسخ از پیش تعیین شده آزموده شود.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s10">
+  <p class="eyebrow">خروجی دوم  /  پیش بینی شکل</p>
+  <h1>آیا مدل می تواند شکل پپتید آزاد را هم نشان دهد؟</h1>
+  <div class="body split">
+    <div class="copy"><p>برای یک توالی ممکن است چند شکل فضایی مطرح باشد. در طرح پیشنهادی، یک مدل ساختاری شکل های احتمالی را پیش بینی می کند و مدل زبانی تفاوت آنها را توضیح می <span class="cited">دهد<sup dir="ltr"><a href="#ref-8" aria-label="منبع 8">[8]</a></sup>.</span></p><p>کاربر باید با دیدن هر تصویر بداند شکل از یک مشاهده تجربی آمده یا حاصل پیش بینی است.</p></div>
+    <figure class="idea"><svg viewBox="0 0 480 240" role="img" aria-label="دو شکل فرضی برای یک زنجیره، صرفا برای توضیح ایده"><g stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="#1b54bb" stroke-width="14" d="M40 75 Q85 2 140 65 T260 62 T380 61 Q408 102 442 65"/><path stroke="#008579" stroke-width="14" d="M40 184 C100 120 180 210 220 167 S265 126 314 177 S400 143 442 174"/><path stroke="#bcd1e5" stroke-width="2" d="M35 119H445"/></g></svg><figcaption>دو شکل فرضی برای یک زنجیره، صرفا برای توضیح ایده</figcaption></figure>
+  </div>
+  <p class="take">خروجی قابل بررسی، یک نمای سه بعدی با برچسب «پیش بینی» و توضیح محدودیت آن است.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s11">
-  <p class="eyebrow">هدف پژوهشی  /  اتصال و عملکرد</p>
-  <h1>برای مقایسه عملکرد به چه شواهدی نیاز است؟</h1>
+  <p class="eyebrow">فرضیه زیستی</p>
+  <h1>چه زمانی می توان از پپتید عملکردی حرف زد؟</h1>
   <div class="body">
-    <p class="lead">برای هر ادعا از داور می پرسیم کدام داده از آن پشتیبانی می کند. اگر مقاله فقط درباره آنتی بادی گزارش داده باشد، نتیجه را به پپتید آزاد تعمیم نمی دهیم.</p>
-    <table class="path"><thead><tr><th>ادعا</th><th>نوع مدرک مرتبط</th><th>آنچه هنوز روشن نیست</th></tr></thead><tbody>
-      <tr><th>شباهت شکل</th><td>مقایسه ساختارها</td><td>آیا پپتید آزاد به هدف متصل می شود؟</td></tr>
-      <tr><th>اتصال</th><td>اندازه گیری اتصال خود پپتید</td><td>آیا پیام زیستی تغییر می کند؟</td></tr>
-      <tr><th>عملکرد مشابه</th><td>مقایسه یک پاسخ زیستی در شرایط یکسان</td><td>آیا این شباهت در شرایط دیگر هم برقرار است؟</td></tr>
+    <p class="lead">فرض کنیم سامانه پپتیدی پیشنهاد داده و شکل آن را هم نمایش داده است. آیا این پپتید می تواند مانند آدالیموماب پیام التهابی وابسته به هدف را کاهش دهد؟</p>
+    <table class="path"><thead><tr><th>پرسش</th><th>مدرک لازم</th><th>حد نتیجه گیری</th></tr></thead><tbody>
+      <tr><th>آیا شکل مشابه است؟</th><td>مقایسه ساختارهای قابل استناد</td><td>شباهت فضایی</td></tr>
+      <tr><th>آیا قطعه آزاد متصل می شود؟</th><td>اندازه گیری اتصال خود پپتید</td><td>اتصال در شرایط گزارش شده</td></tr>
+      <tr><th>آیا عملکرد حفظ شده است؟</th><td>مقایسه یک پاسخ زیستی در شرایط یکسان</td><td>شباهت در همان عملکرد مشخص</td></tr>
     </tbody></table>
   </div>
-  <section class="automation" aria-label="روش پیشنهادی">
-    <div><b>داده آموزشی</b>گزارش هایی با نوع مدرک و نام مولکول</div>
-    <div><b>مدل چه یاد می گیرد؟</b>نتیجه را فقط به همان مولکول و همان آزمون نسبت دهد.</div>
-    <div><b>آزمون یادگیری</b>داور ادعاهای فراتر از داده را علامت می زند.</div>
-  </section>
+  <p class="take">مدل باید این سه ادعا را جدا گزارش کند. شباهت در یک عملکرد نیز برای ادعای جایگزینی درمانی کافی نیست.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s12">
-  <p class="eyebrow">ارزیابی نهایی  /  معیار موفقیت</p>
-  <h1>از کجا بفهمیم آموزش به پژوهشگر کمک کرده است؟</h1>
-  <div class="body">
-    <p class="lead">یک پژوهشگر گزارش های بدون نام روش را داوری می کند. روی پرونده های یکسان، برنامه ثابت، مدل اولیه و مدل آموزش دیده را در کارهای مشترک مقایسه می کنیم.</p>
-    <table class="path"><thead><tr><th>معیار</th><th>چه چیزی را ثبت می کنیم؟</th><th>چرا مهم است؟</th></tr></thead><tbody>
-      <tr><th>درستی پاسخ</th><td>تعداد پاسخ درست از کل پرسش ها</td><td>آیا مدل موضوع را فهمیده است؟</td></tr>
-      <tr><th>اعتبار ارجاع</th><td>تعداد ارجاع معتبر از کل ارجاع ها</td><td>آیا می توان ادعا را بررسی کرد؟</td></tr>
-      <tr><th>قطعیت بی دلیل</th><td>تعداد پاسخ های قطعی در موارد فاقد مدرک</td><td>آیا مدل به موقع ابهام را می پذیرد؟</td></tr>
-      <tr><th>زمان بازبینی</th><td>زمان لازم برای اصلاح هر گزارش</td><td>آیا کار پژوهشگر کمتر شده است؟</td></tr>
-    </tbody></table>
+  <p class="eyebrow">آزمون فرضیه</p>
+  <h1>اگر پیشنهاد مدل با نظر متخصص فرق کند چه می شود؟</h1>
+  <div class="body split">
+    <div class="copy"><p>در آزمون پیشنهادی، مدل و متخصص هر کدام پرونده تازه را بدون دیدن پاسخ دیگری بررسی می کنند. داور دیگری پیشنهادها را بدون نام نویسنده می خواند.</p><p>داور ثبت می کند کدام پیشنهاد دلیل قابل پیگیری دارد، چه چیزی از قلم افتاده و کدام نتیجه فراتر از داده است.</p></div>
+    <figure class="comparison"><div><b>پاسخ مدل</b><b>نظر متخصص</b></div><span>داوری بدون نام</span><strong>توافق، اختلاف یا شواهد ناکافی</strong></figure>
   </div>
-  <section class="automation" aria-label="روش پیشنهادی">
-    <div><b>داده آموزشی</b>پرونده های آزمون با پاسخ پنهان</div>
-    <div><b>مدل چه یاد می گیرد؟</b>در این مرحله وزن های مدل ثابت می مانند.</div>
-    <div><b>آزمون یادگیری</b>بهبود سرعت را همراه با تغییر تعداد خطا گزارش می کنیم.</div>
-  </section>
+  <p class="take">معیار موفقیت نرم افزار، سهم پیشنهادهای قابل دفاع در پرونده های تازه است. اعتبار زیستی به شواهد مستقل نیاز دارد.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
 <article id="s13" class="bibliography">
   <p class="eyebrow">منابع طرح پژوهش</p>
-  <h1>هدف نهایی، پیشنهادی است که بتوان آن را نقد کرد</h1>
+  <h1>از یک فایل تا یک پیشنهاد قابل آزمایش</h1>
   <div class="body refs" dir="ltr" lang="en">
     <ol>
       <li id="ref-1">Van Holsbeeck K, Martins JC, Ballet S. Downsizing antibodies: towards complementarity-determining region (CDR)-based peptide mimetics. Bioorg Chem. 2022;119:105563. <a href="https://doi.org/10.1016/j.bioorg.2021.105563">doi:10.1016/j.bioorg.2021.105563</a>.</li>
@@ -253,11 +195,7 @@
       <li id="ref-8">Nucleic Acids Research. 2023;51:W432–W437. <a href="https://doi.org/10.1093/nar/gkad376">PEP-FOLD4: a pH-dependent force field for peptide structure prediction in aqueous solution</a>.</li>
     </ol>
   </div>
-  <section class="automation" aria-label="روش پیشنهادی">
-    <div><b>داده آموزشی</b>پرونده مستند و نظر مستقل متخصص</div>
-    <div><b>مدل چه یاد می گیرد؟</b>پیشنهاد، دلیل و محدودیت آن را کنار هم گزارش کند.</div>
-    <div><b>آزمون یادگیری</b>حفظ عملکرد پپتید به شواهد زیستی مستقل نیاز دارد.</div>
-  </section>
+  <p class="take">فرضیه ما این است که مدل از روی ساختار آنتی بادی، پپتیدی برای بررسی پیشنهاد دهد و شکل احتمالی و دلیل پیشنهاد را در اختیار پژوهشگر بگذارد.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتیدهای عملکردی</span><bdi class="deck-number"></bdi></footer>
 </article>
 </main>

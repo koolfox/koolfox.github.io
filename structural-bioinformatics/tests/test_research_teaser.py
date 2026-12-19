@@ -66,12 +66,16 @@ class TeaserChecks(unittest.TestCase):
         self.assertIn("پیشنهاد مستقل", SLIDES[4])
         self.assertIn("SAbDab", SLIDES[5])
         self.assertIn("پاسخ مرجع", SLIDES[6])
-        self.assertIn("در آزمون فقط", SLIDES[6])
+        self.assertIn("هنگام آزمون پنهان", SLIDES[6])
+        self.assertIn("۵۶ پرسش", SLIDES[5])
+        self.assertIn("۳۰ پرسش درباره", SLIDES[5])
         self.assertIn("دیتاست ورودی و نتیجه خروجی", SLIDES[7])
         self.assertIn("وزن های کمکی", SLIDES[7])
         for role in ("مدل پیشنهاددهنده", "مدل ساختاری", "مدل زبانی"):
             self.assertIn(role, SLIDES[4])
-        title = (ASSETS / "3wd5.pdb").read_text().splitlines()[1]
+        lines = (ASSETS / "3wd5.pdb").read_text().splitlines()
+        title = lines[1]
+        self.assertIn(lines[38].rstrip(), SLIDES[6].replace("<mark>", "").replace("</mark>", ""))
         self.assertIn(title.rstrip(), SLIDES[6].replace("<mark>", "").replace("</mark>", ""))
         sample = json.loads(SLIDES[7].split('id="example-record">')[1].split("</code>")[0])
         self.assertEqual(sample["input"]["text"], title[10:].strip())

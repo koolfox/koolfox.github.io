@@ -215,3 +215,14 @@ article { background: radial-gradient(ellipse at 0 0,#e7f4ff,transparent 38%),#f
  .annot figcaption,#s8 .dialogue section {font-size:15px;padding:10px}
  #s7 .body,#s8 .body {gap:14px}
 }
+.growth figcaption {color:var(--sub);font-size:1.28cqw;margin-bottom:.6cqw}
+.growth>div {display:grid;grid-template-columns:20% 1fr 14%;align-items:center;gap:1.6cqw;padding:.6cqw 0;font-size:1.48cqw}
+.growth span {background:#e4edfa}
+.growth i {display:block;height:1.46cqw;background:#2458c6}
+.growth>div:last-child i {background:#00786b}
+.growth strong {color:var(--ink)}
+@media screen and (max-width:740px) and (orientation:portrait) {
+ .growth>div {font-size:13px;grid-template-columns:32% 1fr 21%;padding:7px 0}
+ .growth figcaption {font-size:14px}
+ .growth i {height:14px}
+}

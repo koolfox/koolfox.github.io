@@ -71,7 +71,7 @@ class TeaserChecks(unittest.TestCase):
         self.assertIn("۱۸۰ ردیف", SLIDES[9])
         self.assertIn("۲٬۰۰۰ ردیف", SLIDES[10])
         self.assertIn("۲۴ ردیف", SLIDES[10])
-        self.assertIn("آموزش، ذخیره مدل و تولید پاسخ", SLIDES[10])
+        self.assertIn("آموزش، ذخیره مدل و تولید پاسخ", SLIDES[11])
         self.assertIn("۳۰ پرسش درباره", SLIDES[6])
         self.assertIn("دیتاست ورودی و نتیجه خروجی", SLIDES[7])
         self.assertNotIn("LoRA", PAGE)

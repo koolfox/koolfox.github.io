@@ -249,3 +249,15 @@ button:hover:not(:disabled) { color:#11274d; background:white }
  #s9 th:first-child {width:42%}
  #s9 th:nth-child(2) {width:17%}
 }
+@media print, screen and (min-width:741px) {
+ #s9 .body,#s11 .body,#s12 .body {gap:1cqw}
+ #s9 .path,#s11 .path {font-size:1.42cqw;line-height:1.6}
+ #s9 .path :is(th,td),#s11 .path :is(th,td) {padding-block:.42cqw}
+ #s11 td:nth-child(2) {white-space:nowrap}
+}
+@media screen and (max-width:740px) and (orientation:portrait){
+ #s11 bdi {overflow-wrap:anywhere;white-space:normal}
+ #s11 table {table-layout:fixed}
+ #s11 th:first-child {width:34%}
+ #s11 th:nth-child(2) {width:20%}
+}

@@ -23,11 +23,11 @@ test('course links to the household power exercise and its notebook', async ({ p
 
 test('household presentation contains navigable slides and source results', async ({ page, request }) => {
   await page.goto('/deep-learning/assignments/household-power/slides/');
-  await expect(page.locator('.slide')).toHaveCount(43);
-  await expect(page.locator('#position')).toHaveText('1 / 43');
+  await expect(page.locator('.slide')).toHaveCount(50);
+  await expect(page.locator('#position')).toHaveText('1 / 42');
   await page.getByRole('button', { name: 'بعدی' }).click();
   await expect(page.getByRole('heading', { name: 'تعریف مساله' })).toBeVisible();
-  await page.goto('/deep-learning/assignments/household-power/slides/#slide=33');
+  await page.goto('/deep-learning/assignments/household-power/slides/#slide=28');
   await expect(page.getByRole('heading', { name: 'نتیجه اجرای اول (۴۰ دوره، یک بذر)' })).toBeVisible();
   await expect(page.locator('.slide:not([hidden])')).toContainText('0.3568');
   const metrics = await (await request.get('/deep-learning/assignments/household-power/figures/metrics.json')).json();
@@ -42,16 +42,17 @@ test('household presentation contains navigable slides and source results', asyn
   expect(Object.keys(ext6.variants)).toHaveLength(2);
   expect(ext6.variants.I_L24_H1_power_submeters_calendar.window_counts).toEqual(metrics.window_counts);
   expect(robust.window_counts).toEqual(metrics.window_counts);
-  await page.goto('/deep-learning/assignments/household-power/slides/#slide=15');
+  await page.goto('/deep-learning/assignments/household-power/slides/#slide=29');
   await expect(page.locator('.slide:not([hidden])')).toContainText(robust.summary.GRU.test_mae_kw.mean.toFixed(4));
   await expect(page.locator('.slide:not([hidden]) .notes')).toBeHidden();
   await page.getByRole('button', { name: 'یادداشت ارایه' }).click();
   await expect(page.locator('.slide:not([hidden]) .notes')).toBeVisible();
-  await expect(page.locator('.slide:not([hidden]) .notes h4')).toHaveCount(3);
+  await expect(page.locator('.slide:not([hidden]) .notes .speak')).toBeVisible();
+  await expect(page.locator('.slide:not([hidden]) .notes')).not.toContainText('چه بگویم');
   await expect(page.getByRole('button', { name: 'نمای ارایه دهنده' })).toBeVisible();
   await page.getByRole('button', { name: 'یادداشت ارایه' }).click();
   await expect(page.locator('.slide:not([hidden]) .notes')).toBeHidden();
-  await page.goto('/deep-learning/assignments/household-power/slides/#slide=23');
+  await page.goto('/deep-learning/assignments/household-power/slides/#slide=49');
   const full = page.locator('.slide:not([hidden]) .full-expl');
   await expect(full).toBeHidden();
   await page.locator('.slide:not([hidden])').getByRole('button', { name: 'توضیح کامل خط به خط این بخش' }).click();
@@ -62,10 +63,10 @@ test('household presentation contains navigable slides and source results', asyn
   await page.locator('.slide:not([hidden]) .secnav').getByRole('button', { name: /نتایج/ }).click();
   await expect(page.locator('.slide:not([hidden]) .secnav [aria-current=true]')).toContainText('نتایج');
   await expect(page.locator('.slide:not([hidden]) h2')).toHaveText('نتایج در یک نگاه');
-  await expect(page.locator('.slide .cite')).toHaveCount(41);
-  await expect(page.locator('.slide .refs1 li')).toHaveCount(14);
+  await expect(page.locator('.slide .cite')).toHaveCount(52);
+  await expect(page.locator('.slide .refs1 li')).toHaveCount(19);
   await expect(page.locator('.slide.divider h2')).toHaveCount(1);
-  for (const n of [10, 27, 43]) {
+  for (const n of [10, 27, 50]) {
     await page.goto('/deep-learning/assignments/household-power/slides/#slide=' + n);
     await expect(page.locator('.slide.divider')).toBeHidden();
   }
@@ -117,11 +118,11 @@ test('Persian text and Latin notation keep their reading directions', async ({ p
   await expect(page.locator('.assignment-page pre').first()).toHaveCSS('direction', 'ltr');
   await expect(page.getByText('کد پنجره سازی چطور کار میکند؟')).toBeVisible();
   await expect(page.locator('.assignment-page bdi[dir="ltr"]').first()).toHaveCSS('direction', 'ltr');
-  await page.goto('/deep-learning/assignments/household-power/slides/#slide=10');
+  await page.goto('/deep-learning/assignments/household-power/slides/#slide=23');
   const slide = page.locator('.slide:not([hidden])');
   await expect(slide.getByRole('row', { name: /تابع زیان/ })).toContainText('MSE');
   await expect(slide.getByRole('row', { name: /بهینه ساز/ })).toContainText('Adam');
-  await page.goto('/deep-learning/assignments/household-power/slides/#slide=29');
+  await page.goto('/deep-learning/assignments/household-power/slides/#slide=13');
   await expect(page.locator('.slide:not([hidden])')).toContainText('تا فاصله زمانی ساعتها حفظ شود');
 });
 
@@ -136,4 +137,10 @@ test('each code stage explains choices and alternatives', async ({ page }) => {
     await expect(rationale.locator('dd').first()).toHaveCSS('display', 'inline');
     await expect(rationale).toContainText('راه دیگر:');
   }
+});
+
+test('speaker notes page lists the spoken text of every main slide', async ({ page }) => {
+  await page.goto('/deep-learning/assignments/household-power/notes/');
+  await expect(page.locator('section')).toHaveCount(42);
+  await expect(page.locator('#s1 p').first()).toContainText('حسام شینی');
 });

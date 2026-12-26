@@ -9,7 +9,7 @@ for(const width of [1440,390]){
    const slide=page.locator('#persian-page');
    await expect(slide).toHaveAttribute('data-layout','source-canvas-figure-companion');
    await expect(slide.locator('.reader-slide-background')).toBeVisible();
-   const labels=number===27?['حالت حافظه','ورودی «1»','نوآوری','(زوج)','(فرد)']:['پیش بینی نویسه','سه جز','بازنمایی تک داغ','تابع فعال سازی','سافت مکس'];
+   const labels=number===27?['حالت حافظه','ورودی «1»','نوآوری','(زوج)','(فرد)']:['پیش بینی نویسه','سه بخش جدید','بازنمایی تک‌فعال','تابع فعال سازی','سافت مکس'];
    for(const label of labels)await expect(slide.locator('.reader-slide-text').filter({hasText:label}).first()).toBeVisible();
    await slide.locator('.reader-slide-holder').screenshot({path:testInfo.outputPath(`s04-page${number}-${width}.png`)});
   }

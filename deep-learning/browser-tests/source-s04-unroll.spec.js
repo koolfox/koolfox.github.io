@@ -41,7 +41,7 @@ test('text analysis example places its Persian review inside the image', async (
 test('historical diagram translates the corresponding weights label', async ({page},testInfo) => {
   await page.goto('/deep-learning/terms/spring-2026/s04/slides/#page=11');
   await page.waitForFunction(() => window.sourceSlideReader?.ready && window.sourceSlideReader.page === 11);
-  const label=page.locator('#persian-page .reader-image-translation').filter({hasText:'مجموعه وزن های متناظر'});
+  const label=page.locator('#persian-page .reader-image-translation').filter({hasText:'مجموعه وزن‌های متناظر'});
   await expect(label).toBeVisible();
   expect(await label.evaluate(node=>node.scrollHeight<=node.clientHeight+2 && node.scrollWidth<=node.clientWidth+2)).toBeTruthy();
   await page.screenshot({path:testInfo.outputPath('corresponding-weights-11.png')});

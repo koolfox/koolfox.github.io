@@ -154,6 +154,24 @@ def pdfium_geometry(page):
         text.close()
 
 
+def restore_figure_layout(document, previous):
+    """Carry localizations forward only for the same source and translation."""
+    identity = ("schema_version", "term_id", "session_id", "source_sha256")
+    if any(key not in document or document[key] != previous.get(key) for key in identity):
+        return
+    by_number = {page["number"]: page for page in previous["pages"]}
+    if len(by_number) != len(previous["pages"]):
+        raise ValueError("Duplicate page number in previous layout")
+    keys = ("source_text_sha256", "translation_sha256", "width", "height", "images")
+    for page in document["pages"]:
+        old = by_number.get(page["number"])
+        if not old or any(page[key] != old.get(key) for key in keys):
+            continue
+        for key in ("figure_anchors", "caption_slots"):
+            if old.get(key):
+                page[key] = old[key]
+
+
 def extract_session(args):
     import pdfplumber
     import pypdfium2 as pdfium
@@ -293,6 +311,11 @@ def extract_session(args):
                 "pages": pages}
     destination.mkdir(parents=True, exist_ok=True)
     path = destination / f"{session}.json"
+    existing = root / "content" / "source-layout" / term / path.name
+    if not existing.exists():
+        existing = path
+    if existing.is_file():
+        restore_figure_layout(document, json.loads(existing.read_text()))
     temporary = path.with_suffix(".json.tmp")
     temporary.write_text(json.dumps(document, ensure_ascii=False, separators=(",", ":")) + "\n")
     temporary.replace(path)

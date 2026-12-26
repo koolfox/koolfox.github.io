@@ -1346,7 +1346,66 @@
             8
           ],
           "kind": "text",
-          "fa": "۱. رگرسیون جعبهٔ محاطی (Bounding Box Regression): اصلاحات لازم برای هر «ناحیهٔ پیشنهادی» شیء (Region Proposal)، یعنی (p_x, p_y, p_h, p_w)، را شناسایی می‌کند تا با جابه‌جایی مرکز آن به‌اندازهٔ (d_x, d_y) و تغییر مقیاس عرض (d_w) و ارتفاع (d_h)، به مکان درست برسد."
+          "fa": "۱. رگرسیون جعبه محاطی (Bounding Box Regression) جابجایی هر ناحیه پیشنهادی را محاسبه می‌کند\nبرای رسیدن از (p_x, p_y, p_h, p_w) به مکان درست، مرکز را به اندازه (d_x, d_y) جابجا می‌کنیم\nو مقیاس عرض و ارتفاع را تغییر می‌دهیم (d_w, d_h)",
+          "source_fragments": [
+            {
+              "fa": "۱. رگرسیون جعبه محاطی (Bounding Box Regression) جابجایی هر ناحیه پیشنهادی را محاسبه می‌کند\n",
+              "source_parts": [
+                {
+                  "line": 0,
+                  "en": "1. Bounding box regression: identifies adjustments to each object “region proposal”"
+                }
+              ]
+            },
+            {
+              "fa": "برای رسیدن از (p_x, p_y, p_h, p_w) به مکان درست، مرکز را به اندازه (d_x, d_y) جابجا می‌کنیم\n",
+              "source_parts": [
+                {
+                  "line": 1,
+                  "en": "(px"
+                },
+                {
+                  "line": 2,
+                  "en": ",py"
+                },
+                {
+                  "line": 3,
+                  "en": ",ph"
+                },
+                {
+                  "line": 4,
+                  "en": ",pw) to arrive to the correct location, by shifting its centroid (dx"
+                },
+                {
+                  "line": 5,
+                  "en": ", dy"
+                },
+                {
+                  "line": 6,
+                  "en": ") and"
+                }
+              ]
+            },
+            {
+              "fa": "و مقیاس عرض و ارتفاع را تغییر می‌دهیم (d_w, d_h",
+              "source_parts": [
+                {
+                  "line": 7,
+                  "en": "scaling the width (dw) and height (dh"
+                }
+              ]
+            },
+            {
+              "fa": ")",
+              "source_parts": [
+                {
+                  "line": 8,
+                  "en": ")"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         },
         {
           "source_lines": [
@@ -1414,7 +1473,66 @@
             8
           ],
           "kind": "text",
-          "fa": "۱. رگرسیون جعبهٔ محاطی (Bounding Box Regression): اصلاحات لازم برای هر «ناحیهٔ پیشنهادی» شیء (Region Proposal)، یعنی (p_x, p_y, p_h, p_w)، را شناسایی می‌کند تا با جابه‌جایی مرکز آن به‌اندازهٔ (d_x, d_y) و تغییر مقیاس عرض (d_w) و ارتفاع (d_h)، به مکان درست برسد."
+          "fa": "۱. رگرسیون جعبه محاطی (Bounding Box Regression) جابجایی هر ناحیه پیشنهادی را محاسبه می‌کند\nبرای رسیدن از (p_x, p_y, p_h, p_w) به مکان درست، مرکز را به اندازه (d_x, d_y) جابجا می‌کنیم\nو مقیاس عرض و ارتفاع را تغییر می‌دهیم (d_w, d_h)",
+          "source_fragments": [
+            {
+              "fa": "۱. رگرسیون جعبه محاطی (Bounding Box Regression) جابجایی هر ناحیه پیشنهادی را محاسبه می‌کند\n",
+              "source_parts": [
+                {
+                  "line": 0,
+                  "en": "1. Bounding box regression: identifies adjustments to each object “region proposal”"
+                }
+              ]
+            },
+            {
+              "fa": "برای رسیدن از (p_x, p_y, p_h, p_w) به مکان درست، مرکز را به اندازه (d_x, d_y) جابجا می‌کنیم\n",
+              "source_parts": [
+                {
+                  "line": 1,
+                  "en": "(px"
+                },
+                {
+                  "line": 2,
+                  "en": ",py"
+                },
+                {
+                  "line": 3,
+                  "en": ",ph"
+                },
+                {
+                  "line": 4,
+                  "en": ",pw) to arrive to the correct location, by shifting its centroid (dx"
+                },
+                {
+                  "line": 5,
+                  "en": ", dy"
+                },
+                {
+                  "line": 6,
+                  "en": ") and"
+                }
+              ]
+            },
+            {
+              "fa": "و مقیاس عرض و ارتفاع را تغییر می‌دهیم (d_w, d_h",
+              "source_parts": [
+                {
+                  "line": 7,
+                  "en": "scaling the width (dw) and height (dh"
+                }
+              ]
+            },
+            {
+              "fa": ")",
+              "source_parts": [
+                {
+                  "line": 8,
+                  "en": ")"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         },
         {
           "source_lines": [
@@ -1510,7 +1628,30 @@
             10
           ],
           "kind": "text",
-          "fa": "+ مجموع"
+          "fa": "+ مجموع",
+          "source_fragments": [
+            {
+              "fa": "+ ",
+              "source_parts": [
+                {
+                  "line": 10,
+                  "part": 0,
+                  "en": "+"
+                }
+              ]
+            },
+            {
+              "fa": "مجموع",
+              "source_parts": [
+                {
+                  "line": 10,
+                  "part": 1,
+                  "en": "Total"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         },
         {
           "source_lines": [
@@ -2153,7 +2294,30 @@
             9
           ],
           "kind": "text",
-          "fa": "۷ ثانیه برای هر جعبهٔ محاطی؛ ۵۴ ثانیه برای هر بخش‌بندی"
+          "fa": "۷ ثانیه برای هر جعبهٔ محاطی؛ ۵۴ ثانیه برای هر بخش‌بندی",
+          "source_fragments": [
+            {
+              "fa": "۷ ثانیه برای هر جعبهٔ محاطی؛ ",
+              "source_parts": [
+                {
+                  "line": 9,
+                  "part": 0,
+                  "en": "7secondsperboundingbox"
+                }
+              ]
+            },
+            {
+              "fa": "۵۴ ثانیه برای هر بخش‌بندی",
+              "source_parts": [
+                {
+                  "line": 9,
+                  "part": 1,
+                  "en": "54secondspersegmentation"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         }
       ],
       "image_text": []
@@ -2183,7 +2347,30 @@
             2
           ],
           "kind": "text",
-          "fa": "چگونه ویژگی‌های توصیف‌کنندهٔ داده را استخراج کنیم؛ چگونه پیش‌بینی کنیم."
+          "fa": "چگونه ویژگی‌های توصیف‌کنندهٔ داده را استخراج کنیم؛ چگونه پیش‌بینی کنیم.",
+          "source_fragments": [
+            {
+              "fa": "چگونه ویژگی‌های توصیف‌کنندهٔ داده را استخراج کنیم؛ ",
+              "source_parts": [
+                {
+                  "line": 2,
+                  "part": 0,
+                  "en": "Howtoextractfeaturescharacterizingdata"
+                }
+              ]
+            },
+            {
+              "fa": "چگونه پیش‌بینی کنیم.",
+              "source_parts": [
+                {
+                  "line": 2,
+                  "part": 1,
+                  "en": "Howtopredict"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         },
         {
           "source_lines": [
@@ -2519,7 +2706,28 @@
             1
           ],
           "kind": "heading",
-          "fa": "FCN: افزودن اتصال‌های میان‌بر (Skip Connections) برای ادغام ویژگی‌های درشت با ویژگی‌های ریزدانه‌تر (Finer-Grained Features)"
+          "fa": "FCN: افزودن اتصال‌های میان‌بر (Skip Connections) برای ادغام ویژگی‌های درشت با ویژگی‌های ریزدانه‌تر (Finer-Grained Features)",
+          "source_fragments": [
+            {
+              "fa": "FCN: افزودن اتصال‌های میان‌بر (Skip Connections) برای ادغام ",
+              "source_parts": [
+                {
+                  "line": 0,
+                  "en": "FCN: Add Skip Connections to Fuse Coarse"
+                }
+              ]
+            },
+            {
+              "fa": "ویژگی‌های درشت با ویژگی‌های ریزدانه‌تر (Finer-Grained Features)",
+              "source_parts": [
+                {
+                  "line": 1,
+                  "en": "Features with Finer-Grained Features"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         },
         {
           "source_lines": [
@@ -3261,7 +3469,28 @@
             2
           ],
           "kind": "text",
-          "fa": "ناحیه را به ۹ جعبهٔ هم‌اندازه تقسیم کنید؛ اندازهٔ هر جعبه چقدر است؟"
+          "fa": "ناحیه را به ۹ جعبهٔ هم‌اندازه تقسیم کنید؛ اندازهٔ هر جعبه چقدر است؟",
+          "source_fragments": [
+            {
+              "fa": "ناحیه را به ۹ جعبهٔ هم‌اندازه تقسیم کنید؛ ",
+              "source_parts": [
+                {
+                  "line": 1,
+                  "en": "Divide region into 9 equal sized boxes; what is the"
+                }
+              ]
+            },
+            {
+              "fa": "اندازهٔ هر جعبه چقدر است؟",
+              "source_parts": [
+                {
+                  "line": 2,
+                  "en": "size of each box?"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         },
         {
           "source_lines": [

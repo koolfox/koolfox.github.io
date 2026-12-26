@@ -13,9 +13,9 @@ for(const width of [1440,390]){
     const slide=page.locator('#persian-page');
     await expect(slide).toHaveAttribute('data-layout','source-canvas-figure-companion');
     await expect(slide.locator('.reader-slide-background')).toBeVisible();
-    for(const text of ['بردار تک داغ','توکن سازی','واژگان','هر گام زمانی'])
+    for(const text of ['بردار تک‌فعال','توکن سازی','واژگان','هر گام زمانی'])
       await expect(slide.locator('.reader-slide-text').filter({hasText:text})).toBeVisible();
-    await expect(slide.locator('.reader-emphasis').filter({hasText:'بردار تک داغ'})).toHaveCSS('color','rgb(255, 192, 0)');
+    await expect(slide.locator('.reader-emphasis').filter({hasText:'بردار تک‌فعال'})).toHaveCSS('color','rgb(255, 192, 0)');
     await slide.locator('.reader-slide-holder').screenshot({path:testInfo.outputPath(`s04-page29-${width}.png`)});
   });
 }

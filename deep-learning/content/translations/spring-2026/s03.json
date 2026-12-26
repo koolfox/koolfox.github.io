@@ -4534,7 +4534,90 @@
             19
           ],
           "kind": "text",
-          "fa": "محورها: x؛ f(x).\nچگونه تغییر اندک h در x، خروجی را تغییر می‌دهد:\nبرای مثال، در x = -1؛ f′(x) = -11.\nبا گام‌برداشتن در خلاف جهت مشتق، به نقطهٔ کمینه نزدیک شوید؛ مثلاً نرخ یادگیری (Learning Rate) = 0.01 فرض شود.\n- مقدار تازهٔ x باید چه باشد؟\n-1 − (0.01 * -11) = -0.89\nx = -0.89\nf(-1) = 9"
+          "fa": "محورها: x؛ f(x).\nچگونه تغییر اندک h در x، خروجی را تغییر می‌دهد:\nبرای مثال، در x = -1؛ f′(x) = -11.\nبا گام‌برداشتن در خلاف جهت مشتق، به نقطهٔ کمینه نزدیک شوید؛ مثلاً نرخ یادگیری (Learning Rate) = 0.01 فرض شود.\n- مقدار تازهٔ x باید چه باشد؟\n-1 − (0.01 * -11) = -0.89\nx = -0.89\nf(-1) = 9",
+          "source_fragments": [
+            {
+              "fa": "محورها: x؛ f(x).\n",
+              "source_parts": [
+                {
+                  "line": 5,
+                  "en": "x"
+                },
+                {
+                  "line": 6,
+                  "en": "f(x)"
+                }
+              ]
+            },
+            {
+              "fa": "چگونه تغییر اندک h در x، خروجی را تغییر می‌دهد:\n",
+              "source_parts": [
+                {
+                  "line": 7,
+                  "en": "How a slight change (i.e., h) to x changes the output:"
+                }
+              ]
+            },
+            {
+              "fa": "برای مثال، در x = -1؛ f′(x) = -11.\n",
+              "source_parts": [
+                {
+                  "line": 13,
+                  "en": "e.g., at x = -1; f’(x) = -11"
+                }
+              ]
+            },
+            {
+              "fa": "با گام‌برداشتن در خلاف جهت مشتق، به نقطهٔ کمینه نزدیک شوید؛ مثلاً نرخ یادگیری (Learning Rate) = 0.01 فرض شود.\n",
+              "source_parts": [
+                {
+                  "line": 14,
+                  "en": "Approach minimum point by stepping in opposite"
+                },
+                {
+                  "line": 15,
+                  "en": "direction of derivative (e.g., assume learning rate=0.01)."
+                }
+              ]
+            },
+            {
+              "fa": "- مقدار تازهٔ x باید چه باشد؟\n",
+              "source_parts": [
+                {
+                  "line": 16,
+                  "en": "- What should the new value for x be?"
+                }
+              ]
+            },
+            {
+              "fa": "-1 − (0.01 * -11) = -0.89\n",
+              "source_parts": [
+                {
+                  "line": 17,
+                  "en": "-1 – (0.01 * -11) = -0.89"
+                }
+              ]
+            },
+            {
+              "fa": "x = -0.89\n",
+              "source_parts": [
+                {
+                  "line": 18,
+                  "en": "x = -0.89"
+                }
+              ]
+            },
+            {
+              "fa": "f(-1) = 9",
+              "source_parts": [
+                {
+                  "line": 19,
+                  "en": "f(-1) = 9"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         }
       ],
       "image_text": []
@@ -4587,7 +4670,37 @@
             12
           ],
           "kind": "text",
-          "fa": "وقتی a = 1، b = -2 و c = 3 است، مقدار تابع چقدر است؟\nاگر فقط a را به‌اندازهٔ h اندکی مثبت تغییر دهیم، f(x+h) از -5 بیشتر می‌شود یا کمتر؟ چقدر؟"
+          "fa": "وقتی a = 1، b = -2 و c = 3 است، مقدار تابع چقدر است؟\nاگر فقط a را به‌اندازهٔ h اندکی مثبت تغییر دهیم، f(x+h) از -5 بیشتر می‌شود یا کمتر؟ چقدر؟",
+          "source_fragments": [
+            {
+              "fa": "وقتی a = 1، b = -2 و c = 3 است، مقدار تابع چقدر است؟\n",
+              "source_parts": [
+                {
+                  "line": 10,
+                  "en": "What is the value of the function when a = 1, b = -2, and c = 3?"
+                }
+              ]
+            },
+            {
+              "fa": "اگر فقط a را به‌اندازهٔ h اندکی مثبت تغییر دهیم، f(x+h) از -5 بیشتر می‌شود یا کمتر؟ ",
+              "source_parts": [
+                {
+                  "line": 11,
+                  "en": "If we only change a with a slightly positive h, will f(x+h) be greater than or less than -5?"
+                }
+              ]
+            },
+            {
+              "fa": "چقدر؟",
+              "source_parts": [
+                {
+                  "line": 12,
+                  "en": "By how much?"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         }
       ],
       "image_text": []
@@ -4695,7 +4808,37 @@
             12
           ],
           "kind": "text",
-          "fa": "به یاد آورید که در a = 1، b = -2 و c = 3، مقدار تابع -5 است.\nاگر فقط b را به‌اندازهٔ h اندکی مثبت تغییر دهیم، f(x+h) از -5 بیشتر می‌شود یا کمتر؟ چقدر؟"
+          "fa": "به یاد آورید که در a = 1، b = -2 و c = 3، مقدار تابع -5 است.\nاگر فقط b را به‌اندازهٔ h اندکی مثبت تغییر دهیم، f(x+h) از -5 بیشتر می‌شود یا کمتر؟ چقدر؟",
+          "source_fragments": [
+            {
+              "fa": "به یاد آورید که در a = 1، b = -2 و c = 3، مقدار تابع -5 است.\n",
+              "source_parts": [
+                {
+                  "line": 10,
+                  "en": "Recall the value of the function when a = 1, b = -2, and c = 3 is -5"
+                }
+              ]
+            },
+            {
+              "fa": "اگر فقط b را به‌اندازهٔ h اندکی مثبت تغییر دهیم، f(x+h) از -5 بیشتر می‌شود یا کمتر؟ ",
+              "source_parts": [
+                {
+                  "line": 11,
+                  "en": "If we change only b with a slightly positive h, will f(x+h) be greater than or less than -5?"
+                }
+              ]
+            },
+            {
+              "fa": "چقدر؟",
+              "source_parts": [
+                {
+                  "line": 12,
+                  "en": "By how much?"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         }
       ],
       "image_text": []
@@ -4803,7 +4946,37 @@
             12
           ],
           "kind": "text",
-          "fa": "به یاد آورید که در a = 1، b = -2 و c = 3، مقدار تابع -5 است.\nاگر فقط c را به‌اندازهٔ h اندکی مثبت تغییر دهیم، f(x+h) از -5 بیشتر می‌شود یا کمتر؟ چقدر؟"
+          "fa": "به یاد آورید که در a = 1، b = -2 و c = 3، مقدار تابع -5 است.\nاگر فقط c را به‌اندازهٔ h اندکی مثبت تغییر دهیم، f(x+h) از -5 بیشتر می‌شود یا کمتر؟ چقدر؟",
+          "source_fragments": [
+            {
+              "fa": "به یاد آورید که در a = 1، b = -2 و c = 3، مقدار تابع -5 است.\n",
+              "source_parts": [
+                {
+                  "line": 10,
+                  "en": "Recall the value of the function when a = 1, b = -2, and c = 3 is -5"
+                }
+              ]
+            },
+            {
+              "fa": "اگر فقط c را به‌اندازهٔ h اندکی مثبت تغییر دهیم، f(x+h) از -5 بیشتر می‌شود یا کمتر؟ ",
+              "source_parts": [
+                {
+                  "line": 11,
+                  "en": "If we change only c with a slightly positive h, will f(x+h) be greater than or less than -5?"
+                }
+              ]
+            },
+            {
+              "fa": "چقدر؟",
+              "source_parts": [
+                {
+                  "line": 12,
+                  "en": "By how much?"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         }
       ],
       "image_text": []
@@ -4913,7 +5086,55 @@
             14
           ],
           "kind": "text",
-          "fa": "در جمع‌بندی، گرادیان برای هر ورودی با این معادله‌ها محاسبه می‌شود:\ndf/da = 1؛ df/db = c؛ df/dc = b.\nمی‌توان با گام‌برداشتن در خلاف جهت مشتق، مثلاً با نرخ یادگیری (Learning Rate) 0.01، به نقطهٔ کمینه نزدیک شد؛ برای مثال، در a = 1، b = -2 و c = 3:\na - 0.01*1 = 0.99؛ b - 0.01*c = -2.03؛ c - 0.01*b = 3.02؛ f(x) = -5.14."
+          "fa": "در جمع‌بندی، گرادیان برای هر ورودی با این معادله‌ها محاسبه می‌شود:\ndf/da = 1؛ df/db = c؛ df/dc = b.\nمی‌توان با گام‌برداشتن در خلاف جهت مشتق، مثلاً با نرخ یادگیری (Learning Rate) 0.01، به نقطهٔ کمینه نزدیک شد؛ برای مثال، در a = 1، b = -2 و c = 3:\na - 0.01*1 = 0.99؛ b - 0.01*c = -2.03؛ c - 0.01*b = 3.02؛ f(x) = -5.14.",
+          "source_fragments": [
+            {
+              "fa": "در جمع‌بندی، گرادیان برای هر ورودی با این معادله‌ها محاسبه می‌شود:\n",
+              "source_parts": [
+                {
+                  "line": 10,
+                  "en": "In summary, gradient for any input can be computed with these equations:"
+                }
+              ]
+            },
+            {
+              "fa": "df/da = 1؛ df/db = c؛ df/dc = b.\n",
+              "source_parts": [
+                {
+                  "line": 11,
+                  "en": "df/da = 1; df/db = c; df/dc =b"
+                }
+              ]
+            },
+            {
+              "fa": "می‌توان با گام‌برداشتن در خلاف جهت مشتق، مثلاً با نرخ یادگیری (Learning Rate) 0.01، به نقطهٔ کمینه نزدیک شد؛ ",
+              "source_parts": [
+                {
+                  "line": 12,
+                  "en": "Can approach minimum point by stepping (e.g., learning rate of 0.01) in opposite direction of derivative;"
+                }
+              ]
+            },
+            {
+              "fa": "برای مثال، در a = 1، b = -2 و c = 3:\n",
+              "source_parts": [
+                {
+                  "line": 13,
+                  "en": "e.g., at a = 1, b = -2, and c = 3"
+                }
+              ]
+            },
+            {
+              "fa": "a - 0.01*1 = 0.99؛ b - 0.01*c = -2.03؛ c - 0.01*b = 3.02؛ f(x) = -5.14.",
+              "source_parts": [
+                {
+                  "line": 14,
+                  "en": "a - 0.01*1 = 0.99; b - 0.01*c = -2.03; c - 0.01*b = 3.02 f(x) = -5.14"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         }
       ],
       "image_text": []
@@ -4938,7 +5159,75 @@
             9
           ],
           "kind": "text",
-          "fa": "نزول گرادیان (Gradient Descent): تعریف‌ها\n• گرادیان (Gradient): برداری که نشان می‌دهد تغییری کوچک در هر متغیر تابع در x، چگونه خروجی f(x) را افزایش می‌دهد؛ یعنی مشتق‌های جزئی برای چند متغیر.\n• نزول گرادیان (Gradient Descent): برای کمینه‌کردن تابع، از هر نقطهٔ آغاز، تکراروار در خلاف جهت گرادیان قدم بردارید؛ یعنی نزول به‌جای صعود.\nمحورها: x؛ f(x).\n1؛ 2؛ 3."
+          "fa": "نزول گرادیان (Gradient Descent): تعریف‌ها\n• گرادیان (Gradient): برداری که نشان می‌دهد تغییری کوچک در هر متغیر تابع در x، چگونه خروجی f(x) را افزایش می‌دهد؛ یعنی مشتق‌های جزئی برای چند متغیر.\n• نزول گرادیان (Gradient Descent): برای کمینه‌کردن تابع، از هر نقطهٔ آغاز، تکراروار در خلاف جهت گرادیان قدم بردارید؛ یعنی نزول به‌جای صعود.\nمحورها: x؛ f(x).\n1؛ 2؛ 3.",
+          "source_fragments": [
+            {
+              "fa": "نزول گرادیان (Gradient Descent): تعریف‌ها\n",
+              "source_parts": [
+                {
+                  "line": 0,
+                  "en": "Gradient Descent: Definitions"
+                }
+              ]
+            },
+            {
+              "fa": "• گرادیان (Gradient): برداری که نشان می‌دهد تغییری کوچک در هر متغیر تابع در x، چگونه خروجی f(x) را افزایش می‌دهد؛ یعنی مشتق‌های جزئی برای چند متغیر.\n",
+              "source_parts": [
+                {
+                  "line": 1,
+                  "en": "• Gradient: a vector indicating how a slight change to each function variable in x"
+                },
+                {
+                  "line": 2,
+                  "en": "increases the output f(x); i.e., partial derivatives for multiple variables"
+                }
+              ]
+            },
+            {
+              "fa": "• نزول گرادیان (Gradient Descent): برای کمینه‌کردن تابع، از هر نقطهٔ آغاز، تکراروار در خلاف جهت گرادیان قدم بردارید؛ یعنی نزول به‌جای صعود.\n",
+              "source_parts": [
+                {
+                  "line": 3,
+                  "en": "• Gradient descent: to minimize the function, iteratively step from each starting point"
+                },
+                {
+                  "line": 4,
+                  "en": "in opposite direction of gradient (i.e., descent rather than ascent)"
+                }
+              ]
+            },
+            {
+              "fa": "محورها: x؛ f(x).\n",
+              "source_parts": [
+                {
+                  "line": 5,
+                  "en": "x"
+                },
+                {
+                  "line": 6,
+                  "en": "f(x)"
+                }
+              ]
+            },
+            {
+              "fa": "1؛ 2؛ 3.",
+              "source_parts": [
+                {
+                  "line": 7,
+                  "en": "1"
+                },
+                {
+                  "line": 8,
+                  "en": "2"
+                },
+                {
+                  "line": 9,
+                  "en": "3"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         }
       ],
       "image_text": []
@@ -4967,7 +5256,80 @@
             7
           ],
           "kind": "text",
-          "fa": "تابع‌های محدب (Convex Functions): یک کمینه.\nتابع‌های نامحدب (Non-Convex Functions): چند کمینه.\nمسئلهٔ ارز؛ تمرکز ما: یادگیری شبکهٔ عصبی.\n(نمودارهای سادهٔ تک‌پارامتری)\nمحورهای هر دو نمودار: x؛ f(x)."
+          "fa": "تابع‌های محدب (Convex Functions): یک کمینه.\nتابع‌های نامحدب (Non-Convex Functions): چند کمینه.\nمسئلهٔ ارز؛ تمرکز ما: یادگیری شبکهٔ عصبی.\n(نمودارهای سادهٔ تک‌پارامتری)\nمحورهای هر دو نمودار: x؛ f(x).",
+          "source_fragments": [
+            {
+              "fa": "تابع‌های محدب (Convex Functions): یک کمینه.\n",
+              "source_parts": [
+                {
+                  "line": 1,
+                  "part": 0,
+                  "en": "ConvexFunctions(oneminimum)"
+                }
+              ]
+            },
+            {
+              "fa": "تابع‌های نامحدب (Non-Convex Functions): چند کمینه.\n",
+              "source_parts": [
+                {
+                  "line": 1,
+                  "part": 1,
+                  "en": "Non-ConvexFunctions(multipleminima)"
+                }
+              ]
+            },
+            {
+              "fa": "مسئلهٔ ارز؛ ",
+              "source_parts": [
+                {
+                  "line": 2,
+                  "part": 0,
+                  "en": "Currencyproblem"
+                }
+              ]
+            },
+            {
+              "fa": "تمرکز ما: یادگیری شبکهٔ عصبی.\n",
+              "source_parts": [
+                {
+                  "line": 2,
+                  "part": 1,
+                  "en": "Ourfocus:neuralnetworklearning"
+                }
+              ]
+            },
+            {
+              "fa": "(نمودارهای سادهٔ تک‌پارامتری)\n",
+              "source_parts": [
+                {
+                  "line": 3,
+                  "en": "(simple 1-parameter plots)"
+                }
+              ]
+            },
+            {
+              "fa": "محورهای هر دو نمودار: x؛ f(x).",
+              "source_parts": [
+                {
+                  "line": 4,
+                  "en": "x"
+                },
+                {
+                  "line": 5,
+                  "en": "f(x)"
+                },
+                {
+                  "line": 6,
+                  "en": "x"
+                },
+                {
+                  "line": 7,
+                  "en": "f(x)"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         }
       ],
       "image_text": []
@@ -4992,7 +5354,85 @@
             9
           ],
           "kind": "text",
-          "fa": "نزول گرادیان (Gradient Descent): پیاده‌سازی\n• تا برآورده‌شدن معیار توقف تکرار کنید:\n1. دادهٔ آموزش را در مدل به جلو منتشر کنید تا خروجی پیش‌بینی شود.\n2. خطای پیش‌بینی‌ها را با تابع زیان (Loss Function)، مثلاً مجموع مربع خطاها، اندازه بگیرید.\n3. گرادیان‌های تابع زیان را محاسبه کنید تا مشخص شود هر پارامتر مدل چگونه در خطا نقش داشته است.\n4. هر پارامتر را با گرادیان‌های محاسبه‌شده به‌روزرسانی کنید.\nدستاورد اصلی: «پس‌انتشار» (Backpropagation)."
+          "fa": "نزول گرادیان (Gradient Descent): پیاده‌سازی\n• تا برآورده‌شدن معیار توقف تکرار کنید:\n1. دادهٔ آموزش را در مدل به جلو منتشر کنید تا خروجی پیش‌بینی شود.\n2. خطای پیش‌بینی‌ها را با تابع زیان (Loss Function)، مثلاً مجموع مربع خطاها، اندازه بگیرید.\n3. گرادیان‌های تابع زیان را محاسبه کنید تا مشخص شود هر پارامتر مدل چگونه در خطا نقش داشته است.\n4. هر پارامتر را با گرادیان‌های محاسبه‌شده به‌روزرسانی کنید.\nدستاورد اصلی: «پس‌انتشار» (Backpropagation).",
+          "source_fragments": [
+            {
+              "fa": "نزول گرادیان (Gradient Descent): پیاده‌سازی\n",
+              "source_parts": [
+                {
+                  "line": 0,
+                  "en": "Gradient Descent: Implementation"
+                }
+              ]
+            },
+            {
+              "fa": "• تا برآورده‌شدن معیار توقف تکرار کنید:\n",
+              "source_parts": [
+                {
+                  "line": 1,
+                  "en": "• Repeat until stopping criterion met:"
+                }
+              ]
+            },
+            {
+              "fa": "1. دادهٔ آموزش را در مدل به جلو منتشر کنید تا خروجی پیش‌بینی شود.\n",
+              "source_parts": [
+                {
+                  "line": 2,
+                  "en": "1. Propagate training data through model to predict output"
+                }
+              ]
+            },
+            {
+              "fa": "2. خطای پیش‌بینی‌ها را با تابع زیان (Loss Function)، مثلاً مجموع مربع خطاها، اندازه بگیرید.\n",
+              "source_parts": [
+                {
+                  "line": 3,
+                  "en": "2. Measure error of the predictions using a loss function"
+                },
+                {
+                  "line": 4,
+                  "en": "(e.g., sum of squared errors)"
+                }
+              ]
+            },
+            {
+              "fa": "3. گرادیان‌های تابع زیان را محاسبه کنید تا مشخص شود هر پارامتر مدل چگونه در خطا نقش داشته است.\n",
+              "source_parts": [
+                {
+                  "line": 5,
+                  "en": "3. Calculate gradients of the loss function to determine"
+                },
+                {
+                  "line": 6,
+                  "en": "how each model parameter contributed to the error"
+                }
+              ]
+            },
+            {
+              "fa": "4. هر پارامتر را با گرادیان‌های محاسبه‌شده به‌روزرسانی کنید.\n",
+              "source_parts": [
+                {
+                  "line": 7,
+                  "en": "4. Update each parameter using calculated gradients"
+                }
+              ]
+            },
+            {
+              "fa": "دستاورد اصلی: «پس‌انتشار» (Backpropagation).",
+              "source_parts": [
+                {
+                  "line": 8,
+                  "en": "Key breakthrough:"
+                },
+                {
+                  "line": 9,
+                  "en": "“backpropagation”"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         }
       ],
       "image_text": []
@@ -5104,7 +5544,36 @@
             8
           ],
           "kind": "text",
-          "fa": "dz/dx چیست؟\n(تغییرات x چگونه خروجی z را تغییر خواهند داد.)"
+          "fa": "dz/dx چیست؟\n(تغییرات x چگونه خروجی z را تغییر خواهند داد.)",
+          "source_fragments": [
+            {
+              "fa": "dz/dx چیست؟\n",
+              "source_parts": [
+                {
+                  "line": 5,
+                  "en": "What is"
+                },
+                {
+                  "line": 6,
+                  "en": "dz/dx?"
+                }
+              ]
+            },
+            {
+              "fa": "(تغییرات x چگونه خروجی z را تغییر خواهند داد.)",
+              "source_parts": [
+                {
+                  "line": 7,
+                  "en": "(how changes in x will"
+                },
+                {
+                  "line": 8,
+                  "en": "change the output, z)"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         }
       ],
       "image_text": [
@@ -5174,7 +5643,62 @@
             12
           ],
           "kind": "text",
-          "fa": "dz/dx چیست؟\nمثال شهودی: شوهرم نسبت به دخترم چه‌قدر سریع‌تر است؟ (dz/dx)\ndz/dy: شوهرم 2 برابر سریع‌تر از پسرم است.\ndy/dx: پسرم 3 برابر سریع‌تر از دخترم است."
+          "fa": "dz/dx چیست؟\nمثال شهودی: شوهرم نسبت به دخترم چه‌قدر سریع‌تر است؟ (dz/dx)\ndz/dy: شوهرم 2 برابر سریع‌تر از پسرم است.\ndy/dx: پسرم 3 برابر سریع‌تر از دخترم است.",
+          "source_fragments": [
+            {
+              "fa": "dz/dx چیست؟\n",
+              "source_parts": [
+                {
+                  "line": 5,
+                  "en": "What is"
+                },
+                {
+                  "line": 6,
+                  "en": "dz/dx?"
+                }
+              ]
+            },
+            {
+              "fa": "مثال شهودی: شوهرم نسبت به دخترم چه‌قدر سریع‌تر است؟ (dz/dx)\n",
+              "source_parts": [
+                {
+                  "line": 7,
+                  "en": "Intuitive example: how much faster is my"
+                },
+                {
+                  "line": 8,
+                  "en": "husband compared to my daughter? (dz/dx)"
+                }
+              ]
+            },
+            {
+              "fa": "dz/dy: شوهرم 2 برابر سریع‌تر از پسرم است.\n",
+              "source_parts": [
+                {
+                  "line": 9,
+                  "en": "dz/dy: husband is"
+                },
+                {
+                  "line": 10,
+                  "en": "2x faster than son"
+                }
+              ]
+            },
+            {
+              "fa": "dy/dx: پسرم 3 برابر سریع‌تر از دخترم است.",
+              "source_parts": [
+                {
+                  "line": 11,
+                  "en": "dy/dx: son is 3x"
+                },
+                {
+                  "line": 12,
+                  "en": "faster than daughter"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         }
       ],
       "image_text": [
@@ -5231,7 +5755,58 @@
             13
           ],
           "kind": "text",
-          "fa": "تابع فعال‌سازی (Activation Function) سیگموید (Sigmoid).\n(نسبت تکلیف‌های انجام‌شده)؛ (نسبت متن‌های خواندنیِ مطالعه‌شده)؛ (نسبت سخنرانی‌های تماشاشده)."
+          "fa": "تابع فعال‌سازی (Activation Function) سیگموید (Sigmoid).\n(نسبت تکلیف‌های انجام‌شده)؛ (نسبت متن‌های خواندنیِ مطالعه‌شده)؛ (نسبت سخنرانی‌های تماشاشده).",
+          "source_fragments": [
+            {
+              "fa": "تابع فعال‌سازی (Activation Function) سیگموید (Sigmoid).\n",
+              "source_parts": [
+                {
+                  "line": 1,
+                  "en": "Sigmoid Activation Function"
+                }
+              ]
+            },
+            {
+              "fa": "(نسبت تکلیف‌های انجام‌شده)؛ ",
+              "source_parts": [
+                {
+                  "line": 8,
+                  "en": "(Fraction of assignments"
+                },
+                {
+                  "line": 9,
+                  "en": "completed)"
+                }
+              ]
+            },
+            {
+              "fa": "(نسبت متن‌های خواندنیِ مطالعه‌شده)؛ ",
+              "source_parts": [
+                {
+                  "line": 10,
+                  "en": "(Fraction of"
+                },
+                {
+                  "line": 11,
+                  "en": "readings read)"
+                }
+              ]
+            },
+            {
+              "fa": "(نسبت سخنرانی‌های تماشاشده).",
+              "source_parts": [
+                {
+                  "line": 12,
+                  "en": "(Fraction of"
+                },
+                {
+                  "line": 13,
+                  "en": "lectures watched)"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         },
         {
           "source_lines": [
@@ -5281,7 +5856,91 @@
             12
           ],
           "kind": "text",
-          "fa": "مثال: انتخاب معماری شبکهٔ عصبی\nشبکهٔ عصبی 2 لایه‌ای.\nچند وزن یاد خواهیم گرفت؟\n• ورودی به لایهٔ پنهان (Hidden Layer) 1: 3x2 = 6\n• لایهٔ پنهان 1 به لایهٔ پنهان 2: 2x1 = 2\nچند بایاس (Bias) یاد خواهیم گرفت؟\n• 3"
+          "fa": "مثال: انتخاب معماری شبکهٔ عصبی\nشبکهٔ عصبی 2 لایه‌ای.\nچند وزن یاد خواهیم گرفت؟\n• ورودی به لایهٔ پنهان (Hidden Layer) 1: 3x2 = 6\n• لایهٔ پنهان 1 به لایهٔ پنهان 2: 2x1 = 2\nچند بایاس (Bias) یاد خواهیم گرفت؟\n• 3",
+          "source_fragments": [
+            {
+              "fa": "مثال: انتخاب معماری شبکهٔ عصبی\n",
+              "source_parts": [
+                {
+                  "line": 0,
+                  "en": "Example: Choose Neural Network Architecture"
+                }
+              ]
+            },
+            {
+              "fa": "شبکهٔ عصبی 2 لایه‌ای.\n",
+              "source_parts": [
+                {
+                  "line": 5,
+                  "en": "2-layer neural network"
+                }
+              ]
+            },
+            {
+              "fa": "چند وزن یاد خواهیم گرفت؟\n",
+              "source_parts": [
+                {
+                  "line": 6,
+                  "en": "How many weights will we learn?"
+                }
+              ]
+            },
+            {
+              "fa": "• ورودی به لایهٔ پنهان (Hidden Layer) 1: ",
+              "source_parts": [
+                {
+                  "line": 7,
+                  "en": "• Input to Hidden Layer 1:"
+                }
+              ]
+            },
+            {
+              "fa": "3x2 = 6\n",
+              "source_parts": [
+                {
+                  "line": 8,
+                  "en": "• 3x2 = 6"
+                }
+              ]
+            },
+            {
+              "fa": "• لایهٔ پنهان 1 به لایهٔ پنهان 2: ",
+              "source_parts": [
+                {
+                  "line": 9,
+                  "en": "• Hidden Layer 1 to Hidden Layer 2:"
+                }
+              ]
+            },
+            {
+              "fa": "2x1 = 2\n",
+              "source_parts": [
+                {
+                  "line": 10,
+                  "en": "• 2x1 = 2"
+                }
+              ]
+            },
+            {
+              "fa": "چند بایاس (Bias) یاد خواهیم گرفت؟\n",
+              "source_parts": [
+                {
+                  "line": 11,
+                  "en": "How many biases will we learn?"
+                }
+              ]
+            },
+            {
+              "fa": "• 3",
+              "source_parts": [
+                {
+                  "line": 12,
+                  "en": "• 3"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         },
         {
           "source_lines": [
@@ -5339,7 +5998,39 @@
             9
           ],
           "kind": "text",
-          "fa": "مربع خطا (Squared Error).\nمقدار واقعی؛ مقدار پیش‌بینی‌شده."
+          "fa": "مربع خطا (Squared Error).\nمقدار واقعی؛ مقدار پیش‌بینی‌شده.",
+          "source_fragments": [
+            {
+              "fa": "مربع خطا (Squared Error).\n",
+              "source_parts": [
+                {
+                  "line": 1,
+                  "en": "Squared Error"
+                }
+              ]
+            },
+            {
+              "fa": "مقدار واقعی؛ ",
+              "source_parts": [
+                {
+                  "line": 9,
+                  "part": 0,
+                  "en": "Truevalue"
+                }
+              ]
+            },
+            {
+              "fa": "مقدار پیش‌بینی‌شده.",
+              "source_parts": [
+                {
+                  "line": 9,
+                  "part": 1,
+                  "en": "Predictedvalue"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         },
         {
           "source_lines": [
@@ -6001,7 +6692,28 @@
             19
           ],
           "kind": "text",
-          "fa": "مقدار ثابت؛ تابع زیان (Loss Function):"
+          "fa": "مقدار ثابت؛ تابع زیان (Loss Function):",
+          "source_fragments": [
+            {
+              "fa": "مقدار ثابت؛ ",
+              "source_parts": [
+                {
+                  "line": 18,
+                  "en": "constant value"
+                }
+              ]
+            },
+            {
+              "fa": "تابع زیان (Loss Function):",
+              "source_parts": [
+                {
+                  "line": 19,
+                  "en": "Loss function:"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         },
         {
           "source_lines": [
@@ -8258,7 +8970,71 @@
             8
           ],
           "kind": "text",
-          "fa": "دوباره نظریه از جنبش پشتیبانی کرد\n• انتشارهای نظری در اواخر دههٔ 1980 و اوایل دههٔ 1990 در پشتیبانی از قضیهٔ تقریب همگانی (Universal Approximation Theorem) پدید آمدند.\n• برای مثال: Hornik, Stinchcombe and White. Multilayer feedforward networks are universal approximators. Neural Networks, 1989.\n• «قضیهٔ تقریب همگانی یعنی صرف‌نظر از اینکه می‌کوشیم چه تابعی را یاد بگیریم، می‌دانیم که یک MLP [پرسپترون چندلایه] بزرگ قادر به بازنمایی این تابع خواهد بود.»\n— Goodfellow, Bengio, and Courville؛ کتاب Deep Learning، 2016."
+          "fa": "دوباره نظریه از جنبش پشتیبانی کرد\n• انتشارهای نظری در اواخر دههٔ 1980 و اوایل دههٔ 1990 در پشتیبانی از قضیهٔ تقریب همگانی (Universal Approximation Theorem) پدید آمدند.\n• برای مثال: Hornik, Stinchcombe and White. Multilayer feedforward networks are universal approximators. Neural Networks, 1989.\n• «قضیهٔ تقریب همگانی یعنی صرف‌نظر از اینکه می‌کوشیم چه تابعی را یاد بگیریم، می‌دانیم که یک MLP [پرسپترون چندلایه] بزرگ قادر به بازنمایی این تابع خواهد بود.»\n— Goodfellow, Bengio, and Courville؛ کتاب Deep Learning، 2016.",
+          "source_fragments": [
+            {
+              "fa": "دوباره نظریه از جنبش پشتیبانی کرد\n",
+              "source_parts": [
+                {
+                  "line": 0,
+                  "en": "Again, Theory Supported the Movement"
+                }
+              ]
+            },
+            {
+              "fa": "• انتشارهای نظری در اواخر دههٔ 1980 و اوایل دههٔ 1990 در پشتیبانی از قضیهٔ تقریب همگانی (Universal Approximation Theorem) پدید آمدند.\n",
+              "source_parts": [
+                {
+                  "line": 1,
+                  "en": "• Theoretical publications emerged in the late 1980s and early 1990s in support of"
+                },
+                {
+                  "line": 2,
+                  "en": "the universal approximation theorem"
+                }
+              ]
+            },
+            {
+              "fa": "• برای مثال: Hornik, Stinchcombe and White. Multilayer feedforward networks are universal approximators. Neural Networks, 1989.\n",
+              "source_parts": [
+                {
+                  "line": 3,
+                  "en": "• e.g., Hornik, Stinchcombe and White. Multilayer feedforward networks are universal"
+                },
+                {
+                  "line": 4,
+                  "en": "approximators. Neural Networks, 1989."
+                }
+              ]
+            },
+            {
+              "fa": "• «قضیهٔ تقریب همگانی یعنی صرف‌نظر از اینکه می‌کوشیم چه تابعی را یاد بگیریم، می‌دانیم که یک MLP [پرسپترون چندلایه] بزرگ قادر به بازنمایی این تابع خواهد بود.»\n",
+              "source_parts": [
+                {
+                  "line": 5,
+                  "en": "• “The universal approximation theorem means that regardless of what function"
+                },
+                {
+                  "line": 6,
+                  "en": "we are trying to learn, we know that a large MLP [multilayer perceptron] will be"
+                },
+                {
+                  "line": 7,
+                  "en": "able to represent this function.”"
+                }
+              ]
+            },
+            {
+              "fa": "— Goodfellow, Bengio, and Courville؛ کتاب Deep Learning، 2016.",
+              "source_parts": [
+                {
+                  "line": 8,
+                  "en": "– Goodfellow, Bengio, and Courville; 2016 Deep Learning book"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         }
       ],
       "image_text": []

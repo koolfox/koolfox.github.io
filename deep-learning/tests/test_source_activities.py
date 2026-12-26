@@ -73,8 +73,15 @@ class SourceActivityTests(unittest.TestCase):
         translated = json.loads((ROOT / "content/translations/spring-2026/s05.json").read_text())
         text = " ".join(block["fa"] for block in translated["pages"][70]["blocks"])
         self.assertEqual(page["question_coverage"], "complete")
-        self.assertIn("Iteration", text)
-        self.assertNotIn("Epoch", text)
+        # The prompt asks for epochs. The plot labels whole training-set iterations.
+        source = json.loads((ROOT / "content/source-slides/spring-2026/s05.json").read_text())
+        self.assertIn("How many epochs", " ".join(source["pages"][70]["lines"]))
+        self.assertIn("دوره (Epoch)", text)
+        axis = translated["pages"][70]["image_text"][0]
+        self.assertIn("Training set Iterations", axis["en"])
+        self.assertIn("تکرارهای مجموعه آموزش", axis["fa"])
+        self.assertIn("Training-set iterations", question["solution_fa"])
+        self.assertIn("تقریبی", question["solution_fa"])
         self.assertIn("۱۴ تا ۲۰", question["answer"]["options_fa"][question["answer"]["correct_index"]])
 
     def test_every_source_page_has_an_explicit_hash_bound_review_state(self):

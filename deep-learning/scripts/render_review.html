@@ -1,0 +1,126 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مقایسه اسلایدهای بهار ۲۰۲۶</title>
+<style>
+@font-face{font-family:Vazirmatn;src:url('vazirmatn-slide.woff2') format('woff2');font-display:swap}
+#phrases div{display:grid;grid-template-columns:1fr 1fr;gap:1rem;border-bottom:1px solid #dce0e8;padding:.4em 0}#phrases span{overflow-wrap:anywhere}#phrases [dir=ltr]{text-align:left}#frame .marker{box-shadow:none}#frame .marker.area{outline:2px dashed #f36c15}
+*{box-sizing:border-box}body{margin:0;background:#f4f5f8;color:#182442;font:16px/1.8 Vazirmatn,Tahoma,Arial,sans-serif}header,nav,footer,section{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}header{background:#172449;color:white;padding:.7rem 2vw}main{padding:0 2vw 2rem}h1,h2{font-size:1.12rem;margin:0}small{color:#414d66}header small{color:#e7ecff}nav{padding:.65rem 0;gap:7px}input,button,select{font:inherit;border:1px solid #b6c0d2;background:#fff;color:#192744;min-height:39px;padding:2px 10px}button{cursor:pointer}button:disabled{opacity:.5}button:hover:enabled,button:focus-visible,[aria-pressed=true]{background:#e1eaff;border-color:#2858af}input{width:6em}#export{margin-inline-start:auto}#approve{background:#214da5;color:#fff}#reject{color:#92212d}section{justify-content:space-between;background:#fff;border-top:3px solid #3257a5;padding:6px 12px}strong{color:#26499b}strong.bad{color:#ae3214}figure{margin:0;background:#fff;overflow:auto}img{width:100%;display:block;cursor:zoom-in}img.zoom{width:auto;max-width:none;cursor:zoom-out}footer{margin:10px 0}#findings{padding-inline-start:1.4em;margin:0}code,bdi{unicode-bidi:isolate;overflow-wrap:anywhere}#jump{max-width:100%;width:19em}#numbers{flex:1}summary{cursor:pointer}details{margin-top:12px}a{color:#214da5}button:focus-visible{outline:2px solid #153885}#empty{padding:1rem}#note{color:#b82830}p{margin:.5em 0}
+#frame{position:relative;width:100%}#frame.zoom{width:max-content}#frame.zoom img{width:auto;cursor:zoom-out}.marker{position:absolute;outline:2px solid #de2037;box-shadow:0 0 0 3px white;pointer-events:none;min-width:14px;min-height:14px}#frame:not(.mark) .marker{display:none}
+</style>
+<header><h1>مقایسه اسلایدها با مرجع</h1><small id="numbers"></small><small id="device" dir="ltr"></small></header>
+<main>
+<nav>
+<label>شماره <input id="num" type="number" min="1" max="1303"></label>
+<select id="filter" aria-label="فیلتر"><option value="all">همه صفحه‌ها</option><option value="failed">خطا</option><option value="review">نیاز به بررسی</option><option value="technical">قبولی فنی</option><option value="approved">تایید دستی</option><option value="figure-diff">تفاوت شکل</option><option value="picture">نوشته داخل تصویر</option><option value="word">تفاوت متن</option><option value="color">رنگ</option><option value="skipped">برچسب جاگذاری نشده</option><option value="retry">آزمون دوباره</option></select>
+<select id="jump" aria-label="انتخاب صفحه"></select>
+<button id="prev">قبلی</button><button id="next">بعدی</button>
+<button id="export">دریافت نتیجه بررسی</button>
+</nav>
+<div id="empty" hidden>صفحه‌ای با این فیلتر پیدا نشد</div>
+<article>
+<section><h2 id="name"></h2><strong id="status"></strong><small id="info"></small></section>
+<figure><div id="frame"><img id="pair" alt="اسلاید انگلیسی در چپ و فارسی در راست"></div></figure>
+<footer><button id="before" hidden aria-pressed="false">پیش از اصلاح</button><button id="mark" hidden>محل اختلاف</button><button id="approve">تایید تصویری</button><button id="reject">نیاز به اصلاح</button><button id="reset">حذف نظر من</button><small id="note"></small></footer>
+<ul id="findings"></ul>
+<details id="evidenceText"><summary>مقایسه متن و برچسب های شکل</summary><div id="phrases"></div></details>
+<details><summary>شواهد رندر و اجرای دوباره</summary><pre id="proof" dir="ltr" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
+</article>
+<details><summary>روش بررسی</summary><p>مرورگر فایل کامل درس را مستقل از صفحه باز میکند و پیکسل‌های انگلیسی را مقایسه میکند. در تصویر نهایی دو زبان، ابزار جای متن، فونت، رنگ و پیکسل‌های بیرون از کادرهای ترجمه را بررسی میکند. تفاوت واژه و رنگ ممکن است به دلیل فرمول، نام خاص یا تفاوت زبان باشد. قبولی فنی فقط نتیجه همین آزمون‌هاست. درستی علمی و معنی ترجمه نیاز به بررسی جدا دارد.</p><p>کادر نارنجی ناحیه مرتبط با متن است و کادر قرمز محل اختلاف پیکسل یا کادر مشکل‌دار است. برای دیدن اندازه واقعی روی تصویر بزنید. کلیدهای جهت برای جابجایی هستند. نتیجه دستی را با دکمه دریافت ذخیره کنید. پس از تغییر تصویر یا داده، نظر قبلی برای آن صفحه معتبر نیست.</p></details>
+</main>
+<script>
+const evidence=/*EVIDENCE*/;
+const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('fa-IR',{useGrouping:false}),titles={review:'نیاز به بررسی',technical:'قبولی فنی',approved:'تایید دستی',failed:'نیاز به اصلاح'};
+const kinds={stale:'این رندر از زمان بررسی قبلی تغییر کرده است','figure-diff':'اختلاف پیکسل شکل در مختصات و تعداد','picture':'گروه‌های متن شکل بدون لایه جدا','word':'واژه‌های متن برای تطبیق','image-word':'واژه‌های شکل برای تطبیق','skipped':'برچسب‌های حفظ شده در تصویر','color':'رنگ مرجع برای بررسی','overlap':'همپوشانی متن','bounds':'خروج متن از کادر','font':'فونت بارگذاری نشد','small':'متن ریز','reference':'تفاوت با فایل کامل','blank':'صفحه خالی','family':'فونت متفاوت','direction':'جهت متن','deferred':'متن خارج از اسلاید'};
+const labels={fit:'کمبود فضا',small:'کادر کوچک',background:'پس زمینه یا خط شکل',literal:'جزئی از مثال',occupied:'تداخل با متن دیگر'};
+const rows=evidence.pages;
+let decisions={},pos=0,selection=[];
+try{decisions=JSON.parse(localStorage.getItem('danna-render-decisions-v1')||'{}')}catch{}
+for(const row of rows)if(!row.hardFailure&&['approved','failed'].includes(row.status)&&decisions[row.id]?.key!==row.key)decisions[row.id]={key:row.key,state:row.status==='approved'?'approve':'reject'};
+function state(r){const d=decisions[r.id];return r.hardFailure?'failed':d?.key!==r.key?r.initial:d.state==='approve'?'approved':'failed'}
+function item(r){return 'درس '+fmt(+r.lesson.slice(1))+' صفحه '+fmt(r.page)}
+function reason(v){return typeof v==='string'?v:v[0]}
+function match(r){const f=$('filter').value;return f==='all'||state(r)===f||f==='retry'&&r.history.length||r.reasons.some(v=>reason(v)===f||f==='picture'&&reason(v)==='image-word')}
+function list(id){
+ selection=rows.filter(match);pos=Math.max(0,selection.findIndex(r=>r.id===id));
+ $('jump').replaceChildren(...selection.map(r=>new Option(fmt(r.id)+'  |  '+item(r),r.id)));
+ $('empty').hidden=!!selection.length;document.querySelector('article').hidden=!selection.length;
+ $('numbers').textContent=fmt(rows.length)+' صفحه  |  '+Object.keys(titles).map(k=>titles[k]+' '+fmt(rows.filter(r=>state(r)===k).length)).join('  |  ');
+ render();
+}
+function render(){
+ const r=selection[pos];$('prev').disabled=pos<=0;$('next').disabled=pos>=selection.length-1;
+ if(!r)return;
+ history.replaceState(null,'','#'+r.id);$('name').textContent=item(r);$('jump').value=r.id;$('num').value=r.id;
+ $('pair').hidden=!r.image;if(r.image)$('pair').src=r.image;
+ const previous=[...r.history].reverse().find(old=>old.image&&old.key!==r.key);
+ $('before').hidden=!previous||!r.image;
+ $('before').setAttribute('aria-pressed','false');$('before').textContent='پیش از اصلاح';
+ $('before').onclick=()=>{
+    const show=$('before').getAttribute('aria-pressed')!=='true';
+    $('pair').src=show?previous.image:r.image;
+    $('before').setAttribute('aria-pressed',String(show));
+    $('before').textContent=show?'نمایش نسخه فعلی':'پیش از اصلاح';
+    $('approve').disabled=show||r.hardFailure;$('reject').disabled=show;
+    $('frame').classList.remove('mark');$('mark').setAttribute('aria-pressed','false');
+    $('mark').disabled=show;
+    $('note').textContent=show?'تصویر قدیمی است و نتیجه بررسی برای نسخه فعلی است':'این صفحه دوباره آزمایش شده است';
+ };
+ $('reject').disabled=false;$('mark').disabled=false;
+ const frame=$('frame');frame.querySelectorAll('.marker').forEach(el=>el.remove());frame.classList.remove('mark');
+ const markers=[];
+ if(r.en&&r.fa){
+   const left=Math.min(r.en[0],r.fa[0]),top=Math.min(r.en[1],r.fa[1]);
+   const w=Math.max(r.en[2],r.fa[2])-left,h=Math.max(r.en[3],r.fa[3])-top;
+   for(const v of r.reasons){
+     if(v[0]==='figure-diff'&&v[1])for(const side of [r.fa,r.en]){
+       const x=side[0]+v[1][0],y=side[1]+v[1][1];markers.push([x-12,y-12,x+12,y+12]);
+     }
+     if(v[0]==='bounds')markers.push(v[2]);
+     if(v[0]==='overlap')markers.push(v[3],v[4]);
+   }
+   for(const area of r.areas||[])for(const side of [r.en,r.fa]){
+     const coords=area.map((v,i)=>side[i%2]+v*(side[2+i%2]-side[i%2]));
+     markers.push([...coords,true]);
+   }
+   for(const [x,y,x2,y2,area]of markers){
+     const point=document.createElement('span');point.className=area?'marker area':'marker';
+     Object.assign(point.style,{left:100*(x-left)/w+'%',top:100*(y-top)/h+'%',width:100*(x2-x)/w+'%',height:100*(y2-y)/h+'%'});
+     frame.append(point);
+   }
+ }
+ $('mark').hidden=!markers.length;$('mark').setAttribute('aria-pressed','false');
+ $('status').textContent=titles[state(r)];$('status').className=['review','failed'].includes(state(r))?'bad':'';
+ $('info').textContent=r.ms?fmt(r.ms)+' میلی ثانیه  |  '+fmt(r.labels)+' برچسب داخل تصویر  |  '+(r.policy==='full_pdf'?'فایل کامل':'فایل مستقل'):'';
+ $('approve').disabled=!r.image||r.hardFailure;$('note').textContent=r.history.length?'این صفحه دوباره آزمایش شده است':'';
+ $('findings').replaceChildren(...r.reasons.map(v=>{
+ const li=document.createElement('li'),k=reason(v);li.append(kinds[k]||k);
+ if(Array.isArray(v)){const val=document.createElement('bdi');val.textContent=k==='skipped'?Object.entries(v[1]).map(([a,n])=>(labels[a]||a)+' '+fmt(n)).join('، '):v.slice(1).map(x=>Array.isArray(x)?x.join('، '):x).join('  |  ');li.append('  ',val)}
+ return li}));
+ $('evidenceText').hidden=!r.phrases?.length;
+ $('phrases').replaceChildren(...(r.phrases||[]).map(([en,fa])=>{
+    const row=document.createElement('div');
+    for(const [value,dir] of [[fa,'rtl'],[en,'ltr']]){
+      const text=document.createElement('span');text.dir=dir;text.textContent=value;row.append(text)
+    }
+    return row
+ }));
+ $('proof').textContent=JSON.stringify(r,null,2);
+}
+function move(step){if(selection[pos+step]){pos+=step;render()}}
+$('device').textContent=evidence.viewport.width+' × '+evidence.viewport.height+'   Chrome '+evidence.browser;
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('filter').onchange=()=>list();
+$('num').onchange=()=>{$('filter').value='all';list(+$('num').value)};
+$('jump').onchange=()=>{pos=$('jump').selectedIndex;render()};
+$('pair').onclick=()=>{$('frame').classList.toggle('zoom')};
+$('mark').onclick=()=>$('mark').setAttribute('aria-pressed',String($('frame').classList.toggle('mark')));
+for(const name of ['approve','reject','reset'])$(name).onclick=()=>{
+ const r=selection[pos];if(name==='reset')delete decisions[r.id];else decisions[r.id]={key:r.key,state:name};
+ list(r.id);try{localStorage.setItem('danna-render-decisions-v1',JSON.stringify(decisions))}catch{$('note').textContent='نتیجه را با دکمه دریافت ذخیره کنید'}
+};
+$('export').onclick=()=>{const link=document.createElement('a');link.download='decisions.json';link.href=URL.createObjectURL(new Blob([JSON.stringify(decisions,null,2)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)};
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.key==='ArrowLeft')move(1);if(e.key==='ArrowRight')move(-1)});
+list(+location.hash.slice(1));
+</script>
+</html>

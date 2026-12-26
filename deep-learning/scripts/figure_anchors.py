@@ -70,9 +70,9 @@ def anchors(page, translated, candidates):
                 continue
             if any(overlaps(box, line["rect"]) for line in page["lines"]):
                 continue
-            if not any(l <= box[0]+.005 and t <= box[1]+.005 and
+            if not any(x0 <= box[0]+.005 and t <= box[1]+.005 and
                        r >= box[2]-.005 and b >= box[3]-.005
-                       for l, t, r, b in (image["rect"] for image in page["images"])):
+                       for x0, t, r, b in (image["rect"] for image in page["images"])):
                 continue
             index, part = next(iter(terms[text].values()))
             if j > i and any(overlaps(box, rect(other)) for k, other in enumerate(candidates)
@@ -84,7 +84,25 @@ def anchors(page, translated, candidates):
     for _, match in sorted(found, key=lambda entry: -entry[0]):
         if not any(overlaps(other["rect"], match["rect"]) for other in accepted):
             accepted.append(match)
-    return accepted
+    # Explicit figure regions are measured on the source slide. They take precedence
+    # over overlapping OCR guesses (including multiple captions on the same line).
+    regions = []
+    for index, item in enumerate(translated["image_text"]):
+        for area in item.get("regions", []):
+            part, rows, box = area["part"], area["rows"], area["rect"]
+            en, fa = item["en"].split(";"), item["fa"].split("؛")
+            if not (item.get("verified") is True and not item.get("latex")
+                    and type(part) is int and len(en) == len(fa) and 0 <= part < len(en)
+                    and en[part].strip() and fa[part].strip()
+                    and type(rows) is int and 1 <= rows <= 5 and len(box) == 4
+                    and 0 <= box[0] < box[2] <= 1 and 0 <= box[1] < box[3] <= 1
+                    and any(x0 <= box[0] and t <= box[1] and r >= box[2] and b >= box[3]
+                            for x0, t, r, b in (i["rect"] for i in page["images"]))
+                    and not any(overlaps(box, other["rect"]) for other in page["lines"] + regions)):
+                raise ValueError("Invalid caption region")
+            accepted = [a for a in accepted if not overlaps(box, a["rect"])]
+            regions.append({"label": index, "part": part, "rows": rows, "rect": box})
+    return accepted + regions
 
 
 def generate(layout, translation, ocr):

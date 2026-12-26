@@ -2861,7 +2861,7 @@ export function fitSourceLayout(stage) {
     if (fits(node) || node.dataset.scrollable==='true') continue;
     const size = parseFloat(node.style.fontSize);
     if (Number.isFinite(size) && !node.matches('.reader-word-math') && !node.querySelector('.katex, code, pre')) {
-      for (const factor of [.95, .90, .85]) {
+      for (const factor of [.95, .90, .85, .80, .75, .70]) {
         if (size * factor < 16 || size * factor * scale < 12) continue;
         node.style.fontSize = `${size * factor}px`;
         if (fits(node)) break;

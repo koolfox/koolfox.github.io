@@ -1075,3 +1075,18 @@ test('overflow retry retains the source slide on representative pages',async({pa
   expect(overflow).toEqual([]);
  }
 });
+
+test('source text fitting keeps the rendered font floor and restores failed layouts',async({page})=>{
+ await page.goto(deck+'#page=1');await ready(page);
+ const result=await page.evaluate(async()=>{
+  const {fitSourceLayout}=await import('/deep-learning/assets/slide-content.js');
+  const node=(size,height)=>({style:{fontSize:`${size}px`},dataset:{},clientHeight:height,clientWidth:1000,
+   get scrollHeight(){return Math.ceil(parseFloat(this.style.fontSize)*2);},scrollWidth:1000,
+   matches(){return false;},querySelector(){return null;}});
+  const fitted=node(28,42),small=node(28,20);
+  const stage=(item,width)=>({querySelectorAll(){return [item];},offsetWidth:960,getBoundingClientRect(){return {width};}});
+  return {fits:fitSourceLayout(stage(fitted,960)),size:fitted.style.fontSize,
+   smallFits:fitSourceLayout(stage(small,480)),restored:small.style.fontSize};
+ });
+ expect(result).toEqual({fits:true,size:'21px',smallFits:false,restored:'28px'});
+});

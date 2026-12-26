@@ -1120,3 +1120,16 @@ test('numbered diagram labels map only with unique matching names and numbers',a
  expect(result.labels).toEqual(['کلید ۱','مقدار ۱','کلید ۲','مقدار ۲','کلید ۳','مقدار ۳']);
  expect(result.refs).toEqual([0,1,2,3,4,5]);expect(result.duplicate).toBeNull();expect(result.wrong).toBeNull();expect(result.reason).toBeNull();
 });
+
+test('self-attention keeps the diagram and all nine translated labels on load',async({page})=>{
+ await page.setViewportSize({width:1280,height:800});
+ await page.goto('/deep-learning/terms/spring-2026/s13/slides/#page=22');
+ await ready(page);
+ const panel=page.locator('#persian-page');
+ await expect(panel.locator('.reader-slide-background')).toBeVisible();
+ await expect(panel).toContainText('ماتریس وزن');
+ for(const name of ['کلید','مقدار','پرس‌وجوی']){
+  for(const digit of '۱۲۳')await expect(panel).toContainText(name+' '+digit);
+ }
+ expect(await panel.locator('.reader-slide-text').evaluateAll(nodes=>nodes.filter(n=>n.scrollHeight>n.clientHeight+2||n.scrollWidth>n.clientWidth+2).map(n=>n.textContent))).toEqual([]);
+});

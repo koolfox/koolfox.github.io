@@ -83,6 +83,40 @@ def decide(row, key, decisions):
     return "review" if row["review"] else "technical"
 
 
+def verify_captions(page, row):
+    """Bind each expected caption to a distinct rendered box, including repeats."""
+    slots = page["source_layout"].get("caption_slots", [])
+    if not slots or row["errors"]:
+        return []
+    x, y, right, bottom = row["fa"]
+    available = list(row.get("references", []))
+    evidence = []
+    for index, slot in enumerate(slots):
+        label = page["image_text"][slot["label"]]
+        text = label["fa"][slice(*slot["range"])]
+        expected = re.sub(r"[\u064b-\u0654]", "", text).strip()
+        bounds = [
+            origin + length * fraction
+            for fraction, origin, length in zip(
+                slot["rect"], (x, y, x, y), (right - x, bottom - y) * 2, strict=True
+            )
+        ]
+        for j, (anchor, rect, size, rendered) in enumerate(available):
+            if anchor is not None or expected.split() != rendered.split():
+                continue
+            if not all(abs(a - b) <= 1 for a, b in zip(bounds, rect, strict=True)):
+                continue
+            if not size >= 9 or not label.get("verified") or not expected:
+                continue
+            available.pop(j)
+            evidence.append(dict(slot=index, label=slot["label"], text=rendered,
+                                 rect=rect, font=size, vertical=slot.get("vertical", False)))
+            break
+        else:
+            raise ValueError(f"Missing or displaced caption {index} at {row['lesson']}/{row['page']}")
+    return evidence
+
+
 def locate(row, build):
     """Resolve review evidence back to the exact source file captured by the browser."""
     if not row.get("pageHash") or not build:
@@ -104,8 +138,9 @@ def locate(row, build):
     page = json.loads(raw)["page"]
     if page["number"] != number or page["source_text_sha256"] != row["text"]:
         raise ValueError(f"Wrong page {lesson}/{number}")
+    evidence = verify_captions(page, row)
     if not (row["errors"] or row["review"]):
-        return {}
+        return dict(measured=evidence)
     layout = page["source_layout"]
     codes = {r[0] for r in row["review"]}
     areas, phrases = [], []
@@ -149,7 +184,7 @@ def locate(row, build):
                 ids = b.get("source_lines", [])
                 phrases.append([" ".join(page["lines"][i] for i in ids), b["fa"]])
                 areas.extend(lines[i] for i in ids if i in lines)
-    return dict(areas=areas, phrases=phrases)
+    return dict(areas=areas, phrases=phrases, measured=evidence)
 
 
 def verify_build(rows, meta, build):
@@ -253,6 +288,7 @@ def collect(folder, retries, decisions, out, build=None, repairs=()):
     ready = complete and not counts["failed"] and not counts["review"]
     return dict(
         counts=counts,
+        measuredCaptions=sum(len(p.get("measured", [])) for p in data) if build else None,
         complete=complete,
         ready=ready,
         reviewedAll=counts["approved"] == 1303,
@@ -373,6 +409,16 @@ def main():
                         page["key"],
                     ]
                 )
+    if opt.artifact:
+        with (opt.output / "measured-captions.csv").open(
+            "w", encoding="utf-8-sig", newline=""
+        ) as handle:
+            writer = csv.writer(handle)
+            writer.writerow(["id", "lesson", "page", "slot", "label", "text", "rect", "font", "vertical"])
+            for page in content["pages"]:
+                for item in page.get("measured", []):
+                    writer.writerow([page["id"], page["lesson"], page["page"], item["slot"],
+                                     item["label"], item["text"], item["rect"], item["font"], item["vertical"]])
     encoded = json.dumps(content, ensure_ascii=False, separators=(",", ":"))
     template = (HERE / "render_review.html").read_text()
     (opt.output / "render-review.html").write_text(

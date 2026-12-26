@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from render_review import collect, compare_reports, digest
+from render_review import collect, compare_reports, digest, verify_captions
 
 
 class ComparisonTests(unittest.TestCase):
@@ -58,6 +58,35 @@ class ComparisonTests(unittest.TestCase):
         self.new["viewport"] = {"width": 800, "height": 600}
         with self.assertRaisesRegex(ValueError, "viewport"):
             compare_reports(self.new, self.baseline, self.root)
+
+
+class CaptionEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        self.slot = dict(label=0, range=[2, 6], rect=[0.1, 0.2, 0.3, 0.8], vertical=True)
+        self.page = dict(image_text=[dict(verified=True, fa="۱ محور")],
+                         source_layout=dict(caption_slots=[self.slot]))
+        self.box = [None, [60, 30, 160, 90], 12, "محور"]
+        self.row = dict(fa=[10, 10, 510, 110], errors=[], references=[self.box],
+                        lesson="s01", page=4)
+
+    def test_vertical_caption_preserves_the_rendered_bounds(self):
+        result = verify_captions(self.page, self.row)
+        self.assertEqual(result[0]["text"], "محور")
+        self.assertEqual(result[0]["font"], 12)
+        self.assertTrue(result[0]["vertical"])
+        self.assertEqual(self.row["references"], [self.box])
+
+    def test_missing_displaced_tiny_or_wrong_label_blocks_report(self):
+        for refs in ([], [[None, [65, 30, 165, 90], 12, "محور"]],
+                     [[None, self.box[1], 8, "محور"]], [[None, self.box[1], 12, "بردار"]],
+                     [["0-0", self.box[1], 12, "محور"]]):
+            with self.subTest(refs=refs), self.assertRaisesRegex(ValueError, "displaced"):
+                verify_captions(self.page, {**self.row, "references": refs})
+
+    def test_one_rendered_label_cannot_satisfy_two_slots(self):
+        self.page["source_layout"]["caption_slots"].append(self.slot.copy())
+        with self.assertRaisesRegex(ValueError, "caption 1"):
+            verify_captions(self.page, self.row)
 
 
 if __name__ == "__main__":

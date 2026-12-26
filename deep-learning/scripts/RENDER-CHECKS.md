@@ -93,3 +93,11 @@ for vertical labels. Keep the location over the source image and off all other
 labels, lines and numeric cells. Check both the rendered words and the ink at
 the rectangle edges. Extraction carries these slots and figure anchors forward
 only if the lesson, source, page text, translation, dimensions and images match.
+
+With an artifact, the report also verifies each prescribed caption against a
+distinct non-OCR DOM label, including on pages with no other findings. It checks
+the text after display normalization, the rendered bounds to within one CSS
+pixel, and the nine-pixel minimum declared font. A missing or displaced caption
+invalidates the report. Inspect `measured-captions.csv` for per-slot results.
+This checks placement against the authored layout. It cannot decide whether
+the authored translation is the right one for a particular chart series.

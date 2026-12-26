@@ -220,6 +220,53 @@ export function renderBlocks(parent, blocks, tables = []) {
   }
 }
 
+// Match numbered diagram labels only when each source and translation is unambiguous.
+export function splitNumberedDiagramLabels(block, lines) {
+  if (block.source_refs || block.source_fragments || !block.fa.includes('؛')) return null;
+  const clauses = block.fa.split('؛').map(text => text.trim()).filter(Boolean);
+  const digits = text => text.replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
+    .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
+  const names = {'کلید':'key', 'مقدار':'value', 'پرسوجو':'query', 'پرسوجوی':'query'};
+  const target = text => {
+    const normalized = digits(text).replace(/[\u200c\u200f\u200e]/g, '').trim();
+    const match = normalized.match(/^(کلید|مقدار|پرسوجوی|پرسوجو)\s*(\d+)(?:\s*\([^()]*\))?$/);
+    return match ? names[match[1]] + ':' + match[2] : null;
+  };
+  const origin = text => {
+    const match = text.trim().match(/^(key|value|query)\s*(\d+)\s*:?$/i);
+    return match ? match[1].toLowerCase() + ':' + match[2] : null;
+  };
+  const source = [], body = [];
+  for (const index of block.source_lines) {
+    const line = lines.get(index);
+    if (!line) return null;
+    if (!line.parts?.length) { body.push({line:index}); continue; }
+    line.parts.forEach((part, partIndex) => {
+      const ref = {line:index, part:partIndex, en:part.text};
+      const id = origin(part.text);
+      if (id) source.push({id, ref}); else body.push(ref);
+    });
+  }
+  if (source.length < 2 || new Set(source.map(item => item.id)).size !== source.length) return null;
+  if (body.length) {
+    const bodyParts = body.map(ref => ref.part === undefined ? lines.get(ref.line) : lines.get(ref.line).parts[ref.part]);
+    const order = [...bodyParts].sort((a, b) => a.rect[1] - b.rect[1]);
+    if (bodyParts.some(part => !part.color || !part.font_size)
+        || new Set(bodyParts.map(part => part.color)).size !== 1
+        || Math.max(...bodyParts.map(part => part.rect[0])) >= Math.min(...bodyParts.map(part => part.rect[2]))
+        || order.some((part, index) => index && part.rect[1] - order[index - 1].rect[3] > .03)) return null;
+  }
+  const translated = clauses.map(text => ({text, id:target(text)}));
+  const labels = translated.filter(item => item.id), remaining = translated.filter(item => !item.id);
+  if (labels.length !== source.length || new Set(labels.map(item => item.id)).size !== labels.length
+      || labels.some(item => !source.some(part => part.id === item.id))
+      || remaining.length !== (body.length ? 1 : 0)) return null;
+  return translated.map(item => {
+    const refs = item.id ? [source.find(part => part.id === item.id).ref] : body;
+    return {...block, fa:item.text, source_refs:refs, source_lines:[...new Set(refs.map(ref => ref.line))]};
+  });
+}
+
 // Keep diagrams and numerical symbols in PDF space; only native translated text moves.
 export function sourceLayoutPlan(record, sourceIdentity = {}) {
   const layout = record.source_layout;
@@ -228,11 +275,11 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
   if (record.image_text?.length && !layout.images?.length) return fail('unpositioned-source-figure');
   const lines = new Map(layout.lines.map(line => [line.index, line]));
   const regions = [];
-  const blocks = record.blocks.flatMap(block => block.source_fragments ? block.source_fragments.map(fragment => ({
+  const blocks = record.blocks.flatMap(block => splitNumberedDiagramLabels(block, lines) || (block.source_fragments ? block.source_fragments.map(fragment => ({
     ...block, fa:fragment.fa.trim(), kind:fragment.kind || block.kind,
     latex:fragment.kind && fragment.kind!=='math' ? undefined : block.latex,
     source_refs:fragment.source_parts, source_lines:[...new Set(fragment.source_parts.map(ref=>ref.line))],
-  })) : [block]);
+  })) : [block]));
   for (const block of blocks) {
     if (block.kind === 'not_visible' || !persian.test(block.fa || '')) continue;
     if(block.visible_en&&!block.source_refs)return fail('occluded-source-text');

@@ -1103,3 +1103,20 @@ test('layout retry expands into clear space without covering source figures',asy
  });
  expect(result.clearRight).toBeGreaterThan(.4);expect(result.blockedRight).toBeLessThan(.41);expect(result.originalRight).toBe(.4);
 });
+
+test('numbered diagram labels map only with unique matching names and numbers',async({page})=>{
+ await page.goto('/deep-learning/terms/spring-2026/s13/slides/#page=22');await ready(page);
+ const result=await page.evaluate(async()=>{
+  const config=JSON.parse(document.querySelector('#source-reader-config').textContent);
+  const record=(await(await fetch(config.translationUrl)).json()).pages[21];
+  const {splitNumberedDiagramLabels,sourceLayoutPlan}=await import('/deep-learning/assets/slide-content.js');
+  const lines=new Map(record.source_layout.lines.map(line=>[line.index,line]));
+  const labels=record.blocks.find(block=>block.source_lines.length===1&&block.source_lines[0]===5);
+  const split=splitNumberedDiagramLabels(labels,lines);
+  const duplicate=splitNumberedDiagramLabels({...labels,fa:'کلید ۱؛ کلید ۱؛ کلید ۲؛ مقدار ۲؛ کلید ۳؛ مقدار ۳'},lines);
+  const wrong=splitNumberedDiagramLabels({...labels,fa:'کلید ۱؛ مقدار ۱؛ کلید ۲؛ مقدار ۲؛ کلید ۳؛ مقدار ۴'},lines);
+  return {labels:split.map(x=>x.fa),refs:split.map(x=>x.source_refs[0].part),duplicate,wrong,reason:sourceLayoutPlan(record,config).reason};
+ });
+ expect(result.labels).toEqual(['کلید ۱','مقدار ۱','کلید ۲','مقدار ۲','کلید ۳','مقدار ۳']);
+ expect(result.refs).toEqual([0,1,2,3,4,5]);expect(result.duplicate).toBeNull();expect(result.wrong).toBeNull();expect(result.reason).toBeNull();
+});

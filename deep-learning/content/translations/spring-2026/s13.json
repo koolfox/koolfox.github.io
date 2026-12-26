@@ -900,7 +900,10 @@
             1
           ],
           "kind": "text",
-          "fa": "مجموع وزن‌دار مقدارها (Weighted Sum of Values)؛ خروجی: بازنمایی‌های تازه که رابطهٔ هر توکن (Token) با توکن‌های دیگر را نشان می‌دهند."
+          "fa": "خروجی: بازنمایی‌های تازه که رابطهٔ هر توکن (Token) با توکن‌های دیگر را نشان می‌دهند.",
+          "visible_en": "Output: new representations showing each tokens relations to other tokens",
+          "verified": true,
+          "reason_fa": "تصویر بردارهای خروجی روی عنوان آبی قرار گرفته است و فقط متن سمت چپ در این دو سطر دیده می شود"
         },
         {
           "source_lines": [
@@ -1115,7 +1118,40 @@
             2
           ],
           "kind": "text",
-          "fa": "برای مثال، وزن‌های کلید (Key Weights)؛ ×؛ ×؛ ×"
+          "fa": "برای مثال، وزن‌های کلید (Key Weights)؛ ×؛ ×؛ ×",
+          "source_fragments": [
+            {
+              "fa": "برای مثال، وزن‌های کلید (Key Weights)؛ ",
+              "source_parts": [
+                {
+                  "line": 2,
+                  "part": 0,
+                  "en": "e.g., key weights"
+                }
+              ]
+            },
+            {
+              "fa": "×؛ ×؛ ×",
+              "source_parts": [
+                {
+                  "line": 2,
+                  "part": 1,
+                  "en": "x"
+                },
+                {
+                  "line": 2,
+                  "part": 2,
+                  "en": "x"
+                },
+                {
+                  "line": 2,
+                  "part": 3,
+                  "en": "x"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         },
         {
           "source_lines": [
@@ -1597,7 +1633,86 @@
             9
           ],
           "kind": "text",
-          "fa": "برای مثال، مقدارهای ضرب داخلی (Dot Product) برای به‌دست‌آوردن وزن‌های توجه (Attention Weights) از سافت‌مکس (Softmax) عبور داده می‌شوند و سپس برای محاسبهٔ مجموع وزن‌دار بردارهای مقدار (Value Vectors)، یعنی «آنچه سهم می‌دهم»، به‌منظور ساختن بازنمایی تازه به کار می‌روند. بردارهای وزن‌دارِ نمایش‌داده‌شده: [0, 0, 0]؛ [1, 4, 0]؛ [1, 3, 1.5]"
+          "fa": "برای مثال، مقدارهای ضرب داخلی (Dot Product) برای به‌دست‌آوردن وزن‌های توجه (Attention Weights) از سافت‌مکس (Softmax) عبور داده می‌شوند و سپس برای محاسبهٔ مجموع وزن‌دار بردارهای مقدار (Value Vectors)، یعنی «آنچه سهم می‌دهم»، به‌منظور ساختن بازنمایی تازه به کار می‌روند.\n[0, 0, 0]؛ [1, 4, 0]؛ [1, 3, 1.5]",
+          "source_fragments": [
+            {
+              "fa": "برای مثال، مقدارهای ضرب داخلی (Dot Product) برای به‌دست‌آوردن وزن‌های توجه (Attention Weights) از سافت‌مکس (Softmax) عبور داده می‌شوند و سپس برای محاسبهٔ مجموع وزن‌دار بردارهای مقدار (Value Vectors)، یعنی «آنچه سهم می‌دهم»، به‌منظور ساختن بازنمایی تازه به کار می‌روند.\n",
+              "source_parts": [
+                {
+                  "line": 5,
+                  "en": "e.g., dot product values passed"
+                },
+                {
+                  "line": 6,
+                  "en": "through softmax for attention weights,"
+                },
+                {
+                  "line": 7,
+                  "en": "and then used to compute weighted"
+                },
+                {
+                  "line": 8,
+                  "en": "sum of value vectors (”what I"
+                },
+                {
+                  "line": 9,
+                  "part": 0,
+                  "en": "contribute”)fornewrepresentation"
+                }
+              ]
+            },
+            {
+              "fa": "[0, 0, 0]؛ [1, 4, 0]؛ [1, 3, 1.5]",
+              "source_parts": [
+                {
+                  "line": 9,
+                  "part": 1,
+                  "en": "0.0"
+                },
+                {
+                  "line": 9,
+                  "part": 2,
+                  "en": "0.0"
+                },
+                {
+                  "line": 9,
+                  "part": 3,
+                  "en": "0.0"
+                },
+                {
+                  "line": 9,
+                  "part": 4,
+                  "en": "1.0"
+                },
+                {
+                  "line": 9,
+                  "part": 5,
+                  "en": "4.0"
+                },
+                {
+                  "line": 9,
+                  "part": 6,
+                  "en": "0.0"
+                },
+                {
+                  "line": 9,
+                  "part": 7,
+                  "en": "1.0"
+                },
+                {
+                  "line": 9,
+                  "part": 8,
+                  "en": "3.0"
+                },
+                {
+                  "line": 9,
+                  "part": 9,
+                  "en": "1.5"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         },
         {
           "source_lines": [
@@ -1907,7 +2022,86 @@
             9
           ],
           "kind": "text",
-          "fa": "برای مثال، مقدارهای ضرب داخلی (Dot Product) برای به‌دست‌آوردن وزن‌های توجه (Attention Weights) از سافت‌مکس (Softmax) عبور داده می‌شوند و سپس برای محاسبهٔ مجموع وزن‌دار بردارهای مقدار (Value Vectors)، یعنی «آنچه سهم می‌دهم»، به‌منظور ساختن بازنمایی تازه به کار می‌روند. بردارهای وزن‌دارِ نمایش‌داده‌شده: [0, 0, 0]؛ [2, 8, 0]؛ [0, 0, 0]"
+          "fa": "برای مثال، مقدارهای ضرب داخلی (Dot Product) برای به‌دست‌آوردن وزن‌های توجه (Attention Weights) از سافت‌مکس (Softmax) عبور داده می‌شوند و سپس برای محاسبهٔ مجموع وزن‌دار بردارهای مقدار (Value Vectors)، یعنی «آنچه سهم می‌دهم»، به‌منظور ساختن بازنمایی تازه به کار می‌روند.\n[0, 0, 0]؛ [2, 8, 0]؛ [0, 0, 0]",
+          "source_fragments": [
+            {
+              "fa": "برای مثال، مقدارهای ضرب داخلی (Dot Product) برای به‌دست‌آوردن وزن‌های توجه (Attention Weights) از سافت‌مکس (Softmax) عبور داده می‌شوند و سپس برای محاسبهٔ مجموع وزن‌دار بردارهای مقدار (Value Vectors)، یعنی «آنچه سهم می‌دهم»، به‌منظور ساختن بازنمایی تازه به کار می‌روند.\n",
+              "source_parts": [
+                {
+                  "line": 5,
+                  "en": "e.g., dot product values passed"
+                },
+                {
+                  "line": 6,
+                  "en": "through softmax for attention weights,"
+                },
+                {
+                  "line": 7,
+                  "en": "and then used to compute weighted"
+                },
+                {
+                  "line": 8,
+                  "en": "sum of value vectors (”what I"
+                },
+                {
+                  "line": 9,
+                  "part": 0,
+                  "en": "contribute”)fornewrepresentation"
+                }
+              ]
+            },
+            {
+              "fa": "[0, 0, 0]؛ [2, 8, 0]؛ [0, 0, 0]",
+              "source_parts": [
+                {
+                  "line": 9,
+                  "part": 1,
+                  "en": "0.0"
+                },
+                {
+                  "line": 9,
+                  "part": 2,
+                  "en": "0.0"
+                },
+                {
+                  "line": 9,
+                  "part": 3,
+                  "en": "0.0"
+                },
+                {
+                  "line": 9,
+                  "part": 4,
+                  "en": "2.0"
+                },
+                {
+                  "line": 9,
+                  "part": 5,
+                  "en": "8.0"
+                },
+                {
+                  "line": 9,
+                  "part": 6,
+                  "en": "0.0"
+                },
+                {
+                  "line": 9,
+                  "part": 7,
+                  "en": "0.0"
+                },
+                {
+                  "line": 9,
+                  "part": 8,
+                  "en": "0.0"
+                },
+                {
+                  "line": 9,
+                  "part": 9,
+                  "en": "0.0"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         },
         {
           "source_lines": [
@@ -2217,7 +2411,86 @@
             9
           ],
           "kind": "text",
-          "fa": "برای مثال، مقدارهای ضرب داخلی (Dot Product) برای به‌دست‌آوردن وزن‌های توجه (Attention Weights) از سافت‌مکس (Softmax) عبور داده می‌شوند و سپس برای محاسبهٔ مجموع وزن‌دار بردارهای مقدار (Value Vectors)، یعنی «آنچه سهم می‌دهم»، به‌منظور ساختن بازنمایی تازه به کار می‌روند. بردارهای وزن‌دارِ نمایش‌داده‌شده: [0, 0, 0]؛ [1.8, 7.2, 0]؛ [0.2, 0.6, 0.3]"
+          "fa": "برای مثال، مقدارهای ضرب داخلی (Dot Product) برای به‌دست‌آوردن وزن‌های توجه (Attention Weights) از سافت‌مکس (Softmax) عبور داده می‌شوند و سپس برای محاسبهٔ مجموع وزن‌دار بردارهای مقدار (Value Vectors)، یعنی «آنچه سهم می‌دهم»، به‌منظور ساختن بازنمایی تازه به کار می‌روند.\n[0, 0, 0]؛ [1.8, 7.2, 0]؛ [0.2, 0.6, 0.3]",
+          "source_fragments": [
+            {
+              "fa": "برای مثال، مقدارهای ضرب داخلی (Dot Product) برای به‌دست‌آوردن وزن‌های توجه (Attention Weights) از سافت‌مکس (Softmax) عبور داده می‌شوند و سپس برای محاسبهٔ مجموع وزن‌دار بردارهای مقدار (Value Vectors)، یعنی «آنچه سهم می‌دهم»، به‌منظور ساختن بازنمایی تازه به کار می‌روند.\n",
+              "source_parts": [
+                {
+                  "line": 5,
+                  "en": "e.g., dot product values passed"
+                },
+                {
+                  "line": 6,
+                  "en": "through softmax for attention weights,"
+                },
+                {
+                  "line": 7,
+                  "en": "and then used to compute weighted"
+                },
+                {
+                  "line": 8,
+                  "en": "sum of value vectors (”what I"
+                },
+                {
+                  "line": 9,
+                  "part": 0,
+                  "en": "contribute”)fornewrepresentation"
+                }
+              ]
+            },
+            {
+              "fa": "[0, 0, 0]؛ [1.8, 7.2, 0]؛ [0.2, 0.6, 0.3]",
+              "source_parts": [
+                {
+                  "line": 9,
+                  "part": 1,
+                  "en": "0.0"
+                },
+                {
+                  "line": 9,
+                  "part": 2,
+                  "en": "0.0"
+                },
+                {
+                  "line": 9,
+                  "part": 3,
+                  "en": "0.0"
+                },
+                {
+                  "line": 9,
+                  "part": 4,
+                  "en": "1.8"
+                },
+                {
+                  "line": 9,
+                  "part": 5,
+                  "en": "7.2"
+                },
+                {
+                  "line": 9,
+                  "part": 6,
+                  "en": "0.0"
+                },
+                {
+                  "line": 9,
+                  "part": 7,
+                  "en": "0.2"
+                },
+                {
+                  "line": 9,
+                  "part": 8,
+                  "en": "0.6"
+                },
+                {
+                  "line": 9,
+                  "part": 9,
+                  "en": "0.3"
+                }
+              ]
+            }
+          ],
+          "source_fragments_verified": true
         },
         {
           "source_lines": [

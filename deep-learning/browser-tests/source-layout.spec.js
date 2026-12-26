@@ -72,11 +72,14 @@ test('source canvas preserves white native labels, graphics and exact numeric va
  await expect(page.locator('.reader-slide-background')).toBeVisible();
 });
 
-test('long translation falls back without clipping and keeps its accessible table',async({page})=>{
+test('long translation stays on the slide and retains its accessible table',async({page})=>{
  await page.goto('/deep-learning/terms/spring-2026/s14/slides/#page=25');await ready(page);
- await expect(page.locator('#persian-page')).toHaveAttribute('data-layout','text-overflow');
+ const panel=page.locator('#persian-page');
+ await expect(panel).toHaveAttribute('data-layout','source-canvas-figure-companion');
  await expect(page.locator('#source-canvas')).toBeVisible();
- await expect(page.locator('#persian-page table')).toBeVisible();
+ await expect(panel.locator('.reader-deferred-text')).toHaveCount(0);
+ await expect(panel.locator('.reader-slide-stage')).toBeVisible();
+ await expect(panel.locator('table')).toBeVisible();
  await expect(page.locator('#persian-page table tbody tr')).not.toHaveCount(0);
 });
 
@@ -1088,7 +1091,11 @@ test('source text fitting keeps the rendered font floor and restores failed layo
   return {fits:fitSourceLayout(stage(fitted,960)),size:fitted.style.fontSize,
    smallFits:fitSourceLayout(stage(small,480)),restored:small.style.fontSize};
  });
- expect(result).toEqual({fits:true,size:'21px',smallFits:false,restored:'28px'});
+ expect(result.fits).toBe(true);
+ expect(parseFloat(result.size)).toBeGreaterThanOrEqual(21.85);
+ expect(parseFloat(result.size)).toBeLessThanOrEqual(22);
+ expect(result.smallFits).toBe(false);
+ expect(result.restored).toBe('28px');
 });
 
 test('layout retry expands into clear space without covering source figures',async({page})=>{
@@ -1144,6 +1151,117 @@ test('gradient example replaces fraction labels in the diagram without a transcr
  await expect(page.locator('#persian-page .reader-deferred-text')).toHaveCount(0);
 });
 
+test('self-attention output values stay free of the obscured PDF text',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ await page.goto('/deep-learning/terms/spring-2026/s13/slides/#page=20');
+ await ready(page);
+ const stage=page.locator('.reader-slide-stage');
+ await expect(stage).toContainText('خروجی:');
+ await expect(stage).not.toContainText('مجموع وزن‌دار');
+ await expect(stage.locator('.reader-image-translation')).toHaveCount(3);
+ await expect(stage.locator('[data-source-bullet]')).toHaveCount(2);
+ const obscuresValues=await stage.evaluate(stage=>{
+  const rect=stage.getBoundingClientRect();
+  return [...stage.querySelectorAll('.reader-slide-text')].some(node=>{
+   const range=document.createRange();
+   range.selectNodeContents(node);
+   return [...range.getClientRects()].some(r=>r.right>rect.left+rect.width*.425 &&
+    r.left<rect.left+rect.width*.921 && r.top<rect.top+rect.height*.30 && r.bottom>rect.top+rect.height*.252);
+  });
+ });
+ expect(obscuresValues).toBe(false);
+});
+
+test('summary keeps the instruction tuning example in the last blue box',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ for(const n of [8,9]){
+  await page.goto('/deep-learning/terms/spring-2026/s31/slides/#page='+n);
+  await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,n);
+  await expect(page.locator('.reader-deferred-text')).toHaveCount(0);
+  await expect(page.locator('.reader-slide-stage')).toContainText('تنظیم با دستور');
+ }
+});
+
+test('word error rate keeps source tokens aligned with the edit boxes',async({page})=>{
+ await page.goto('/deep-learning/terms/spring-2026/s12/slides/#page=62');
+ await ready(page);
+ const stage=page.locator('.reader-slide-stage');
+ await expect(stage).toContainText('جایگزینی‌ها');
+ await expect(stage).toContainText('تعداد واژه‌های گفته‌شده');
+ const marks=await stage.evaluate(stage=>{
+  const bg=stage.querySelector('canvas'),ctx=bg.getContext('2d');
+  const bounds=stage.getBoundingClientRect();
+  return [1,2].map((line,i)=>{
+   const label=stage.querySelector('[data-source-lines="'+line+'"]');
+   const x=bg.width*(i===0 ? .61 : .262);
+   const y=bg.height*(i===0 ? .275 : .347);
+   const pixels=ctx.getImageData(x,y,bg.width*.035,bg.height*.045).data;
+   let white=0;
+   for(let j=0;j<pixels.length;j+=4)if(Math.min(pixels[j],pixels[j+1],pixels[j+2])>170)white++;
+   return {white,right:(label.getBoundingClientRect().right-bounds.left)/bounds.width};
+  });
+ });
+ expect(marks[0].right).toBeLessThan(.187);
+ expect(marks[1].right).toBeLessThan(.211);
+ for(const mark of marks)expect(mark.white).toBeGreaterThan(4);
+});
+
+test('compute budget keeps the Persian question and inline equation together',async({page})=>{
+ for(const n of [14,15]){
+  await page.goto('/deep-learning/terms/spring-2026/s16/slides/#page='+n);
+  await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,n);
+  const row=page.locator('.reader-slide-stage [data-source-lines="3"]');
+  await expect(row).toContainText('مقدار محاسبات');
+  await expect(row.locator('.reader-math-inline .katex')).toBeVisible();
+  await expect(page.locator('.reader-deferred-text')).toHaveCount(0);
+ }
+});
+
+test('attention tokens keep their PDF arrows while Persian text stays above them',async({page})=>{
+ for(const n of [14,15,16,17,19]){
+  await page.goto('/deep-learning/terms/spring-2026/s13/slides/#page='+n);
+  await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,n);
+  const stage=page.locator('#persian-page .reader-slide-stage');
+  const row=stage.locator('.reader-slide-text').filter({hasText:'راشوندا شغلی'});
+  await expect(row).toHaveCount(1);
+  await expect(row).not.toContainText('Rashonda accepted');
+  const ratio=await row.evaluate(node=>{
+   const stage=node.closest('.reader-slide-stage').getBoundingClientRect();
+   return (node.getBoundingClientRect().bottom-stage.top)/stage.height;
+  });
+  expect(ratio).toBeLessThan(n===19 ? .64:.47);
+  const ink=await stage.locator('canvas').evaluate((c,split)=>{
+   const cx=c.getContext('2d');
+   const bytes=cx.getImageData(0,c.height*(split ? .66:.55),c.width*(split ? .5:1),c.height*(split ? .032:.055)).data;
+   let red=0;
+   for(let i=0;i<bytes.length;i+=4)if(bytes[i]>125&&bytes[i]>bytes[i+1]*2&&bytes[i]>bytes[i+2]*2)red++;
+   return red;
+  },n===19);
+  expect(ink).toBeGreaterThan(5);
+ }
+});
+
+test('scanned titles and repeated diagrams are translated on the slide',async({page})=>{
+ for(const [session,n,phrase] of [['s02',21,'جعبه سیاه'],['s08',19,'میانگین و انحراف معیار'],
+  ['s10',26,'شبکه پیشنهاد ناحیه'],['s12',58,'بازشناسی گفتار'],['s13',9,'آشیش واسوانی'],
+  ['s14',46,'۱۶×۱۶'],['s17',41,'خط زمانی'],['s18',55,'آزمون کور'],['s24',59,'اجازه بگیریم']]){
+  await page.goto('/deep-learning/terms/spring-2026/'+session+'/slides/#page='+n);
+  await page.waitForFunction(n=>window.sourceSlideReader?.ready&&window.sourceSlideReader.renderedPage===n,n);
+  const labels=page.locator('#persian-page .reader-slide-stage .reader-image-translation');
+  await expect(labels.filter({hasText:phrase}).first()).toBeVisible();
+  expect(await labels.evaluateAll(nodes=>nodes.filter(n=>n.scrollHeight>n.clientHeight+2||n.scrollWidth>n.clientWidth+2).map(n=>n.textContent))).toEqual([]);
+ }
+});
+
+test('colored phrases and dimension changes stay together in mixed direction text',async({page})=>{
+ await page.goto('/deep-learning/terms/spring-2026/s06/slides/#page=16');
+ await ready(page);
+ await expect(page.locator('.reader-slide-stage .reader-emphasis').filter({hasText:'گرادیان‌های کوچک'})).toHaveCSS('color','rgb(255, 64, 255)');
+ await page.goto('/deep-learning/terms/spring-2026/s10/slides/#page=36');
+ await ready(page);
+ await expect(page.locator('.reader-slide-stage bdi').filter({hasText:'[6, 4] → [3, 3]'})).toHaveAttribute('dir','ltr');
+});
+
 if(process.env.AUDIT_PERSIAN_SLIDES==='1'){
  for(const lesson of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18,23,24,26,31]){
   test('in-place Persian rendering for lesson '+lesson,async({page},info)=>{
@@ -1162,8 +1280,22 @@ if(process.env.AUDIT_PERSIAN_SLIDES==='1'){
       if(!stage||!panel.dataset.layout?.startsWith('source-canvas'))return [panel.dataset.layout||'missing stage'];
       if(panel.querySelector('.reader-deferred-text'))fail.push('deferred text');
       const bounds=stage.getBoundingClientRect();
+      const ink=[];
+      if(!document.fonts.check('20px VazirmatnSlide','فارسی'))fail.push('font unavailable');
       for(const node of stage.querySelectorAll('.reader-slide-text')){
        const rect=node.getBoundingClientRect();
+       const range=document.createRange();
+       range.selectNodeContents(node);
+       const spans=[...range.getClientRects()].filter(r=>r.height>2&&r.width>2);
+       const name=node.dataset.sourceLines||node.textContent.slice(0,30);
+       for(const prior of ink){
+        if(spans.some(a=>prior.spans.some(b=>
+           Math.min(a.right,b.right)-Math.max(a.left,b.left)>4 &&
+           Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>.32*Math.min(a.height,b.height)))){
+         fail.push('text collision '+prior.name+' / '+name);
+        }
+       }
+       ink.push({name,spans});
        if(!node.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})||!rect.width||!rect.height||
           rect.left<bounds.left-1||rect.right>bounds.right+1||rect.top<bounds.top-1||rect.bottom>bounds.bottom+1||
           node.scrollHeight>node.clientHeight+2||node.scrollWidth>node.clientWidth+2)fail.push('hidden or overflowing '+node.dataset.sourceLines);

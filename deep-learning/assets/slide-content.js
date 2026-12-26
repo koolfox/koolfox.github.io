@@ -2687,6 +2687,50 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
   let focusImage=sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===46 && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7' && record.source_text_sha256==='638daa30ae3bd8787283983fb08b08c2b518b1f8dbb303324007f240013020bb' ? new URL('./s05-page46-pixel-matrix.png',import.meta.url).href : null;
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===67 && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7' && record.source_text_sha256==='661efe6eb99c60d2540cef55a2eb85e9b345d3bf9102b5c3fe03182087b77d8e') focusImage=new URL('./s05-page67-source-figure.png',import.meta.url).href;
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===73 && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7' && record.source_text_sha256==='aa7a2aa1c07a2d798e7f25b031544bb406c0d6829274382feb52cdef53f69219') focusImage=new URL('./s05-page73-source-chart.png',import.meta.url).href;
+  if (sourceIdentity.term === 'spring-2026' && sourceIdentity.session === 's13'
+      && sourceIdentity.sourceSha256 === 'a475a840420824879aa29003895f15cfec4c16e35654ff5a289617d8d17b35de'
+      && [2, 3, 4, 10, 40, 45, 57].includes(record.number)) {
+    for (const region of regions) {
+      const [, y0, , y1] = region.slot || region.rect;
+      const index = region.block.source_lines[0];
+      const indented = record.number === 2 && [2, 3, 4, 5, 7, 8].includes(index);
+      region.slot = [.05, y0, indented ? .91 : .96, y1];
+      if (region.block.kind === 'bullet' && !/^\s*[•●▪◦–-]/.test(region.block.fa)) {
+        region.block = {...region.block, fa: '• ' + region.block.fa};
+      }
+    }
+  }
+  if (sourceIdentity.term === 'spring-2026' && sourceIdentity.session === 's13'
+      && sourceIdentity.sourceSha256 === 'a475a840420824879aa29003895f15cfec4c16e35654ff5a289617d8d17b35de'
+      && [5, 7, 8].includes(record.number)) {
+    for (const region of regions) {
+      if (region.block.kind === 'heading') {
+        region.slot = [.04, .045, .96, .265];
+        if (record.number === 5) region.align = 'center';
+        else { region.font = 32; region.keepTermsTogether = true; }
+      }
+    }
+  }
+  if (sourceIdentity.term === 'spring-2026' && sourceIdentity.session === 's13'
+      && sourceIdentity.sourceSha256 === 'a475a840420824879aa29003895f15cfec4c16e35654ff5a289617d8d17b35de'
+      && record.number === 6) {
+    for (const region of regions) {
+      if (region.block.kind === 'heading') { region.slot = [.04, .04, .96, .29]; region.font = 30; }
+      if (region.block.source_lines.includes(5)) region.slot = [.24, .54, .68, .67];
+      if (region.block.source_lines.includes(7)) region.slot = [.25, .70, .68, .80];
+    }
+  }
+  if (sourceIdentity.term === 'spring-2026' && sourceIdentity.session === 's13'
+      && record.number === 1 && sourceIdentity.sourceSha256 === 'a475a840420824879aa29003895f15cfec4c16e35654ff5a289617d8d17b35de'
+      && record.source_text_sha256 === '26cda4917c7253697b042855a566acfa226e20e6a2cafde1d0ed2d86eb8702c8') {
+    for (const region of regions) {
+      if (region.block.source_lines.some(line => line >= 0 && line <= 4)) {
+        const [, y0, , y1] = region.slot || region.rect;
+        region.slot = [.04, y0, .96, y1];
+        region.align = 'center';
+      }
+    }
+  }
   return {reason: null, regions, layout, imageTranslations, replacementFigure, focusImage, figureLabels: record.image_text || [], tables:record.tables || [], nativeMath:record.blocks.filter(block=>block.kind!=='not_visible'&&block.latex&&(!persian.test(block.fa||'')||block.source_fragments))};
 }
 

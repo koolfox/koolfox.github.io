@@ -112,6 +112,9 @@ function styleTranslationFallback(record){
 function fitDiagram(stage,plan,pixels){
  const nodes=[...stage.querySelectorAll('.reader-slide-text')];
  const {width,height,data}=pixels;
+ const occupied=plan.regions.map(region=>region.slot.slice());
+ for(const item of plan.imageTranslations||[])occupied.push(item.rect);
+ const stageWidth=stage.offsetWidth;
  for(const [i,region] of plan.regions.entries()){
   const node=nodes[i],text=region.block.fa.trim();
   const label=text.match(/^(کلید|مقدار|پرس‌?وجوی?|گام|سر)\s*([۰-۹0-9]+)(?:\s*\([^()]*\))?$/);
@@ -128,12 +131,45 @@ function fitDiagram(stage,plan,pixels){
    continue;
   }
   if(region.rotate||region.clearRect||region.scrollable||region.block.kind==='math'||node.scrollHeight<=node.clientHeight+2)continue;
-  const [l,t,r,b]=region.slot;
+  let [l,t,r,b]=region.slot;
+  if(region.lines.length===1&&!node.querySelector('.katex,pre,code')&&!text.includes('\n')){
+   const original=node.style.cssText;
+   Object.assign(node.style,{whiteSpace:'nowrap',lineHeight:'1',width:'max-content'});
+   const required=node.offsetWidth;
+   const row=Math.floor(t*height),end=Math.ceil(b*height);
+   const x=Math.floor(l*width),right=Math.ceil(r*width);
+   const sample=(row*width+x)*4;
+   const blank=col=>{
+    if(col<2||col>=width-2||row<0||end>height)return false;
+    if(occupied.some((rect,j)=>i!==j&&rect[1]<b&&rect[3]>t&&rect[0]<(col+2)/width&&rect[2]>(col-2)/width))return false;
+    for(let y=row;y<end;y++){
+     const at=(y*width+col)*4;
+     for(let c=0;c<4;c++)if(data[at+c]!==data[sample+c])return false;
+    }
+    return true;
+   };
+   let a=x,z=right;
+   while(z-a<required&&z-a<2.8*(right-x)){
+    const leftOK=blank(a-1),rightOK=blank(z);
+    if(!leftOK&&!rightOK)break;
+    if(leftOK)a--;
+    if(rightOK)z++;
+   }
+   const start=Math.min(l,(a+1)/width),stop=Math.max(r,(z-1)/width);
+   const room=(stop-start)*stageWidth,ratio=Math.min(1,room/Math.max(1,required));
+   if(node.scrollHeight>node.clientHeight+2)node.style.lineHeight='.8';
+   if(ratio>=.68&&node.scrollHeight<=node.clientHeight+2){
+    Object.assign(node.style,{left:start*stageWidth+'px',width:room/ratio+'px',transformOrigin:'left center',transform:`scaleX(${ratio})`});
+    occupied[i]=[start,t,stop,b];
+    continue;
+   }
+   node.style.cssText=original;
+  }
   const x0=Math.floor(l*width),x1=Math.ceil(r*width),top=Math.floor(t*height);
   if(x0<0||x1>width||top<2||b>1)continue;
   const base=4*((top-1)*width+x0);
   if(data[base+3]!==255)continue;
-  const limit=Math.max(.02,t-.35,...plan.regions.filter(other=>other!==region&&other.slot[0]<r&&other.slot[2]>l&&other.slot[1]<t).map(other=>other.slot[3]+.005),
+  const limit=Math.max(.02,t-.35,...occupied.filter((box,j)=>i!==j&&box[0]<r&&box[2]>l&&box[1]<t).map(box=>box[3]+.005),
    ...(plan.imageTranslations||[]).filter(item=>item.rect[0]<r&&item.rect[2]>l&&item.rect[1]<t).map(item=>item.rect[3]+.005));
   let y=top;
   rows:while(y>Math.ceil(limit*height)){
@@ -144,7 +180,7 @@ function fitDiagram(stage,plan,pixels){
    y--;
   }
   const extra=Math.min(node.scrollHeight-node.clientHeight+2,Math.floor((top-y-2)*stage.offsetHeight/height));
-  if(extra>0){node.style.top=(parseFloat(node.style.top)-extra)+'px';node.style.height=(parseFloat(node.style.height)+extra)+'px';}
+  if(extra>0){occupied[i][1]-=extra/stage.offsetHeight;node.style.top=(parseFloat(node.style.top)-extra)+'px';node.style.height=(parseFloat(node.style.height)+extra)+'px';}
  }
  return fitSourceLayout(stage);
 }

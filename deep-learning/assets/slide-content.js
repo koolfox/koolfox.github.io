@@ -2795,8 +2795,28 @@ function resolveLayoutBlock(block,geometry,record){
     const matches=units.filter(ref=>norm(ref.en)===norm(block.visible_en));
     return matches.length===1&&norm(block.visible_en)?[fragment(block.fa,matches)]:[block];
   }
-  if(block.latex||block.kind==='math')return [block];
+  if(block.latex||block.kind==='math'){
+    // Keep the two PDF fraction bars, operators and variables in their native positions.
+    const words=new Map([['slope','شیب'],['rise','تغییر عمودی'],['run','تغییر افقی']]);
+    if(norm(block.fa)===norm('شیب = تغییر عمودی / تغییر افقی = (f(x+h) − f(x))/h')&&
+       units.map(ref=>norm(ref.en)).join('|')==='f(x+h)–f(x)|h|rise|run|slope|=|='){
+      return units.filter(ref=>words.has(norm(ref.en))).map(ref=>({
+        ...fragment(words.get(norm(ref.en)),[ref]),kind:'text',latex:undefined
+      }));
+    }
+    return [block];
+  }
   const rows=block.fa.split('\n').map(text=>text.trim()).filter(Boolean);
+  const axis=rows.findIndex(row=>/^محور(?:ها|های سه نمودار):/.test(row));
+  if(axis>=0&&units.every(ref=>ref.part===undefined)){
+    const pairs=units.filter(ref=>['x','f(x)'].includes(norm(ref.en)));
+    if(pairs.length>0&&pairs.length%2===0&&pairs.every((ref,i)=>norm(ref.en)===(i%2?'f(x)':'x'))&&
+       norm(rows[axis].split(':').at(-1))==='x؛f(x).'){
+      const body=units.filter(ref=>!pairs.includes(ref));
+      const prose=rows.filter((_,i)=>i!==axis);
+      if(prose.length===body.length&&prose.length)return prose.map((text,i)=>fragment(text,[body[i]]));
+    }
+  }
   const number=text=>norm(text).match(/^(\d+)[.)]/)?.[1];
   if(rows.length===units.length&&rows.length>1&&new Set(rows.map(number)).size===rows.length&&
      rows.every((text,i)=>number(text)&&number(text)===number(units[i].en))){

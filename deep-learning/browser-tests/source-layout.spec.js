@@ -1133,3 +1133,51 @@ test('self-attention keeps the diagram and all nine translated labels on load',a
  }
  expect(await panel.locator('.reader-slide-text').evaluateAll(nodes=>nodes.filter(n=>n.scrollHeight>n.clientHeight+2||n.scrollWidth>n.clientWidth+2).map(n=>n.textContent))).toEqual([]);
 });
+
+test('gradient example replaces fraction labels in the diagram without a transcript',async({page})=>{
+ await page.setViewportSize({width:1440,height:900});
+ await page.goto(deck+'#page=49');await ready(page);
+ const stage=page.locator('#persian-page .reader-slide-stage');
+ for(const word of ['تغییر عمودی','تغییر افقی','شیب','8.8904','8.989004','8.99890004']){
+  await expect(stage).toContainText(word);
+ }
+ await expect(page.locator('#persian-page .reader-deferred-text')).toHaveCount(0);
+});
+
+if(process.env.AUDIT_PERSIAN_SLIDES==='1'){
+ for(const lesson of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18,23,24,26,31]){
+  test('in-place Persian rendering for lesson '+lesson,async({page},info)=>{
+   test.setTimeout(1800000);
+   await page.setViewportSize({width:1440,height:900});
+   await page.goto('/deep-learning/terms/spring-2026/s'+String(lesson).padStart(2,'0')+'/slides/');
+   await ready(page);
+   const count=await page.evaluate(()=>JSON.parse(document.querySelector('#source-reader-config').textContent).pageCount);
+   const issues=[];
+   for(let number=1;number<=count;number++){
+    try{
+     if(number>1)await page.getByLabel('انتخاب صفحه',{exact:true}).selectOption(String(number),{timeout:5000});
+     await page.waitForFunction(n=>window.sourceSlideReader?.ready&&Number(document.querySelector('#persian-page')?.dataset.page)===n,number,{timeout:15000});
+     const reasons=await page.evaluate(()=>{
+      const panel=document.querySelector('#persian-page'),stage=panel.querySelector('.reader-slide-stage'),fail=[];
+      if(!stage||!panel.dataset.layout?.startsWith('source-canvas'))return [panel.dataset.layout||'missing stage'];
+      if(panel.querySelector('.reader-deferred-text'))fail.push('deferred text');
+      const bounds=stage.getBoundingClientRect();
+      for(const node of stage.querySelectorAll('.reader-slide-text')){
+       const rect=node.getBoundingClientRect();
+       if(!node.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})||!rect.width||!rect.height||
+          rect.left<bounds.left-1||rect.right>bounds.right+1||rect.top<bounds.top-1||rect.bottom>bounds.bottom+1||
+          node.scrollHeight>node.clientHeight+2||node.scrollWidth>node.clientWidth+2)fail.push('hidden or overflowing '+node.dataset.sourceLines);
+      }
+      for(const label of panel.querySelectorAll('.reader-figure-content p')){
+       if(/[آ-ی]/.test(label.textContent)&&!stage.innerText.includes(label.textContent.trim()))fail.push('image text outside stage');
+      }
+      return [...new Set(fail)];
+     });
+     if(reasons.length)issues.push({number,reasons});
+    }catch(error){issues.push({number,error:String(error).slice(0,180)});}
+   }
+   await info.attach('layout-report',{body:JSON.stringify({lesson,count,issues}),contentType:'application/json'});
+   expect(issues).toEqual([]);
+  });
+ }
+}

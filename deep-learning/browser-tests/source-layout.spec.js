@@ -1129,7 +1129,7 @@ test('self-attention keeps the diagram and all nine translated labels on load',a
  await expect(panel.locator('.reader-slide-background')).toBeVisible();
  await expect(panel).toContainText('ماتریس وزن');
  for(const name of ['کلید','مقدار','پرس‌وجوی']){
-  for(const digit of '۱۲۳')await expect(panel).toContainText(name+' '+digit);
+  for(const digit of '۱۲۳')await expect(panel.locator('.reader-slide-stage')).toContainText(name+' '+digit);
  }
  expect(await panel.locator('.reader-slide-text').evaluateAll(nodes=>nodes.filter(n=>n.scrollHeight>n.clientHeight+2||n.scrollWidth>n.clientWidth+2).map(n=>n.textContent))).toEqual([]);
 });

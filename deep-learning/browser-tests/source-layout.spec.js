@@ -1090,3 +1090,16 @@ test('source text fitting keeps the rendered font floor and restores failed layo
  });
  expect(result).toEqual({fits:true,size:'21px',smallFits:false,restored:'28px'});
 });
+
+test('layout retry expands into clear space without covering source figures',async({page})=>{
+ await page.goto(deck+'#page=1');await ready(page);
+ const result=await page.evaluate(async()=>{
+  const {expandSourceLayout}=await import('/deep-learning/assets/slide-content.js');
+  const plan={regions:[{slot:[.2,.2,.4,.3],block:{source_lines:[0]}}],
+   layout:{images:[{rect:[.05,.2,.2,.3]},{rect:[.2,.3,.4,.9]}],graphics:[],lines:[]}};
+  const clear=expandSourceLayout(plan);
+  const blocked=expandSourceLayout({...plan,layout:{...plan.layout,images:[...plan.layout.images,{rect:[.4,.2,.9,.3]}]}});
+  return {clearRight:clear?.regions[0].slot[2],blockedRight:blocked?.regions[0].slot[2]||.4,originalRight:plan.regions[0].slot[2]};
+ });
+ expect(result.clearRight).toBeGreaterThan(.4);expect(result.blockedRight).toBeLessThan(.41);expect(result.originalRight).toBe(.4);
+});

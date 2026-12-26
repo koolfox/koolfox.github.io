@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import test_source_reader as fixtures
-from extract_source_layout import rgb, translation_identity
+from extract_source_layout import restore_figure_layout, rgb, translation_identity
 from source_reader import source_reader_page, validate_source_fragments, load_source_translation
 
 
@@ -53,7 +53,7 @@ class SourceLayoutTests(unittest.TestCase):
         self.assertEqual(loaded["source_layout"]["caption_slots"], [slot])
         for changes in (dict(label=-1), dict(range=[0, 50]), dict(range=[0, 0]),
                         dict(rect=[.01, .02, .1, .12]), dict(size=3),
-                        dict(color="url(bad)"), dict(align="justify")):
+                        dict(vertical=1), dict(color="url(bad)"), dict(align="justify")):
             with self.subTest(changes=changes):
                 page["caption_slots"] = [{**slot, **changes}]
                 self.flush()
@@ -63,6 +63,29 @@ class SourceLayoutTests(unittest.TestCase):
         self.flush()
         with self.assertRaisesRegex(ValueError, "Overlapping"):
             self.fixture.load()
+
+    def test_extraction_preserves_only_matching_figure_geometry(self):
+        prior = copy.deepcopy(self.layout)
+        first = prior["pages"][0]
+        first.update(caption_slots=[{"label": 0}], figure_anchors=[{"part": 2}], visual_reviewed=True)
+        prior["pages"].reverse()
+        restore_figure_layout(self.layout, prior)
+        self.assertEqual(self.layout["pages"][0]["caption_slots"], first["caption_slots"])
+        self.assertEqual(self.layout["pages"][0]["figure_anchors"], first["figure_anchors"])
+        self.assertFalse(self.layout["pages"][0]["visual_reviewed"])
+
+    def test_extraction_drops_stale_coordinates(self):
+        for key in ("term_id", "session_id", "source_sha256", "translation_sha256",
+                    "source_text_sha256", "width", "height", "images"):
+            with self.subTest(key=key):
+                prior = copy.deepcopy(self.layout)
+                old = prior["pages"][0]
+                old.update(caption_slots=[{}], figure_anchors=[{}])
+                target = prior if key in prior else old
+                target[key] = "stale"
+                restore_figure_layout(self.layout, prior)
+                self.assertNotIn("caption_slots", self.layout["pages"][0])
+                self.assertNotIn("figure_anchors", self.layout["pages"][0])
 
     def test_translation_correction_invalidates_geometry(self):
         self.fixture.translation['pages'][0]['blocks'][0]['fa'] = 'عنوان اصلاح‌شده'

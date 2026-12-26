@@ -2012,20 +2012,6 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
     for(const region of regions){const term=terms[region.block.source_lines[0]];if(term)region.manualAccents=[{text:term,color:'#ffc000'}];}
   }
   let imageTranslations=embeddedCaptions(record,sourceIdentity);
-  // Image labels can be baked into a raster or split into columns in a
-  // single translation. Each measured slot points into the verified text.
-  if(sourceIdentity.term==='spring-2026'){
-    for(const slot of layout.caption_slots||[]){
-      const item=record.image_text?.[slot.label];
-      if(!item?.verified||!Array.isArray(slot.range))continue;
-      const [start,end]=slot.range,chars=Array.from(item.fa);
-      if(start<0||end>chars.length||end<=start)continue;
-      const text=chars.slice(start,end).join('').replace(/[\u064b-\u0654]/gu,'').trim();
-      if(!text)continue;
-      imageTranslations.push({rect:slot.rect,text,font:slot.size,weight:slot.weight||400,align:slot.align||'center',
-        background:slot.background,color:slot.color,centerY:true});
-    }
-  }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===67 && record.source_text_sha256==='661efe6eb99c60d2540cef55a2eb85e9b345d3bf9102b5c3fe03182087b77d8e' && layout.translation_sha256==='183228a933fe63be130a9fdbdc5e307e3d70a40bad54c2b01217e788b58db3d5'){
     for(const [x0,x1,text] of [[.165,.26,'کانولوشن'],[.325,.42,'زیرنمونه گیری'],[.455,.55,'کانولوشن'],[.565,.655,'زیرنمونه گیری']])
       imageTranslations.push({rect:[x0,.78,x1,.815],text,background:'#fff',color:'#111',font:11,align:'center'});
@@ -3362,6 +3348,20 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
   }
   let replacementFigure=sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===53 && record.source_text_sha256==='8279d72c325cd717ecd34f956503501a3f5836092e68fe069347ce67f278f1cb' && layout.translation_sha256==='f32b1f334b4de8b042d96a2e494a521b0aa198e0dc4de80025b99357ab649757' ? {rect:[.068,.32,.866,.87],url:new URL('./s05-page53-prototype.svg',import.meta.url).href} : null;
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===49 && record.source_text_sha256==='d21fe764db739bc690ada9a61e12f4227e04a07aea5a91db6db797f2f3222ff6' && layout.translation_sha256==='cbf280cb62991772c72f750eaba3c77e8abbb65920f5a53becf3bd0f79fe06de') replacementFigure={rect:[.175,.465,.865,.965],url:new URL('./s05-page49-vector.svg',import.meta.url).href};
+  // Image labels can be baked into a raster or split into columns in a
+  // single translation. Each measured slot points into the verified text.
+  if(sourceIdentity.term==='spring-2026'){
+    for(const slot of layout.caption_slots||[]){
+      const item=record.image_text?.[slot.label];
+      if(!item?.verified||!Array.isArray(slot.range))continue;
+      const [start,end]=slot.range,chars=Array.from(item.fa);
+      if(start<0||end>chars.length||end<=start)continue;
+      const text=chars.slice(start,end).join('').replace(/[\u064b-\u0654]/gu,'').trim();
+      if(!text)continue;
+      imageTranslations.push({rect:slot.rect,text,font:slot.size,weight:slot.weight||400,align:slot.align||'center',
+        background:slot.background,color:slot.color,centerY:true,measured:true,vertical:slot.vertical});
+    }
+  }
   if(replacementFigure)imageTranslations=[];
   let focusImage=sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===46 && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7' && record.source_text_sha256==='638daa30ae3bd8787283983fb08b08c2b518b1f8dbb303324007f240013020bb' ? new URL('./s05-page46-pixel-matrix.png',import.meta.url).href : null;
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===67 && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7' && record.source_text_sha256==='661efe6eb99c60d2540cef55a2eb85e9b345d3bf9102b5c3fe03182087b77d8e') focusImage=new URL('./s05-page67-source-figure.png',import.meta.url).href;
@@ -4033,6 +4033,12 @@ export function createSourceLayout(record, plan) {
     const node=element('div','reader-slide-text reader-image-translation');
     const [x0,y0,x1,y1]=item.rect;
     Object.assign(node.style,{left:x0*width+'px',top:y0*height+'px',width:(x1-x0)*width+'px',height:(y1-y0)*height+'px',fontSize:item.font+'px',lineHeight:'1.2',background:item.background,color:item.color,textAlign:item.align||'right'});
+    if(item.measured)node.dataset.measuredCaption='true';
+    if(item.vertical){
+      const w=(x1-x0)*width,h=(y1-y0)*height;
+      Object.assign(node.style,{width:h+'px',height:w+'px',left:(x0*width+(w-h)/2)+'px',
+        top:(y0*height+(h-w)/2)+'px',transformOrigin:'center',transform:'rotate(-90deg)'});
+    }
     if(item.font<10)node.dataset.captionSize=String(item.font);
     if(item.centerY)Object.assign(node.style,{fontWeight:String(item.weight),display:'grid',alignItems:'center'});
     if(item.filmTitle){
@@ -4100,6 +4106,13 @@ export function fitSourceLayout(stage) {
       for(let size=13;size>=requested;size-=.5){
         node.style.fontSize=size+'px';
         if(node.scrollHeight<=node.clientHeight&&node.scrollWidth<=node.clientWidth)break;
+      }
+    }
+    if(node.dataset.measuredCaption && !fits(node)){
+      const size=parseFloat(node.style.fontSize);
+      for(let next=size-.25;next>=Math.max(9,size*.78);next-=.25){
+        node.style.fontSize=next+'px';
+        if(fits(node))break;
       }
     }
     if (fits(node) || node.dataset.scrollable==='true') continue;
@@ -4241,14 +4254,18 @@ export function localizeFigureText(slide,record,plan,reference=slide.background)
   const pixels=reference.getContext('2d').getImageData(0,0,reference.width,reference.height);
   const rejected={};
   function place(anchor) {
+    // Test explicit coverage before trying to parse a redundant OCR match.
+    const [left,top,right,bottom]=anchor.rect;
+    const covered=(plan.imageTranslations||[]).some(({rect:[x,y,r,b]})=>
+      Math.min(r,right)-Math.max(x,left)>=(right-left)*.85&&
+      Math.min(b,bottom)-Math.max(y,top)>=(bottom-top)*.85);
+    if(covered)return null;
     const phrase=figurePhrase(record,anchor);
     if(!phrase)return 'literal';
     const [x0,y0,x1,y1]=anchor.rect;
     const line=(y1-y0)*height/anchor.rows;
     if(line<7||(x1-x0)*width<11||line>(x1-x0)*width*1.3)return 'small';
     if(reserved.some(rect=>intersects(rect,anchor.rect))){
-      // Existing, explicitly positioned captions take precedence over OCR.
-      if(plan.imageTranslations?.some(item=>intersects(item.rect,anchor.rect)))return null;
       return 'occupied';
     }
     let reason='background';

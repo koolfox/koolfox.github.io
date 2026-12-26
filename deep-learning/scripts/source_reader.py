@@ -473,6 +473,7 @@ def apply_source_layout(root, term_id, session_id, catalog, translations, pages)
                     and label["fa"][span[0]:span[1]].strip(), "Invalid measured translation span")
             require(type(slot.get("size")) in {int, float} and 9 <= slot["size"] <= 60
                     and slot.get("align", "center") in ("left", "center", "right")
+                    and type(slot.get("vertical", False)) is bool
                     and slot.get("weight", 400) in (400, 500, 600, 700)
                     and all(isinstance(slot.get(k), str) and re.fullmatch(r"#[0-9a-f]{6}", slot[k])
                             for k in ("color", "background")), "Invalid measured caption style")

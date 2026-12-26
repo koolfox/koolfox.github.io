@@ -66,3 +66,30 @@ unmatched pixels. Color presence is a coarse test. Word checks use normalized
 Persian substrings. Mathematical literals, ambiguous labels, references and
 text inside images can still require review. A technical pass cannot establish
 semantic correctness or certify other browsers and displays.
+
+## Compare two render passes
+
+Use a separate output directory. Keep all capture directories in place, including
+the original run and its repair captures. Images are linked, not copied.
+
+```sh
+python3 deep-learning/scripts/render_review.py "$HOME/slide-review/run-02/rendered" \
+  --artifact "$BUILD/deep-learning" --baseline "$HOME/slide-review/run-01/render-review.json" \
+  --output "$HOME/slide-review/comparison"
+```
+
+The original queue, new warnings and changed captures can be filtered separately.
+Toggle the historical image on changed pages. Decisions apply to the current
+capture only. The comparison CSV includes every ID, both preview paths, old
+and new findings, and whether the lossless screenshot changed. Identical
+screenshots may have different diagnostic flags. Compare like-for-like sources
+and viewports. A cleared warning does not count as a visual approval.
+
+For a translated figure with several labels in one sentence, use
+`source_layout.caption_slots` on the corresponding page in the layout JSON.
+Use a verified zero-based image label and a half-open Unicode code point range
+into its Persian text. The rectangle uses normalized page coordinates, even
+for vertical labels. Keep the location over the source image and off all other
+labels, lines and numeric cells. Check both the rendered words and the ink at
+the rectangle edges. Extraction carries these slots and figure anchors forward
+only if the lesson, source, page text, translation, dimensions and images match.

@@ -264,6 +264,55 @@ def collect(folder, retries, decisions, out, build=None, repairs=()):
     )
 
 
+def compare_reports(content, baseline, output):
+    """Attach historical previews without carrying over verdicts or substituting captures."""
+    old = json.loads(baseline.read_text())
+    pages = content["pages"]
+    if old["viewport"] != content["viewport"] or len(old["pages"]) != len(pages):
+        raise ValueError("Different baseline viewport or page count")
+    earlier = {}
+    changed = returned = cleared = queued = 0
+    for prev, page in zip(old["pages"], pages, strict=True):
+        if any(prev[k] != page[k] for k in ("id", "lesson", "page", "source", "policy")):
+            raise ValueError(f"Unrelated baseline at {page['id']}")
+        if not prev.get("image"):
+            raise ValueError(f"No baseline preview for {page['id']}")
+        path = (baseline.parent / prev["image"]).resolve()
+        if path.name != f"{page['id']}.jpg":
+            raise ValueError("Baseline preview identity mismatch")
+        if path.parent not in earlier:
+            earlier[path.parent] = read_run(path.parent)
+        meta, rows = earlier[path.parent]
+        original = rows[page["id"]]
+        if (fingerprint(original, meta) != prev["key"]
+                or original.get("png") != prev["png"] or not original.get("preview")):
+            raise ValueError(f"Stale baseline at {page['id']}")
+        was_open = prev["status"] in ("review", "failed")
+        now_open = page["status"] in ("review", "failed")
+        page["baseline"] = dict(
+            key=prev["key"], image=os.path.relpath(path, output.resolve()),
+            status=prev["status"], labels=prev["labels"], queued=was_open,
+            changed=prev["png"] != page["png"], reasons=prev["reasons"],
+        )
+        queued += was_open
+        changed += page["baseline"]["changed"]
+        returned += now_open and not was_open
+        cleared += was_open and not now_open
+    content["comparison"] = dict(queued=queued, changed=changed, new=returned, cleared=cleared)
+    with (output / "comparison.csv").open("w", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["id", "lesson", "page", "before", "after", "changed",
+                         "labels_before", "labels_after", "old_preview", "preview",
+                         "previous_findings", "current_findings"])
+        for page in pages:
+            base = page["baseline"]
+            writer.writerow([page["id"], page["lesson"], page["page"], base["status"],
+                             page["status"], base["changed"], base["labels"], page["labels"],
+                             base["image"], page["image"],
+                             json.dumps(base["reasons"], ensure_ascii=False),
+                             json.dumps(page["reasons"], ensure_ascii=False)])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
@@ -280,6 +329,7 @@ def main():
         type=Path,
         help="Attach source coordinates and bilingual label pairs",
     )
+    parser.add_argument("--baseline", type=Path, help="Compare to an earlier render-review.json")
     parser.add_argument("--decisions", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     opt = parser.parse_args()
@@ -287,6 +337,8 @@ def main():
     content = collect(
         opt.run, opt.retry, opt.decisions, opt.output, opt.artifact, opt.repair
     )
+    if opt.baseline:
+        compare_reports(content, opt.baseline, opt.output)
     if opt.artifact:
         font = opt.artifact / "assets/vazirmatn-slide.woff2"
         if font.is_file():

@@ -13,7 +13,7 @@
 <main>
 <nav>
 <label>شماره <input id="num" type="number" min="1" max="1303"></label>
-<select id="filter" aria-label="فیلتر"><option value="all">همه صفحه‌ها</option><option value="failed">خطا</option><option value="review">نیاز به بررسی</option><option value="technical">قبولی فنی</option><option value="approved">تایید دستی</option><option value="figure-diff">تفاوت شکل</option><option value="picture">نوشته داخل تصویر</option><option value="word">تفاوت متن</option><option value="color">رنگ</option><option value="skipped">برچسب جاگذاری نشده</option><option value="retry">آزمون دوباره</option></select>
+<select id="filter" aria-label="فیلتر"><option value="all">همه صفحه‌ها</option><option value="failed">خطا</option><option value="review">نیاز به بررسی</option><option value="technical">قبولی فنی</option><option value="approved">تایید دستی</option><option value="figure-diff">تفاوت شکل</option><option value="picture">نوشته داخل تصویر</option><option value="word">تفاوت متن</option><option value="color">رنگ</option><option value="skipped">برچسب جاگذاری نشده</option><option value="baseline">صف بررسی قبلی</option><option value="changed">تصویر تغییر کرده</option><option value="new">هشدار تازه</option><option value="retry">آزمون دوباره</option></select>
 <select id="jump" aria-label="انتخاب صفحه"></select>
 <button id="prev">قبلی</button><button id="next">بعدی</button>
 <button id="export">دریافت نتیجه بررسی</button>
@@ -41,7 +41,12 @@ for(const row of rows)if(!row.hardFailure&&['approved','failed'].includes(row.st
 function state(r){const d=decisions[r.id];return r.hardFailure?'failed':d?.key!==r.key?r.initial:d.state==='approve'?'approved':'failed'}
 function item(r){return 'درس '+fmt(+r.lesson.slice(1))+' صفحه '+fmt(r.page)}
 function reason(v){return typeof v==='string'?v:v[0]}
-function match(r){const f=$('filter').value;return f==='all'||state(r)===f||f==='retry'&&r.history.length||r.reasons.some(v=>reason(v)===f||f==='picture'&&reason(v)==='image-word')}
+function match(r){
+ const f=$('filter').value;
+ if(f==='baseline')return r.baseline?.queued;
+ if(f==='changed')return r.baseline?.changed;
+ if(f==='new')return r.baseline&&!r.baseline.queued&&['failed','review'].includes(state(r));
+ return f==='all'||state(r)===f||f==='retry'&&r.history.length||r.reasons.some(v=>reason(v)===f||f==='picture'&&reason(v)==='image-word')}
 function list(id){
  selection=rows.filter(match);pos=Math.max(0,selection.findIndex(r=>r.id===id));
  $('jump').replaceChildren(...selection.map(r=>new Option(fmt(r.id)+'  |  '+item(r),r.id)));
@@ -54,7 +59,7 @@ function render(){
  if(!r)return;
  history.replaceState(null,'','#'+r.id);$('name').textContent=item(r);$('jump').value=r.id;$('num').value=r.id;
  $('pair').hidden=!r.image;if(r.image)$('pair').src=r.image;
- const previous=[...r.history].reverse().find(old=>old.image&&old.key!==r.key);
+ const previous=r.baseline?.changed?r.baseline:[...r.history].reverse().find(old=>old.image&&old.key!==r.key);
  $('before').hidden=!previous||!r.image;
  $('before').setAttribute('aria-pressed','false');$('before').textContent='پیش از اصلاح';
  $('before').onclick=()=>{
@@ -93,7 +98,7 @@ function render(){
  $('mark').hidden=!markers.length;$('mark').setAttribute('aria-pressed','false');
  $('status').textContent=titles[state(r)];$('status').className=['review','failed'].includes(state(r))?'bad':'';
  $('info').textContent=r.ms?fmt(r.ms)+' میلی ثانیه  |  '+fmt(r.labels)+' برچسب داخل تصویر  |  '+(r.policy==='full_pdf'?'فایل کامل':'فایل مستقل'):'';
- $('approve').disabled=!r.image||r.hardFailure;$('note').textContent=r.history.length?'این صفحه دوباره آزمایش شده است':'';
+ $('approve').disabled=!r.image||r.hardFailure;$('note').textContent=r.baseline?(r.baseline.changed?'تصویر تغییر کرده':'تصویر بدون تغییر')+'  |  '+fmt(r.baseline.labels)+' برچسب در نسخه قبل':r.history.length?'این صفحه دوباره آزمایش شده است':'';
  $('findings').replaceChildren(...r.reasons.map(v=>{
  const li=document.createElement('li'),k=reason(v);li.append(kinds[k]||k);
  if(Array.isArray(v)){const val=document.createElement('bdi');val.textContent=k==='skipped'?Object.entries(v[1]).map(([a,n])=>(labels[a]||a)+' '+fmt(n)).join('، '):v.slice(1).map(x=>Array.isArray(x)?x.join('، '):x).join('  |  ');li.append('  ',val)}

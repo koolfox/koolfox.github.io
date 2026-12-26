@@ -249,7 +249,10 @@ async function audit() {
       fs.appendFileSync(log,JSON.stringify(result)+'\n');
       if(result.errors.length||row.id%25===0||row.page===1)console.log(row.id,row.lesson,row.page,result.errors,Date.now()-start);
     }
-  }finally{await browser.close()}
+  }finally{
+    if(p&&!p.isClosed())await p.close();
+    await browser.close();
+  }
   if(JSON.stringify(await assets())!==JSON.stringify(versions))throw Error('Assets changed during scan');
   summary.finished=new Date().toISOString();
   summary.status=summary.failed?'failed':summary.review?'review':summary.fullCourse?'technical-pass':'subset-pass';

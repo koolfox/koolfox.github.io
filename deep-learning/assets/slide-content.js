@@ -1101,6 +1101,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && layout.translation_sha256==='8a812ba33427b7a64f9a70cfb39e934667f8d7fa5dc928e6b5f7f2e32e869735'){
     for(const region of regions){
       const index=region.block.source_lines[0];
+      if(index===0){region.align='left';region.slot=[.075,.10,.70,.21];}
       if(index>0){region.align='center';region.slot=[.06,.43+(index-1)*.09,.94,.52+(index-1)*.09];}
       if(index===3)region.manualAccents=[{text:'یا',color:'#ffffff'}];
     }

@@ -25,6 +25,15 @@ test('merged translation preserves both source bullets and displays the translat
  assert.deepEqual(plan.deferred.map(b=>b.fa),['• اول و دوم']);
 });
 
+test('reordered geometry does not silently associate translations with wrong source lines',()=>{
+ const copy=structuredClone(record);
+ copy.source_layout.lines[1].rect=[.08,.72,.45,.78];
+ copy.source_layout.lines[2].rect=[.08,.42,.45,.48];
+ const plan=adaptiveSourcePlan(copy);
+ assert.ok(plan.reason||plan.deferred?.length,
+  'ambiguous reading order must not become a complete layout');
+});
+
 import {execFileSync} from 'node:child_process';
 import {readFileSync,existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';

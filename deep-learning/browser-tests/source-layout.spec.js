@@ -420,8 +420,9 @@ test('session 1 meeting summary slide keeps the source image beneath the title',
  await page.goto('/deep-learning/terms/spring-2026/s01/slides/#page=13'); await ready(page);
  await expect(page.locator('#persian-page')).toHaveAttribute('data-layout','source-canvas-figure-companion');
  await expect(page.locator('#persian-page .reader-slide-background')).toBeVisible();
- const title=page.locator('#persian-page .reader-slide-text');
+ const title=page.locator('#persian-page .reader-slide-text[data-source-lines]');
  await expect(title).toContainText('Zoom');
+ await expect(page.locator('#persian-page [data-figure-anchor]').filter({hasText:'آغاز خلاصه'})).toBeVisible();
  expect(await title.evaluate(node=>node.scrollHeight<=node.clientHeight+2&&node.scrollWidth<=node.clientWidth+2)).toBeTruthy();
 });
 
@@ -453,7 +454,8 @@ test('session 1 Gamma example preserves its figure and translated outline', asyn
  await page.goto('/deep-learning/terms/spring-2026/s01/slides/#page=22'); await ready(page);
  await expect(page.locator('#persian-page')).toHaveAttribute('data-layout','source-canvas-figure-companion');
  await expect(page.locator('#persian-page .reader-slide-background')).toBeVisible();
- const regions=page.locator('#persian-page .reader-slide-text'); await expect(regions).toHaveCount(7);
+ const regions=page.locator('#persian-page .reader-slide-text[data-source-lines]'); await expect(regions).toHaveCount(7);
+ await expect(page.locator('#persian-page [data-figure-anchor]').filter({hasText:'صفحه'}).first()).toBeVisible();
  await expect(regions.nth(1)).toContainText('مبانی شبکه‌های عصبی');
  await expect(regions.nth(6)).toContainText('نتیجهٔ پرامپت');
  expect(await regions.evaluateAll(nodes=>nodes.every(node=>node.scrollHeight<=node.clientHeight+2&&node.scrollWidth<=node.clientWidth+2))).toBeTruthy();

@@ -460,6 +460,19 @@ def apply_source_layout(root, term_id, session_id, catalog, translations, pages)
         graphics = geometry.get("graphics", [])
         require(isinstance(graphics, list) and all(isinstance(item, dict) and rectangle(item.get("rect"))
                 for item in graphics), "Invalid source vector bounds")
+        anchors = geometry.get("figure_anchors", [])
+        require(isinstance(anchors, list), "Invalid figure anchor list")
+        for anchor in anchors:
+            require(isinstance(anchor, dict) and rectangle(anchor.get("rect"))
+                    and type(anchor.get("rows")) is int and 1 <= anchor["rows"] <= 5
+                    and type(anchor.get("label")) is int and 0 <= anchor["label"] < len(content["image_text"]),
+                    "Invalid figure anchor")
+            item = content["image_text"][anchor["label"]]
+            parts = item["en"].split(";")
+            require(item.get("verified") is True and not item.get("latex")
+                    and len(parts) == len(item["fa"].split("؛"))
+                    and type(anchor.get("part")) is int and 0 <= anchor["part"] < len(parts),
+                    "Invalid figure translation reference")
         frames = geometry.get("text_frames", [])
         require(isinstance(frames, list) and all(isinstance(frame, dict)
                 and rectangle(frame.get("rect")) and rectangle(frame.get("inner_rect"))

@@ -443,6 +443,11 @@ function effectiveType(line, height) {
 // These pages have no editable PDF body text. Coordinates are measured on the
 // 921 x 518 reference render. Leave rules, emails, logos and photos untouched.
 const scannedPages={
+  's01-18':['ddc26038990fd2091ed657b198748b11e3ae5964514fa9ca9e4c10c92d4c6227','145df515ab47252113c4954abb2b1b3d5e2297f36cf82c7db0f9c8cf151d724a'],
+  's01-23':['e03f422e81122e7dfebf399af8b23c94a3540c69dd265b1b3ea02e65dcfb9563','3fd956f2fab684ad600619fa5e6d2cb017b1820fd37ace973cfa3c395dff0432'],
+  's01-25':['68debbf4debc0ae2c854947f5282e6981366589653fea3325664ef1d3cb6aabc','14e3f55325b395c997e2fa1f2f7b882311187806e9979689d49073bbd19638a8'],
+  's01-48':['03323390cdbb63782ad0d60397ee6a3fa9ecb06d015b2df341f101464d9df968','c0e3d1fd20f239b784d1f5b02c7a1b65095bba51aef4506635e3f5781cf6cb58'],
+  's01-56':['150b0a342cc4ddf232ac190a05a4ec2fc87663763c1e5e24374b650afc33f5e4','daeb7831dae0d0674d5df48a0dd8be9cdb59fef3801c6822c25d32e7bee0f338'],
   's07-64':['32e5bd583b841d692820f6d0cf63254bf1625c60475a4aeb20ff7e7eb8603c45','0f0f61053d4964d097115afa796a931055c5fef8cc80183d871eb30ea56fbbe4'],
   's08-10':['5e232321b410dccd97041330d3e5264909f6e721dcb6763c00f271ccce054a92','18ca6a0fbb83a83aef6e4f208d1c1e9622dd8e5a77c8080429c235b88a622e20'],
   's08-14':['0bc1d4f55ebffb1374337a5c3ad219bb13fb898d26bdd667edb4cc68eed2bffd','666bb847f811fb5bf7138ffff5bac8ca26355c78f73b4532a8a112878985838a'],
@@ -473,6 +478,37 @@ function scannedCaptions(record,identity){
   const [title,authors,info]=names;
   const twoLines=text=>text.replace(': ',':\n');
   switch(key){
+    case 's01-18': {
+      const menu=[[206,328,'#52575f'],[372,425,'#57585f'],[473,605,'#575960'],[654,731,'#0c0e13'],[813,870,'#141417']];
+      menu.forEach(([l,r,bg],i)=>line(l,143,r,166,title[i+1],14,500,'center','#fff',bg));
+      line(350,246,823,403,title[6],50,800,'center','#fff','#30343a');
+      line(310,422,864,483,record.image_text[1].fa,16,400,'center','#fff','#31383c');
+      break;
+    }
+    case 's01-23':
+      line(201,232,446,289,title[0],29,700,'center','#fff','#311945');
+      break;
+    case 's01-25': {
+      const dark='#343540',light='#eeedf4';
+      line(143,127,305,142,title[0],11,400,'center',light,dark);
+      line(149,143,804,186,title[1],34,800,'center',light,dark);
+      line(264,192,650,215,title[2],14,500,'center',light,dark);
+      line(310,222,615,251,parts[0][3],15,400,'center','#fed19b',dark);
+      line(320,296,594,325,title[4],13,400,'center',light,'#2d2e37');
+      line(197,338,726,361,authors.slice(0,3).join('؛ '),13,400,'center',light,dark);
+      line(440,363,490,377,authors[3],10,600,'center','#402f23','#f8ddc8');
+      line(340,378,619,401,authors[4],14,500,'center','#ffe6a3',dark);
+      line(403,455,448,476,authors[5],12,500);
+      line(479,454,552,481,authors[6],12,500,'center',light,dark);
+      break;
+    }
+    case 's01-48':
+      line(455,479,504,496,title[3],13);
+      break;
+    case 's01-56':
+      line(540,136,635,151,title[0],11,400,'center','#fff','#5a3831');
+      line(646,154,709,171,title[1],10,400,'center','#fff','#5a3831');
+      break;
     case 's07-64':
       [[36,309],[323,599],[615,886]].forEach(([l,r],i)=>
         line(l,423,r,480,parts[0][i].replace(' (','\n('),21,500,'center','#fff','#18181b'));
@@ -3910,6 +3946,17 @@ export function createSourceLayout(record, plan) {
     }
     if(region.scrollable){node.dataset.scrollable='true';node.tabIndex=0;node.style.overflowY='auto';node.setAttribute('aria-label','نقل‌قول؛ برای خواندن ادامه اسکرول کنید');}
     if (region.align) node.style.textAlign=region.align;
+    else if(region.block.kind==='text'&&region.lines.length===1&&!region.block.latex&&
+            Math.abs(region.rect[0]+region.rect[2]-1)<.055&&region.rect[0]>.16&&
+            x1-x0>.48&&!node.dataset.sourceBullet){
+      const center=(region.rect[0]+region.rect[2])/2;
+      const half=Math.min(center-x0,x1-center);
+      if(half*2>=region.rect[2]-region.rect[0]-.001){
+        node.style.left=(center-half)*width+'px';
+        node.style.width=half*2*width+'px';
+        node.style.textAlign='center';
+      }
+    }
     else if(region.block.kind==='heading'&&Math.abs(region.rect[0]+region.rect[2]-1)<.015&&
             Math.abs(x0+x1-1)<.015)node.style.textAlign='center';
     if (region.lineHeight) node.style.lineHeight=region.lineHeight;
@@ -4067,4 +4114,115 @@ export function fitSourceLayout(stage) {
     }
   }
   return complete;
+}
+
+// Anchors describe the location of existing bilingual labels, never OCR transcriptions.
+export function figurePhrase(record, anchor) {
+  const item=record.image_text?.[anchor.label];
+  if(!item?.verified||item.latex||!Number.isInteger(anchor.part))return null;
+  const en=item.en.split(';'),fa=item.fa.split('؛');
+  if(en.length!==fa.length||!en[anchor.part])return null;
+  const source=en[anchor.part].trim(),target=fa[anchor.part].trim();
+  // Preserve the tokens in language, transcription and translation examples.
+  if(!/[آ-ی]/u.test(target)||/^(NULL |He loved |Er liebte |I love )/i.test(source))return null;
+  const text=target.replace(/[(]([A-Za-z &-]+)[)]$/u,(s,t)=>t.toLowerCase()===source.toLowerCase()?'':s)
+    .replace(/[\u064b-\u0652]/gu,'').trim();
+  if(!text||text.startsWith('«'+source))return null;
+  return {text,source};
+}
+
+// Estimate a flat backing and ink from the rendered PDF. Reject boxes that
+// cross lines, photos, gradients, mixed lettering or unseen OCR coordinates.
+export function figureSurface(image, box) {
+  const {data,width,height}=image;
+  const [l,t,r,b]=box.map((n,i)=>Math.round(n*(i%2?height:width)));
+  if(l<1||t<1||r>=width||b>=height||r-l<7||b-t<7)return null;
+  const pixels=[],edge=[];
+  for(let y=t-1;y<=b;y++)for(let x=l-1;x<=r;x++){
+    const i=4*(y*width+x);
+    const rgb=[data[i],data[i+1],data[i+2]];
+    if(x<l||y<t||x===r||y===b)edge.push(rgb);else pixels.push(rgb);
+  }
+  const median=arr=>[0,1,2].map(i=>arr.map(rgb=>rgb[i]).sort((a,b)=>a-b)[arr.length>>1]);
+  const bg=median(edge);
+  const distance=c=>Math.max(...c.map((v,i)=>Math.abs(bg[i]-v)));
+  if(edge.filter(c=>distance(c)>35).length>edge.length*.035)return null;
+  const ink=pixels.filter(c=>distance(c)>55);
+  if(ink.length<Math.max(6,pixels.length*.018)||ink.length>pixels.length*.46)return null;
+  const peak=ink.reduce((v,c)=>Math.max(v,distance(c)),0);
+  if(peak<88)return null;
+  const fg=median(ink.filter(c=>distance(c)>peak*.84));
+  const axis=fg.map((v,i)=>v-bg[i]);
+  const length=axis.reduce((n,v)=>n+v*v,0);
+  if(!length)return null;
+  const mixed=ink.filter(c=>{
+    const q=axis.reduce((v,u,i)=>v+u*(c[i]-bg[i]),0)/length;
+    return c.some((v,i)=>Math.abs(v-bg[i]-q*axis[i])>36);
+  });
+  if(mixed.length>ink.length*.05)return null;
+  const luminance=rgb=>rgb.reduce((sum,v,i)=>sum+[.2126,.7152,.0722][i]*
+    (v<=10?v/3294.6:((v/255+.055)/1.055)**2.4),.05);
+  const contrast=luminance(bg)/luminance(fg);
+  if(Math.max(contrast,1/contrast)<3)return null;
+  return {background:'rgb('+bg.join(',')+')',color:'rgb('+fg.join(',')+')'};
+}
+
+export function localizeFigureText(slide,record,plan,reference=slide.background) {
+  const anchors=plan.layout.figure_anchors;
+  if(!anchors?.length||plan.replacementFigure||plan.imageTranslations?.length)return;
+  const {stage,width,height}=slide;
+  const box=stage.getBoundingClientRect();
+  if(!box.width||!box.height)return;
+  const bounds=node=>{
+    const b=node.getBoundingClientRect();
+    return [(b.left-box.left)/box.width,(b.top-box.top)/box.height,
+      (b.right-box.left)/box.width,(b.bottom-box.top)/box.height];
+  };
+  const reserved=Array.from(stage.querySelectorAll('.reader-slide-text, img'),bounds);
+  const intersects=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+  const pixels=reference.getContext('2d').getImageData(0,0,reference.width,reference.height);
+  const rejected={};
+  function place(anchor) {
+    const phrase=figurePhrase(record,anchor);
+    if(!phrase)return 'literal';
+    const [x0,y0,x1,y1]=anchor.rect;
+    const line=(y1-y0)*height/anchor.rows;
+    if(line<7||(x1-x0)*width<11||line>(x1-x0)*width*1.3)return 'small';
+    if(reserved.some(rect=>intersects(rect,anchor.rect)))return 'occupied';
+    let reason='background';
+    // Vision sometimes stops at the letters rather than the line box.
+    // Expand only into a blank rim. Never paint over another anchor.
+    for(const [dx,dy] of [[0,0],[1,1],[2,1],[1,2],[3,2]]){
+      const l=x0-dx/width,t=y0-dy/height,r=x1+dx/width,b=y1+dy/height;
+      const area=[l,t,r,b];
+      if(reserved.some(rect=>intersects(rect,area))||
+          anchors.some(other=>other!==anchor&&intersects(other.rect,area)))continue;
+      const surface=figureSurface(pixels,area);
+      if(!surface)continue;
+      const w=(r-l)*width,h=(b-t)*height;
+      const node=element('div','reader-slide-text reader-image-translation');
+      node.dataset.figureAnchor=anchor.label+'-'+anchor.part;
+      node.dir='rtl';
+      Object.assign(node.style,surface,{left:l*width+'px',top:t*height+'px',width:w+'px',height:h+'px',
+        display:'grid',placeItems:'center',textAlign:'center',fontWeight:'500',lineHeight:'1.1'});
+      const content=element('div');
+      addText(content,phrase.text);
+      node.append(content);stage.append(node);
+      for(let size=Math.min(42,Math.max(10,Math.ceil(line)));size>=10;size-=.5){
+        node.style.fontSize=size+'px';
+        if(node.scrollHeight>node.clientHeight||node.scrollWidth>node.clientWidth)continue;
+        if(content.getBoundingClientRect().height>node.getBoundingClientRect().height+.5)continue;
+        reserved.push(area);
+        return null;
+      }
+      node.remove();
+      reason='fit';
+    }
+    return reason;
+  }
+  for(const anchor of anchors){
+    const reason=place(anchor);
+    if(reason)rejected[reason]=(rejected[reason]||0)+1;
+  }
+  stage.dataset.figureSkips=JSON.stringify(rejected);
 }

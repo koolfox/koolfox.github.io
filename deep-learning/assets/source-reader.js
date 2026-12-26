@@ -1,7 +1,7 @@
 import {setupFullscreen} from './reader-fullscreen.js';
 import {getDocument,GlobalWorkerOptions,OPS} from './vendor/pdfjs/pdf.min.mjs';
 import {readPdf,readPdfManifest} from './slide-offline-cache.js';
-const {addText, math, renderBlocks, renderTable, configureReferences, referenceTarget, adaptiveSourcePlan, expandSourceLayout, createSourceLayout, fitSourceLayout} = await import(new URL('./slide-content.js' + new URL(import.meta.url).search, import.meta.url));
+const {addText, math, renderBlocks, renderTable, configureReferences, referenceTarget, adaptiveSourcePlan, expandSourceLayout, createSourceLayout, fitSourceLayout, localizeFigureText} = await import(new URL('./slide-content.js' + new URL(import.meta.url).search, import.meta.url));
 
 const $=s=>document.querySelector(s),config=JSON.parse($('#source-reader-config').textContent);
 const canvas=$('#source-canvas'),links=$('#source-links'),persian=$('#persian-page'),status=$('[data-reader-status]');
@@ -424,8 +424,16 @@ async function paintPersianLayout(source,canonicalSource,id,selected){
   indices.forEach(i=>covered.add(i));
  }
  if(covered.size!==targets.length){install(...fallback);paintSourceCrops();persian.dataset.layout='unmatched-operators';return;}
- const viewport=source.getViewport({scale:slide.width/source.getViewport({scale:1}).width});
- const target=slide.background,ratio=Math.max(1,Math.min(2,(devicePixelRatio||1)*scale));target.width=Math.ceil(viewport.width*ratio);target.height=Math.ceil(viewport.height*ratio);
+ // Use the same sampling grid as the English PDF in the side-by-side view.
+ // Otherwise a second rasterization makes thin lines and small digits blurry.
+ const twin=view==='both'&&Math.abs(available-parseFloat(canvas.style.width))<.01;
+ const rasterWidth=twin?available:slide.width;
+ const viewport=source.getViewport({scale:rasterWidth/source.getViewport({scale:1}).width});
+ const target=slide.background,ratio=twin?canvas.width/rasterWidth:Math.max(1,Math.min(2,(devicePixelRatio||1)*scale));
+ target.width=twin?canvas.width:Math.ceil(viewport.width*ratio);
+ target.height=twin?canvas.height:Math.ceil(viewport.height*ratio);
+ if(twin)Object.assign(target.style,{width:canvas.style.width,height:canvas.style.height,
+   imageRendering:ratio===1?'pixelated':'auto',transformOrigin:'top left',transform:'scale('+(1/scale)+')'});
  const context=target.getContext('2d'),drawing=new Set(['fillText','strokeText','fill','stroke','drawImage']);let suppress=false;
  // Execute text operators to preserve their advances; suppress only their paint calls.
  const proxy=new Proxy(context,{get(object,key){const value=Reflect.get(object,key,object);if(typeof value!=='function')return value;if(drawing.has(key))return(...args)=>{if(!suppress)return value.apply(object,args);};return value.bind(object);},set(object,key,value){return Reflect.set(object,key,value,object);}});
@@ -446,6 +454,12 @@ async function paintPersianLayout(source,canonicalSource,id,selected){
      for(let c=0;c<3;c++)data[i+c]=data[4*x+c]*(1-f)+data[4*((height-1)*width+x)+c]*f;
     }
     context.putImageData(patch,l,t);
+   }
+   try{localizeFigureText(slide,record,plan,measured);}
+   catch(error){
+    slide.stage.querySelectorAll('[data-figure-anchor]').forEach(node=>node.remove());
+    slide.stage.dataset.figureError='true';
+    console.warn('Figure text unavailable',error);
    }
    persian.dataset.layout=(plan.figureLabels?.length||plan.tables?.length)?'source-canvas-figure-companion':'source-canvas';
   }}catch(error){if(id===serial&&page===selected){install(...fallback);persian.dataset.layout='render-fallback';}if(error?.name!=='RenderingCancelledException')console.warn('Slide layout render failed',error);}finally{if(layoutTask===current)layoutTask=null;}

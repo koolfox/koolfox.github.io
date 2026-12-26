@@ -2815,7 +2815,9 @@ export function createSourceLayout(record, plan) {
     }else if(region.linkTarget){const link=element('a');link.href=region.linkTarget;link.target='_blank';link.rel='noopener noreferrer';link.textContent=region.block.fa;link.style.color='inherit';node.append(link);}
     else addText(node, region.block.fa, presentation, {sourceColors:true});
     if(region.rotate)node.style.transform=`rotate(${region.rotate}deg)`;
-    if(region.keepTermsTogether)node.querySelectorAll('bdi').forEach(term=>{term.style.whiteSpace='nowrap';});
+    node.querySelectorAll('bdi').forEach(term => {
+      if (region.keepTermsTogether || /^\([^()\n]{1,40}\)$/.test(term.textContent)) term.style.whiteSpace = 'nowrap';
+    });
     stage.append(node);
   }
   for(const item of plan.imageTranslations || []){

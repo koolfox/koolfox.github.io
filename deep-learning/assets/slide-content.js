@@ -2781,6 +2781,57 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
   return {reason: null, regions, layout, imageTranslations, replacementFigure, focusImage, figureLabels: record.image_text || [], tables:record.tables || [], nativeMath:record.blocks.filter(block=>block.kind!=='not_visible'&&block.latex&&(!persian.test(block.fa||'')||block.source_fragments))};
 }
 
+// Keep source ink for ambiguous blocks. Only translated regions with their own
+// source lines are eligible for independent replacement.
+export function adaptiveSourcePlan(record,identity){
+  const exact=sourceLayoutPlan(record,identity);
+  if(!exact.reason||!record.source_layout)return exact;
+  const geometry=new Map(record.source_layout.lines.map(line=>[line.index,line]));
+  const blocks=record.blocks.flatMap(block=>{
+    if(block.kind==='not_visible'||block.visible_en||block.source_refs||block.source_fragments||block.latex||block.kind==='math')return [block];
+    const rows=(block.fa||'').split('\n').map(row=>row.trim()).filter(Boolean);
+    const lines=block.source_lines.map(index=>geometry.get(index));
+    if(rows.length<2||lines.some(line=>!line||line.parts?.length>1))return [block];
+    const groups=[];
+    for(const line of lines){
+      const prev=groups.at(-1)?.at(-1);
+      if(prev&&line.rect[1]<prev.rect[1])return [block];
+      if(!prev||rows.length===lines.length||bullet.test(record.lines[line.index])||
+         line.rect[1]-prev.rect[3]>.8*Math.max(prev.font_size,line.font_size)/record.source_layout.height)groups.push([]);
+      groups.at(-1).push(line);
+    }
+    if(groups.length!==rows.length||groups.some(([line],i)=>bullet.test(record.lines[line.index])!==bullet.test(rows[i]))){
+      const [title,...body]=groups;
+      if(!title||!body.length||title.length!==1||bullet.test(rows[0])||bullet.test(record.lines[title[0].index]))return [block];
+      if(title[0].font_size<1.15*Math.max(...body.flat().map(line=>line.font_size)))return [block];
+      return [{...block,fa:rows[0],source_lines:[title[0].index]},
+        {...block,fa:rows.slice(1).join('\n'),source_lines:body.flat().map(line=>line.index)}];
+    }
+    return groups.map((group,i)=>({...block,fa:rows[i],source_lines:group.map(line=>line.index)}));
+  });
+  if(blocks.length>record.blocks.length){
+    const split=sourceLayoutPlan({...record,blocks});
+    if(!split.reason)return {...split,adaptiveBlocks:blocks};
+  }
+  const deferred=[],accepted=[];
+  const owners=new Map();
+  for(const block of blocks){
+    for(const line of block.source_lines)owners.set(line,(owners.get(line)||0)+1);
+  }
+  for(const block of blocks){
+    if(block.kind==='not_visible'||!persian.test(block.fa||'')){accepted.push(block);continue;}
+    const isolated={...record,blocks:[block],tables:[],image_text:[]};
+    const probe=sourceLayoutPlan(isolated);
+    if(probe.reason||!probe.regions.length||block.source_lines.some(line=>owners.get(line)>1)){
+      deferred.push(block);
+    }else accepted.push(block);
+  }
+  // Recompute slots together, with the retained English lines still acting as obstacles.
+  const plan=sourceLayoutPlan({...record,blocks:accepted,image_text:[]});
+  if(plan.reason||!plan.regions.length)return exact;
+  return {...plan,figureLabels:record.image_text||[],deferred,adaptiveBlocks:blocks,originalReason:exact.reason};
+}
+
 export function expandSourceLayout(plan) {
   if (plan.reason) return null;
   const overlaps=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];

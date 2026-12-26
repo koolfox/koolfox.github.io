@@ -1,7 +1,7 @@
 import {setupFullscreen} from './reader-fullscreen.js';
 import {getDocument,GlobalWorkerOptions,OPS} from './vendor/pdfjs/pdf.min.mjs';
 import {readPdf,readPdfManifest} from './slide-offline-cache.js';
-const {addText, math, renderBlocks, renderTable, configureReferences, referenceTarget, sourceLayoutPlan, expandSourceLayout, createSourceLayout, fitSourceLayout} = await import(new URL('./slide-content.js' + new URL(import.meta.url).search, import.meta.url));
+const {addText, math, renderBlocks, renderTable, configureReferences, referenceTarget, adaptiveSourcePlan, expandSourceLayout, createSourceLayout, fitSourceLayout} = await import(new URL('./slide-content.js' + new URL(import.meta.url).search, import.meta.url));
 
 const $=s=>document.querySelector(s),config=JSON.parse($('#source-reader-config').textContent);
 const canvas=$('#source-canvas'),links=$('#source-links'),persian=$('#persian-page'),status=$('[data-reader-status]');
@@ -168,7 +168,11 @@ function fitDiagram(stage,plan,pixels){
 function preserveFigure(record){
  if(!record.source_layout||!canvas.width||!canvas.height||persian.querySelector('[data-source-crop],.reader-slide-holder,.reader-preserved-figure'))return;
  const boxes=[...(record.source_layout.images||[]),...(record.source_layout.graphics||[])].map(item=>item.rect).filter(r=>r?.length===4&&r.every(Number.isFinite));
- if(!boxes.length)return;
+ if(!boxes.length){
+  // Keep vector-only pages available even when there is no extracted image box.
+  if(!record.source_layout.lines?.length)return;
+  boxes.push([0,0,1,1]);
+ }
  // Include every line and drawing that crosses a crop boundary.
  const bounds=[1,1,0,0];
  const include=([x,y,right,bottom])=>{
@@ -195,7 +199,7 @@ function preserveFigure(record){
  paintSourceCrops();
 }
 async function paintPersianLayout(source,canonicalSource,id,selected){
- const record=payload.pages[selected-1];let plan=sourceLayoutPlan(record,config);
+ const record=payload.pages[selected-1];let plan=adaptiveSourcePlan(record,config);
  persian.dataset.layout=plan.reason||'pending';
  if(plan.reason){persian.replaceChildren(...translationFallback);paintSourceCrops();return;}
  const fallback=translationFallback;let slide=createSourceLayout(record,plan);
@@ -219,6 +223,13 @@ async function paintPersianLayout(source,canonicalSource,id,selected){
  }
  if(previousCompanion&&slide.companion)slide.companion.open=previousCompanion.open;
  function install(...nodes){
+  if(plan.deferred?.length&&nodes[0]===slide.holder){
+   const remaining=element('section','reader-deferred-text');
+   remaining.dir='rtl';
+   renderBlocks(remaining,plan.deferred.filter(block=>!plan.tables.some(table=>
+    table.source_lines?.some(line=>block.source_lines.includes(line)))));
+   if(remaining.childNodes.length)nodes.splice(1,0,remaining);
+  }
   if(transcript&&nodes[0]?.classList?.contains('reader-slide-holder')){
    if(config.session==='s04'&&((selected>=6&&selected<=9)||[26,27,36,37].includes(selected)))nodes.splice(1,0,transcript);
    else nodes.push(transcript);
@@ -261,7 +272,32 @@ async function paintPersianLayout(source,canonicalSource,id,selected){
  try{await measurement.promise;}finally{if(layoutTask===measurement)layoutTask=null;}
  if(id!==serial||page!==selected)return;
  if(!fitted&&!fitDiagram(slide.stage,plan,measured.getContext('2d').getImageData(0,0,measured.width,measured.height))){
-  install(...fallback);paintSourceCrops();persian.dataset.layout='text-overflow';return;
+  const nodes=[...slide.stage.querySelectorAll('.reader-slide-text')];
+  const blocked=new Set();
+  const overflows=node=>node.scrollHeight>node.clientHeight+2||node.scrollWidth>node.clientWidth+2;
+  for(const [i,region] of plan.regions.entries()){
+   if(!region.scrollable&&overflows(nodes[i]))for(const n of region.block.source_lines)blocked.add(n);
+  }
+  // A PDF line can span multiple labels. Retain or replace the whole connected group.
+  let previous;
+  do{
+   previous=blocked.size;
+   for(const block of (plan.adaptiveBlocks||record.blocks))if(block.source_lines.some(n=>blocked.has(n))){
+    for(const n of block.source_lines)blocked.add(n);
+   }
+  }while(blocked.size!==previous);
+  const retained=plan.regions.filter(region=>!region.block.source_lines.some(n=>blocked.has(n)));
+  if(!retained.length||!blocked.size||plan.tables.length||plan.imageTranslations?.length||plan.regions.some(r=>r.clearRect||r.maskSourceLines)){
+   install(...fallback);paintSourceCrops();persian.dataset.layout='text-overflow';return;
+  }
+  plan={...plan,regions:retained,deferred:(plan.adaptiveBlocks||record.blocks).filter(block=>plan.deferred?.includes(block)||block.source_lines.some(n=>blocked.has(n)))};
+  slide=createSourceLayout(record,plan);
+  slide.holder.style.width=available+'px';slide.holder.style.height=slide.height*scale+'px';
+  slide.stage.style.transform=`scale(${scale})`;
+  install(slide.holder,...(slide.companion?[slide.companion]:[]),...fallback.filter(node=>node.nodeType===1&&node.matches('.reader-editorial')));
+  if(!fitSourceLayout(slide.stage)){
+   install(...fallback);paintSourceCrops();persian.dataset.layout='text-overflow';return;
+  }
  }
  const list=await source.getOperatorList(),boxes=source.recordedBBoxes;
  if(id!==serial||page!==selected)return;

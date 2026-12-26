@@ -2027,10 +2027,9 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===71
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
       && record.source_text_sha256==='e6deb73627a334bdc6b72f943170ba686622c0d9761e953844751e4c3f024c61'
-      && layout.translation_sha256==='a7b28740cc5144424fdc04a0849360b183f4875d15f68d5bc13d765c4411b6d8'){
+      && layout.translation_sha256==='8ca36915b70abfb3ab66211ea817744624690d8d4217947067cd350f9e47e91f'){
     for(const region of regions){
       if(region.block.source_lines[0]===1){
-        region.block={...region.block,fa:'برای همگرایی آموزش به چند دوره (Epoch) نیاز است؟'};
         region.keepTermsTogether=true;
       }
     }

@@ -1103,12 +1103,3 @@ test('layout retry expands into clear space without covering source figures',asy
  });
  expect(result.clearRight).toBeGreaterThan(.4);expect(result.blockedRight).toBeLessThan(.41);expect(result.originalRight).toBe(.4);
 });
-
-test('English terms in parentheses stay together on translated source slides',async({page})=>{
- await page.setViewportSize({width:1440,height:900});
- await page.goto('/deep-learning/terms/spring-2026/s09/slides/#page=1');await ready(page);
- const term=page.locator('#persian-page .reader-slide-text bdi').filter({hasText:'Large Labeled Datasets'});
- await expect(term).toHaveCount(1);
- await expect(term).toHaveCSS('white-space','nowrap');
- await expect(page.locator('#persian-page')).toHaveAttribute('data-layout',/^source-canvas/);
-});

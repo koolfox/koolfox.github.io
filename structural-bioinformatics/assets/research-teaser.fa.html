@@ -285,17 +285,120 @@
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s28">
+<article id="s28" class="ai">
+  <p class="eyebrow">گذار  /  روش کلاسیک</p>
+  <h1>پژوهش کلاسیک برای رسیدن به یک پپتید چه مسیری را طی می کند؟</h1>
+  <div class="body">
+<p class="lead">پیش از مدل های مولد، پاسخ از زنجیره کارهای آزمایشگاهی و محاسباتی می آمد؛ هر مرحله فرضیه ای برای مرحله بعد می ساخت و چرخه اصلاح ماه ها طول می کشید.</p><div class="flow4"><section><span class="step">۱</span><b>ساختار مرجع</b><p>تولید پروتئین هدف و کمپلکس، بلورسازی یا تصویربرداری، حل فاز و ساخت مدل اتمی. خروجی مختصات با وضوح محدود است، نه انرژی اتصال.</p></section><section><span class="step">۲</span><b>نقشه برداری رابط</b><p>جهش آلانین اسکن نشان می دهد کدام باقی مانده ها در اتصال نقش دارند <span class="cited"><sup dir="ltr"><a href="#ref-12" aria-label="منبع 12">[12]</a></sup>.</span>. تحلیل هات اسپات ها نشان می دهد سهم اندکی بیشترین اثر را دارند <span class="cited"><sup dir="ltr"><a href="#ref-13" aria-label="منبع 13">[13]</a></sup>.</span></p></section><section><span class="step">۳</span><b>کتابخانه و غربال</b><p>کتابخانه بزرگ توالی را می توان با نمایش فاژی غربال کرد <span class="cited"><sup dir="ltr"><a href="#ref-14" aria-label="منبع 14">[14]</a></sup>.</span>. نمونه کلاسیک، پپتید مقلد هورمون اریتروپویتین است که با همین غربال یافت شد <span class="cited"><sup dir="ltr"><a href="#ref-15" aria-label="منبع 15">[15]</a></sup>.</span></p></section><section><span class="step">۴</span><b>سنتز و آزمون</b><p>سنتز شیمیایی، تعیین ساختار کمپلکس، سنجش اتصال با SPR یا BLI و مهار در سلول. هر اصلاح ساختار یک چرخه کامل دیگر می خواهد.</p></section></div>
+  </div>
+  <p class="take">این زنجیره با حدس جایگزین نمی شود: هر گام فرضیه می دهد و گام تجربی بعدی آن را می سنجد. هوش مصنوعی پیشنهاد من برای تندتر کردن گام های تولید و اولویت بندی است، نه حذف آزمون.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s29" class="ai">
+  <p class="eyebrow">گذار  /  نقشه جایگزینی</p>
+  <h1>هوش مصنوعی کدام گام ها را عوض می کند و کدام را نه؟</h1>
+  <div class="body">
+<p class="lead">هر ردیف یک گام کلاسیک است. ستون آخر مرز من است: ابزار پیشنهاد می دهد، ولی اتصال، ایمنی و تصمیم نهایی را اثبات نمی کند.</p><table class="path dense"><thead><tr><th>گام</th><th>ابزار نمونه</th><th>چه چیزی تندتر می شود</th><th>چه چیزی جایگزین نمی شود</th></tr></thead><tbody><tr><th>ساختار و کمپلکس</th><td><bdi>AlphaFold2</bdi> <span class="cited"><sup dir="ltr"><a href="#ref-16" aria-label="منبع 16">[16]</a></sup>.</span> برای ساختار پروتئین<br><bdi>AlphaFold3</bdi> <span class="cited"><sup dir="ltr"><a href="#ref-17" aria-label="منبع 17">[17]</a></sup>.</span> برای ساختار کمپلکس</td><td>ساختار اولیه پروتئین و کمپلکس پیش از ساختار آزمایشگاهی</td><td>ساختار پیش بینی شده با مختصات بلور یکی نیست؛ خطای پپتید آزاد باید جدا سنجیده شود.</td></tr><tr><th>اسکلت و توالی</th><td><bdi>RFdiffusion</bdi> <span class="cited"><sup dir="ltr"><a href="#ref-18" aria-label="منبع 18">[18]</a></sup>.</span> برای اسکلت تازه<br><bdi>ProteinMPNN</bdi> <span class="cited"><sup dir="ltr"><a href="#ref-19" aria-label="منبع 19">[19]</a></sup>.</span> برای توالی روی اسکلت</td><td>ساخت اسکلت تازه و طراحی توالی به جای کتابخانه دستی</td><td>خروجی یک طراحی محاسباتی است؛ تاخوردگی و اتصالش باید آزمون شود.</td></tr><tr><th>بازنمایی و غربال</th><td><bdi>ESM-2</bdi> <span class="cited"><sup dir="ltr"><a href="#ref-20" aria-label="منبع 20">[20]</a></sup>.</span> برای بازنمایی توالی</td><td>امتیازدهی، خوشه بندی و اولویت بندی سریع کتابخانه</td><td>امتیاز مدل زبانی انرژی آزاد یا Kd نیست.</td></tr><tr><th>تولید نامزد</th><td><bdi>Qwen2.5-1.5B-Instruct</bdi> با <bdi>LoRA</bdi></td><td>پیشنهاد نامزد ساختاریافته و توضیح دلیل در کنار شمارش کامل</td><td>بدون بازبین قطعی هیچ خروجی مدل پذیرفته نمی شود.</td></tr><tr><th>تصمیم و آزمایش</th><td><bdi>SPR/BLI</bdi>، <bdi>ITC</bdi>، سلول گزارشگر</td><td>تأیید یا رد نامزد و تولید داده برای دور بعد</td><td>تنها منبع حقیقت درباره اتصال و مهار TNF است.</td></tr></tbody></table>
+  </div>
+  <p class="take">هوش مصنوعی گام های تولید و اولویت بندی را تندتر می کند. گام ساخت و آزمایش تجربی و تصمیم نهایی را جایگزین نمی کند.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s30" class="ai">
+  <p class="eyebrow">گذار  /  معماری پیشنهادی</p>
+  <h1>مدل کجای چرخه می نشیند و چه کسی تصمیم می گیرد؟</h1>
+  <div class="body">
+<p class="lead">شش گام زیر حلقه پیشنهادی من است؛ برچسب هر گام نوع شاهد آن را نشان می دهد و مدل فقط در گام دوم می نشیند.</p><div class="arch"><section><div class="head"><span class="num">۱</span><b>زمینه تأییدشده</b><span class="ev">مشاهده</span></div><p>فایل های 3WD5 و 4TWT با هش، نقش زنجیره ها، رابط ۴٫۵ Å، هات اسپات ها و سطح پنهان تأییدشده.</p></section><section><div class="head"><span class="num">۲</span><b>تولید نامزد</b><span class="ev">پیش بینی</span></div><p>Qwen برای پیشنهاد زبانی، RFdiffusion و ProteinMPNN برای اسکلت و توالی، و شمارش کامل کتابخانه M21. خروجی ساختاریافته.</p></section><section><div class="head"><span class="num">۳</span><b>بازبین قطعی</b><span class="ev">محاسبه</span></div><p>ثابت های داربست، فیلترهای توسعه پذیری، بازمحاسبه H_score و بررسی تکراری نبودن. خروجی نامعتبر رد می شود.</p></section><section><div class="head"><span class="num">۴</span><b>فهرست کوتاه</b><span class="ev">محاسبه</span></div><p>نامزدهای معتبر بر اساس H_score و تنوع مرتب می شوند و سقف بودجه سنتز از پیش تعیین می شود.</p></section><section><div class="head"><span class="num">۵</span><b>آزمایش تجربی</b><span class="ev">تجربی</span></div><p>سنتز، HPLC/MS، SPR/BLI یا ITC، رقابت با M21 و آدالیموماب و سلول گزارشگر. تنها منبع شاهد اتصال.</p></section><section><div class="head"><span class="num">۶</span><b>یادگیری و بازطراحی</b><span class="ev">بازخورد</span></div><p>نتیجه مثبت و منفی پس از تأیید کیفیت به داده ترجیح و کالیبراسیون اضافه می شود و مدل دوباره آموزش می بیند.</p></section></div><p class="archnote"><b>قاعده من:</b> مدل پیشنهاد می دهد، بازبین قطعی غربال می کند و آزمایش تجربی تصمیم می گیرد.</p>
+  </div>
+  <p class="take">هیچ خروجی مدل مستقیم به آزمایش نمی رود و هیچ خروجی بازبین هم بدون آزمون تجربی ادعای اتصال نیست.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s31" class="ai">
+  <p class="eyebrow">طراحی مدل  /  ورودی، خروجی و داده</p>
+  <h1>مدل چه می بیند، چه می سازد و با چه داده ای آموزش می بیند؟</h1>
+  <div class="body">
+<div class="three"><section><b>ورودی ساختاری</b><p>شناسه PDB، هش فایل، نقش زنجیره ها و رابط ۴٫۵ Å. در 3WD5: ۴۴۰۲ اتم؛ ۴۰ جفت باقی مانده، ۱۷ باقی مانده TNF و ۲۰ باقی مانده Fab.</p></section><section><b>ورودی طراحی</b><p>داربست و جایگاه ها. M21: توالی وحشی ACPPCLWQVLCG؛ ثابت 2C,3P,4P,5C,8Q,11C,12G؛ متغیر 1,6,7,9,10 با ۱۹ گزینه.</p></section><section><b>خروجی قراردادی</b><p>JSON کوتاه با توالی، جهش ها، دلیل و مرز ادعا. نمونه معتبر بازبین: NCPPCIYQIICG (جهش های A1N/L6I/W7Y/V9I/L10I)؛ H_score فقط پس از بازمحاسبه.</p></section></div><div class="pairs"><section><b>داده SFT: ۴۳ گفت و گو</b><p>۳۴ آموزش و ۹ اعتبارسنجی؛ ۲۴ پیشنهاد M21، ۵ حلقه Fab، ۱۰ کایمرا و ۴ نمونه رد فیلتر. همه برچسب ها از خروجی محاسباتی اند.</p></section><section><b>داده DPO: ۱۶ جفت ترجیح</b><p>۱۱ آموزش و ۵ اعتبارسنجی؛ ۱۲ جفت H_score بالاتر در همان رده و ۴ جفت اولویت فیلتر سخت بر H_score.</p></section><section><b>جداسازی و ردیابی</b><p>اعتبارسنجی جدا از آموزش؛ manifest.json با SHA-256 شش فایل ورودی. هیچ داده تجربی در آموزش نیست.</p></section></div>
+  </div>
+  <p class="take">این داده ها فقط قرارداد را نشان می دهند: ۴۳ و ۱۶ نمونه برای یادگیری واقعی کافی نیست و مدل تا امروز آموزشی ندیده است.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s32" class="ai">
+  <p class="eyebrow">طراحی مدل  /  آموزش و ارزیابی</p>
+  <h1>مدل را چگونه آموزش می دهم و موفقیت را چگونه می سنجم؟</h1>
+  <div class="body">
+<div class="split"><div><table class="path dense"><thead><tr><th>مرحله</th><th>تنظیم</th><th>مقدار</th></tr></thead><tbody><tr><th>مدل پایه</th><td>Qwen2.5-1.5B-Instruct</td><td>وزن پایه ثابت می ماند</td></tr><tr><th>LoRA</th><td>رتبه، alpha، dropout</td><td>۱۶، ۳۲، ۰٫۰۵</td></tr><tr><th>SFT</th><td>گام، نرخ یادگیری، بهینه ساز</td><td>۶۰، 2e-4، AdamW</td></tr><tr><th>DPO</th><td>گام، نرخ، batch × accum</td><td>۳۰، 1e-4، 2 × 2 با مدل مرجع ثابت</td></tr><tr><th>نمونه برداری</th><td>temperature، top_p</td><td>۰٫۸۵، ۰٫۹۵</td></tr><tr><th>اجرا</th><td>محل و وضعیت</td><td>فقط Kaggle یا Colab با GPU؛ اجرا نشده</td></tr></tbody></table></div><div class="plan"><ul><li>اعتبار: درصد پاسخ های با طول ۱۲، ثابت های درست و بدون سیستئین در جایگاه متغیر.</li><li>تنوع و کشف: شمار توالی های یکتا و کشف دوباره نامزدهای شناخته شده در اعتبارسنجی.</li><li>قرارداد: عبور از فیلترهای سخت و توافق H_score مدل با بازمحاسبه بازبین قطعی.</li><li>مقایسه سه بازو: مدل پایه، SFT و SFT+DPO روی همان پرسش های اعتبارسنجی.</li><li>هیچ عدد عملکردی تا اجرای واقعی ندارم و نمی سازم؛ جدول ارزیابی پس از اجرا پر می شود.</li></ul></div></div>
+  </div>
+  <p class="take">DPO فقط ترجیح H_score بالاتر در همان رده و اولویت فیلتر سخت را یاد می دهد، نه اتصال واقعی را.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s33" class="ai">
+  <p class="eyebrow">پیاده سازی  /  خواندن 3WD5 و 4TWT</p>
+  <h1>یک فایل PDB چگونه به زمینه ساختاری برای مدل تبدیل می شود؟</h1>
+  <div class="body">
+<figure class="annot"><code dir="ltr">TITLE     CRYSTAL STRUCTURE OF TNFALPHA IN COMPLEX WITH ADALIMUMAB FAB FRAGMENT
+EXPDTA    X-RAY DIFFRACTION
+SEQRES   1 A  157  VAL ARG SER SER SER ARG THR PRO SER ASP LYS PRO VAL
+ATOM      1  N   ARG A   6      14.249  40.850  35.625  1.00 63.58           N
+LINK         SG  CYS E   2                 CAK 38A E 103     1555   1555  1.66</code><figcaption>چهار خط از <bdi>3WD5</bdi> (TITLE، EXPDTA، SEQRES، ATOM) و یک خط LINK از <bdi>4TWT</bdi>. شش رکورد LINK در 4TWT سه سیستئین هر نسخه M21 (جایگاه های ۲، ۵ و ۱۱) را به <bdi>38A</bdi> وصل می کند.</figcaption></figure><div class="four"><section><b>۱. گزینش اتم</b><p>مدل اول و اتم سنگین با بیشترین اشغال: ۴۴۰۲ اتم؛ A ۱۱۸۷، L ۱۶۲۲، H ۱۵۹۳. آب و هیدروژن حذف می شوند.</p></section><section><b>۲. رابط ۴٫۵ Å</b><p>۴۰ جفت باقی مانده و ۲۵۲ جفت اتم؛ ۱۷ باقی مانده TNF و ۲۰ باقی مانده Fab. نزدیک ترین جفت <bdi>A:LYS65–L:ARG30</bdi> در ۲٫۳۴ Å.</p></section><section><b>۳. هات اسپات تماسی</b><p><bdi>A:ALA145</bdi> با ۷ تماس؛ <bdi>A:LYS65</bdi>، <bdi>A:GLN67</bdi> و <bdi>A:GLU146</bdi> هر یک ۴. این تعداد تماس است نه ΔBSA؛ بیشترین سطح پنهان TNF: <bdi>GLN67</bdi> با ۱۲۷٫۸ Å².</p></section><section><b>۴. تحویل به مدل</b><p><bdi>3wd5-context.json</bdi> با هش، زنجیره ها، جفت ها، هات اسپات ها، BSA تأییدشده و قرارداد بازبین؛ کنار آن <bdi>m21-prompt.txt</bdi> برای Qwen.</p></section></div>
+  </div>
+  <p class="take">این گام ها محاسبه قطعی و بازتولیدپذیرند. مدل فقط بسته ساختاریافته را می بیند و خروجی اش تا عبور از بازبین و آزمایش، نامزد محاسباتی است.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s34" class="ai">
+  <p class="eyebrow">پیاده سازی  /  اجرای محلی</p>
+  <h1>کدام بخش از این گردش کار امروز واقعا اجرا می شود؟</h1>
+  <div class="body">
+<p class="lead">دستورهای زیر را روی همین مک، بدون شبکه و با کتابخانه استاندارد پایتون اجرا کرده ام؛ خلاصه خروجی کنار هر دستور آمده است.</p><div class="lesson"><pre dir="ltr">$ python3 scripts/ai_redesign_pipeline.py selftest
+  atoms 4402 · pairs 40 · atom pairs 252 · Fab 20 · TNF 17
+$ python3 scripts/ai_redesign_pipeline.py context
+  3wd5-context.json + m21-prompt.txt
+$ python3 scripts/ai_redesign_pipeline.py verify --sequence NCPPCIYQIICG
+  valid true · H_score 5.411 · ΔH +1.1944 · GRAVY 0.7583
+$ python3 scripts/ai_redesign_pipeline.py verify --sequence DCPPCEEQIICG
+  valid false · net charge -3.0 outside [-2.5, +2.5]
+$ python3 scripts/ai_redesign_pipeline.py links | grep -c '"atom1"'
+  6</pre><div class="plan"><ul><li>بازبین: ثابت های M21، GRAVY ≤ 1.7، بار [-2.5, +2.5]، رشته آبگریز کمتر از ۴ و H_score از position_scores.csv.</li><li>NCPPCIYQIICG معتبر است (H 5.411)؛ DCPPCEEQIICG با H 2.7518 به دلیل بار منفی ۳ رد می شود.</li><li>تغییر 3wd5.pdb، 4twt.pdb یا هر فایل ثبت شده در manifest.json اجرا را با خطا متوقف می کند.</li><li>نوتبوک Qwen (۱۶ سلول، ۷ کد) اجرا نشده و فقط روی Kaggle یا Colab با GPU اجرا می شود.</li><li>verify فقط سازگاری با قرارداد را تأیید می کند، نه اتصال، Kd یا مهار TNF.</li></ul></div></div>
+  </div>
+  <p class="take">این بخش کوچک ستون محاسباتی گردش کار است: ورودی هش شده، خروجی ساختاریافته و بازبینی که هر بار همان نتیجه را می دهد.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s35" class="ai">
+  <p class="eyebrow">نقشه راه  /  پژوهش تا تولید</p>
+  <h1>از پژوهش تا تولید: کدام دروازه ها را باید رد کنم؟</h1>
+  <div class="body">
+<p class="lead">هر مرحله تا وقتی خروجی مرحله قبل از دروازه اش عبور نکند شروع نمی شود و معیار هر دروازه پیش از آزمایش نوشته می شود.</p><div class="gates"><section><b>۱. هدف و داده</b><p><span class="k">کار:</span> تعریف هدف، کاربرد و کنترل ها؛ ساختار مرجع با هش و نقش زنجیره ها.</p><p><span class="k">دروازه:</span> شمارش ها و هش تأیید شوند؛ کنترل مثبت و منفی مشخص باشد.</p><p class="state">انجام شده: محاسباتی</p></section><section><b>۲. تولید نامزد</b><p><span class="k">کار:</span> شمارش کامل M21، کتابخانه Fab، مولد ساختاری و مدل زبانی.</p><p><span class="k">دروازه:</span> خروجی ساختاریافته و قابل ردیابی، بدون ادعای اتصال.</p><p class="state">محاسباتی؛ دو مولد اجرا نشده</p></section><section><b>۳. بازبین و انتخاب</b><p><span class="k">کار:</span> فیلتر سخت، بازمحاسبه H_score، حذف نامعتبر و ساخت فهرست کوتاه.</p><p><span class="k">دروازه:</span> فقط نامزد معتبر و متنوع با بودجه سنتز محدود.</p><p class="state">انجام شده: محاسباتی</p></section><section><b>۴. ساخت و آزمون</b><p><span class="k">کار:</span> سنتز، HPLC/MS، SPR/BLI یا ITC، رقابت و سلول گزارشگر.</p><p><span class="k">دروازه:</span> بهبود تکرارشونده نسبت به کنترل در دو تکرار مستقل، بدون سمیت غیرقابل قبول.</p><p class="state">انجام نشده</p></section><section><b>۵. توسعه و تولید</b><p><span class="k">کار:</span> پایداری، پروتئاز، تجمع، ایمنی، فرمولاسیون، تولید GMP و مقررات.</p><p><span class="k">دروازه:</span> پروفایل قابل قبول، تولید بازتولیدپذیر و تأیید نهاد نظارتی.</p><p class="state">خارج از این ارایه</p></section></div>
+  </div>
+  <p class="take">این نقشه راه پیشنهاد من است. فقط بخشی از مرحله یک تا سه و آن هم در سطح محاسبه انجام شده؛ ساخت، آزمون تجربی و تولید انجام نشده است.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s36" class="ai">
+  <p class="eyebrow">وضعیت  /  انجام شده و برنامه</p>
+  <h1>چه چیزی انجام شده و گام بعدی من چیست؟</h1>
+  <div class="body">
+<div class="four"><section><b>مشاهده</b><p>مختصات 3WD5 و 4TWT با هش تأیید شده؛ ۴۴۰۲ اتم سنگین در 3WD5 و شش رکورد LINK در 4TWT. این ها داده خام آزمایشگران قبلی اند.</p></section><section><b>محاسبه محلی</b><p>رابط ۴۰ جفتی و ۲۵۲ جفت اتمی، شمارش کامل ۲٬۴۷۶٬۰۹۹ واریانت M21 و ۲۶٫۹ میلیارد فضای آزاد، ۱۲۰ پپتید Fab، بسته زمینه JSON، بازبین قطعی و آزمون های خودکار.</p></section><section><b>پیشنهاد، اجرا نشده</b><p>آموزش Qwen با SFT و DPO روی Kaggle یا Colab؛ پیش بینی ساختار و کمپلکس با ابزارهای ساختاری؛ داکینگ و شبیه سازی کوتاه. هیچ خروجی مدلی هنوز ندارم.</p></section><section><b>آزمایش، انجام نشده</b><p>سنتز و کنترل کیفیت، SPR/BLI یا ITC، رقابت با M21 و آدالیموماب، مهار TNF در سلول، پایداری و ایمنی. هیچ اتصال یا میل ترکیبی اندازه گیری نشده است.</p></section></div>
+  </div>
+  <p class="take">گام بعدی من اجرای آموزش Qwen روی Kaggle یا Colab و سپس آزمون آزمایشگاهی فهرست کوتاه است؛ تا آن زمان هر خروجی فقط نامزد محاسباتی است.</p>
+  <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s37">
   <p class="eyebrow">جمع بندی</p>
   <h1>چه چیزی نشان داده ام و چه چیزی هنوز باز است؟</h1>
   <div class="body">
-<div class="three"><section><b>مشاهده و محاسبه</b><p>رابط Fab و TNF در 3WD5 با ۱۵۶۳٫۷ <bdi>Å²</bdi> سطح پنهان، قطعه های Fab، و اپی توپ تقریبا جدای M21 (جاکارد ۰٫۰۳۲).</p></section><section><b>پیش بینی</b><p>۲٬۴۷۶٬۰۹۹ واریانت M21 شمرده شد، ۲۴ نامزد و ۱۲۰ پپتید Fab با فیلتر انتخاب شدند و فضای ۲۶٫۹ میلیاردی به طور دقیق شمرده شد.</p></section><section><b>باز مانده</b><p>اتصال، میل ترکیبی و مهار TNF؛ آموزش Qwen؛ و آزمون فرضیه تقلید اپی توپ Fab.</p></section></div>
+<div class="three"><section><b>مشاهده و محاسبه</b><p>رابط Fab و TNF در 3WD5 با ۱۵۶۳٫۷ <bdi>Å²</bdi> سطح پنهان، قطعه های Fab، و اپی توپ تقریبا جدای M21 (جاکارد ۰٫۰۳۲).</p></section><section><b>پیش بینی</b><p>۲٬۴۷۶٬۰۹۹ واریانت M21 شمرده شد، ۲۴ نامزد و ۱۲۰ پپتید Fab با فیلتر انتخاب شدند و فضای ۲۶٫۹ میلیاردی به طور دقیق شمرده شد.</p></section><section><b>باز مانده و گام بعدی</b><p>اتصال، میل ترکیبی و مهار TNF؛ اجرای آموزش Qwen روی Kaggle یا Colab؛ آزمون فرضیه تقلید اپی توپ Fab؛ و اجرای مرحله های ساخت و آزمون در نقشه راه.</p></section></div>
   </div>
   <p class="take">پیام من این است که هر پیشنهاد را با نوع مدرک آن بیان کنم و ادعا را به اندازه مدرک نگه دارم.</p>
   <footer><span>حسام شینی</span><span>از آنتی بادی تا پپتید پیشنهادی</span><bdi class="deck-number"></bdi></footer>
 </article>
 
-<article id="s29" class="bibliography">
+<article id="s38" class="bibliography">
   <p class="eyebrow">منابع</p>
   <h1>منابع این ارایه</h1>
   <div class="body refs" dir="ltr" lang="en">
@@ -306,13 +409,22 @@
       <li id="ref-4">Luzi S, Kondo Y, Bernard E, Stadler LKJ, Vaysburd M, Winter G, et al. Subunit disassembly and inhibition of TNFalpha by a semi-synthetic bicyclic peptide. Protein Eng Des Sel. 2015;28(2):45-52. <a href="https://doi.org/10.1093/protein/gzu055">doi:10.1093/protein/gzu055</a>.</li>
       <li id="ref-5">wwPDB. <a href="https://www.wwpdb.org/documentation/file-format-content/format33/sect2.html">PDB format 3.3: TITLE, COMPND and EXPDTA records.</a></li>
       <li id="ref-6">Shrake A, Rupley JA. Environment and exposure to solvent of protein atoms. Lysozyme and insulin. J Mol Biol. 1973;79(2):351-71. <a href="https://doi.org/10.1016/0022-2836(73)90011-9">doi:10.1016/0022-2836(73)90011-9</a>.</li>
-    </ol>
-    <ol start="7">
       <li id="ref-7">Hu S, Liang S, Guo H, Zhang D, Li H, Wang X, et al. Comparison of the inhibition mechanisms of adalimumab and infliximab in treating tumor necrosis factor alpha-associated diseases from a molecular view. J Biol Chem. 2013;288(38):27059-67. <a href="https://doi.org/10.1074/jbc.M113.491530">doi:10.1074/jbc.M113.491530</a>.</li>
       <li id="ref-8">Kyte J, Doolittle RF. A simple method for displaying the hydropathic character of a protein. J Mol Biol. 1982;157(1):105-32. <a href="https://doi.org/10.1016/0022-2836(82)90515-0">doi:10.1016/0022-2836(82)90515-0</a>.</li>
       <li id="ref-9">Qwen Team. <a href="https://arxiv.org/abs/2412.15115">Qwen2.5 Technical Report</a>. arXiv:2412.15115. 2024.</li>
       <li id="ref-10">Hu EJ, Shen Y, Wallis P, Allen-Zhu Z, et al. <a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models</a>. arXiv:2106.09685. 2021.</li>
+    </ol>
+    <ol start="11">
       <li id="ref-11">Rafailov R, Sharma A, Mitchell E, Ermon S, Manning CD, Finn C. <a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a>. arXiv:2305.18290. 2023.</li>
+      <li id="ref-12">Cunningham BC, Wells JA. High-resolution epitope mapping of hGH-receptor interactions by alanine-scanning mutagenesis. Science. 1989;244(4908):1081-5. <a href="https://doi.org/10.1126/science.2471267">doi:10.1126/science.2471267</a>.</li>
+      <li id="ref-13">Bogan AA, Thorn KS. Anatomy of hot spots in protein interfaces. J Mol Biol. 1998;280(1):1-9. <a href="https://doi.org/10.1006/jmbi.1998.1843">doi:10.1006/jmbi.1998.1843</a>.</li>
+      <li id="ref-14">Smith GP. Filamentous fusion phage: novel expression vectors that display cloned antigens on the virion surface. Science. 1985;228(4705):1315-7. <a href="https://doi.org/10.1126/science.4001944">doi:10.1126/science.4001944</a>.</li>
+      <li id="ref-15">Wrighton NC, Farrell FX, Chang R, Kashyap AK, Barbone FP, Mulcahy LS, et al. Small peptides as potent mimetics of the protein hormone erythropoietin. Science. 1996;273(5274):458-63. <a href="https://doi.org/10.1126/science.273.5274.458">doi:10.1126/science.273.5274.458</a>.</li>
+      <li id="ref-16">Jumper J, Evans R, Pritzel A, Green T, Figurnov M, Ronneberger O, et al. Highly accurate protein structure prediction with AlphaFold. Nature. 2021;596(7873):583-9. <a href="https://doi.org/10.1038/s41586-021-03819-2">doi:10.1038/s41586-021-03819-2</a>.</li>
+      <li id="ref-17">Abramson J, Adler J, Dunger J, Evans R, Green T, Pritzel A, et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature. 2024;630(8016):493-500. <a href="https://doi.org/10.1038/s41586-024-07487-w">doi:10.1038/s41586-024-07487-w</a>.</li>
+      <li id="ref-18">Watson JL, Juergens D, Bennett NR, Trippe BL, Yim J, Eisenach HE, et al. De novo design of protein structure and function with RFdiffusion. Nature. 2023;620(7976):1089-100. <a href="https://doi.org/10.1038/s41586-023-06415-8">doi:10.1038/s41586-023-06415-8</a>.</li>
+      <li id="ref-19">Dauparas J, Anishchenko I, Bennett N, Bai H, Ragotte RJ, Milles LF, et al. Robust deep learning-based protein sequence design using ProteinMPNN. Science. 2022;378(6615):49-56. <a href="https://doi.org/10.1126/science.add2187">doi:10.1126/science.add2187</a>.</li>
+      <li id="ref-20">Lin Z, Akin H, Rao R, Hie B, Zhu Z, Lu W, et al. Evolutionary-scale prediction of atomic-level protein structure with a language model. Science. 2023;379(6637):1123-30. <a href="https://doi.org/10.1126/science.ade2574">doi:10.1126/science.ade2574</a>.</li>
     </ol>
   </div>
   <p class="take">همه عددها از خروجی های اجرا شده من در ۱۹ دسامبر ۲۰۲۶ آمده اند و فایل های منبع با SHA-256 در رکورد پژوهش ثبت شده اند. نامزدها نیازمند اعتبارسنجی تجربی اند.</p>

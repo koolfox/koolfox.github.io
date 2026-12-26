@@ -1,16 +1,16 @@
 {
   "title": "از آنتی‌بادی تا پپتید پیشنهادی",
-  "subtitle": "بررسی محاسباتی رابط Fab–TNF، طراحی واریانت‌های M21 و ممیزی فضای قطعه‌های Fab",
+  "subtitle": "بررسی محاسباتی رابط Fab–TNF، طراحی واریانت‌های M21، ممیزی فضای قطعه‌های Fab و گذار به گردش کار هوش مصنوعی",
   "author": "حسام شینی",
   "supervisor": "دکتر فرزانه محمدی فارسانی",
   "course": "بیوانفورماتیک ساختاری",
   "semester": "پاییز ۱۴۰۵",
   "institution": "موسسه آموزش عالی نقش جهان",
-  "reviewed_utc": "2026-12-19T00:00:00Z",
-  "status": "محتوای علمی بازبینی‌شده از خروجی‌های اجراشدهٔ ۱۹ دسامبر ۲۰۲۶؛ اتصال، میل ترکیبی و مهار TNF هیچ نامزد به‌صورت تجربی اندازه‌گیری نشده است.",
+  "reviewed_utc": "2026-12-26T00:00:00Z",
+  "status": "محتوای علمی از خروجی‌های اجراشدهٔ ۱۹ دسامبر ۲۰۲۶ و خط لولهٔ محلی ۲۶ دسامبر ۲۰۲۶؛ آموزش Qwen و پیش‌بینی ساختاری اجرا نشده و اتصال، میل ترکیبی و مهار TNF هیچ نامزد به‌صورت تجربی اندازه‌گیری نشده است.",
   "deck": {
     "public_html": "assets/research-teaser.fa.html",
-    "slides": 29,
+    "slides": 38,
     "standalone_export": "scripts/export_research_teaser.py",
     "pdf": "assets/BioML-Amin-study.pdf"
   },
@@ -40,6 +40,38 @@
     },
     "kaggle_qwen_peptide_design_template.ipynb": {
       "sha256": "3b8c1bc8818c231cf25502825e31d9f97dfd4fbea1ba0b7d6e0e3ba0c1cbf34e"
+    },
+    "design_sft.jsonl": {
+      "sha256": "0f18002ebf9697a0a061f0ffe01a592171043aaf579a722161fe17e41fc09b14",
+      "bytes": 74866
+    },
+    "design_preference.jsonl": {
+      "sha256": "593abb82df5e9d84add5805ea3d1ab8cadafb7ecdb9ab30819ccff15fcfbed97",
+      "bytes": 29764
+    },
+    "position_scores.csv": {
+      "sha256": "3a05d0184a3718c43ba6c5697b251b4a098e897eaade85510b6471e6f1b7628d",
+      "bytes": 17396
+    },
+    "top_candidates.csv": {
+      "sha256": "1e27ac5299295ee2e74a4f4e991378e74915e0f855d2385ecb72e5a20d1df6d6",
+      "bytes": 2423
+    },
+    "manifest.json": {
+      "sha256": "317f79cbb76e9fe7b7655d837a9c40adc75ad03c3f7ec6b1eaf1da1a5d6bfd7a",
+      "bytes": 907
+    },
+    "03-qwen-peptide-lora.ipynb": {
+      "sha256": "3b8c1bc8818c231cf25502825e31d9f97dfd4fbea1ba0b7d6e0e3ba0c1cbf34e",
+      "bytes": 32785
+    },
+    "3wd5-context.json": {
+      "sha256": "485335038465b08b1b54c5ba2dfb4d8fabad7b52a4c4a012ce6330cae57f4f0a",
+      "bytes": 12761
+    },
+    "m21-prompt.txt": {
+      "sha256": "19bb38b74c08c68b6e90f64cae59d48dd97b3c64f14146b130912a702f0c1062",
+      "bytes": 1446
     }
   },
   "records": {
@@ -802,6 +834,217 @@
       "total": 56,
       "single_structure": 30,
       "two_structure": 26
+    },
+    "ai_redesign": {
+      "source": "scripts/ai_redesign_pipeline.py (Python standard library only; deterministic, no network)",
+      "context_file": "data/processed/ai-redesign/3wd5-context.json",
+      "prompt_file": "data/processed/ai-redesign/m21-prompt.txt",
+      "manifest_file": "data/processed/qwen-seed/manifest.json",
+      "manifest_files_verified": 6,
+      "geometry": {
+        "pdb_id": "3WD5",
+        "sha256": "fae6eee1b06b8cba0a466280dbc32563efaa54ec639afd921cb610d17debd216",
+        "cutoff_A": 4.5,
+        "atoms": 4402,
+        "atoms_by_chain": {
+          "A": 1187,
+          "H": 1593,
+          "L": 1622
+        },
+        "modelled_residues_by_chain": {
+          "A": 152,
+          "H": 214,
+          "L": 213
+        },
+        "residue_pairs": 40,
+        "atom_pairs": 252,
+        "target_contact_residues": 17,
+        "binder_contact_residues": 20,
+        "closest_pair": {
+          "pair": "A:LYS65–L:ARG30",
+          "distance_A": 2.34
+        },
+        "target_hotspots_by_contact_count": [
+          {
+            "residue": "A:ALA145",
+            "contact_residues": 7,
+            "min_distance_A": 3.05
+          },
+          {
+            "residue": "A:LYS65",
+            "contact_residues": 4,
+            "min_distance_A": 2.34
+          },
+          {
+            "residue": "A:GLN67",
+            "contact_residues": 4,
+            "min_distance_A": 2.58
+          },
+          {
+            "residue": "A:GLU146",
+            "contact_residues": 4,
+            "min_distance_A": 2.66
+          },
+          {
+            "residue": "A:GLU23",
+            "contact_residues": 3,
+            "min_distance_A": 3.14
+          },
+          {
+            "residue": "A:ALA111",
+            "contact_residues": 3,
+            "min_distance_A": 3.11
+          }
+        ],
+        "verified_bsa_reference": {
+          "delta_bsa_total_A2": 1563.7,
+          "delta_bsa_tnf_A2": 805.2,
+          "delta_bsa_fab_A2": 758.5,
+          "top_buried_target": [
+            {
+              "residue": "GLN67",
+              "area_A2": 127.8
+            },
+            {
+              "residue": "GLU146",
+              "area_A2": 80.1
+            },
+            {
+              "residue": "GLN21",
+              "area_A2": 76.1
+            },
+            {
+              "residue": "ALA145",
+              "area_A2": 75.6
+            },
+            {
+              "residue": "LYS65",
+              "area_A2": 67.6
+            }
+          ]
+        }
+      },
+      "links_4twt": {
+        "pdb_id": "4TWT",
+        "sha256": "4d8c79cb4903999840a7f6f808e30df0815b143c6be04f997ed1a024761a796f",
+        "count": 6,
+        "records": [
+          {
+            "atoms": "CYS:SG->38A:CAK",
+            "partner": "E:2->E:103",
+            "distance_A": 1.66
+          },
+          {
+            "atoms": "CYS:SG->38A:CAJ",
+            "partner": "E:5->E:103",
+            "distance_A": 1.68
+          },
+          {
+            "atoms": "CYS:SG->38A:CAL",
+            "partner": "E:11->E:103",
+            "distance_A": 1.66
+          },
+          {
+            "atoms": "CYS:SG->38A:CAK",
+            "partner": "F:2->F:101",
+            "distance_A": 1.6
+          },
+          {
+            "atoms": "CYS:SG->38A:CAJ",
+            "partner": "F:5->F:101",
+            "distance_A": 1.65
+          },
+          {
+            "atoms": "CYS:SG->38A:CAL",
+            "partner": "F:11->F:101",
+            "distance_A": 1.63
+          }
+        ]
+      },
+      "verifier": {
+        "table": "data/processed/qwen-seed/position_scores.csv",
+        "wt_sequence": "ACPPCLWQVLCG",
+        "wt_h_score": 4.2167,
+        "wt_valid": true,
+        "valid_example": {
+          "sequence": "NCPPCIYQIICG",
+          "valid": true,
+          "mutations": [
+            "A1N",
+            "L6I",
+            "W7Y",
+            "V9I",
+            "L10I"
+          ],
+          "h_score": 5.411,
+          "delta_h_vs_wt": 1.1944,
+          "gravy": 0.7583,
+          "net_charge": 0.0
+        },
+        "rejected_examples": [
+          {
+            "sequence": "VCPPCIFQIICG",
+            "valid": false,
+            "violations": [
+              "GRAVY 1.7417 > 1.7"
+            ],
+            "h_score": 4.1998,
+            "delta_h_vs_wt": -0.0169,
+            "gravy": 1.7417,
+            "net_charge": 0.0
+          },
+          {
+            "sequence": "DCPPCEEQIICG",
+            "valid": false,
+            "violations": [
+              "net charge -3.0 outside [-2.5, +2.5]"
+            ],
+            "h_score": 2.7518,
+            "delta_h_vs_wt": -1.4649,
+            "gravy": -0.0917,
+            "net_charge": -3.0
+          }
+        ],
+        "note": "H_score is recomputed from position_scores.csv in arbitrary units; validity only means consistency with the M21 scaffold/filter contract, not binding or Kd."
+      },
+      "training_template": {
+        "notebook": "notebooks/03-qwen-peptide-lora.ipynb",
+        "cells": 16,
+        "code_cells": 7,
+        "executed": false,
+        "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "lora": {
+          "r": 16,
+          "alpha": 32,
+          "dropout": 0.05
+        },
+        "sft": {
+          "steps": 60,
+          "learning_rate": 0.0002,
+          "optimizer": "AdamW",
+          "grad_accum": 4
+        },
+        "dpo": {
+          "steps": 30,
+          "learning_rate": 0.0001,
+          "batch_size": 2,
+          "grad_accum": 2,
+          "beta": 0.1
+        },
+        "generation": {
+          "temperature": 0.85,
+          "top_p": 0.95
+        },
+        "data": {
+          "sft_samples": 43,
+          "sft_train": 34,
+          "sft_val": 9,
+          "dpo_pairs": 16,
+          "dpo_train": 11,
+          "dpo_val": 5
+        }
+      },
+      "claim_boundary": "Structure parsing, interface geometry, manifest checks and verifier recomputation are deterministic calculations on deposited inputs. Qwen training, structure prediction, docking and all experimental binding/neutralization tests have not been run."
     }
   },
   "references": [
@@ -859,6 +1102,51 @@
       "id": "ref-11",
       "citation": "Rafailov R, Sharma A, Mitchell E, Ermon S, Manning CD, Finn C. Direct Preference Optimization: Your Language Model is Secretly a Reward Model. arXiv:2305.18290. 2023.",
       "url": "https://arxiv.org/abs/2305.18290"
+    },
+    {
+      "id": "ref-12",
+      "citation": "Cunningham BC, Wells JA. High-resolution epitope mapping of hGH-receptor interactions by alanine-scanning mutagenesis. Science. 1989;244(4908):1081-5. doi:10.1126/science.2471267.",
+      "url": "https://doi.org/10.1126/science.2471267"
+    },
+    {
+      "id": "ref-13",
+      "citation": "Bogan AA, Thorn KS. Anatomy of hot spots in protein interfaces. J Mol Biol. 1998;280(1):1-9. doi:10.1006/jmbi.1998.1843.",
+      "url": "https://doi.org/10.1006/jmbi.1998.1843"
+    },
+    {
+      "id": "ref-14",
+      "citation": "Smith GP. Filamentous fusion phage: novel expression vectors that display cloned antigens on the virion surface. Science. 1985;228(4705):1315-7. doi:10.1126/science.4001944.",
+      "url": "https://doi.org/10.1126/science.4001944"
+    },
+    {
+      "id": "ref-15",
+      "citation": "Wrighton NC, Farrell FX, Chang R, Kashyap AK, Barbone FP, Mulcahy LS, et al. Small peptides as potent mimetics of the protein hormone erythropoietin. Science. 1996;273(5274):458-63. doi:10.1126/science.273.5274.458.",
+      "url": "https://doi.org/10.1126/science.273.5274.458"
+    },
+    {
+      "id": "ref-16",
+      "citation": "Jumper J, Evans R, Pritzel A, Green T, Figurnov M, Ronneberger O, et al. Highly accurate protein structure prediction with AlphaFold. Nature. 2021;596(7873):583-9. doi:10.1038/s41586-021-03819-2.",
+      "url": "https://doi.org/10.1038/s41586-021-03819-2"
+    },
+    {
+      "id": "ref-17",
+      "citation": "Abramson J, Adler J, Dunger J, Evans R, Green T, Pritzel A, et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature. 2024;630(8016):493-500. doi:10.1038/s41586-024-07487-w.",
+      "url": "https://doi.org/10.1038/s41586-024-07487-w"
+    },
+    {
+      "id": "ref-18",
+      "citation": "Watson JL, Juergens D, Bennett NR, Trippe BL, Yim J, Eisenach HE, et al. De novo design of protein structure and function with RFdiffusion. Nature. 2023;620(7976):1089-100. doi:10.1038/s41586-023-06415-8.",
+      "url": "https://doi.org/10.1038/s41586-023-06415-8"
+    },
+    {
+      "id": "ref-19",
+      "citation": "Dauparas J, Anishchenko I, Bennett N, Bai H, Ragotte RJ, Milles LF, et al. Robust deep learning-based protein sequence design using ProteinMPNN. Science. 2022;378(6615):49-56. doi:10.1126/science.add2187.",
+      "url": "https://doi.org/10.1126/science.add2187"
+    },
+    {
+      "id": "ref-20",
+      "citation": "Lin Z, Akin H, Rao R, Hie B, Zhu Z, Lu W, et al. Evolutionary-scale prediction of atomic-level protein structure with a language model. Science. 2023;379(6637):1123-30. doi:10.1126/science.ade2574.",
+      "url": "https://doi.org/10.1126/science.ade2574"
     }
   ]
 }

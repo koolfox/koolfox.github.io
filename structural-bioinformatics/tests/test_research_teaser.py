@@ -37,14 +37,54 @@ class TeaserChecks(unittest.TestCase):
         ids = list(dict.fromkeys(re.findall(r'href="#ref-(\d+)"', PAGE)))
         refs = re.findall(r'<li id="ref-(\d+)">', PAGE)
         self.assertEqual(ids, refs)
-        self.assertEqual(refs, [str(i) for i in range(1, 12)])
+        self.assertEqual(refs, [str(i) for i in range(1, 21)])
         self.assertEqual(PAGE.count("</sup>"), PAGE.count("</sup>.</span>"))
         self.assertEqual(len(re.findall(r'href="#ref-(\d+)"[^>]*>\[\1\]', PAGE)), len(re.findall(r'href="#ref-', PAGE)))
         self.assertEqual(PAGE.count("[Internet]"), PAGE.count("[cited 2026 Dec "))
         self.assertEqual(PAGE.count("[Internet]"), PAGE.count("Available from:"))
         urls = re.findall(r'<li id="ref-\d+">.*?href="(https://[^"]+)"', SLIDES[-1])
-        self.assertEqual(len(set(urls)), 11)
+        self.assertEqual(len(set(urls)), 20)
         self.assertEqual([r["url"] for r in RECORD["references"]], urls)
+        for n in range(12, 21):
+            self.assertIn(f'href="#ref-{n}"', PAGE)
+
+    def test_ai_transition_section_and_record(self):
+        ids = [re.search(r'id="(s\d+)"', slide).group(1) for slide in SLIDES]
+        self.assertEqual(ids, [f"s{i}" for i in range(1, 39)])
+        ai = R["ai_redesign"]
+        self.assertEqual(ai["geometry"]["atoms"], 4402)
+        self.assertEqual(ai["geometry"]["atoms_by_chain"], {"A": 1187, "H": 1593, "L": 1622})
+        self.assertEqual(ai["geometry"]["residue_pairs"], 40)
+        self.assertEqual(ai["geometry"]["atom_pairs"], 252)
+        self.assertEqual(ai["geometry"]["target_contact_residues"], 17)
+        self.assertEqual(ai["geometry"]["binder_contact_residues"], 20)
+        self.assertEqual(
+            ai["geometry"]["closest_pair"], {"pair": "A:LYS65–L:ARG30", "distance_A": 2.34}
+        )
+        self.assertEqual(ai["links_4twt"]["count"], 6)
+        self.assertEqual(ai["manifest_files_verified"], 6)
+        verifier = ai["verifier"]
+        self.assertEqual(verifier["valid_example"]["sequence"], "NCPPCIYQIICG")
+        self.assertAlmostEqual(verifier["valid_example"]["h_score"], 5.4110, places=7)
+        self.assertAlmostEqual(verifier["valid_example"]["delta_h_vs_wt"], 1.1944, places=7)
+        self.assertEqual(
+            verifier["valid_example"]["mutations"], ["A1N", "L6I", "W7Y", "V9I", "L10I"]
+        )
+        self.assertEqual(verifier["rejected_examples"][0]["violations"], ["GRAVY 1.7417 > 1.7"])
+        self.assertEqual(
+            verifier["rejected_examples"][1]["violations"], ["net charge -3.0 outside [-2.5, +2.5]"]
+        )
+        self.assertFalse(ai["training_template"]["executed"])
+        self.assertEqual(ai["training_template"]["data"]["sft_samples"], 43)
+        self.assertEqual(ai["training_template"]["data"]["dpo_pairs"], 16)
+        for phrase in ("هوش مصنوعی", "نامزد محاسباتی", "آموزش Qwen", "۴۴۰۲", "NCPPCIYQIICG"):
+            self.assertIn(phrase, TEXT)
+        self.assertEqual(RECORD["references"][11]["url"], "https://doi.org/10.1126/science.2471267")
+        self.assertEqual(RECORD["references"][-1]["url"], "https://doi.org/10.1126/science.ade2574")
+        for key in ("design_sft.jsonl", "design_preference.jsonl", "position_scores.csv",
+                    "top_candidates.csv", "manifest.json", "03-qwen-peptide-lora.ipynb",
+                    "3wd5-context.json", "m21-prompt.txt"):
+            self.assertIn(key, RECORD["sources"])
 
     def test_structure_figure_matches_pdb(self):
         project = runpy.run_path(str(ROOT / "scripts/teaser_art.py"))["projection"]

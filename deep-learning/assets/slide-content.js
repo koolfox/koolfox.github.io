@@ -2533,7 +2533,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && record.source_text_sha256==='a425071cd8ba09ee16114db96fd45c9c4f8c57fc0c1fd1cd594e4dfce778c365'
       && layout.translation_sha256==='bc1ee4a359769d77300bcf243db5bcadeb4e9ff07841600176d4baea14f1c85c'){
     const y={0:[.10,.21],1:[.25,.31],2:[.31,.37],3:[.37,.43],4:[.43,.51],5:[.53,.59],6:[.63,.68],7:[.68,.735],8:[.735,.79],9:[.855,.92]};
-    for(const region of regions){const i=region.block.source_lines[0];if(y[i]){const nested=[2,3,4,5,7,8].includes(i);region.slot=[.04,y[i][0],nested?.92:.96,y[i][1]];region.font=i===0?35:(window.matchMedia('(min-width: 1200px)').matches?22:20);region.keepTermsTogether=true;}}
+    for(const region of regions){const i=region.block.source_lines[0];if(y[i]){const nested=[2,3,4,5,7,8].includes(i);region.slot=[.04,y[i][0],nested?.92:.96,y[i][1]];region.font=i===0?35:(globalThis.matchMedia?.('(min-width: 1200px)').matches?22:20);region.keepTermsTogether=true;}}
   }
   if (sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===1
       && sourceIdentity.sourceSha256==='f736f7c4b6be0a031d8faf340a1f5737542a69e74ed59346d9c208028adfcec7'
@@ -2781,13 +2781,60 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
   return {reason: null, regions, layout, imageTranslations, replacementFigure, focusImage, figureLabels: record.image_text || [], tables:record.tables || [], nativeMath:record.blocks.filter(block=>block.kind!=='not_visible'&&block.latex&&(!persian.test(block.fa||'')||block.source_fragments))};
 }
 
+// Match visible text to its exact PDF fragment before considering a larger group.
+function resolveLayoutBlock(block,geometry,record){
+  if(block.kind==='not_visible'||block.source_refs||block.source_fragments||!block.fa)return [block];
+  const norm=text=>text.normalize('NFKC').replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[\s:]/g,'').toLowerCase();
+  const units=block.source_lines.flatMap(line=>{
+    const entry=geometry.get(line);
+    if(!entry)return [];
+    return entry.parts?.length?entry.parts.map(({text},part)=>({line,part,en:text})):[{line,en:record.lines[line]}];
+  });
+  const fragment=(fa,refs)=>({...block,fa,source_refs:refs,source_lines:[...new Set(refs.map(ref=>ref.line))]});
+  if(block.visible_en){
+    const matches=units.filter(ref=>norm(ref.en)===norm(block.visible_en));
+    return matches.length===1&&norm(block.visible_en)?[fragment(block.fa,matches)]:[block];
+  }
+  if(block.latex||block.kind==='math')return [block];
+  const rows=block.fa.split('\n').map(text=>text.trim()).filter(Boolean);
+  const number=text=>norm(text).match(/^(\d+)[.)]/)?.[1];
+  if(rows.length===units.length&&rows.length>1&&new Set(rows.map(number)).size===rows.length&&
+     rows.every((text,i)=>number(text)&&number(text)===number(units[i].en))){
+    return rows.map((text,i)=>fragment(text,[units[i]]));
+  }
+  const clausesByRole=rows.length>1?rows:block.fa.split('؛').map(text=>text.trim());
+  if(clausesByRole.length===2&&clausesByRole.every(Boolean)&&units.length>1){
+    const metrics=units.map(ref=>ref.part===undefined?geometry.get(ref.line):geometry.get(ref.line).parts[ref.part]);
+    const [title,...rest]=metrics;
+    const uniqueTitle=title.font_size>1.3*Math.max(...rest.map(item=>item.font_size));
+    const separated=rest.every(item=>item.rect[1]>=title.rect[3]||item.rect[0]>=title.rect[2]);
+    const anchor=units[0].en.includes(':')&&clausesByRole[0].includes(':');
+    if(uniqueTitle&&separated&&anchor){
+      return [fragment(clausesByRole[0],[units[0]]),fragment(clausesByRole[1],units.slice(1))];
+    }
+  }
+  if(!units.some(ref=>ref.part!==undefined))return [block];
+  const clauses=block.fa.split('؛').map(text=>text.trim());
+  if(clauses.length<2||clauses.some(text=>!text))return [block];
+  const starts=clauses.map(text=>{
+    const anchors=[...text.matchAll(/\(([A-Za-z][^()]*)\)/g)].map(m=>norm(m[1]));
+    if(/^گام\s*[۰-۹0-9]+$/.test(text))anchors.push(norm(text.replace('گام','Step')));
+    if(/^https?:/.test(text))anchors.push(norm(text));
+    const matches=units.flatMap((ref,i)=>anchors.some(a=>norm(ref.en)===a||norm(ref.en).startsWith(a+'('))?[i]:[]);
+    return matches.length===1?matches[0]:-1;
+  });
+  if(starts[0]!==0||starts.some((start,i)=>i&&start<=starts[i-1]))return [block];
+  return clauses.map((text,i)=>fragment(text,units.slice(starts[i],starts[i+1])));
+}
+
 // Keep source ink for ambiguous blocks. Only translated regions with their own
 // source lines are eligible for independent replacement.
 export function adaptiveSourcePlan(record,identity){
   const exact=sourceLayoutPlan(record,identity);
   if(!exact.reason||!record.source_layout)return exact;
   const geometry=new Map(record.source_layout.lines.map(line=>[line.index,line]));
-  const blocks=record.blocks.flatMap(block=>{
+  const resolved=record.blocks.flatMap(block=>resolveLayoutBlock(block,geometry,record));
+  const blocks=resolved.flatMap(block=>{
     if(block.kind==='not_visible'||block.visible_en||block.source_refs||block.source_fragments||block.latex||block.kind==='math')return [block];
     const rows=(block.fa||'').split('\n').map(row=>row.trim()).filter(Boolean);
     const lines=block.source_lines.map(index=>geometry.get(index));
@@ -2809,7 +2856,7 @@ export function adaptiveSourcePlan(record,identity){
     }
     return groups.map((group,i)=>({...block,fa:rows[i],source_lines:group.map(line=>line.index)}));
   });
-  if(blocks.length>record.blocks.length){
+  if(blocks.length>record.blocks.length||blocks.some((block,i)=>block!==record.blocks[i])){
     const split=sourceLayoutPlan({...record,blocks});
     if(!split.reason)return {...split,adaptiveBlocks:blocks};
   }
@@ -2822,7 +2869,7 @@ export function adaptiveSourcePlan(record,identity){
     if(block.kind==='not_visible'||!persian.test(block.fa||'')){accepted.push(block);continue;}
     const isolated={...record,blocks:[block],tables:[],image_text:[]};
     const probe=sourceLayoutPlan(isolated);
-    if(probe.reason||!probe.regions.length||block.source_lines.some(line=>owners.get(line)>1)){
+    if(probe.reason||!probe.regions.length||(!block.source_refs&&block.source_lines.some(line=>owners.get(line)>1))){
       deferred.push(block);
     }else accepted.push(block);
   }

@@ -115,6 +115,9 @@ function fitDiagram(stage,plan,pixels){
  const labels=[];
  for(const [i,region] of plan.regions.entries()){
   const node=nodes[i],text=region.block.fa.trim();
+  if(/^(?:گام|سر)\s*[۰-۹0-9]+$/.test(text)){
+   Object.assign(node.style,{lineHeight:'1',textAlign:'center',whiteSpace:'nowrap'});
+  }
   const match=text.match(/^(کلید|مقدار|پرس‌?وجوی?)\s*([۰-۹0-9]+)(?:\s*\([^()]*\))?$/);
   if(match){
    const prefix=match[1]==='کلید'?'K':match[1]==='مقدار'?'V':'Q';
@@ -147,7 +150,7 @@ function fitDiagram(stage,plan,pixels){
   if(!labels.length)return false;
   for(const node of nodes){
    if(node.scrollHeight<=node.clientHeight+2&&node.scrollWidth<=node.clientWidth+2)continue;
-   if(node.dir==='ltr'||node.querySelector('code,.katex'))return false;
+   if(node.dir==='ltr'||node.querySelector('code,.katex'))continue;
    node.style.lineHeight='1.15';
   }
   if(!fitSourceLayout(stage))return false;
@@ -163,6 +166,102 @@ function fitDiagram(stage,plan,pixels){
   stage.parentElement.after(legend);
  }
  return true;
+}
+
+// Search uniform source pixels for captions that cannot be mapped line by line.
+// A failed placement is atomic: the original text stays readable below the figure.
+function placeCaptions(holder,blocks,record){
+ const stage=holder.querySelector('.reader-slide-stage');
+ if(!stage||!blocks.length||record.tables?.length||blocks.some(block=>block.kind==='reference'))return false;
+ const width=stage.offsetWidth,height=stage.offsetHeight;
+ if(!width||!height||!canvas.width||!canvas.height)return false;
+ const raster=element('canvas');raster.width=width;raster.height=height;
+ const ctx=raster.getContext('2d');ctx.drawImage(canvas,0,0,width,height);
+ const pixels=new Uint32Array(ctx.getImageData(0,0,width,height).data.buffer);
+ const color=pixels[0];
+ if((color>>>24)!==255)return false;
+ const cell=8,cols=Math.floor(width/cell),rows=Math.floor(height/cell);
+ const free=new Uint8Array(cols*rows).fill(1);
+ for(let y=0;y<rows*cell;y++)for(let x=0;x<cols*cell;x++){
+  if(pixels[y*width+x]!==color)free[Math.floor(y/cell)*cols+Math.floor(x/cell)]=0;
+ }
+ const reserve=(x,y,w,h)=>{
+  for(let j=Math.max(0,Math.floor(y/cell)-1);j<Math.min(rows,Math.ceil((y+h)/cell)+1);j++){
+   free.fill(0,j*cols+Math.max(0,Math.floor(x/cell)-1),j*cols+Math.min(cols,Math.ceil((x+w)/cell)+1));
+  }
+ };
+ for(const node of stage.querySelectorAll('.reader-slide-text'))reserve(node.offsetLeft,node.offsetTop,node.offsetWidth,node.offsetHeight);
+ const placed=[];
+ let previousBox=null;
+ const ink=ctx.getImageData(0,0,1,1).data;
+ const dark=.2126*ink[0]+.7152*ink[1]+.0722*ink[2]<140;
+ for(const block of blocks){
+  if(block.kind==='not_visible')continue;
+  const lines=record.source_layout.lines.filter(line=>block.source_lines.includes(line.index));
+  const anchor=lines[0]?.rect||[0,0,1,1];
+  const node=element('div','reader-slide-text reader-auto-caption');
+  node.dir='rtl';
+  Object.assign(node.style,{position:'absolute',height:'auto',visibility:'hidden',lineHeight:'1.3',whiteSpace:'pre-line',
+   fontSize:Math.max(20,Math.min(32,(lines[0]?.font_size||20)*width/record.source_layout.width))+'px',
+   color:dark?'#fff':'#111',textAlign:'right'});
+  if(block.latex)math(node,block);else addText(node,block.fa,block.presentation||{});
+  stage.append(node);
+  const heights=new Int32Array(cols+1),candidates=[];
+  for(let row=1;row<rows-1;row++){
+   const stack=[0];
+   for(let x=1;x<cols;x++){
+    heights[x]=x<cols-1&&free[row*cols+x]?heights[x]+1:0;
+    while(heights[stack.at(-1)]>heights[x]){
+     const h=heights[stack.pop()],left=stack.at(-1)+1,w=x-left;
+     if(w<12||h<4)continue;
+     const y=(row-h+1)*cell;
+     const distance=previousBox?Math.abs(previousBox.bottom-y)+Math.abs(previousBox.right-x*cell):
+      Math.abs(anchor[1]*height-y)+Math.abs(anchor[0]*width-left*cell);
+     candidates.push({x:left*cell,y,w:w*cell,h:h*cell,score:distance-w});
+    }
+    stack.push(x);
+   }
+  }
+  const sizes=new Map();let found=false;
+  for(const box of candidates.sort((a,b)=>a.score-b.score)){
+   if(!sizes.has(box.w)){
+    node.style.width=box.w+'px';
+    sizes.set(box.w,[node.scrollWidth,node.scrollHeight]);
+   }
+   const [w,h]=sizes.get(box.w);
+   if(w>box.w||h>box.h)continue;
+   Object.assign(node.style,{left:box.x+'px',top:box.y+'px',width:box.w+'px',height:h+'px'});
+   reserve(box.x,box.y,box.w,h);previousBox={right:box.x+box.w,bottom:box.y+h};placed.push(node);found=true;break;
+  }
+  if(!found){
+   node.remove();placed.forEach(item=>item.remove());
+   // Preserve the whole diagram at its source aspect ratio and extend only the text area.
+   const caption=element('div','reader-slide-text reader-flow-caption');
+   caption.dir='rtl';
+   Object.assign(caption.style,{top:height+'px',left:'0',width:'100%',height:'auto',padding:'12px 32px 20px',
+    color:dark?'#fff':'#111',backgroundColor:`rgb(${ink[0]} ${ink[1]} ${ink[2]})`,lineHeight:'1.45',
+    fontSize:Math.max(24,Math.min(34,16*width/Math.max(1,holder.clientWidth)))+'px',overflowWrap:'anywhere'});
+   for(const item of blocks){
+    if(item.kind==='not_visible')continue;
+    const row=element('div');
+    if(item.latex)math(row,item);else addText(row,item.fa,item.presentation||{});
+    caption.append(row);
+   }
+   stage.append(caption);
+   for(const size of [30,28,26,24]){
+    if(caption.offsetHeight<=height*.45)break;
+    if(size<parseFloat(caption.style.fontSize))caption.style.fontSize=size+'px';
+   }
+   if(caption.scrollWidth>width+2||caption.offsetHeight>height*.45){caption.remove();return false;}
+   stage.querySelector('canvas').style.height=height+'px';
+   stage.style.height=(height+caption.offsetHeight)+'px';
+   holder.style.height=Math.ceil((height+caption.offsetHeight)*parseFloat(holder.style.width)/width)+'px';
+   holder.dataset.captionMode='extended';
+   return true;
+  }
+ }
+ placed.forEach(node=>node.style.visibility='visible');
+ return placed.length>0;
 }
 
 function preserveFigure(record){
@@ -201,7 +300,23 @@ function preserveFigure(record){
 async function paintPersianLayout(source,canonicalSource,id,selected){
  const record=payload.pages[selected-1];let plan=adaptiveSourcePlan(record,config);
  persian.dataset.layout=plan.reason||'pending';
- if(plan.reason){persian.replaceChildren(...translationFallback);paintSourceCrops();return;}
+ if(plan.reason){
+  persian.replaceChildren(...translationFallback);paintSourceCrops();
+  if(!record.source_layout||record.tables?.length)return;
+  const candidate=createSourceLayout(record,{layout:record.source_layout,regions:[],figureLabels:record.image_text||[],tables:[],nativeMath:[]});
+  const width=Math.max(280,document.querySelector('.reader-translation').clientWidth-32)*zoom;
+  const scale=width/candidate.width;
+  candidate.holder.style.width=width+'px';candidate.holder.style.height=candidate.height*scale+'px';
+  candidate.stage.style.transform=`scale(${scale})`;
+  candidate.background.width=canvas.width;candidate.background.height=canvas.height;
+  candidate.background.getContext('2d').drawImage(canvas,0,0);
+  persian.prepend(candidate.holder);
+  if(placeCaptions(candidate.holder,record.blocks,record)){
+   persian.replaceChildren(candidate.holder,...(candidate.companion?[candidate.companion]:[]),...translationFallback.filter(node=>node.matches?.('.reader-editorial')));
+   persian.dataset.layout='source-captioned';
+  }else candidate.holder.remove();
+  return;
+ }
  const fallback=translationFallback;let slide=createSourceLayout(record,plan);
  const tableState=[...persian.querySelectorAll('.reader-table-viewport')].map(node=>({left:node.scrollLeft,top:node.scrollTop,focused:document.activeElement===node}));
  const previousCompanion=persian.querySelector('.reader-figure-labels');
@@ -295,7 +410,7 @@ async function paintPersianLayout(source,canonicalSource,id,selected){
   slide.holder.style.width=available+'px';slide.holder.style.height=slide.height*scale+'px';
   slide.stage.style.transform=`scale(${scale})`;
   install(slide.holder,...(slide.companion?[slide.companion]:[]),...fallback.filter(node=>node.nodeType===1&&node.matches('.reader-editorial')));
-  if(!fitSourceLayout(slide.stage)){
+  if(!fitSourceLayout(slide.stage)&&!fitDiagram(slide.stage,plan,measured.getContext('2d').getImageData(0,0,measured.width,measured.height))){
    install(...fallback);paintSourceCrops();persian.dataset.layout='text-overflow';return;
   }
  }
@@ -367,7 +482,13 @@ async function paintPersianLayout(source,canonicalSource,id,selected){
  if(id!==serial||page!==selected)return;
  if(canonicalOps.fnArray.length!==list.fnArray.length||!list.fnArray.every((value,index)=>value===canonicalOps.fnArray[index])){install(...fallback);persian.dataset.layout='operator-mismatch';return;}
  const current=canonicalSource.render({canvas:null,canvasContext:proxy,viewport,transform:ratio===1?null:[ratio,0,0,ratio,0,0],background:'#ffffff',operationsFilter:index=>{suppress=selectedOps.has(index);return true;}});layoutTask=current;
- try{await current.promise;if(id===serial&&page===selected)persian.dataset.layout=(plan.figureLabels?.length||plan.tables?.length)?'source-canvas-figure-companion':'source-canvas';}catch(error){if(id===serial&&page===selected){install(...fallback);persian.dataset.layout='render-fallback';}if(error?.name!=='RenderingCancelledException')console.warn('Slide layout render failed',error);}finally{if(layoutTask===current)layoutTask=null;}
+ try{await current.promise;if(id===serial&&page===selected){
+   persian.dataset.layout=(plan.figureLabels?.length||plan.tables?.length)?'source-canvas-figure-companion':'source-canvas';
+   if(plan.deferred?.length&&placeCaptions(slide.holder,plan.deferred,record)){
+    persian.querySelector('.reader-deferred-text')?.remove();
+    persian.dataset.layout='source-captioned';
+   }
+  }}catch(error){if(id===serial&&page===selected){install(...fallback);persian.dataset.layout='render-fallback';}if(error?.name!=='RenderingCancelledException')console.warn('Slide layout render failed',error);}finally{if(layoutTask===current)layoutTask=null;}
 }
 function paintSourceCrops(){
  for(const target of persian.querySelectorAll('[data-source-crop]')){

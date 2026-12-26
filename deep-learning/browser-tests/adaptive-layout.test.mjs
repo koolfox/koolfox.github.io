@@ -24,3 +24,46 @@ test('merged translation preserves both source bullets and displays the translat
  assert.deepEqual(plan.regions.flatMap(r=>r.block.source_lines),[0]);
  assert.deepEqual(plan.deferred.map(b=>b.fa),['• اول و دوم']);
 });
+
+import {execFileSync} from 'node:child_process';
+import {readFileSync,existsSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+
+test('spring 2026 plans use the current checkout and retain every Persian block',()=>{
+ const root=fileURLToPath(new URL('../../',import.meta.url));
+ const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',maxBuffer:8000000});
+ const files=git('ls-tree','--name-only','HEAD:deep-learning/content/source-layout/spring-2026').trim().split('\n').filter(f=>f.endsWith('.json'));
+ const totals={direct:0,partial:0,unresolved:0};
+ const missing=[];
+ for(const file of files){
+  const [layout,translated,source]=['source-layout','translations','source-slides'].map(folder=>{
+   const name='deep-learning/content/'+folder+'/spring-2026/'+file;
+   return JSON.parse(existsSync(root+name)?readFileSync(root+name,'utf8'):git('show','HEAD:'+name));
+  });
+  assert.equal(layout.source_sha256,source.source.sha256);
+  assert.equal(translated.source_sha256,layout.source_sha256);
+  assert.equal(translated.pages.length,layout.pages.length);
+  for(const [i,page] of translated.pages.entries()){
+   const location=file+'#'+page.number;
+   const geometry=layout.pages[i];
+   assert.equal(page.source_text_sha256,geometry.source_text_sha256,location);
+   assert.equal(page.source_text_sha256,source.pages[i].source_text_sha256,location);
+   const plan=adaptiveSourcePlan({...page,source_layout:geometry,lines:source.pages[i].lines},
+    {term:'spring-2026',session:file.slice(0,-5),sourceSha256:layout.source_sha256});
+   if(plan.reason){totals.unresolved++;missing.push(location);continue;}
+   if(plan.deferred?.length)totals.partial++;else totals.direct++;
+   for(const region of plan.regions){
+    assert.ok(region.slot.every(Number.isFinite),location);
+    assert.ok(region.slot[2]>region.slot[0]&&region.slot[3]>region.slot[1],location);
+   }
+   for(const block of plan.adaptiveBlocks||page.blocks){
+    if(block.kind==='not_visible'||!/[آ-ی]/.test(block.fa)||plan.deferred?.includes(block))continue;
+    assert.ok(plan.regions.some(r=>r.block.source_lines.some(n=>block.source_lines.includes(n)))||
+     plan.tables.some(t=>t.source_lines?.some(n=>block.source_lines.includes(n)))||
+     plan.nativeMath.includes(block),location+' missing '+block.source_lines);
+   }
+  }
+ }
+ assert.equal(Object.values(totals).reduce((a,b)=>a+b),1303);
+ console.log(totals,missing);
+});

@@ -24,3 +24,10 @@ test('only overwrite visible ink on an uninterrupted flat background',()=>{
   for(let x=0;x<80;x++)paint(x,9,[0,0,0]);
   assert.equal(sample(),null);
 });
+
+test('short diagram aliases retain the verified translation without duplicating English',()=>{
+  const record={image_text:[{en:'DOWN; LOSE; motion',fa:'DOWN (پایین)؛ LOSE (باخت).؛ UP (بالا)',verified:true}]};
+  assert.equal(figurePhrase(record,{label:0,part:0}).text,'پایین');
+  assert.equal(figurePhrase(record,{label:0,part:1}).text,'باخت');
+  assert.equal(figurePhrase(record,{label:0,part:2}).text,'UP (بالا)');
+});

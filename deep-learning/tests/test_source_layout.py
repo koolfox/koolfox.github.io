@@ -42,6 +42,28 @@ class SourceLayoutTests(unittest.TestCase):
         self.assertEqual(page['source_layout']['unmatched_lines'], [0, 1])
         self.assertFalse(page['source_layout']['visual_reviewed'])
 
+    def test_measured_caption_is_bound_to_verified_translation_and_source_image(self):
+        page = self.layout["pages"][0]
+        page["images"] = [{"rect": [.2, .2, .7, .7]}]
+        slot = dict(rect=[.3, .4, .5, .6], label=0, range=[0, 5], size=14,
+                    color="#222222", background="#ffffff")
+        page["caption_slots"] = [slot]
+        self.flush()
+        loaded = self.fixture.load()["pages"][0]
+        self.assertEqual(loaded["source_layout"]["caption_slots"], [slot])
+        for changes in (dict(label=-1), dict(range=[0, 50]), dict(range=[0, 0]),
+                        dict(rect=[.01, .02, .1, .12]), dict(size=3),
+                        dict(color="url(bad)"), dict(align="justify")):
+            with self.subTest(changes=changes):
+                page["caption_slots"] = [{**slot, **changes}]
+                self.flush()
+                with self.assertRaisesRegex(ValueError, "measured|outside"):
+                    self.fixture.load()
+        page["caption_slots"] = [slot, slot.copy()]
+        self.flush()
+        with self.assertRaisesRegex(ValueError, "Overlapping"):
+            self.fixture.load()
+
     def test_translation_correction_invalidates_geometry(self):
         self.fixture.translation['pages'][0]['blocks'][0]['fa'] = 'عنوان اصلاح‌شده'
         self.fixture.flush()

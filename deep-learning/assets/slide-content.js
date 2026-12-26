@@ -2012,6 +2012,20 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
     for(const region of regions){const term=terms[region.block.source_lines[0]];if(term)region.manualAccents=[{text:term,color:'#ffc000'}];}
   }
   let imageTranslations=embeddedCaptions(record,sourceIdentity);
+  // Image labels can be baked into a raster or split into columns in a
+  // single translation. Each measured slot points into the verified text.
+  if(sourceIdentity.term==='spring-2026'){
+    for(const slot of layout.caption_slots||[]){
+      const item=record.image_text?.[slot.label];
+      if(!item?.verified||!Array.isArray(slot.range))continue;
+      const [start,end]=slot.range,chars=Array.from(item.fa);
+      if(start<0||end>chars.length||end<=start)continue;
+      const text=chars.slice(start,end).join('').replace(/[\u064b-\u0654]/gu,'').trim();
+      if(!text)continue;
+      imageTranslations.push({rect:slot.rect,text,font:slot.size,weight:slot.weight||400,align:slot.align||'center',
+        background:slot.background,color:slot.color,centerY:true});
+    }
+  }
   if(sourceIdentity.term==='spring-2026' && sourceIdentity.session==='s05' && record.number===67 && record.source_text_sha256==='661efe6eb99c60d2540cef55a2eb85e9b345d3bf9102b5c3fe03182087b77d8e' && layout.translation_sha256==='183228a933fe63be130a9fdbdc5e307e3d70a40bad54c2b01217e788b58db3d5'){
     for(const [x0,x1,text] of [[.165,.26,'کانولوشن'],[.325,.42,'زیرنمونه گیری'],[.455,.55,'کانولوشن'],[.565,.655,'زیرنمونه گیری']])
       imageTranslations.push({rect:[x0,.78,x1,.815],text,background:'#fff',color:'#111',font:11,align:'center'});
@@ -4125,7 +4139,8 @@ export function figurePhrase(record, anchor) {
   const source=en[anchor.part].trim(),target=fa[anchor.part].trim();
   // Preserve the tokens in language, transcription and translation examples.
   if(!/[آ-ی]/u.test(target)||/^(NULL |He loved |Er liebte |I love )/i.test(source))return null;
-  const text=target.replace(/[(]([A-Za-z &-]+)[)]$/u,(s,t)=>t.toLowerCase()===source.toLowerCase()?'':s)
+  const text=target.replace(/[(]([A-Za-z &-]+)[)](?=\.?$)/u,(s,t)=>t.toLowerCase()===source.toLowerCase()?'':s)
+    .replace(/^([a-zA-Z]+) \(([آ-ی‌ ]+)\)\.?$/u,(s,t,fa)=>t===source?fa:s)
     .replace(/[\u064b-\u0652]/gu,'').trim();
   if(!text||text.startsWith('«'+source))return null;
   return {text,source};
@@ -4167,9 +4182,52 @@ export function figureSurface(image, box) {
   return {background:'rgb('+bg.join(',')+')',color:'rgb('+fg.join(',')+')'};
 }
 
+// The font's painted descent can extend below its line box. Keep a clear
+// gap before the next figure, even when a translated heading wraps twice.
+function clearHeadingEdge(slide,plan) {
+  const {stage,height}=slide;
+  const screen=stage.getBoundingClientRect();
+  if(!screen.height)return;
+  const nodes=stage.querySelectorAll('.reader-slide-text');
+  for(const [index,region] of plan.regions.entries()){
+    const node=nodes[index];
+    if(!node||region.block.kind!=='heading'||region.rotate||region.vertical||region.rect[1]>.22)continue;
+    const [left,top,right]=region.slot;
+    const below=plan.layout.images.filter(({rect:[x,y,r,b]})=>
+      x<right && r>left && y>=region.rect[3]-.006 && b-y>.035 && r-x>.04);
+    if(!below.length)continue;
+    const ceiling=Math.max(.012,...plan.regions.filter(other=>other!==region&&
+      other.slot[0]<right&&other.slot[2]>left&&other.slot[1]<top).map(other=>other.slot[3]+.006));
+    const bottom=Math.min(...below.map(img=>img.rect[1]))-.015;
+    const range=document.createRange();range.selectNodeContents(node);
+    const edge=(range.getBoundingClientRect().bottom-screen.top)/screen.height;
+    if(edge<=bottom||ceiling>=top)continue;
+    const shift=Math.min(top-ceiling,edge-bottom);
+    if(shift<=0||plan.layout.images.some(({rect:[x,y,r,b]})=>x<right&&r>left&&y<top&&b>top-shift))continue;
+    node.style.top=(top-shift)*height+'px';
+  }
+}
+
+// Enlarge a label only over pixels that match the original backing. An
+// adjacent arrow or a line of text disqualifies that particular expansion.
+function cleanMargin(image,base,trial,background){
+  const {width,height,data}=image;
+  const [l,t,r,b]=base.map((v,i)=>Math.round(v*(i%2?height:width)));
+  const [x0,y0,x1,y1]=trial.map((v,i)=>Math.round(v*(i%2?height:width)));
+  if(x0<1||y0<1||x1>=width||y1>=height)return false;
+  const rgb=background.match(/\d+/g).map(Number);
+  for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
+    if(x>=l&&x<r&&y>=t&&y<b)continue;
+    const k=(y*width+x)*4;
+    if(Math.abs(data[k]-rgb[0])>30||Math.abs(data[k+1]-rgb[1])>30||Math.abs(data[k+2]-rgb[2])>30)return false;
+  }
+  return true;
+}
+
 export function localizeFigureText(slide,record,plan,reference=slide.background) {
+  clearHeadingEdge(slide,plan);
   const anchors=plan.layout.figure_anchors;
-  if(!anchors?.length||plan.replacementFigure||plan.imageTranslations?.length)return;
+  if(!anchors?.length||plan.replacementFigure)return;
   const {stage,width,height}=slide;
   const box=stage.getBoundingClientRect();
   if(!box.width||!box.height)return;
@@ -4188,17 +4246,32 @@ export function localizeFigureText(slide,record,plan,reference=slide.background)
     const [x0,y0,x1,y1]=anchor.rect;
     const line=(y1-y0)*height/anchor.rows;
     if(line<7||(x1-x0)*width<11||line>(x1-x0)*width*1.3)return 'small';
-    if(reserved.some(rect=>intersects(rect,anchor.rect)))return 'occupied';
+    if(reserved.some(rect=>intersects(rect,anchor.rect))){
+      // Existing, explicitly positioned captions take precedence over OCR.
+      if(plan.imageTranslations?.some(item=>intersects(item.rect,anchor.rect)))return null;
+      return 'occupied';
+    }
     let reason='background';
     // Vision sometimes stops at the letters rather than the line box.
     // Expand only into a blank rim. Never paint over another anchor.
-    for(const [dx,dy] of [[0,0],[1,1],[2,1],[1,2],[3,2]]){
+    const attempts=[[0,0],[1,1],[2,1],[1,2],[3,2],[1,0],[0,1],[2,0],[0,2],[3,0],[0,3],[2,2]];
+    let first;
+    for(const [attempt,[dx,dy]] of attempts.entries()){
       const l=x0-dx/width,t=y0-dy/height,r=x1+dx/width,b=y1+dy/height;
       const area=[l,t,r,b];
       if(reserved.some(rect=>intersects(rect,area))||
           anchors.some(other=>other!==anchor&&intersects(other.rect,area)))continue;
-      const surface=figureSurface(pixels,area);
+      const surface=first?.surface||figureSurface(pixels,area);
       if(!surface)continue;
+      if(first){
+        if(!cleanMargin(pixels,first.area,area,surface.background))continue;
+      }else{
+        first={area,surface};
+        attempts.length=attempt+1;
+        for(const [x,y] of [[1,1],[3,1],[1,3],[4,3],[6,1],[8,3],[2,5],[10,5],[15,3],[18,6]]){
+          attempts.push([dx+x,dy+y]);
+        }
+      }
       const w=(r-l)*width,h=(b-t)*height;
       const node=element('div','reader-slide-text reader-image-translation');
       node.dataset.figureAnchor=anchor.label+'-'+anchor.part;

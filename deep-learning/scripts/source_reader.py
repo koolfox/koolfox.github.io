@@ -460,6 +460,29 @@ def apply_source_layout(root, term_id, session_id, catalog, translations, pages)
         graphics = geometry.get("graphics", [])
         require(isinstance(graphics, list) and all(isinstance(item, dict) and rectangle(item.get("rect"))
                 for item in graphics), "Invalid source vector bounds")
+        slots = geometry.get("caption_slots", [])
+        require(isinstance(slots, list), "Invalid measured caption list")
+        for i, slot in enumerate(slots):
+            require(isinstance(slot, dict) and rectangle(slot.get("rect"))
+                    and type(slot.get("label")) is int and 0 <= slot["label"] < len(content["image_text"]),
+                    "Invalid measured caption geometry")
+            label = content["image_text"][slot["label"]]
+            span = slot.get("range")
+            require(label.get("verified") is True and isinstance(span, list) and len(span) == 2
+                    and all(type(n) is int for n in span) and 0 <= span[0] < span[1] <= len(label["fa"])
+                    and label["fa"][span[0]:span[1]].strip(), "Invalid measured translation span")
+            require(type(slot.get("size")) in {int, float} and 9 <= slot["size"] <= 60
+                    and slot.get("align", "center") in ("left", "center", "right")
+                    and slot.get("weight", 400) in (400, 500, 600, 700)
+                    and all(isinstance(slot.get(k), str) and re.fullmatch(r"#[0-9a-f]{6}", slot[k])
+                            for k in ("color", "background")), "Invalid measured caption style")
+            lft, top, right, bottom = slot["rect"]
+            require(any(x <= (lft+right)/2 <= x2 and y <= (top+bottom)/2 <= y2
+                        for x, y, x2, y2 in (image["rect"] for image in images)),
+                    "Caption outside the source image")
+            require(not any(max(lft, x) < min(right, x2) and max(top, y) < min(bottom, y2)
+                            for x, y, x2, y2 in (s["rect"] for s in slots[:i])),
+                    "Overlapping measured captions")
         anchors = geometry.get("figure_anchors", [])
         require(isinstance(anchors, list), "Invalid figure anchor list")
         for anchor in anchors:

@@ -4,6 +4,14 @@ const persian = /[\u0620-\u063f\u0641-\u064a\u066e-\u066f\u0671-\u06d3\u06fa-\u0
 const bullet = /^(\s*)([•●▪◦–-]|\d+[.)])\s+(.+)$/;
 const pairedTerms = new Map([['least', 'کمترین'], ['most', 'بیشترین']]);
 const sourceTerms = new Map([...pairedTerms, ['training data','دادهٔ آموزش'], ['test data','دادهٔ آزمون'], ['training','آموزش'], ['test','آزمون'], ['overfitting','بیش‌برازش'], ['regularize','منظم‌سازی'], ['gradient','گرادیان'], ['constant','ثابت'], ['constant(i.e.,modelparameter)','ثابت (یعنی پارامتر مدل)'], ['intuition','شهود'], ['e.g','برای مثال'], ['forxorproblem','برای مسئله XOR'], ['directedgraph','گرافی جهت‌دار'], ['nodes','گره‌ها'], ['edges','یال‌ها'], ['forwardpass','گذر رو به جلو (Forward Pass)'], ['backwardpass','گذر رو به عقب (Backward Pass)'], ['forexample','برای مثال'], ['increase','افزایش'], ['reduce','کاهش']].map(([term,target])=>[term.replace(/\s/g,""),target]));
+const emphasisTerms = new Map([
+  ['approach',['رویکرد','روش']],['objective',['هدف']],['patternofinterest',['الگوی مورد نظر','الگوی موردنظر']],
+  ['generalcase',['حالت کلی']],['solution',['راه حل','راه‌حل']],['dataset',['مجموعه داده','مجموعه‌داده']],
+  ['encoder',['رمزگذار','کدگذار']],['decoder',['رمزگشا','کدگشا']],['derivative',['مشتق']],
+  ['input',['ورودی']],['output',['خروجی']],['query',['پرس‌وجو','پرس و جو']],['key',['کلید']],
+  ['value',['مقدار']],['simple',['ساده']],['complex',['پیچیده']],['hiddenstate',['حالت پنهان']],
+  ['attention',['توجه']],['self-attention',['خودتوجهی']],['model',['مدل']],['loss',['زیان']],
+]);
 let referenceTargets = new Map();
 const referenceKey = value => value.replace(/\ufffe/g, '-').replace(/\/$/, '');
 
@@ -88,7 +96,8 @@ export function addText(parent, text, style = {}, options = {}) {
   for (const accent of style.accents || []) {
     const english = accent.text.trim().replace(/^[•–-]\s*/, '');
     const sourceKey=english.toLowerCase().replace(/\s/g,'').replace(/[:;,.]+$/,'');
-    const target = (options.sourceColors ? sourceTerms.get(sourceKey)||sourceTerms.get(english.toLowerCase()) : pairedTerms.get(english.toLowerCase())) || english;
+    const translated=options.sourceColors?emphasisTerms.get(sourceKey)?.find(term=>text.includes(term)):null;
+    const target = translated || (options.sourceColors ? sourceTerms.get(sourceKey)||sourceTerms.get(english.toLowerCase()) : pairedTerms.get(english.toLowerCase())) || english;
     if (!target || !(options.sourceColors ? /^#[0-9a-f]{6}$/i.test(accent.color || '') : readingColor(accent.color))) continue;
     const start = text.toLowerCase().indexOf(target.toLowerCase());
     if (start < 0 || text.toLowerCase().indexOf(target.toLowerCase(), start + target.length) >= 0) continue;
@@ -2952,6 +2961,8 @@ export function createSourceLayout(record, plan) {
     node.dataset.sourceLines = region.block.source_lines.join(',');
     if(region.scrollable){node.dataset.scrollable='true';node.tabIndex=0;node.style.overflowY='auto';node.setAttribute('aria-label','نقل‌قول؛ برای خواندن ادامه اسکرول کنید');}
     if (region.align) node.style.textAlign=region.align;
+    else if(region.block.kind==='heading'&&Math.abs(region.rect[0]+region.rect[2]-1)<.015&&
+            Math.abs(x0+x1-1)<.015)node.style.textAlign='center';
     if (region.lineHeight) node.style.lineHeight=region.lineHeight;
     if (region.block.presentation?.bold) node.style.fontWeight = '700';
     if (region.block.presentation?.italic) node.style.fontStyle = 'italic';
@@ -3036,7 +3047,17 @@ export function fitSourceLayout(stage) {
       for (const factor of [.95, .90, .85, .80, .75, .70]) {
         if (size * factor < 16 || size * factor * scale < 12) continue;
         node.style.fontSize = `${size * factor}px`;
-        if (fits(node)) break;
+        if (fits(node)) {
+          // Pick the largest fitting size between adjacent steps, including fractional PDF sizes.
+          let low=size*factor,high=size*Math.min(1,factor+.05);
+          while(high-low>.15){
+            const mid=(low+high)/2;
+            node.style.fontSize=mid+'px';
+            if(fits(node))low=mid;else high=mid;
+          }
+          node.style.fontSize=low+'px';
+          break;
+        }
       }
     }
     if (!fits(node)) {

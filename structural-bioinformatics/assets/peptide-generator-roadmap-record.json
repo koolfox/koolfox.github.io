@@ -1,0 +1,207 @@
+{
+  "title": "از صفر تا ساخت مولد پپتید هدفمند",
+  "subtitle": "نقشه راه عمومی از تعریف هدف تا اعتبارسنجی تجربی",
+  "author": "حسام شینی",
+  "supervisor": "دکتر فرزانه محمدی فارسانی",
+  "course": "درس بیوانفورماتیک ساختاری / نقشه راه عمومی",
+  "semester": "پاییز ۱۴۰۵",
+  "institution": "موسسه آموزش عالی نقش جهان",
+  "reviewed_utc": "2026-12-26T00:00:00Z",
+  "status": "public methodology roadmap; no experimental result, model training, or numerical performance claim",
+  "deck": {
+    "slides": 19,
+    "references": 16,
+    "aspect": "16:9",
+    "language": "fa-IR",
+    "direction": "rtl",
+    "first_citation_order": true,
+    "bibliography_slide": "s19"
+  },
+  "scope": {
+    "kind": "general methodological roadmap from target definition to a targeted peptide generator",
+    "focus": "general path and decision gates, not a single antibody or dataset",
+    "claim_boundaries": [
+      "The deck is a methodology roadmap; it reports no new experimental result and no trained model.",
+      "Model predictions and heuristic scores are hypotheses or ranking aids, not proof of binding or function.",
+      "Binding, selectivity, and biological function require experimental validation under pre-registered gates."
+    ],
+    "covered": [
+      "Target product profile",
+      "Evidence bundle and epitope selection",
+      "Peptide format choice",
+      "Data, output contract, and leakage control",
+      "Generator routes and deterministic verifier",
+      "Training and feedback loop",
+      "System architecture and benchmark axes",
+      "Experimental validation gates",
+      "90-day plan, risks, and summary"
+    ],
+    "not_performed": [
+      "No laboratory experiment, synthesis, binding assay, or cellular assay was performed for this deck.",
+      "No model training, docking, or structure prediction was run for this deck.",
+      "No numerical performance or affinity value is claimed."
+    ]
+  },
+  "records": {
+    "roadmap": {
+      "stages": [
+        {
+          "n": 1,
+          "title": "تعریف و شاهد",
+          "gate": "هدف و آزمون روشن است؟",
+          "output": "TPP و بسته شاهد با هش"
+        },
+        {
+          "n": 2,
+          "title": "قرارداد و داده",
+          "gate": "همان ورودی همان خروجی؟",
+          "output": "context.json، بازبین قطعی و تقسیم بدون نشت"
+        },
+        {
+          "n": 3,
+          "title": "ساخت مولد",
+          "gate": "خروجی از بازبین عبور می کند؟",
+          "output": "پیشنهادهای ساختاریافته با شناسه و مرجع"
+        },
+        {
+          "n": 4,
+          "title": "ارزیابی و انتخاب",
+          "gate": "فهرست کوتاه قابل سنتز است؟",
+          "output": "جدول بنچمارک، خوشه بندی و فهرست کوتاه"
+        },
+        {
+          "n": 5,
+          "title": "آزمایش و یادگیری",
+          "gate": "شاهد تجربی ثبت شد؟",
+          "output": "نتیجه تجربی، تصمیم مستند و داده دور بعد"
+        }
+      ],
+      "gates": 5,
+      "plan_days": 90,
+      "plan_weeks": "1-13",
+      "plan_deliverables": [
+        "برگه TPP و بسته شاهد",
+        "context.json و بازبین",
+        "جدول بنچمارک",
+        "فهرست کوتاه و طرح آزمون تجربی"
+      ]
+    },
+    "reference_check": {
+      "checked_utc": "2026-12-26",
+      "doi_resolved": 12,
+      "arxiv_checked": 3,
+      "wwpdb_checked": 1,
+      "total": 16,
+      "method": "doi.org CSL JSON metadata, arXiv API, and wwPDB page retrieval",
+      "note": "All 16 cited links resolved; DOI titles matched the bibliography within case and hyphenation."
+    }
+  },
+  "pinned_assets": {
+    "peptide-generator-roadmap.fa.html": {
+      "bytes": 40669,
+      "sha256": "3a25251947ccdfb62c672e5b463f81040ca4444f7f81bf3c10f96547a7d67364"
+    },
+    "peptide-generator-roadmap.css": {
+      "bytes": 12410,
+      "sha256": "ea6e3843829aad961648d7f4ef5c7fe5e46c38a8c6192438bfcfc8b0956de147"
+    },
+    "peptide-generator-roadmap.js": {
+      "bytes": 3538,
+      "sha256": "745b5e47615f5d15fe29a19f1f88d7f8bf0206eecbedf8e0b26582f397e8946a"
+    },
+    "vazirmatn-presentation.woff2": {
+      "bytes": 111152,
+      "sha256": "4e3fa217d38fdafc1fea4414ceb58ca5e662cf0ab5fa735a8c8c20e8b42cad92"
+    },
+    "university-logo.png": {
+      "bytes": 15460,
+      "sha256": "cd87307d6ac34e25eacd54a942b46f423eda8bb91712cc3bd1539dcfb85db220"
+    },
+    "vazirmatn-presentation-LICENSE.txt": {
+      "bytes": 4391,
+      "sha256": "17e355067c8284f47743a1ee3b1ef7ff684ff0601eda357f9353b10b3016ab31"
+    }
+  },
+  "references": [
+    {
+      "id": "ref-1",
+      "citation": "Van Holsbeeck K, Martins JC, Ballet S. Downsizing antibodies: towards complementarity-determining region (CDR)-based peptide mimetics. Bioorg Chem. 2022;119:105563. doi:10.1016/j.bioorg.2021.105563.",
+      "url": "https://doi.org/10.1016/j.bioorg.2021.105563"
+    },
+    {
+      "id": "ref-2",
+      "citation": "Jumper J, Evans R, Pritzel A, Green T, Figurnov M, Ronneberger O, et al. Highly accurate protein structure prediction with AlphaFold. Nature. 2021;596(7873):583-9. doi:10.1038/s41586-021-03819-2.",
+      "url": "https://doi.org/10.1038/s41586-021-03819-2"
+    },
+    {
+      "id": "ref-3",
+      "citation": "Shrake A, Rupley JA. Environment and exposure to solvent of protein atoms. Lysozyme and insulin. J Mol Biol. 1973;79(2):351-71. doi:10.1016/0022-2836(73)90011-9.",
+      "url": "https://doi.org/10.1016/0022-2836(73)90011-9"
+    },
+    {
+      "id": "ref-4",
+      "citation": "Cunningham BC, Wells JA. High-resolution epitope mapping of hGH-receptor interactions by alanine-scanning mutagenesis. Science. 1989;244(4908):1081-5. doi:10.1126/science.2471267.",
+      "url": "https://doi.org/10.1126/science.2471267"
+    },
+    {
+      "id": "ref-5",
+      "citation": "Bogan AA, Thorn KS. Anatomy of hot spots in protein interfaces. J Mol Biol. 1998;280(1):1-9. doi:10.1006/jmbi.1998.1843.",
+      "url": "https://doi.org/10.1006/jmbi.1998.1843"
+    },
+    {
+      "id": "ref-6",
+      "citation": "Smith GP. Filamentous fusion phage: novel expression vectors that display cloned antigens on the virion surface. Science. 1985;228(4705):1315-7. doi:10.1126/science.4001944.",
+      "url": "https://doi.org/10.1126/science.4001944"
+    },
+    {
+      "id": "ref-7",
+      "citation": "Wrighton NC, Farrell FX, Chang R, Kashyap AK, Barbone FP, Mulcahy LS, et al. Small peptides as potent mimetics of the protein hormone erythropoietin. Science. 1996;273(5274):458-63. doi:10.1126/science.273.5274.458.",
+      "url": "https://doi.org/10.1126/science.273.5274.458"
+    },
+    {
+      "id": "ref-8",
+      "citation": "wwPDB. PDB format 3.3: TITLE, COMPND and EXPDTA records.",
+      "url": "https://www.wwpdb.org/documentation/file-format-content/format33/sect2.html"
+    },
+    {
+      "id": "ref-9",
+      "citation": "Abramson J, Adler J, Dunger J, Evans R, Green T, Pritzel A, et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature. 2024;630(8016):493-500. doi:10.1038/s41586-024-07487-w.",
+      "url": "https://doi.org/10.1038/s41586-024-07487-w"
+    },
+    {
+      "id": "ref-10",
+      "citation": "Watson JL, Juergens D, Bennett NR, Trippe BL, Yim J, Eisenach HE, et al. De novo design of protein structure and function with RFdiffusion. Nature. 2023;620(7976):1089-100. doi:10.1038/s41586-023-06415-8.",
+      "url": "https://doi.org/10.1038/s41586-023-06415-8"
+    },
+    {
+      "id": "ref-11",
+      "citation": "Dauparas J, Anishchenko I, Bennett N, Bai H, Ragotte RJ, Milles LF, et al. Robust deep learning-based protein sequence design using ProteinMPNN. Science. 2022;378(6615):49-56. doi:10.1126/science.add2187.",
+      "url": "https://doi.org/10.1126/science.add2187"
+    },
+    {
+      "id": "ref-12",
+      "citation": "Lin Z, Akin H, Rao R, Hie B, Zhu Z, Lu W, et al. Evolutionary-scale prediction of atomic-level protein structure with a language model. Science. 2023;379(6637):1123-30. doi:10.1126/science.ade2574.",
+      "url": "https://doi.org/10.1126/science.ade2574"
+    },
+    {
+      "id": "ref-13",
+      "citation": "Qwen Team. Qwen2.5 Technical Report. arXiv:2412.15115. 2024.",
+      "url": "https://arxiv.org/abs/2412.15115"
+    },
+    {
+      "id": "ref-14",
+      "citation": "Hu EJ, Shen Y, Wallis P, Allen-Zhu Z, et al. LoRA: Low-Rank Adaptation of Large Language Models. arXiv:2106.09685. 2021.",
+      "url": "https://arxiv.org/abs/2106.09685"
+    },
+    {
+      "id": "ref-15",
+      "citation": "Kyte J, Doolittle RF. A simple method for displaying the hydropathic character of a protein. J Mol Biol. 1982;157(1):105-32. doi:10.1016/0022-2836(82)90515-0.",
+      "url": "https://doi.org/10.1016/0022-2836(82)90515-0"
+    },
+    {
+      "id": "ref-16",
+      "citation": "Rafailov R, Sharma A, Mitchell E, Ermon S, Manning CD, Finn C. Direct Preference Optimization: Your Language Model is Secretly a Reward Model. arXiv:2305.18290. 2023.",
+      "url": "https://arxiv.org/abs/2305.18290"
+    }
+  ]
+}

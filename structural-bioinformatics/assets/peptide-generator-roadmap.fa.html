@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>از صفر تا ساخت مولد پپتید هدفمند | حسام شینی</title>
+  <link rel="stylesheet" href="peptide-generator-roadmap.css">
+  <script src="peptide-generator-roadmap.js" defer></script>
+</head>
+<body>
+<main id="talk">
+<article class="cover active" id="s1">
+  <header><b>موسسه آموزش عالی نقش جهان</b><img src="university-logo.png" alt="نشان موسسه آموزش عالی نقش جهان"></header>
+  <div class="hero">
+    <svg viewBox="0 0 408 113" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="55" cy="56" r="33" stroke="#194ebe" stroke-width="7"/><circle cx="55" cy="56" r="15" stroke="#8ab5ff" stroke-width="5"/><path d="M108 56h42" stroke="#8297b0" stroke-width="4" stroke-dasharray="2 7"/><rect x="170" y="25" width="78" height="62" rx="8" fill="#edf3ff" stroke="#194ebe" stroke-width="7"/><path d="M190 56h38M209 37v38" stroke="#008579" stroke-width="4"/><path d="M266 56h36" stroke="#8297b0" stroke-width="4" stroke-dasharray="2 7"/><path d="M318 40c12-12 24 12 36 0s24 12 36 0M318 56c12-12 24 12 36 0s24 12 36 0M318 72c12-12 24 12 36 0s24 12 36 0" stroke="#008579" stroke-width="5"/></g></svg>
+    <p class="eyebrow">درس بیوانفورماتیک ساختاری / نقشه راه عمومی</p>
+    <h1>از صفر تا ساخت مولد پپتید هدفمند</h1>
+    <div class="english" dir="ltr" lang="en">From Target to Targeted Peptide Generator</div>
+    <p>مسیر پیشنهادی: تعریف هدف، شاهد، داده، مدل، بازبین و اعتبارسنجی تجربی</p>
+  </div>
+  <div class="credits"><div>ارایه دهنده <b>حسام شینی</b></div><div>استاد راهنما <b>دکتر فرزانه محمدی فارسانی</b></div><span>پاییز ۱۴۰۵</span></div>
+</article>
+
+<article id="s2">
+  <p class="eyebrow">چارچوب / تعریف</p>
+  <h1>مولد پپتید هدفمند چه چیزی می سازد و چه چیزی را ثابت نمی کند؟</h1>
+  <div class="body">
+    <p class="lead">هدف، ساختن زنجیره کوتاهی از اسیدهای آمینه است که جایگاه مشخصی از یک پروتئین هدف را بشناسد. پیشنهاد پپتیدهای کوتاه به جای آنتی بادی کامل ایده ای شناخته شده <span class="cited">است<sup dir="ltr"><a href="#ref-1" aria-label="منبع 1">[1]</a></sup>.</span> مولد فقط نامزد پیشنهاد می کند؛ اتصال و عملکرد را آزمایش تعیین می کند.</p>
+    <div class="three">
+      <section><b>مولد</b><p>توالی یا ساختار پپتید را بر اساس زمینه هدف پیشنهاد می دهد. خروجی باید ساختاریافته، محدود به قیدها و قابل ردیابی باشد.</p></section>
+      <section><b>بازبین</b><p>قرارداد، قیدهای شیمیایی و ارزیابی ساختاری را قطعی اعمال می کند. خروجی نامعتبر را رد می کند، ولی اتصال را اثبات نمی کند.</p></section>
+      <section><b>آزمایش</b><p>سنتز، سنجش اتصال، رقابت، گزینش پذیری و آزمون سلولی. تنها منبع شاهد برای اتصال واقعی و عملکرد زیستی است.</p></section>
+    </div>
+  </div>
+  <p class="take">مولد، بازبین و آزمایش سه نقش جدا هستند؛ ادغام این سه در یک عدد، علت اصلی ادعاهای بی پشتوانه است.</p>
+  <footer><span>حسام شینی</span><span>از صفر تا مولد پپتید هدفمند</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s3">
+  <p class="eyebrow">نقشه کلی / پنج مرحله و پنج دروازه</p>
+  <h1>کل مسیر از صفر تا مولد پپتید هدفمند چیست؟</h1>
+  <div class="body">
+    <div class="gates">
+      <section><b>۱. تعریف و شاهد</b><p>هدف، ایزوفرم، اپی توپ، قالب و معیار موفقیت را پیش از مدل ثبت کن.</p><p class="state">دروازه: هدف و آزمون روشن است؟</p></section>
+      <section><b>۲. قرارداد و داده</b><p>قرارداد خروجی، بازبین قطعی، تقسیم بدون نشت و برچسب با منبع مشخص.</p><p class="state">دروازه: همان ورودی همان خروجی؟</p></section>
+      <section><b>۳. ساخت مولد</b><p>مدل یا قاعده، تولید دسته ای با زمینه هدف، قیدها و شناسه ردیابی.</p><p class="state">دروازه: خروجی از بازبین عبور می کند؟</p></section>
+      <section><b>۴. ارزیابی و انتخاب</b><p>پیش بینی کمپلکس، تنوع، توسعه پذیری و سقف بودجه سنتز.</p><p class="state">دروازه: فهرست کوتاه قابل سنتز است؟</p></section>
+      <section><b>۵. آزمایش و یادگیری</b><p>سنتز، اتصال، عملکرد، گزینش پذیری و تبدیل نتیجه به داده دور بعد.</p><p class="state">دروازه: شاهد تجربی ثبت شد؟</p></section>
+    </div>
+  </div>
+  <p class="take">ترتیب گام ها قابل جابه جایی نیست: ابزار را می توان عوض کرد، اما نوع شاهد و دروازه هر مرحله را نمی توان دور زد.</p>
+  <footer><span>حسام شینی</span><span>از صفر تا مولد پپتید هدفمند</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s4">
+  <p class="eyebrow">گام ۰ / تعریف محصول هدف</p>
+  <h1>پیش از هر مدلی، دقیقا چه چیزی می خواهم بسازم؟</h1>
+  <div class="body">
+    <p class="lead">یک برگه یک صفحه ای به نام مشخصات محصول هدف (<bdi>TPP</bdi>) بنویس؛ بدون آن، ارزیابی موفقیت سلیقه ای می شود.</p>
+    <table class="dense">
+      <thead><tr><th>تصمیم</th><th>پرسش کلیدی</th><th>خروجی قابل سنجش</th></tr></thead>
+      <tbody>
+        <tr><th>هدف و ایزوفرم</th><td>کدام پروتئین، کدام ایزوفرم و کدام حالت؟</td><td>شناسه، توالی مرجع، حالت مونومر یا الیگومر، هش نسخه</td></tr>
+        <tr><th>جایگاه اتصال</th><td>کدام اپی توپ یا سطح باید هدف باشد؟</td><td>باقی مانده های هدف با شماره گذاری و مختصات</td></tr>
+        <tr><th>عملکرد مطلوب</th><td>فقط اتصال، مهار یا فعال سازی؟</td><td>آزمون مشخص با آستانه عددی از پیش تعیین شده</td></tr>
+        <tr><th>قالب پپتید</th><td>خطی، حلقوی، پل دار یا اصلاح شده؟</td><td>طول، قیدهای شیمیایی و قیدهای سنتز</td></tr>
+        <tr><th>محدودیت ها</th><td>بودجه، زمان و تجهیزات چه اندازه است؟</td><td>سقف تعداد نامزد و معیار توقف</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="take"><bdi>TPP</bdi> را پیش از دیدن خروجی مدل بنویس؛ وگرنه مدل معیار موفقیت خودش را می سازد.</p>
+  <footer><span>حسام شینی</span><span>از صفر تا مولد پپتید هدفمند</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s5">
+  <p class="eyebrow">گام ۱ / بسته شاهد هدف</p>
+  <h1>شاهد هدف را چطور جمع و قفل کنم؟</h1>
+  <div class="body">
+    <div class="four">
+      <section><b>هویت و نسخه</b><p>توالی مرجع، ایزوفرم، گونه، اصلاحات موثر و تاریخ دسترسی. هر فایل با شناسه و <bdi>SHA-256</bdi> ثبت شود.</p></section>
+      <section><b>ساختار</b><p>ساختار بلوری یا <bdi>cryo-EM</bdi> اگر هست. در نبود آن، مدل <bdi>AlphaFold</bdi> فقط یک فرضیه ساختاری <span class="cited">است<sup dir="ltr"><a href="#ref-2" aria-label="منبع 2">[2]</a></sup></span>، نه واقعیت اثبات شده.</p></section>
+      <section><b>وضعیت زیستی</b><p>مونومر یا الیگومر، محل بیان، شریک شناخته شده، جایگاه فعال و دسترسی سطحی در شرایط واقعی.</p></section>
+      <section><b>سنجش و کنترل</b><p>آزمون در دسترس، کنترل مثبت و منفی، حد تشخیص، بودجه و تعداد تکرار قابل انجام.</p></section>
+    </div>
+  </div>
+  <p class="take">بسته شاهد باید بازتولیدپذیر باشد: هر فایل با هش، هر ادعا با مرجع، و هر مدل ساختاری با برچسب پیش بینی.</p>
+  <footer><span>حسام شینی</span><span>از صفر تا مولد پپتید هدفمند</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s6">
+  <p class="eyebrow">گام ۲ / انتخاب جایگاه اتصال</p>
+  <h1>کدام جایگاه از هدف ارزش طراحی دارد؟</h1>
+  <div class="body">
+    <p class="lead">جایگاه اتصال را با ترکیب سه شاهد انتخاب کن: سطح پنهان محاسبه شده از مختصات <span class="cited"><bdi>SASA</bdi><sup dir="ltr"><a href="#ref-3" aria-label="منبع 3">[3]</a></sup></span>، نقشه برداری جهش <span class="cited">آلانین<sup dir="ltr"><a href="#ref-4" aria-label="منبع 4">[4]</a></sup></span> و تحلیل هات اسپات <span class="cited">ها<sup dir="ltr"><a href="#ref-5" aria-label="منبع 5">[5]</a></sup>.</span> این سه با هم سرنخ می دهند که کدام باقی مانده برای اتصال اهمیت بیشتری دارد.</p>
+    <div class="three">
+      <section><b>شواهد رابط</b><p>شریک طبیعی، ناحیه تماس، باقی مانده های حیاتی و اثر جهش. باقی مانده های تماسی را از داده واقعی جدا کن، نه از حدس.</p></section>
+      <section><b>ویژگی سطح</b><p>سطح پنهان، آبگریزی، بار، شکاف سطحی و دسترسی. برای هر باقی مانده یک بردار ویژگی بساز و آن را نسخه دار کن.</p></section>
+      <section><b>گزینش پذیری</b><p>اپی توپ را از ناحیه مشترک با هم خانواده های نزدیک جدا کن. عدم اتصال به پروتئین های مشابه از ابتدا معیار است.</p></section>
+    </div>
+  </div>
+  <p class="take">اپی توپ یک ناحیه دقیق با مختصات است، نه کل پروتئین. خروجی این گام یک فایل زمینه ساختاری و یک طرح آزمون گزینش پذیری است.</p>
+  <footer><span>حسام شینی</span><span>از صفر تا مولد پپتید هدفمند</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s7">
+  <p class="eyebrow">گام ۳ / انتخاب نوع پپتید</p>
+  <h1>کدام قالب پپتیدی برای این هدف مناسب است؟</h1>
+  <div class="body">
+    <table class="dense">
+      <thead><tr><th>قالب</th><th>مزیت</th><th>محدودیت</th><th>مناسب چه زمانی</th></tr></thead>
+      <tbody>
+        <tr><th>خطی ۱۲ تا ۲۰</th><td>سنتز ساده، هزینه کم، مدل سازی سریع</td><td>پایداری پروتئازی و تمایل معمولا کمتر</td><td>اپی توپ کوچک و آزمون اکتشافی سریع</td></tr>
+        <tr><th>حلقوی یا پل دی سولفیدی</th><td>پایداری و اغلب تمایل بهتر، سطح تماس بزرگ تر</td><td>سنتز و کنترل کیفیت سخت تر</td><td>داربست موجود یا سیستئین های قابل کنترل</td></tr>
+        <tr><th>الگوگرفته از کتابخانه</th><td>سابقه غربال <span class="cited">فاژ<sup dir="ltr"><a href="#ref-6" aria-label="منبع 6">[6]</a></sup></span> و پپتید مقلد <span class="cited">هورمون<sup dir="ltr"><a href="#ref-7" aria-label="منبع 7">[7]</a></sup></span></td><td>وابسته به داربست یا کنترل مثبت موجود</td><td>وقتی کتابخانه، فاژ یا پپتید مرجع داری</td></tr>
+        <tr><th>اصلاح شده یا غیرطبیعی</th><td>نیمه عمر و پایداری بیشتر</td><td>هزینه، سمیت و مقررات بیشتر</td><td>فقط وقتی نسخه طبیعی محدودیت جدی دارد</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="take">قالب را بر اساس مسیر تجربی و بودجه انتخاب کن، نه بر اساس مد روز؛ مولد باید قیدهای قالب را در خروجی رعایت کند.</p>
+  <footer><span>حسام شینی</span><span>از صفر تا مولد پپتید هدفمند</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s8">
+  <p class="eyebrow">گام ۴ / داده و قرارداد</p>
+  <h1>داده ای که مدل می بیند را چطور قابل اعتماد کنم؟</h1>
+  <div class="body">
+    <div class="four">
+      <section><b>لایه شاهد</b><p>ساختار مرجع، توالی، اپی توپ، قیدها و منابع. فایل ها با نسخه و <bdi>SHA-256</bdi> ثبت شوند؛ قالب رکوردها از <span class="cited"><bdi>PDB</bdi><sup dir="ltr"><a href="#ref-8" aria-label="منبع 8">[8]</a></sup></span> الگو می گیرد.</p></section>
+      <section><b>قرارداد خروجی</b><p><bdi>JSON</bdi> با فیلدهای توالی، قیدها، دلیل پیشنهاد، مرجع زمینه و وضعیت فیلتر. خروجی بدون این فیلدها پذیرفته نمی شود.</p></section>
+      <section><b>تفکیک داده</b><p>آموزش، اعتبارسنجی و آزمون بر اساس هدف، داربست یا زمان جدا شوند. نشت توالی و برچسب را پیش از آموزش بررسی کن.</p></section>
+      <section><b>برچسب و منبع</b><p>برچسب تجربی، محاسباتی یا فرضی؟ برچسب محاسباتی جای شاهد تجربی نمی نشیند. نمونه منفی و ردشده هم ثبت می شود.</p></section>
+    </div>
+  </div>
+  <p class="take">داده خوب یعنی می دانم هر برچسب از کجا آمده، چه چیزی را می سنجد و در کدام تقسیم بندی قرار دارد.</p>
+  <footer><span>حسام شینی</span><span>از صفر تا مولد پپتید هدفمند</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s9">
+  <p class="eyebrow">گام ۵ / انتخاب مولد</p>
+  <h1>چهار مسیر برای ساخت نامزد؛ کدام را انتخاب کنم؟</h1>
+  <div class="body">
+    <p class="lead">هر مسیر ابزار نمونه خود را دارد: <span class="cited"><bdi>AlphaFold3</bdi><sup dir="ltr"><a href="#ref-9" aria-label="منبع 9">[9]</a></sup></span> برای کمپلکس، <span class="cited"><bdi>RFdiffusion</bdi><sup dir="ltr"><a href="#ref-10" aria-label="منبع 10">[10]</a></sup></span> برای اسکلت، <span class="cited"><bdi>ProteinMPNN</bdi><sup dir="ltr"><a href="#ref-11" aria-label="منبع 11">[11]</a></sup></span> برای توالی، <span class="cited"><bdi>ESM-2</bdi><sup dir="ltr"><a href="#ref-12" aria-label="منبع 12">[12]</a></sup></span> برای زبان پروتئینی، و <span class="cited"><bdi>Qwen2.5</bdi><sup dir="ltr"><a href="#ref-13" aria-label="منبع 13">[13]</a></sup></span> با <span class="cited"><bdi>LoRA</bdi><sup dir="ltr"><a href="#ref-14" aria-label="منبع 14">[14]</a></sup>.</span> انتخاب به قالب پپتید و شاهد موجود بستگی دارد.</p>
+    <table class="dense">
+      <thead><tr><th>مسیر</th><th>ابزار نمونه</th><th>چه زمانی بهترین است</th><th>ریسک اصلی</th></tr></thead>
+      <tbody>
+        <tr><th>ساختار اول</th><td><bdi>RFdiffusion</bdi> برای اسکلت و <bdi>ProteinMPNN</bdi> برای توالی</td><td>وقتی مختصات هدف و جایگاه اتصال مشخص است</td><td>اسکلت تازه باید تاخوردگی و اتصالش آزمون شود</td></tr>
+        <tr><th>دنباله اول</th><td><bdi>Qwen2.5</bdi> با <bdi>LoRA</bdi> یا مدل زبانی پروتئینی مثل <bdi>ESM-2</bdi></td><td>کتابخانه بزرگ، پیشنهاد سریع و توضیح دلیل</td><td>رعایت نکردن قیدها و توهم ساختاری</td></tr>
+        <tr><th>پیش بینی ساختار</th><td><bdi>AlphaFold3</bdi> یا مدل هم ارز برای کمپلکس</td><td>غربال و رتبه بندی نامزدها در مقیاس متوسط</td><td>اطمینان بالا با اتصال واقعی یکی نیست</td></tr>
+        <tr><th>ترکیبی و بازیابی</th><td>بازیابی شواهد، مولد، بازبین و ارزیاب در یک خط</td><td>دانش پراکنده و نیاز به ردیابی و مقایسه</td><td>پیچیدگی مهندسی و هزینه ارزیابی</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="take">هیچ مسیری جایگزین بقیه نیست؛ مسیر درست ترکیب مولد متناسب با قالب، بازبین قطعی و آزمون تجربی است.</p>
+  <footer><span>حسام شینی</span><span>از صفر تا مولد پپتید هدفمند</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s10">
+  <p class="eyebrow">گام ۶ / بازبین و ارزیابی</p>
+  <h1>چه چیزی را قبل از آموزش به عنوان بازبین قطعی بسازم؟</h1>
+  <div class="body">
+    <div class="four">
+      <section><b>قرارداد و قید</b><p>طول، الفبای مجاز، قیدهای قالب و تکراری نبودن. خروجی بدون فیلدهای اجباری یا دارای نماد نامعتبر رد می شود.</p></section>
+      <section><b>توسعه پذیری</b><p><bdi>GRAVY</bdi> بر پایه مقیاس <span class="cited"><bdi>Kyte-Doolittle</bdi><sup dir="ltr"><a href="#ref-15" aria-label="منبع 15">[15]</a></sup></span>، بار خالص، رشته آبگریز، سیستئین آزاد، تجمع و حلالیت پیش بینی شده.</p></section>
+      <section><b>ارزیابی ساختاری</b><p>پیش بینی کمپلکس، <bdi>pLDDT</bdi>، <bdi>PAE</bdi>، تماس با باقی مانده های اپی توپ و تنوع ساختاری. این ها امتیاز محاسباتی اند، نه اتصال.</p></section>
+      <section><b>امتیاز ترکیبی</b><p>هر امتیاز ترکیبی فقط برای رتبه بندی نسبی در همان نسخه است؛ وزن ها را ثبت کن و تحلیل حساسیت را الزامی کن.</p></section>
+    </div>
+  </div>
+  <p class="take">بازبین باید قطعی، نسخه دار و قابل آزمون باشد: همان ورودی همان خروجی. هیچ خروجی مدلی بدون عبور از بازبین به آزمایش نمی رود و امتیاز هوریستیک شاهد اتصال نیست.</p>
+  <footer><span>حسام شینی</span><span>از صفر تا مولد پپتید هدفمند</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s11">
+  <p class="eyebrow">گام ۷ / حلقه آموزش</p>
+  <h1>مولد را چطور آموزش بدهم و از آزمایش یاد بگیرم؟</h1>
+  <div class="body">
+    <div class="flow4">
+      <section><span class="step">۱</span><b>داده و قرارداد</b><p>نمونه های ساختاریافته با تقسیم بدون نشت، نمونه های منفی و ردشده، و برچسب با منبع مشخص.</p></section>
+      <section><span class="step">۲</span><b>آموزش مرحله ای</b><p><bdi>SFT</bdi> روی نمونه های معتبر، سپس ترجیح جفت شده با <span class="cited"><bdi>DPO</bdi><sup dir="ltr"><a href="#ref-16" aria-label="منبع 16">[16]</a></sup></span> یا بازخورد آزمایشگاهی؛ <bdi>LoRA</bdi> برای هزینه کمتر.</p></section>
+      <section><span class="step">۳</span><b>تولید و بازبینی</b><p>تولید دسته ای، فیلتر قطعی، پیش بینی ساختار، خوشه بندی و انتخاب نامزدهای متنوع زیر سقف بودجه.</p></section>
+      <section><span class="step">۴</span><b>آزمایش و بازخورد</b><p>نتیجه سنتز و اتصال به داده ترجیح یا برچسب جدید تبدیل می شود؛ نسخه بعدی با ثبت نسخه آموزش می بیند.</p></section>
+    </div>
+  </div>
+  <p class="take">در حلقه واقعی برچسب آزمایشگاهی گران است: پیش از هر دور آموزش، ارزش اطلاعاتی و هزینه هر آزمون را بسنج و معیار توقف را از قبل بنویس.</p>
+  <footer><span>حسام شینی</span><span>از صفر تا مولد پپتید هدفمند</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s12">
+  <p class="eyebrow">معماری / قرارداد سیستم</p>
+  <h1>مولد هدفمند از نظر مهندسی چه اجزایی دارد؟</h1>
+  <div class="body">
+    <div class="arch">
+      <section><div class="head"><span class="num">۱</span><b>سازنده زمینه</b><span class="ev"><bdi>context.json</bdi></span></div><p>هدف، اپی توپ، قیدها و منابع را به یک بسته زمینه نسخه دار و قابل هش تبدیل می کند.</p></section>
+      <section><div class="head"><span class="num">۲</span><b>مولد نامزد</b><span class="ev"><bdi>proposals.jsonl</bdi></span></div><p>مدل زبانی یا ساختاری دسته ای پیشنهاد می دهد؛ هر پیشنهاد شناسه، دلیل و مرجع زمینه دارد.</p></section>
+      <section><div class="head"><span class="num">۳</span><b>بازبین قطعی</b><span class="ev"><bdi>accepted.jsonl</bdi></span></div><p>قیدها، تکراری نبودن و فیلترهای توسعه پذیری را اعمال می کند؛ ردشده ها با دلیل ثبت می شوند.</p></section>
+      <section><div class="head"><span class="num">۴</span><b>ارزیاب ساختاری</b><span class="ev"><bdi>scores.json</bdi></span></div><p>کمپلکس را پیش بینی می کند و اطمینان، تماس با اپی توپ و تنوع را جداگانه گزارش می دهد.</p></section>
+      <section><div class="head"><span class="num">۵</span><b>انتخاب و تنوع</b><span class="ev"><bdi>shortlist.csv</bdi></span></div><p>نامزدها را خوشه بندی و مشابه ها را حذف می کند؛ سقف بودجه سنتز از پیش تعیین شده است.</p></section>
+      <section><div class="head"><span class="num">۶</span><b>ثبت و یادگیری</b><span class="ev"><bdi>registry</bdi></span></div><p>نسخه، لاگ، نتیجه آزمایش و تصمیم بعدی را ثبت می کند و داده دور بعد را آماده می سازد.</p></section>
+    </div>
+  </div>
+  <p class="take">مرز بین اجزا را با فایل های صریح و نسخه دار ببند؛ مدل هرگز مستقیم به سنتز وصل نمی شود و هر خروجی قابل ردیابی است.</p>
+  <footer><span>حسام شینی</span><span>از صفر تا مولد پپتید هدفمند</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s13">
+  <p class="eyebrow">ارزیابی / بنچمارک</p>
+  <h1>موفقیت مولد را با چه معیارهایی بسنجم؟</h1>
+  <div class="body">
+    <table class="dense">
+      <thead><tr><th>محور</th><th>سؤال سنجش</th><th>معیار پیشنهادی</th><th>تله رایج</th></tr></thead>
+      <tbody>
+        <tr><th>اعتبار</th><td>چند درصد خروجی قرارداد را رد نمی کند؟</td><td>نرخ عبور از بازبین روی مجموعه آزمون</td><td>گزارش روی داده آموزش</td></tr>
+        <tr><th>تنوع</th><td>چند خوشه مستقل پوشش داده می شود؟</td><td>فاصله توالی و ساختار، آنتروپی خوشه ها</td><td>تکرار یک نامزد برتر</td></tr>
+        <tr><th>ساختار</th><td>کمپلکس چقدر با اپی توپ سازگار است؟</td><td><bdi>pLDDT</bdi>، <bdi>PAE</bdi> و تماس واقعی با باقی مانده های هدف</td><td>یک پیش بینی خوب بدون توزیع زمینه</td></tr>
+        <tr><th>توسعه پذیری</th><td>آیا پپتید قابل سنتز و پایدار است؟</td><td><bdi>GRAVY</bdi>، بار، سیستئین آزاد، تجمع و حلالیت</td><td>اعمال فیلتر بعد از ارزیابی</td></tr>
+        <tr><th>گزینش پذیری</th><td>چقدر از هم خانواده های نزدیک جدا می شود؟</td><td>حاشیه امتیاز نسبت به پروتئین های کنترل</td><td>سنجش فقط روی هدف اصلی</td></tr>
+        <tr><th>نرخ تجربی</th><td>در بودجه ثابت چند نامزد تأیید می شود؟</td><td>نرخ تأیید در سنتز و اتصال با آستانه <bdi>TPP</bdi></td><td>مقایسه با بودجه نابرابر</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="take">همه مدل ها را روی یک تقسیم آزمون مشترک و بودجه آزمایش برابر مقایسه کن؛ یک عدد ترکیبی بدون تفکیک اجزا گزارش نشود.</p>
+  <footer><span>حسام شینی</span><span>از صفر تا مولد پپتید هدفمند</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s14">
+  <p class="eyebrow">گام ۸ / اعتبارسنجی تجربی</p>
+  <h1>از نامزد محاسباتی تا شاهد اتصال: کدام دروازه ها؟</h1>
+  <div class="body">
+    <div class="gates">
+      <section><b>۱. سنتز و کنترل کیفیت</b><p>خلوص، جرم درست با <bdi>HPLC/MS</bdi>، حلالیت و پایداری اولیه.</p><p class="state">خروجی: رد یا ورود به آزمون</p></section>
+      <section><b>۲. اتصال</b><p><bdi>SPR</bdi> یا <bdi>BLI</bdi> برای سینتیک و <bdi>ITC</bdi> برای ترمودینامیک؛ کنترل مثبت و منفی در هر آزمون.</p><p class="state">خروجی: پاسخ وابسته به غلظت</p></section>
+      <section><b>۳. رقابت و عملکرد</b><p>رقابت با شریک طبیعی و آزمون سلولی مهار یا فعال سازی با تکرار مستقل.</p><p class="state">خروجی: آستانه آماری از پیش ثبت شده</p></section>
+      <section><b>۴. گزینش پذیری و پایداری</b><p>هم خانواده های نزدیک، پروتئاز، سرم، تجمع و ایمنی مقدماتی.</p><p class="state">خروجی: پروفایل قابل قبول</p></section>
+      <section><b>۵. تصمیم و ثبت</b><p>عبور یا توقف بر اساس آستانه <bdi>TPP</bdi>؛ نتیجه منفی هم ثبت و برای دور بعد استفاده می شود.</p><p class="state">خروجی: تصمیم مستند</p></section>
+    </div>
+  </div>
+  <p class="take">هیچ نامزدی با امتیاز مدل به مرحله بعد نمی رود؛ دروازه ها و حدهای عددی باید در <bdi>TPP</bdi> و پیش از دیدن داده تجربی نوشته شده باشند.</p>
+  <footer><span>حسام شینی</span><span>از صفر تا مولد پپتید هدفمند</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s15">
+  <p class="eyebrow">یادگیری / چرخه داده</p>
+  <h1>نتیجه آزمایش را چطور به نسخه بعدی مدل برسانم؟</h1>
+  <div class="body">
+    <div class="four">
+      <section><b>ثبت خام</b><p>داده در دفتر الکترونیکی آزمایشگاه با شناسه نمونه، تاریخ، دستگاه، شرایط و کنترل ها ثبت شود؛ فایل خام تغییرناپذیر بماند.</p></section>
+      <section><b>همسان سازی</b><p>واحدها، نوع آزمون و کیفیت داده یکسان شود. نتیجه ضعیف یا مبهم برچسب قطعی نمی گیرد و داده بی کیفیت کنار گذاشته می شود.</p></section>
+      <section><b>جفت ترجیح</b><p>مقایسه نامزدهای قابل قیاس در همان آزمون و همان رده. برچسب اتصال با برچسب توسعه پذیری یا سمیت قاطی نشود.</p></section>
+      <section><b>بازآموزی و پایش</b><p>نسخه جدید فقط روی تقسیم آزمون تازه ارزیابی شود؛ افت عملکرد و دریفت پیش از جایگزینی مدل بررسی شود.</p></section>
+    </div>
+  </div>
+  <p class="take">چرخه یادگیری وقتی ارزش دارد که داده تجربی با کیفیت و قابل قیاس باشد؛ داده بیشتر بی کیفیت فقط مدل را مطمئن تر و اشتباه تر می کند.</p>
+  <footer><span>حسام شینی</span><span>از صفر تا مولد پپتید هدفمند</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s16">
+  <p class="eyebrow">اجرا / نقشه ۹۰ روزه</p>
+  <h1>از کجا شروع کنم و در ۹۰ روز چه چیزی تحویل بدهم؟</h1>
+  <div class="body">
+    <div class="trail4">
+      <section><strong>هفته ۱ تا ۲</strong><b>تعریف و شاهد</b><p>نوشتن <bdi>TPP</bdi>، جمع بندی هدف، ایزوفرم، اپی توپ کاندید و کنترل ها.</p><p class="out"><b>تحویل:</b> برگه <bdi>TPP</bdi> و بسته شاهد با هش. <b>دروازه:</b> تصمیم برو یا نرو.</p></section>
+      <section><strong>هفته ۳ تا ۵</strong><b>قرارداد و بازبین</b><p>ساخت طرح داده، قرارداد خروجی، فیلترهای قطعی و آزمون های واحد.</p><p class="out"><b>تحویل:</b> <bdi>context.json</bdi>، بازبین و تست ها. <b>دروازه:</b> قطعی بودن خروجی.</p></section>
+      <section><strong>هفته ۶ تا ۹</strong><b>خط پایه مولدها</b><p>اجرای دو خط پایه: تصادفی و مدل مرجع، تقسیم آزمون مشترک و ارزیابی ساختاری و تنوع.</p><p class="out"><b>تحویل:</b> جدول بنچمارک. <b>دروازه:</b> بهبود نسبت به خط پایه.</p></section>
+      <section><strong>هفته ۱۰ تا ۱۳</strong><b>فهرست کوتاه و آزمون</b><p>خوشه بندی، انتخاب نامزدهای متنوع، گزارش ریسک و طرح آزمون تجربی.</p><p class="out"><b>تحویل:</b> فهرست کوتاه و طرح آزمون. <b>دروازه:</b> تأیید <bdi>TPP</bdi> و شروع سنتز.</p></section>
+    </div>
+  </div>
+  <p class="take">هیچ مدل پیچیده ای پیش از عبور از هفته ۳ تا ۵ شروع نمی شود؛ اگر شاهد هدف یا آزمون تجربی نیست، توقف و بازتعریف هدف تصمیم درست است.</p>
+  <footer><span>حسام شینی</span><span>از صفر تا مولد پپتید هدفمند</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s17">
+  <p class="eyebrow">خطرها / خط قرمزها</p>
+  <h1>کدام خطاها کل مسیر را بی اعتبار می کنند؟</h1>
+  <div class="body">
+    <div class="four">
+      <section><b>نشت داده</b><p>هدف، داربست یا توالی مشابه در آموزش و آزمون. راه حل: تقسیم بندی سخت بر اساس هدف و زمان و ثبت نسخه داده.</p></section>
+      <section><b>اعتماد به امتیاز</b><p>اطمینان ساختاری بالا یا امتیاز ترکیبی بالا به معنای اتصال نیست. راه حل: آزمون تجربی و نوشتن صریح مرز ادعا.</p></section>
+      <section><b>فیلتر دیرهنگام</b><p>نامزد غیرقابل سنتز یا مضر بعد از هزینه آزمون رد می شود. راه حل: بازبین قطعی پیش از ارزیابی ساختاری.</p></section>
+      <section><b>نبود کنترل و گزینش</b><p>نبود کنترل مثبت و منفی یا آزمون بدون هم خانواده ها. راه حل: تعریف <bdi>TPP</bdi> و کنترل های از پیش ثبت شده.</p></section>
+    </div>
+  </div>
+  <p class="take">اگر ادعایی را نمی توانم با نوع شاهدش بیان کنم، آن را نمی آورم: مدل پیش بینی است، محاسبه قطعی شاهد روی داده است، و اتصال نتیجه آزمایش است.</p>
+  <footer><span>حسام شینی</span><span>از صفر تا مولد پپتید هدفمند</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s18">
+  <p class="eyebrow">جمع بندی / شروع کار</p>
+  <h1>مسیر درست در پنج جمله چیست؟</h1>
+  <div class="body">
+    <div class="five">
+      <section><span class="n">۱</span><p><b>هدف را دقیق تعریف کن:</b> یک پروتئین، یک ایزوفرم، یک اپی توپ و یک معیار موفقیت قابل سنجش.</p></section>
+      <section><span class="n">۲</span><p><b>شاهد را قفل کن:</b> ساختار، توالی و ادبیات را با هش و مرجع ثبت کن؛ مدل ساختاری پیش بینی است نه مشاهده.</p></section>
+      <section><span class="n">۳</span><p><b>بازبین را قبل از مولد بساز:</b> قرارداد، قیدها و ارزیابی ساختاری باید قطعی، نسخه دار و قابل آزمون باشند.</p></section>
+      <section><span class="n">۴</span><p><b>مولد را در بودجه واقعی بسنج:</b> خط پایه، تقسیم آزمون مشترک و بودجه برابر برای سنتز و آزمون تجربی.</p></section>
+      <section><span class="n">۵</span><p><b>حلقه را با آزمایش ببند:</b> بدون سنتز، اتصال، گزینش پذیری و آزمون عملکرد سلولی هیچ ادعای اتصال پذیرفته نیست.</p></section>
+    </div>
+  </div>
+  <p class="take">از امروز شروع کن: یک برگه <bdi>TPP</bdi>، یک بسته شاهد با هش، یک قرارداد <bdi>JSON</bdi> و یک آزمون قطعی؛ مدل بعد از این چهار مورد معنا پیدا می کند.</p>
+  <footer><span>حسام شینی</span><span>از صفر تا مولد پپتید هدفمند</span><bdi class="deck-number"></bdi></footer>
+</article>
+
+<article id="s19" class="bibliography">
+  <p class="eyebrow">منابع</p>
+  <h1>منابع این نقشه راه</h1>
+  <div class="body refs" dir="ltr" lang="en">
+    <ol>
+      <li id="ref-1">Van Holsbeeck K, Martins JC, Ballet S. Downsizing antibodies: towards complementarity-determining region (CDR)-based peptide mimetics. Bioorg Chem. 2022;119:105563. <a href="https://doi.org/10.1016/j.bioorg.2021.105563">doi:10.1016/j.bioorg.2021.105563</a>.</li>
+      <li id="ref-2">Jumper J, Evans R, Pritzel A, Green T, Figurnov M, Ronneberger O, et al. Highly accurate protein structure prediction with AlphaFold. Nature. 2021;596(7873):583-9. <a href="https://doi.org/10.1038/s41586-021-03819-2">doi:10.1038/s41586-021-03819-2</a>.</li>
+      <li id="ref-3">Shrake A, Rupley JA. Environment and exposure to solvent of protein atoms. Lysozyme and insulin. J Mol Biol. 1973;79(2):351-71. <a href="https://doi.org/10.1016/0022-2836(73)90011-9">doi:10.1016/0022-2836(73)90011-9</a>.</li>
+      <li id="ref-4">Cunningham BC, Wells JA. High-resolution epitope mapping of hGH-receptor interactions by alanine-scanning mutagenesis. Science. 1989;244(4908):1081-5. <a href="https://doi.org/10.1126/science.2471267">doi:10.1126/science.2471267</a>.</li>
+      <li id="ref-5">Bogan AA, Thorn KS. Anatomy of hot spots in protein interfaces. J Mol Biol. 1998;280(1):1-9. <a href="https://doi.org/10.1006/jmbi.1998.1843">doi:10.1006/jmbi.1998.1843</a>.</li>
+      <li id="ref-6">Smith GP. Filamentous fusion phage: novel expression vectors that display cloned antigens on the virion surface. Science. 1985;228(4705):1315-7. <a href="https://doi.org/10.1126/science.4001944">doi:10.1126/science.4001944</a>.</li>
+      <li id="ref-7">Wrighton NC, Farrell FX, Chang R, Kashyap AK, Barbone FP, Mulcahy LS, et al. Small peptides as potent mimetics of the protein hormone erythropoietin. Science. 1996;273(5274):458-63. <a href="https://doi.org/10.1126/science.273.5274.458">doi:10.1126/science.273.5274.458</a>.</li>
+      <li id="ref-8">wwPDB. <a href="https://www.wwpdb.org/documentation/file-format-content/format33/sect2.html">PDB format 3.3: TITLE, COMPND and EXPDTA records.</a></li>
+    </ol>
+    <ol start="9">
+      <li id="ref-9">Abramson J, Adler J, Dunger J, Evans R, Green T, Pritzel A, et al. Accurate structure prediction of biomolecular interactions with AlphaFold 3. Nature. 2024;630(8016):493-500. <a href="https://doi.org/10.1038/s41586-024-07487-w">doi:10.1038/s41586-024-07487-w</a>.</li>
+      <li id="ref-10">Watson JL, Juergens D, Bennett NR, Trippe BL, Yim J, Eisenach HE, et al. De novo design of protein structure and function with RFdiffusion. Nature. 2023;620(7976):1089-100. <a href="https://doi.org/10.1038/s41586-023-06415-8">doi:10.1038/s41586-023-06415-8</a>.</li>
+      <li id="ref-11">Dauparas J, Anishchenko I, Bennett N, Bai H, Ragotte RJ, Milles LF, et al. Robust deep learning-based protein sequence design using ProteinMPNN. Science. 2022;378(6615):49-56. <a href="https://doi.org/10.1126/science.add2187">doi:10.1126/science.add2187</a>.</li>
+      <li id="ref-12">Lin Z, Akin H, Rao R, Hie B, Zhu Z, Lu W, et al. Evolutionary-scale prediction of atomic-level protein structure with a language model. Science. 2023;379(6637):1123-30. <a href="https://doi.org/10.1126/science.ade2574">doi:10.1126/science.ade2574</a>.</li>
+      <li id="ref-13">Qwen Team. <a href="https://arxiv.org/abs/2412.15115">Qwen2.5 Technical Report</a>. arXiv:2412.15115. 2024.</li>
+      <li id="ref-14">Hu EJ, Shen Y, Wallis P, Allen-Zhu Z, et al. <a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models</a>. arXiv:2106.09685. 2021.</li>
+      <li id="ref-15">Kyte J, Doolittle RF. A simple method for displaying the hydropathic character of a protein. J Mol Biol. 1982;157(1):105-32. <a href="https://doi.org/10.1016/0022-2836(82)90515-0">doi:10.1016/0022-2836(82)90515-0</a>.</li>
+      <li id="ref-16">Rafailov R, Sharma A, Mitchell E, Ermon S, Manning CD, Finn C. <a href="https://arxiv.org/abs/2305.18290">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</a>. arXiv:2305.18290. 2023.</li>
+    </ol>
+  </div>
+  <p class="take">این ارایه یک نقشه راه روش شناختی است؛ هیچ نتیجه تجربی یا آموزش مدلی در آن ادعا نشده است. مرجع ها برای ابزارها و روش های نام برده شده اند و جای ارزیابی مستقل را نمی گیرند.</p>
+  <footer><span>حسام شینی</span><span>از صفر تا مولد پپتید هدفمند</span><bdi class="deck-number"></bdi></footer>
+</article>
+</main>
+<nav aria-label="کنترل ارایه">
+  <button id="prev" type="button">قبلی</button>
+  <span id="count" aria-live="polite" dir="ltr"></span>
+  <button id="next" type="button">بعدی</button>
+  <button id="refs" type="button">منابع</button>
+  <button id="screen" type="button">تمام صفحه</button>
+</nav>
+</body>
+</html>

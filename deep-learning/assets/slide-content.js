@@ -2707,6 +2707,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       if (region.block.kind === 'heading') {
         region.slot = [.04, .045, .96, .265];
         if (record.number === 5) region.align = 'center';
+        else { region.font = 32; region.keepTermsTogether = true; }
       }
     }
   }
@@ -2714,7 +2715,7 @@ export function sourceLayoutPlan(record, sourceIdentity = {}) {
       && sourceIdentity.sourceSha256 === 'a475a840420824879aa29003895f15cfec4c16e35654ff5a289617d8d17b35de'
       && record.number === 6) {
     for (const region of regions) {
-      if (region.block.kind === 'heading') region.slot = [.04, .04, .96, .29];
+      if (region.block.kind === 'heading') { region.slot = [.04, .04, .96, .29]; region.font = 30; }
       if (region.block.source_lines.includes(5)) region.slot = [.24, .54, .68, .67];
       if (region.block.source_lines.includes(7)) region.slot = [.25, .70, .68, .80];
     }

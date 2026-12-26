@@ -2747,11 +2747,18 @@ export function expandSourceLayout(plan) {
       ...(plan.imageTranslations||[]),...regions.filter(other=>other!==region).map(other=>({rect:other.slot}))]
       .map(item=>item.rect).filter(rect=>Array.isArray(rect)&&rect.length===4);
     if(obstacles.some(rect=>overlaps(region.slot,rect)))continue;
-    const boundary=Math.max(.03,left-(right-left)*.5,
-      ...obstacles.filter(rect=>rect[1]<bottom&&rect[3]>top&&rect[2]<=left).map(rect=>rect[2]+.004));
-    const candidate=[boundary,top,right,bottom];
-    if(boundary>=left||obstacles.some(rect=>overlaps(candidate,rect)))continue;
-    region.slot=candidate;changed=true;
+    const candidates = [
+      [Math.max(.03,left-(right-left)*.5,
+        ...obstacles.filter(rect=>rect[1]<bottom&&rect[3]>top&&rect[2]<=left).map(rect=>rect[2]+.004)),top,right,bottom],
+      [left,top,Math.min(.97,right+(right-left)*.5,
+        ...obstacles.filter(rect=>rect[1]<bottom&&rect[3]>top&&rect[0]>=right).map(rect=>rect[0]-.004)),bottom],
+      [left,top,right,Math.min(.97,bottom+(bottom-top),
+        ...obstacles.filter(rect=>rect[0]<right&&rect[2]>left&&rect[1]>=bottom).map(rect=>rect[1]-.004))],
+    ];
+    const area=rect=>(rect[2]-rect[0])*(rect[3]-rect[1]);
+    const candidate=candidates.find(rect=>area(rect)>area(region.slot)+.000001
+      && !obstacles.some(obstacle=>overlaps(rect,obstacle)));
+    if(candidate){region.slot=candidate;changed=true;}
   }
   return changed?{...plan,regions}:null;
 }
@@ -2861,7 +2868,7 @@ export function fitSourceLayout(stage) {
     if (fits(node) || node.dataset.scrollable==='true') continue;
     const size = parseFloat(node.style.fontSize);
     if (Number.isFinite(size) && !node.matches('.reader-word-math') && !node.querySelector('.katex, code, pre')) {
-      for (const factor of [.95, .90, .85]) {
+      for (const factor of [.95, .90, .85, .80, .75, .70]) {
         if (size * factor < 16 || size * factor * scale < 12) continue;
         node.style.fontSize = `${size * factor}px`;
         if (fits(node)) break;

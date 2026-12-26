@@ -1075,3 +1075,31 @@ test('overflow retry retains the source slide on representative pages',async({pa
   expect(overflow).toEqual([]);
  }
 });
+
+test('source text fitting keeps the rendered font floor and restores failed layouts',async({page})=>{
+ await page.goto(deck+'#page=1');await ready(page);
+ const result=await page.evaluate(async()=>{
+  const {fitSourceLayout}=await import('/deep-learning/assets/slide-content.js');
+  const node=(size,height)=>({style:{fontSize:`${size}px`},dataset:{},clientHeight:height,clientWidth:1000,
+   get scrollHeight(){return Math.ceil(parseFloat(this.style.fontSize)*2);},scrollWidth:1000,
+   matches(){return false;},querySelector(){return null;}});
+  const fitted=node(28,42),small=node(28,20);
+  const stage=(item,width)=>({querySelectorAll(){return [item];},offsetWidth:960,getBoundingClientRect(){return {width};}});
+  return {fits:fitSourceLayout(stage(fitted,960)),size:fitted.style.fontSize,
+   smallFits:fitSourceLayout(stage(small,480)),restored:small.style.fontSize};
+ });
+ expect(result).toEqual({fits:true,size:'21px',smallFits:false,restored:'28px'});
+});
+
+test('layout retry expands into clear space without covering source figures',async({page})=>{
+ await page.goto(deck+'#page=1');await ready(page);
+ const result=await page.evaluate(async()=>{
+  const {expandSourceLayout}=await import('/deep-learning/assets/slide-content.js');
+  const plan={regions:[{slot:[.2,.2,.4,.3],block:{source_lines:[0]}}],
+   layout:{images:[{rect:[.05,.2,.2,.3]},{rect:[.2,.3,.4,.9]}],graphics:[],lines:[]}};
+  const clear=expandSourceLayout(plan);
+  const blocked=expandSourceLayout({...plan,layout:{...plan.layout,images:[...plan.layout.images,{rect:[.4,.2,.9,.3]}]}});
+  return {clearRight:clear?.regions[0].slot[2],blockedRight:blocked?.regions[0].slot[2]||.4,originalRight:plan.regions[0].slot[2]};
+ });
+ expect(result.clearRight).toBeGreaterThan(.4);expect(result.blockedRight).toBeLessThan(.41);expect(result.originalRight).toBe(.4);
+});

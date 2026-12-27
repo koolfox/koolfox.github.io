@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "id": "hp-model-training-dialogue",
+  "status": "script_draft_pending_voice_review",
+  "title_fa": "ساخت و آموزش دو مدل LSTM و GRU",
+  "source": {
+    "deck": "deep-learning/content/assignments/household-power-slides.html",
+    "slide": 23,
+    "slide_title_fa": "کد ۶: ساخت و آموزش دو مدل",
+    "code_cell": "if RUN_TRAINING: make_model / fit loop (first-run notebook, Kaggle run 378049210)"
+  },
+  "minimum_duration_seconds_exclusive": 90,
+  "target_seconds": 130,
+  "voice_audio": null,
+  "measured_duration_seconds": null,
+  "turns": [
+    {
+      "speaker": "استاد",
+      "text_fa": "خب، داده آماده است و پنجره های ۲۴ ساعته را هم ساختیم. حالا میرسیم به دل کار: ساختن دو مدل و آموزش دادنشان. این تابع make_model را ببین؛ یک کلمه میگیرد، LSTM یا GRU، و یک مدل کامل تحویل میدهد.",
+      "visual_action_fa": "نمایش کل سلول کد؛ برجسته شدن خط def make_model(kind)",
+      "code_lines": [
+        "def make_model(kind):"
+      ]
+    },
+    {
+      "speaker": "شاگرد",
+      "text_fa": "چرا برای هر دو مدل یک تابع نوشتید؟ دو تا جدا نمیشد؟",
+      "visual_action_fa": "برجسته شدن خط layer = ... LSTM if kind == 'LSTM' else ... GRU",
+      "code_lines": [
+        "layer = tf.keras.layers.LSTM if kind == 'LSTM' else tf.keras.layers.GRU"
+      ]
+    },
+    {
+      "speaker": "استاد",
+      "text_fa": "میشد، ولی آن وقت کنترل یکسان بودن شرایط سخت تر بود. اینجا فقط همین یک لایه عوض میشود و بقیه چیزها دقیقا مثل هم میماند. خط اول هم بذر تصادفی را ثابت میکند تا تکرارپذیری بهتر شود، هرچند به تنهایی تکرار دقیق نتیجه را تضمین نمیکند.",
+      "visual_action_fa": "برجسته شدن خط set_random_seed(SEED)؛ کنار هم آمدن دو برچسب LSTM و GRU با فلش به یک قالب مشترک",
+      "code_lines": [
+        "tf.keras.utils.set_random_seed(SEED)"
+      ]
+    },
+    {
+      "speaker": "شاگرد",
+      "text_fa": "خود مدل چند تا لایه دارد؟",
+      "visual_action_fa": "برجسته شدن بلوک Sequential",
+      "code_lines": [
+        "tf.keras.Sequential(["
+      ]
+    },
+    {
+      "speaker": "استاد",
+      "text_fa": "سه تا، و خیلی ساده. ورودی ۲۴ در ۱ است؛ یعنی ۲۴ ساعت، هر ساعت یک عدد. بعد لایه بازگشتی با ۳۲ واحد که این ۲۴ عدد را به ترتیب زمان میخواند. آخر هم یک نورون Dense که یک عدد بیرون میدهد: توان ساعت بعد.",
+      "visual_action_fa": "نمودار سه جعبه ای: ورودی ۲۴×۱ ← لایه بازگشتی ۳۲ ← Dense(1)؛ هم زمان برجسته شدن سه خط مربوط",
+      "code_lines": [
+        "tf.keras.layers.Input(shape=(LOOKBACK, 1)),",
+        "layer(32),",
+        "tf.keras.layers.Dense(1),"
+      ]
+    },
+    {
+      "speaker": "شاگرد",
+      "text_fa": "پس چرا تعداد پارامترهایشان فرق میکند؟",
+      "visual_action_fa": "نمایش دو عدد چاپ شده: LSTM ۴۳۸۵ و GRU ۳۳۹۳",
+      "code_lines": [
+        "print(kind, 'تعداد پارامتر:', model.count_params())"
+      ]
+    },
+    {
+      "speaker": "استاد",
+      "text_fa": "چون LSTM چهار بخش دارد و GRU سه تا. هر بخش وزن ها و بایاس های خودش را دارد. برای همین LSTM به ۴۳۸۵ پارامتر میرسد و GRU به ۳۳۹۳؛ تقریبا ۲۳ درصد کمتر.",
+      "visual_action_fa": "چهار نوار برای LSTM و سه نوار برای GRU، با عدد نهایی زیر هر کدام",
+      "code_lines": []
+    },
+    {
+      "speaker": "شاگرد",
+      "text_fa": "و آموزش چطور انجام میشود؟",
+      "visual_action_fa": "برجسته شدن خط model.compile",
+      "code_lines": [
+        "model.compile(optimizer='adam', loss='mse')"
+      ]
+    },
+    {
+      "speaker": "استاد",
+      "text_fa": "با Adam و خطای میانگین مربعات. داده به دسته های ۶۴ تایی تقسیم میشود و حداکثر ۴۰ دوره آموزش میبیند. یک نگهبان هم داریم به اسم توقف زودهنگام: اگر خطای اعتبارسنجی پنج دوره پشت سر هم بهتر نشود، آموزش را قطع میکند و بهترین وزنها را برمیگرداند.",
+      "visual_action_fa": "برجسته شدن EarlyStopping و model.fit؛ یک نمودار کوچک خطای اعتبارسنجی که پایین می آید و نقطه بهترین دوره علامت میخورد",
+      "code_lines": [
+        "early = tf.keras.callbacks.EarlyStopping(monitor='val_loss', patience=5, restore_best_weights=True)",
+        "epochs=40, batch_size=64, callbacks=[early], verbose=1)"
+      ]
+    },
+    {
+      "speaker": "شاگرد",
+      "text_fa": "توی اجرای اول این نگهبان کار کرد؟",
+      "visual_action_fa": "نمایش عبارت «اجرای اول: ۴۰ دوره»",
+      "code_lines": []
+    },
+    {
+      "speaker": "استاد",
+      "text_fa": "نه، و همین جالب بود. هر دو مدل تا دوره چهلم رفتند و بهترین نتیجه هم همان دوره آخر بود؛ یعنی خطای اعتبارسنجی تا آخرین دوره بهتر شد. برای همین بعدا آزمایش را پنج بار تکرار کردیم، با سقف صد دوره و صبر ده دوره. در آخر هم زمان آموزش و بهترین دوره هر مدل چاپ میشود تا بشود دو مدل را منصفانه مقایسه کرد.",
+      "visual_action_fa": "برجسته شدن خط print زمان آموزش و بهترین دوره؛ کارت پایانی: «تکرار با ۵ بذر، سقف ۱۰۰، صبر ۱۰»",
+      "code_lines": [
+        "print(kind, 'زمان آموزش به ثانیه:', round(training_seconds[kind], 1),",
+        "'بهترین دوره:', np.argmin(histories[kind].history['val_loss']) + 1)"
+      ]
+    }
+  ]
+}

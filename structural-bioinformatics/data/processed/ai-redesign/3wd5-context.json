@@ -1,0 +1,534 @@
+{
+  "schema": "bioml-ai-redesign-context/v1",
+  "source": {
+    "pdb_id": "3WD5",
+    "file": "3wd5.pdb",
+    "sha256": "fae6eee1b06b8cba0a466280dbc32563efaa54ec639afd921cb610d17debd216",
+    "title": "CRYSTAL STRUCTURE OF TNFALPHA IN COMPLEX WITH ADALIMUMAB FAB FRAGMENT",
+    "method": "X-RAY DIFFRACTION",
+    "record": "research-teaser-record.json"
+  },
+  "chains": {
+    "A": {
+      "role": "target",
+      "modelled_residues": 152,
+      "atoms": 1187,
+      "seqres_residues": 157,
+      "modelled_sequence": "RTPSDKPVAHVVANPQAEGQLQWLNDRANALLANGVELRDNQLVVPSEGLYLIYSQVLFKGQGCPSTHVLLTHTISRIAVSYQTKVNLLSAIKSPCQRETPEGAEAKPWYEPIYLGGVFQLEKGDRLSAEINRPDYLDFAESGQVYFGIIAL"
+    },
+    "H": {
+      "role": "binder",
+      "modelled_residues": 214,
+      "atoms": 1593,
+      "seqres_residues": 219,
+      "modelled_sequence": "EVQLVESGGGLVQPGRSLRLSCAASGFTFDDYAMHWVRQAPGKGLEWVSAITWNSGHIDYADSVEGRFTISRDNAKNSLYLDMNSLRAEDTAVYYCAKVSYLSTASSLDYWGQGTLVTVSSASTKGPSVFPLAPSSGTAALGCLVKDYFPEPVTVSWNSGALTSGVHTFPAVLQSSGLYSLSSVVTVPSSSLGTQTYICNVNHKPSNTKVDKKI"
+    },
+    "L": {
+      "role": "binder",
+      "modelled_residues": 213,
+      "atoms": 1622,
+      "seqres_residues": 213,
+      "modelled_sequence": "DIQMTQSPSSLSASVGDRVTITCRASQGIRNYLAWYQQKPGKAPKLLIYAASTLQSGVPSRFSGSGSGTDFTLTISSLQPEDVATYYCQRYNRAPYTFGQGTKVEIKRTVAAPSVFIFPPSDEQLKSGTASVVCLLNNFYPREAKVQWKVDNALQSGNSQESVTEQDSKDSTYSLSSTLTLSKADYEKHKVYACEVTHQGLSSPVTKSFNRGE"
+    }
+  },
+  "interface": {
+    "cutoff_A": 4.5,
+    "atom_definition": "protein heavy atoms; first model; highest-occupancy altloc",
+    "residue_pairs": 40,
+    "atom_pairs": 252,
+    "target_contact_residues": 17,
+    "binder_contact_residues": 20,
+    "closest_pair": {
+      "pair": "A:LYS65–L:ARG30",
+      "distance_A": 2.34
+    },
+    "target_hotspots_by_contact_count": [
+      {
+        "residue": "A:ALA145",
+        "contact_residues": 7,
+        "min_distance_A": 3.05
+      },
+      {
+        "residue": "A:LYS65",
+        "contact_residues": 4,
+        "min_distance_A": 2.34
+      },
+      {
+        "residue": "A:GLN67",
+        "contact_residues": 4,
+        "min_distance_A": 2.58
+      },
+      {
+        "residue": "A:GLU146",
+        "contact_residues": 4,
+        "min_distance_A": 2.66
+      },
+      {
+        "residue": "A:GLU23",
+        "contact_residues": 3,
+        "min_distance_A": 3.14
+      },
+      {
+        "residue": "A:ALA111",
+        "contact_residues": 3,
+        "min_distance_A": 3.11
+      },
+      {
+        "residue": "A:GLN21",
+        "contact_residues": 2,
+        "min_distance_A": 3.18
+      },
+      {
+        "residue": "A:GLY66",
+        "contact_residues": 2,
+        "min_distance_A": 3.21
+      },
+      {
+        "residue": "A:GLU110",
+        "contact_residues": 2,
+        "min_distance_A": 3.71
+      },
+      {
+        "residue": "A:SER147",
+        "contact_residues": 2,
+        "min_distance_A": 3.14
+      },
+      {
+        "residue": "A:PRO20",
+        "contact_residues": 1,
+        "min_distance_A": 3.04
+      },
+      {
+        "residue": "A:PRO113",
+        "contact_residues": 1,
+        "min_distance_A": 3.52
+      },
+      {
+        "residue": "A:TYR115",
+        "contact_residues": 1,
+        "min_distance_A": 3.52
+      },
+      {
+        "residue": "A:ASP140",
+        "contact_residues": 1,
+        "min_distance_A": 3.15
+      },
+      {
+        "residue": "A:TYR141",
+        "contact_residues": 1,
+        "min_distance_A": 3.63
+      },
+      {
+        "residue": "A:ASP143",
+        "contact_residues": 1,
+        "min_distance_A": 3.91
+      },
+      {
+        "residue": "A:PHE144",
+        "contact_residues": 1,
+        "min_distance_A": 3.65
+      }
+    ],
+    "binder_hotspots_by_contact_count": [
+      {
+        "residue": "L:ARG93",
+        "contact_residues": 5,
+        "min_distance_A": 3.04
+      },
+      {
+        "residue": "L:ARG30",
+        "contact_residues": 4,
+        "min_distance_A": 2.34
+      },
+      {
+        "residue": "L:TYR32",
+        "contact_residues": 3,
+        "min_distance_A": 3.21
+      },
+      {
+        "residue": "H:HIS57",
+        "contact_residues": 3,
+        "min_distance_A": 3.05
+      },
+      {
+        "residue": "L:ASN92",
+        "contact_residues": 3,
+        "min_distance_A": 2.48
+      },
+      {
+        "residue": "L:ASP1",
+        "contact_residues": 2,
+        "min_distance_A": 3.18
+      },
+      {
+        "residue": "L:TYR49",
+        "contact_residues": 2,
+        "min_distance_A": 4.01
+      },
+      {
+        "residue": "L:ALA50",
+        "contact_residues": 2,
+        "min_distance_A": 3.78
+      },
+      {
+        "residue": "L:THR53",
+        "contact_residues": 2,
+        "min_distance_A": 3.11
+      },
+      {
+        "residue": "H:SER103",
+        "contact_residues": 2,
+        "min_distance_A": 2.66
+      },
+      {
+        "residue": "H:THR104",
+        "contact_residues": 2,
+        "min_distance_A": 3.52
+      },
+      {
+        "residue": "H:ALA105",
+        "contact_residues": 2,
+        "min_distance_A": 3.61
+      },
+      {
+        "residue": "L:GLN27",
+        "contact_residues": 1,
+        "min_distance_A": 3.14
+      },
+      {
+        "residue": "L:ASN31",
+        "contact_residues": 1,
+        "min_distance_A": 3.0
+      },
+      {
+        "residue": "H:THR52",
+        "contact_residues": 1,
+        "min_distance_A": 3.69
+      },
+      {
+        "residue": "H:GLY56",
+        "contact_residues": 1,
+        "min_distance_A": 4.03
+      },
+      {
+        "residue": "H:ASP59",
+        "contact_residues": 1,
+        "min_distance_A": 3.69
+      },
+      {
+        "residue": "L:TYR91",
+        "contact_residues": 1,
+        "min_distance_A": 2.58
+      },
+      {
+        "residue": "L:TYR96",
+        "contact_residues": 1,
+        "min_distance_A": 4.08
+      },
+      {
+        "residue": "H:TYR101",
+        "contact_residues": 1,
+        "min_distance_A": 3.52
+      }
+    ],
+    "pairs": [
+      {
+        "target": "A:GLU110",
+        "binder": "L:TYR49",
+        "min_distance_A": 4.42
+      },
+      {
+        "target": "A:ALA145",
+        "binder": "H:THR104",
+        "min_distance_A": 4.32
+      },
+      {
+        "target": "A:ALA111",
+        "binder": "L:ALA50",
+        "min_distance_A": 4.09
+      },
+      {
+        "target": "A:ALA145",
+        "binder": "L:TYR96",
+        "min_distance_A": 4.08
+      },
+      {
+        "target": "A:SER147",
+        "binder": "H:GLY56",
+        "min_distance_A": 4.03
+      },
+      {
+        "target": "A:ALA111",
+        "binder": "L:TYR49",
+        "min_distance_A": 4.01
+      },
+      {
+        "target": "A:ASP143",
+        "binder": "L:ASN92",
+        "min_distance_A": 3.91
+      },
+      {
+        "target": "A:GLU146",
+        "binder": "H:HIS57",
+        "min_distance_A": 3.84
+      },
+      {
+        "target": "A:ALA145",
+        "binder": "L:ASN92",
+        "min_distance_A": 3.8
+      },
+      {
+        "target": "A:LYS65",
+        "binder": "H:ALA105",
+        "min_distance_A": 3.79
+      },
+      {
+        "target": "A:GLN67",
+        "binder": "L:ALA50",
+        "min_distance_A": 3.78
+      },
+      {
+        "target": "A:GLN67",
+        "binder": "L:TYR32",
+        "min_distance_A": 3.71
+      },
+      {
+        "target": "A:GLU110",
+        "binder": "L:THR53",
+        "min_distance_A": 3.71
+      },
+      {
+        "target": "A:ALA145",
+        "binder": "H:ASP59",
+        "min_distance_A": 3.69
+      },
+      {
+        "target": "A:GLU146",
+        "binder": "H:THR52",
+        "min_distance_A": 3.69
+      },
+      {
+        "target": "A:PHE144",
+        "binder": "L:ARG93",
+        "min_distance_A": 3.65
+      },
+      {
+        "target": "A:GLY66",
+        "binder": "L:ARG30",
+        "min_distance_A": 3.64
+      },
+      {
+        "target": "A:TYR141",
+        "binder": "L:ARG30",
+        "min_distance_A": 3.63
+      },
+      {
+        "target": "A:ALA145",
+        "binder": "L:ARG93",
+        "min_distance_A": 3.62
+      },
+      {
+        "target": "A:ALA145",
+        "binder": "H:ALA105",
+        "min_distance_A": 3.61
+      },
+      {
+        "target": "A:GLN21",
+        "binder": "L:ARG93",
+        "min_distance_A": 3.6
+      },
+      {
+        "target": "A:GLU146",
+        "binder": "H:THR104",
+        "min_distance_A": 3.52
+      },
+      {
+        "target": "A:PRO113",
+        "binder": "H:TYR101",
+        "min_distance_A": 3.52
+      },
+      {
+        "target": "A:TYR115",
+        "binder": "H:SER103",
+        "min_distance_A": 3.52
+      },
+      {
+        "target": "A:GLU23",
+        "binder": "L:ASP1",
+        "min_distance_A": 3.46
+      },
+      {
+        "target": "A:LYS65",
+        "binder": "L:TYR32",
+        "min_distance_A": 3.3
+      },
+      {
+        "target": "A:GLY66",
+        "binder": "L:TYR32",
+        "min_distance_A": 3.21
+      },
+      {
+        "target": "A:GLN21",
+        "binder": "L:ASP1",
+        "min_distance_A": 3.18
+      },
+      {
+        "target": "A:ASP140",
+        "binder": "L:ARG30",
+        "min_distance_A": 3.15
+      },
+      {
+        "target": "A:GLU23",
+        "binder": "L:ARG93",
+        "min_distance_A": 3.15
+      },
+      {
+        "target": "A:GLU23",
+        "binder": "L:GLN27",
+        "min_distance_A": 3.14
+      },
+      {
+        "target": "A:SER147",
+        "binder": "H:HIS57",
+        "min_distance_A": 3.14
+      },
+      {
+        "target": "A:ALA111",
+        "binder": "L:THR53",
+        "min_distance_A": 3.11
+      },
+      {
+        "target": "A:ALA145",
+        "binder": "H:HIS57",
+        "min_distance_A": 3.05
+      },
+      {
+        "target": "A:PRO20",
+        "binder": "L:ARG93",
+        "min_distance_A": 3.04
+      },
+      {
+        "target": "A:GLN67",
+        "binder": "L:ASN31",
+        "min_distance_A": 3.0
+      },
+      {
+        "target": "A:GLU146",
+        "binder": "H:SER103",
+        "min_distance_A": 2.66
+      },
+      {
+        "target": "A:GLN67",
+        "binder": "L:TYR91",
+        "min_distance_A": 2.58
+      },
+      {
+        "target": "A:LYS65",
+        "binder": "L:ASN92",
+        "min_distance_A": 2.48
+      },
+      {
+        "target": "A:LYS65",
+        "binder": "L:ARG30",
+        "min_distance_A": 2.34
+      }
+    ]
+  },
+  "verified_bsa_reference": {
+    "source": "assets/research-teaser-record.json › records.fab_3wd5_interface",
+    "delta_bsa_total_A2": 1563.7,
+    "delta_bsa_tnf_A2": 805.2,
+    "delta_bsa_fab_A2": 758.5,
+    "top_buried_target": [
+      {
+        "residue": "GLN67",
+        "area_A2": 127.8
+      },
+      {
+        "residue": "GLU146",
+        "area_A2": 80.1
+      },
+      {
+        "residue": "GLN21",
+        "area_A2": 76.1
+      },
+      {
+        "residue": "ALA145",
+        "area_A2": 75.6
+      },
+      {
+        "residue": "LYS65",
+        "area_A2": 67.6
+      }
+    ],
+    "top_buried_binder": [
+      {
+        "residue": "L:ARG93",
+        "area_A2": 111.7
+      },
+      {
+        "residue": "L:ARG30",
+        "area_A2": 102.2
+      },
+      {
+        "residue": "L:TYR32",
+        "area_A2": 63.4
+      },
+      {
+        "residue": "H:HIS57",
+        "area_A2": 53.7
+      },
+      {
+        "residue": "H:TYR101",
+        "area_A2": 50.1
+      }
+    ],
+    "note": "Buried area is from the previously verified SASA calculation, not recomputed here."
+  },
+  "ai_handoff": {
+    "purpose": "Structured, verified context for candidate generators (sequence models or structure-generative models).",
+    "hypotheses_kept_separate": [
+      "M21_scaffold_optimization: mutate M21 variable positions within its fixed crosslinked scaffold; control is M21 WT.",
+      "Fab_epitope_mimicry: propose constrained peptides around the 3WD5 contact patch; control is adalimumab Fab and competition assay."
+    ],
+    "m21_scaffold": {
+      "wild_type": "ACPPCLWQVLCG",
+      "fixed_positions_1based": {
+        "2": "C",
+        "3": "P",
+        "4": "P",
+        "5": "C",
+        "8": "Q",
+        "11": "C",
+        "12": "G"
+      },
+      "variable_positions_1based": [
+        1,
+        6,
+        7,
+        9,
+        10
+      ],
+      "options_per_variable_position": 19,
+      "space_size": 2476099,
+      "developability_filters": {
+        "gravy_max": 1.7,
+        "net_charge_range": [
+          -2.5,
+          2.5
+        ],
+        "max_hydrophobic_run_kd_ge_1_8": 3
+      }
+    },
+    "required_verifier": {
+      "tool": "scripts/ai_redesign_pipeline.py verify --sequence <SEQ>",
+      "position_table": "data/processed/qwen-seed/position_scores.csv",
+      "recompute": [
+        "fixed positions",
+        "filters",
+        "H_score from position deltas"
+      ]
+    },
+    "claim_boundary": "Candidate generators propose; the deterministic verifier accepts or rejects; binding, Kd and TNF neutralization require experimental assays."
+  }
+}

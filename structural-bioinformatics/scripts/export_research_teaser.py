@@ -25,6 +25,9 @@ def standalone() -> str:
         ("vazirmatn-presentation.woff2", "font/woff2"),
         ("university-logo.png", "image/png"),
         ("teaser-structure.svg", "image/svg+xml"),
+        ("teaser-fab-regions.png", "image/png"),
+        ("teaser-design-overview.png", "image/png"),
+        ("teaser-fragment-space.png", "image/png"),
     ]:
         data = b64encode((ASSETS / name).read_bytes()).decode("ascii")
         embeds[f'"{name}"'] = f'"data:{mime};base64,{data}"'
